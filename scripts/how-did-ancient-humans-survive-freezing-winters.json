@@ -1,0 +1,1064 @@
+{
+  "title": "How Did Ancient Humans Survive Freezing Winters?",
+  "thumbnail_text": "NO HEATING?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "thumbnails": [
+    {
+      "text": "NO HEATING?",
+      "title": "How Did Ancient Humans Survive Freezing Winters?",
+      "color": "blue",
+      "hero": "shivering_ancient_human",
+      "pose": "shiver",
+      "face": "shocked",
+      "wear": "fur",
+      "bg_prop": "blizzard",
+      "props": [
+        "snow",
+        "fire"
+      ],
+      "marks": [
+        "x",
+        "tick"
+      ]
+    },
+    {
+      "text": "NO WARM BED?",
+      "title": "How Did Ice Age Humans Sleep in the Cold?",
+      "color": "dark",
+      "hero": "person",
+      "pose": "sleep",
+      "face": "scared",
+      "wear": "fur",
+      "above": "snowstorm",
+      "arrow": true
+    },
+    {
+      "text": "SURVIVED THIS?",
+      "title": "The Brutal Truth About Ice Age Winters",
+      "color": "orange",
+      "hero": "person",
+      "pose": "hold",
+      "face": "determined",
+      "wear": "fur",
+      "hold": "fire",
+      "bg_prop": "mammoth",
+      "props": [
+        "snow",
+        "cave",
+        "fire"
+      ]
+    }
+  ],
+  "seo": {
+    "titles": [
+      "How Did Ancient Humans Survive Freezing Winters?",
+      "How Did Ice Age Humans Stay Warm Without Heating?",
+      "No Houses, No Heaters: How Early Humans Survived Winter",
+      "How Did Cavemen Survive the Ice Age?",
+      "The Survival Tricks That Kept Ice Age Humans Alive",
+      "How Humans Survived the Coldest Winters in History"
+    ],
+    "best_title": "How Did Ancient Humans Survive Freezing Winters?",
+    "description_hook": "Imagine surviving a freezing winter with no heater, no modern house, and no warm bed. Ice Age humans faced brutal cold using fire, fitted animal-skin clothing, shelters, food knowledge, and teamwork. Here's how they made it through the coldest nights.",
+    "paragraphs": [
+      "How did ancient humans survive freezing winters? This animated history explores the practical survival systems that helped Ice Age people live through cold environments: controlled fire, layered hide clothing, bone needles, wind-blocking shelters, calorie-rich food, seasonal movement, and cooperation.",
+      "We look at archaeological evidence for ancient fire use, the importance of clothing tools such as eyed needles, and Ice Age structures made with mammoth bones. We also explain why not all ancient humans lived in caves and why winter survival depended on local landscapes and knowledge.",
+      "The evidence is incomplete because materials like fur, leather, wood, and grass rarely survive. But the traces that remain reveal a remarkable story of human adaptation—not one invention, but a whole system built around planning and helping one another."
+    ],
+    "sources": [
+      "Goren-Inbar et al. - Evidence of Hominin Control of Fire at Gesher Benot Ya'aqov, Israel, Science (2004)",
+      "Roebroeks and Villa - On the earliest evidence for habitual use of fire in Europe, PNAS (2011)",
+      "Danielle Macdonald - Fire-Free Hominin Strategies for Coping with Cool Winter Temperatures in North-Western Europe, PaleoAnthropology (2018)",
+      "UNESCO - Human Origins Sites in Eurasia and World Heritage Convention (2015), discussion of clothing and Upper Paleolithic evidence",
+      "National Academies Press - Understanding Climate's Influence on Human Evolution, section on Fire and Shelters"
+    ],
+    "tags": [
+      "how did ancient humans survive winter",
+      "ice age survival",
+      "how did cavemen stay warm",
+      "ancient humans",
+      "prehistoric humans",
+      "ice age",
+      "human evolution",
+      "neanderthals",
+      "prehistoric clothing",
+      "ancient fire",
+      "ice age shelter",
+      "mammoth bone huts",
+      "hunter gatherers",
+      "ancient survival techniques",
+      "history documentary",
+      "animated history"
+    ],
+    "hashtags": [
+      "#IceAge",
+      "#AncientHumans",
+      "#History"
+    ],
+    "pinned_comment": "If you had to survive one Ice Age winter, what would you trust most: fire, warm clothing, or a good shelter?"
+  },
+  "shorts": [
+    {
+      "scenes": [
+        2
+      ],
+      "hook": "FIRE 790,000 YEARS AGO?",
+      "title": "How Long Have Humans Used Fire?",
+      "description": "Archaeologists found evidence of controlled fire at an ancient site in Israel dating to roughly 790,000 years ago.",
+      "hashtags": [
+        "#shorts",
+        "#ancienthumans",
+        "#history"
+      ],
+      "pinned": "Could you survive one night without fire?"
+    },
+    {
+      "scenes": [
+        3
+      ],
+      "hook": "A NEEDLE SAVED LIVES.",
+      "title": "The Tiny Tool That Helped Humans Survive Winter",
+      "description": "Bone and ivory needles helped prehistoric people make fitted clothing for cold environments.",
+      "hashtags": [
+        "#shorts",
+        "#iceage",
+        "#history"
+      ],
+      "pinned": "What modern object would be hardest to live without?"
+    },
+    {
+      "scenes": [
+        4
+      ],
+      "hook": "MAMMOTH BONE HOUSES?",
+      "title": "Why Did Ice Age People Build With Mammoth Bones?",
+      "description": "Archaeological sites in Eastern Europe preserve evidence of Ice Age structures made with mammoth bones.",
+      "hashtags": [
+        "#shorts",
+        "#iceage",
+        "#archaeology"
+      ],
+      "pinned": "Would you sleep in one of these?"
+    },
+    {
+      "scenes": [
+        6
+      ],
+      "hook": "HUMANS SURVIVED TOGETHER.",
+      "title": "The Most Important Ice Age Survival Tool Wasn't a Tool",
+      "description": "Cooperation, shared knowledge, and caring for one another were essential parts of human survival.",
+      "hashtags": [
+        "#shorts",
+        "#humanhistory",
+        "#history"
+      ],
+      "pinned": "Would you survive the Ice Age alone?"
+    }
+  ],
+  "scenes": [
+    {
+      "chapter": "The Night That Could Kill You",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "snow",
+          "props": [
+            "snow",
+            "mountains",
+            "moon"
+          ],
+          "ai": "wide cinematic Ice Age landscape at night, wind-driven snow, tiny human figures far away",
+          "say": "Imagine waking up 20,000 years ago. It is the middle of winter. The sun has disappeared behind the mountains, the wind is screaming across the frozen ground, and the temperature is dropping fast."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "worried"
+            }
+          ],
+          "props": [
+            "ballot_box",
+            "meat"
+          ],
+          "say": "You have no house, no heater, no electricity, and absolutely no warm bed waiting for you. Your clothes are made from animal skins, and the nearest safe place might be miles away.",
+          "auto_visual": true,
+          "text": "NO HEATING. NO HOUSE."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "shiver",
+              "face": "scared",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "wind",
+            "snow"
+          ],
+          "ai": "Ice Age hunter shivering in a blizzard, dramatic but educational cartoon style",
+          "say": "One mistake could be fatal. Get wet, lose your fire, or fall asleep exposed to the wind, and your body can lose heat faster than you can replace it."
+        },
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "serious",
+          "text": "HOW DID THEY SURVIVE?",
+          "say": "And yet, humans survived. Not just one lucky group. Generation after generation, people lived through brutal winters in places where the cold could freeze exposed skin."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "props": [
+            "meat",
+            "fire"
+          ],
+          "say": "The answer was not one magical invention. It was a whole survival system: fire, clothing, shelter, food, teamwork, and one skill that mattered more than almost anything else. Knowing when to move.",
+          "auto_visual": true
+        },
+        {
+          "type": "big",
+          "say": "Let's follow one small group through a freezing winter and see how they made it through.",
+          "text": "..."
+        }
+      ],
+      "say": "Imagine waking up 20,000 years ago. It is the middle of winter. The sun has disappeared behind the mountains, the wind is screaming across the frozen ground, and the temperature is dropping fast. You have no house, no heater, no electricity, and absolutely no warm bed waiting for you. Your clothes are made from animal skins, and the nearest safe place might be miles away. One mistake could be fatal. Get wet, lose your fire, or fall asleep exposed to the wind, and your body can lose heat faster than you can replace it. And yet, humans survived. Not just one lucky group. Generation after generation, people lived through brutal winters in places where the cold could freeze exposed skin. The answer was not one magical invention. It was a whole survival system: fire, clothing, shelter, food, teamwork, and one skill that mattered more than almost anything else. Knowing when to move. Let's follow one small group through a freezing winter and see how they made it through."
+    },
+    {
+      "chapter": "First, They Didn't Fight Winter Everywhere",
+      "shots": [
+        {
+          "type": "map",
+          "region": "Northern Hemisphere",
+          "label": "ICE AGE WORLD",
+          "say": "The Ice Age was not one endless global snowstorm. It was a long series of colder and warmer periods, with huge ice sheets covering parts of North America and northern Europe."
+        },
+        {
+          "type": "draw",
+          "bg": "mountains",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "props": [
+            "meat",
+            "sundial"
+          ],
+          "say": "And ancient humans did not all live in the same conditions. Some groups faced freezing winds and snow. Others lived in milder regions, where winter meant cold rain, shorter days, and less food.",
+          "auto_visual": true
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "EXPOSED RIDGE",
+            "prop": "wind",
+            "mark": "x"
+          },
+          "right": {
+            "title": "SHELTERED VALLEY",
+            "prop": "mountain",
+            "mark": "tick"
+          },
+          "say": "Survival began with choosing the right landscape. A valley protected from wind, a cave near water, or a place close to animals could make the difference between a manageable winter and a dangerous one."
+        },
+        {
+          "type": "draw",
+          "bg": "mountains",
+          "people": [
+            {
+              "pose": "walk",
+              "face": "focused",
+              "wear": "fur"
+            },
+            {
+              "pose": "carry",
+              "face": "neutral",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "spear",
+            "bundle"
+          ],
+          "ai": "small Ice Age hunter-gatherer family moving through a mountain valley with supplies",
+          "say": "People could follow herds, move between seasonal camps, and return to places where they already knew the terrain. They were not necessarily staying in one frozen spot and hoping for the best."
+        },
+        {
+          "type": "me",
+          "pose": "shrug",
+          "face": "smug",
+          "text": "LOCATION MATTERED.",
+          "say": "Think of it as ancient logistics. They needed water, fuel, food, and protection. A beautiful view was useless if the camp had no firewood or the animals had moved away."
+        }
+      ],
+      "say": "The Ice Age was not one endless global snowstorm. It was a long series of colder and warmer periods, with huge ice sheets covering parts of North America and northern Europe. And ancient humans did not all live in the same conditions. Some groups faced freezing winds and snow. Others lived in milder regions, where winter meant cold rain, shorter days, and less food. Survival began with choosing the right landscape. A valley protected from wind, a cave near water, or a place close to animals could make the difference between a manageable winter and a dangerous one. People could follow herds, move between seasonal camps, and return to places where they already knew the terrain. They were not necessarily staying in one frozen spot and hoping for the best. Think of it as ancient logistics. They needed water, fuel, food, and protection. A beautiful view was useless if the camp had no firewood or the animals had moved away."
+    },
+    {
+      "chapter": "Fire: The First Survival Technology",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "snow",
+          "props": [
+            "fire",
+            "rocks"
+          ],
+          "ai": "Ice Age group building a small protected hearth in a sheltered rock overhang",
+          "say": "Now imagine the group reaches a sheltered spot. The first priority is fire. Not because a campfire looks cosy in a documentary, but because fire changes what a human body can safely do in a cold environment."
+        },
+        {
+          "type": "big",
+          "say": "Fire gave them warmth, light, a way to cook food, and some protection from predators.",
+          "text": "..."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "serious",
+              "hold": "fire"
+            }
+          ],
+          "props": [
+            "heart"
+          ],
+          "say": "Archaeologists have found evidence of controlled fire at Gesher Benot Ya'aqov in what is now Israel, dating to roughly 790,000 years ago. Burned wood, seeds, and flint suggest fire was used at specific spots.",
+          "auto_visual": true
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "point_up",
+              "face": "thinking"
+            }
+          ],
+          "props": [
+            "fire",
+            "crown"
+          ],
+          "say": "But there is an important detail: the earliest evidence does not mean every human group everywhere had a reliable way to make fire whenever they wanted. The timing and spread of fire-making are still debated.",
+          "auto_visual": true,
+          "text": "FIRE USE ≠ EASY FIRE-MAKING"
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "kneel",
+              "face": "focused",
+              "wear": "fur"
+            },
+            {
+              "pose": "carry",
+              "face": "neutral",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "embers",
+            "wood"
+          ],
+          "ai": "close view of Ice Age people carefully tending glowing embers and stacking dry branches",
+          "say": "For a group that had a flame, keeping it alive could be a daily job. Someone had to collect dry fuel, protect embers from wind and rain, and make sure the fire did not die while everyone slept."
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "neutral",
+          "say": "A fire was not a central heating system. It warmed the people close to it, and smoke could make an enclosed space miserable. So the camp needed ventilation, careful placement, and constant attention."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "props": [
+            "fish",
+            "fire",
+            "wood"
+          ],
+          "ai": "prehistoric people roasting fish beside a hearth, warm firelight",
+          "say": "And fire did something even more important: it made cooked food possible. Cooking can make many foods easier to chew and digest, helping people get more usable energy from what they ate."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "point_up",
+              "face": "serious"
+            }
+          ],
+          "props": [
+            "meat",
+            "sword"
+          ],
+          "say": "In winter, calories were not a luxury. Your body was burning energy just to stay warm. A hot meal was useful, but the energy inside that meal was even more valuable.",
+          "auto_visual": true,
+          "text": "CALORIES = HEAT FUEL"
+        }
+      ],
+      "say": "Now imagine the group reaches a sheltered spot. The first priority is fire. Not because a campfire looks cosy in a documentary, but because fire changes what a human body can safely do in a cold environment. Fire gave them warmth, light, a way to cook food, and some protection from predators. Archaeologists have found evidence of controlled fire at Gesher Benot Ya'aqov in what is now Israel, dating to roughly 790,000 years ago. Burned wood, seeds, and flint suggest fire was used at specific spots. But there is an important detail: the earliest evidence does not mean every human group everywhere had a reliable way to make fire whenever they wanted. The timing and spread of fire-making are still debated. For a group that had a flame, keeping it alive could be a daily job. Someone had to collect dry fuel, protect embers from wind and rain, and make sure the fire did not die while everyone slept. A fire was not a central heating system. It warmed the people close to it, and smoke could make an enclosed space miserable. So the camp needed ventilation, careful placement, and constant attention. And fire did something even more important: it made cooked food possible. Cooking can make many foods easier to chew and digest, helping people get more usable energy from what they ate. In winter, calories were not a luxury. Your body was burning energy just to stay warm. A hot meal was useful, but the energy inside that meal was even more valuable."
+    },
+    {
+      "chapter": "Clothes That Actually Worked",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "neutral",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "hide",
+            "bone_needle"
+          ],
+          "ai": "Ice Age person wearing layered fitted hide clothing, fur hood and boots",
+          "say": "Next came clothing. And forget the simple image of an ancient person wearing one rough animal skin like a blanket. Surviving in serious cold required layers, fit, and materials that could block wind and trap warm air."
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "neutral",
+          "say": "Animal hides could be scraped, softened, folded, tied, and eventually sewn. Fur could help trap insulating air, while layers made it possible to adjust clothing as the person moved or worked."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "props": [
+            "hide",
+            "sinew",
+            "bone_needle"
+          ],
+          "ai": "close-up educational illustration showing hide pieces being stitched into fitted clothing with sinew and a bone needle",
+          "say": "A loose skin thrown over the shoulders might help for a moment. But a fitted garment was much better. It could cover the body, close gaps, and stay in place while someone hunted, carried wood, or walked through snow."
+        },
+        {
+          "type": "big",
+          "say": "A tiny tool could make a huge difference: the eyed needle.",
+          "text": "..."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "impressed",
+              "hold": "bone_needle"
+            }
+          ],
+          "props": [
+            "beer",
+            "meat"
+          ],
+          "say": "Bone and ivory needles from the Upper Paleolithic show how carefully people could make clothing. Needles helped create fitted garments, including clothing with seams and details that simple wrapping could not provide.",
+          "auto_visual": true
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "thinking"
+            }
+          ],
+          "props": [
+            "meat",
+            "needle"
+          ],
+          "say": "The archaeological record preserves tools more easily than fur and leather. So we often find the needle, scraper, or awl long after the actual clothing has rotted away. The clothes themselves were usually the missing evidence.",
+          "auto_visual": true,
+          "text": "CLOTHES RARELY SURVIVE"
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "wrap",
+              "face": "focused",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "fur_boots",
+            "mittens"
+          ],
+          "ai": "Ice Age hunter wrapping feet and hands in fur and hide before going outside",
+          "say": "And the most vulnerable parts needed special attention: feet, hands, head, and face. A warm body is not enough if your fingers cannot grip a tool or your feet cannot carry you home."
+        },
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "smug",
+          "say": "So the secret was not just wearing fur. It was making clothing that worked with the body, the weather, and the job. Ancient people were solving a design problem with stone tools, bone, sinew, and patience."
+        }
+      ],
+      "say": "Next came clothing. And forget the simple image of an ancient person wearing one rough animal skin like a blanket. Surviving in serious cold required layers, fit, and materials that could block wind and trap warm air. Animal hides could be scraped, softened, folded, tied, and eventually sewn. Fur could help trap insulating air, while layers made it possible to adjust clothing as the person moved or worked. A loose skin thrown over the shoulders might help for a moment. But a fitted garment was much better. It could cover the body, close gaps, and stay in place while someone hunted, carried wood, or walked through snow. A tiny tool could make a huge difference: the eyed needle. Bone and ivory needles from the Upper Paleolithic show how carefully people could make clothing. Needles helped create fitted garments, including clothing with seams and details that simple wrapping could not provide. The archaeological record preserves tools more easily than fur and leather. So we often find the needle, scraper, or awl long after the actual clothing has rotted away. The clothes themselves were usually the missing evidence. And the most vulnerable parts needed special attention: feet, hands, head, and face. A warm body is not enough if your fingers cannot grip a tool or your feet cannot carry you home. So the secret was not just wearing fur. It was making clothing that worked with the body, the weather, and the job. Ancient people were solving a design problem with stone tools, bone, sinew, and patience."
+    },
+    {
+      "chapter": "Shelter: Getting Out of the Wind",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "mountains",
+          "props": [
+            "cave",
+            "snow"
+          ],
+          "ai": "rock shelter entrance in an Ice Age winter landscape",
+          "say": "Clothing could only do so much. When the wind picked up, the group needed a place that reduced heat loss. Sometimes that meant a rock shelter or cave. Sometimes it meant building a structure from whatever the landscape offered."
+        },
+        {
+          "type": "draw",
+          "bg": "mountains",
+          "people": [
+            {
+              "pose": "shrug",
+              "face": "neutral"
+            }
+          ],
+          "props": [
+            "cave"
+          ],
+          "say": "And no, ancient humans did not all live in caves. Caves were useful when they were available, but many camps were out in the open, near rivers, animal routes, or other useful resources.",
+          "auto_visual": true,
+          "text": "NOT EVERYONE LIVED IN CAVES"
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "props": [
+            "branches",
+            "hide",
+            "bones"
+          ],
+          "ai": "reconstruction of a small prehistoric hide-covered shelter built from poles and mammoth bones",
+          "say": "A simple shelter could use wooden poles, branches, hides, grass, and bones. The goal was not to build a modern house. It was to block the wind, keep a dry sleeping area, and make a smaller space easier to warm."
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "serious",
+          "say": "At sites in Eastern Europe, archaeologists have found Ice Age structures made with mammoth bones. These remains show that people could organize large materials into shelters or windbreaks in environments where trees were scarce."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "carry",
+              "face": "strained",
+              "wear": "fur"
+            },
+            {
+              "pose": "build",
+              "face": "focused",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "mammoth_bones",
+            "hide"
+          ],
+          "ai": "Ice Age group constructing a mammoth-bone and hide shelter on a snowy plain",
+          "say": "Picture the work. Heavy bones are moved into position. Hides are stretched across a frame. Smaller gaps are filled with branches or other material. Inside, people arrange sleeping spaces away from drafts."
+        },
+        {
+          "type": "draw",
+          "bg": "mountains",
+          "people": [
+            {
+              "pose": "point_up",
+              "face": "neutral"
+            }
+          ],
+          "props": [
+            "meat",
+            "fire"
+          ],
+          "say": "A shelter did not need to be beautiful. It needed to make the wind less powerful, keep people dry, and protect the fire. In freezing weather, reducing exposure could be just as important as adding warmth.",
+          "auto_visual": true,
+          "text": "BLOCK THE WIND"
+        }
+      ],
+      "say": "Clothing could only do so much. When the wind picked up, the group needed a place that reduced heat loss. Sometimes that meant a rock shelter or cave. Sometimes it meant building a structure from whatever the landscape offered. And no, ancient humans did not all live in caves. Caves were useful when they were available, but many camps were out in the open, near rivers, animal routes, or other useful resources. A simple shelter could use wooden poles, branches, hides, grass, and bones. The goal was not to build a modern house. It was to block the wind, keep a dry sleeping area, and make a smaller space easier to warm. At sites in Eastern Europe, archaeologists have found Ice Age structures made with mammoth bones. These remains show that people could organize large materials into shelters or windbreaks in environments where trees were scarce. Picture the work. Heavy bones are moved into position. Hides are stretched across a frame. Smaller gaps are filled with branches or other material. Inside, people arrange sleeping spaces away from drafts. A shelter did not need to be beautiful. It needed to make the wind less powerful, keep people dry, and protect the fire. In freezing weather, reducing exposure could be just as important as adding warmth."
+    },
+    {
+      "chapter": "Food: Winter Was a Calories Problem",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "snow",
+          "props": [
+            "snow",
+            "empty_bushes",
+            "animal_tracks"
+          ],
+          "ai": "winter landscape with animal tracks crossing snow and bare bushes",
+          "say": "Now comes the hardest part. Food. In warm seasons, plants, fruits, and animals could be easier to find. In winter, some plants disappeared under snow, animals moved, and every hunting trip became more expensive in energy."
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "neutral",
+          "say": "The group needed foods that delivered a lot of energy. Depending on the region and season, that could include meat, fish, fat, marrow, nuts stored from earlier, roots, and whatever else the local environment provided."
+        },
+        {
+          "type": "draw",
+          "bg": "camp",
+          "props": [
+            "bones",
+            "meat",
+            "fire"
+          ],
+          "ai": "prehistoric hunters carefully processing an animal carcass beside camp, focusing on useful fat and marrow",
+          "say": "Fat was especially valuable because it is energy-dense. A large animal was not just meat. Its fat, organs, and marrow could provide calories that helped people keep moving and maintain body heat."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "point_up",
+              "face": "smug"
+            }
+          ],
+          "props": [
+            "meat",
+            "sundial"
+          ],
+          "say": "And they used almost every useful part. Bones could be cracked for marrow. Hides could become clothing or shelter. Sinew could become cord. A successful hunt could provide food and raw materials at the same time.",
+          "auto_visual": true,
+          "text": "WASTE NOTHING USEFUL"
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "crouch",
+              "face": "focused",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "tracks",
+            "spear"
+          ],
+          "ai": "Ice Age hunter examining animal tracks in fresh snow",
+          "say": "Hunting was not a guaranteed delivery service. It could fail. That is why knowledge mattered: knowing migration routes, reading tracks, remembering where fish gathered, and sharing information about where food had been found."
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "serious",
+          "say": "A group that knew its territory had an advantage. It could plan seasonal movement, return to familiar places, and avoid wasting energy searching blindly. Survival depended on memory as much as muscle."
+        }
+      ],
+      "say": "Now comes the hardest part. Food. In warm seasons, plants, fruits, and animals could be easier to find. In winter, some plants disappeared under snow, animals moved, and every hunting trip became more expensive in energy. The group needed foods that delivered a lot of energy. Depending on the region and season, that could include meat, fish, fat, marrow, nuts stored from earlier, roots, and whatever else the local environment provided. Fat was especially valuable because it is energy-dense. A large animal was not just meat. Its fat, organs, and marrow could provide calories that helped people keep moving and maintain body heat. And they used almost every useful part. Bones could be cracked for marrow. Hides could become clothing or shelter. Sinew could become cord. A successful hunt could provide food and raw materials at the same time. Hunting was not a guaranteed delivery service. It could fail. That is why knowledge mattered: knowing migration routes, reading tracks, remembering where fish gathered, and sharing information about where food had been found. A group that knew its territory had an advantage. It could plan seasonal movement, return to familiar places, and avoid wasting energy searching blindly. Survival depended on memory as much as muscle."
+    },
+    {
+      "chapter": "The Secret Weapon: Other People",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "happy",
+              "wear": "fur"
+            },
+            {
+              "pose": "care",
+              "face": "gentle",
+              "wear": "fur"
+            },
+            {
+              "pose": "stand",
+              "face": "neutral",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "fire"
+          ],
+          "ai": "Ice Age family group gathered around a hearth, adults caring for children and an injured elder",
+          "say": "Here is the part we often forget. Humans did not survive the Ice Age as lone action heroes. They survived in groups. People shared work, watched children, cared for injured members, and passed on knowledge."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "serious"
+            }
+          ],
+          "props": [
+            "meat",
+            "sword"
+          ],
+          "say": "Imagine someone breaks a leg during a hunt. Alone, that could be a death sentence. In a group, others might bring food, help them move, keep them warm, and protect them while they recover.",
+          "auto_visual": true
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "point_up",
+              "face": "thinking"
+            }
+          ],
+          "props": [
+            "sundial"
+          ],
+          "say": "Archaeologists have found ancient individuals who survived serious injuries or disabilities for years. These cases suggest that other people sometimes provided care, although the exact support each person received cannot always be known.",
+          "auto_visual": true,
+          "text": "CARE KEPT PEOPLE ALIVE"
+        },
+        {
+          "type": "draw",
+          "bg": "camp",
+          "people": [
+            {
+              "pose": "teach",
+              "face": "focused",
+              "wear": "fur"
+            },
+            {
+              "pose": "listen",
+              "face": "curious",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "spear",
+            "hide",
+            "fire"
+          ],
+          "ai": "older Ice Age hunter teaching a younger person to identify tracks and prepare tools",
+          "say": "Knowledge was shared too. A child learned which tracks belonged to dangerous animals, how to recognize edible plants, how to prepare hides, and how to keep a fire going. Every generation inherited more than tools."
+        },
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "smug",
+          "text": "KNOWLEDGE WAS POWER",
+          "say": "A person who knew how to stitch a warm boot, find a sheltered route, or recognize an approaching storm could save more than themselves. In a harsh environment, experience was a survival technology."
+        }
+      ],
+      "say": "Here is the part we often forget. Humans did not survive the Ice Age as lone action heroes. They survived in groups. People shared work, watched children, cared for injured members, and passed on knowledge. Imagine someone breaks a leg during a hunt. Alone, that could be a death sentence. In a group, others might bring food, help them move, keep them warm, and protect them while they recover. Archaeologists have found ancient individuals who survived serious injuries or disabilities for years. These cases suggest that other people sometimes provided care, although the exact support each person received cannot always be known. Knowledge was shared too. A child learned which tracks belonged to dangerous animals, how to recognize edible plants, how to prepare hides, and how to keep a fire going. Every generation inherited more than tools. A person who knew how to stitch a warm boot, find a sheltered route, or recognize an approaching storm could save more than themselves. In a harsh environment, experience was a survival technology."
+    },
+    {
+      "chapter": "The Human Body Was Part of the Solution",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "neutral",
+              "wear": "fur"
+            }
+          ],
+          "ai": "scientifically grounded reconstruction of a stocky Neanderthal standing in a cold Ice Age landscape",
+          "say": "Some ancient human populations also had bodies shaped by long-term adaptation to cold environments. Neanderthals, for example, generally had stockier builds and shorter limbs than many modern human populations."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "props": [
+            "meat",
+            "needle"
+          ],
+          "say": "A compact body can reduce the amount of surface area exposed relative to body volume, which can help conserve heat. But anatomy alone was never enough. A stocky body still needs food, clothing, shelter, and protection.",
+          "auto_visual": true
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "BODY ONLY",
+            "prop": "person",
+            "mark": "x"
+          },
+          "right": {
+            "title": "FULL SYSTEM",
+            "prop": "fire",
+            "mark": "tick"
+          },
+          "say": "Think of survival as several layers working together. The body helps, clothing reduces heat loss, shelter blocks wind, and fire warms the camp. Remove one layer and the others become even more important."
+        },
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "smug",
+          "text": "CULTURE ADAPTS FAST",
+          "say": "And humans could adapt behavior faster than their bodies could evolve. If the weather changed, people could change their route, clothing, shelter, tools, and food strategy within a lifetime."
+        }
+      ],
+      "say": "Some ancient human populations also had bodies shaped by long-term adaptation to cold environments. Neanderthals, for example, generally had stockier builds and shorter limbs than many modern human populations. A compact body can reduce the amount of surface area exposed relative to body volume, which can help conserve heat. But anatomy alone was never enough. A stocky body still needs food, clothing, shelter, and protection. Think of survival as several layers working together. The body helps, clothing reduces heat loss, shelter blocks wind, and fire warms the camp. Remove one layer and the others become even more important. And humans could adapt behavior faster than their bodies could evolve. If the weather changed, people could change their route, clothing, shelter, tools, and food strategy within a lifetime."
+    },
+    {
+      "chapter": "The Real Danger Was Not Just Cold",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "shiver",
+              "face": "scared",
+              "wear": "wet_fur"
+            }
+          ],
+          "props": [
+            "rain",
+            "wind"
+          ],
+          "ai": "prehistoric traveler caught in freezing sleet, wet hide clothing and strong wind",
+          "say": "Cold was dangerous, but it was not the only threat. Wet clothing could pull heat away from the body. Wind could strip away the warm layer of air around skin. Exhaustion could make every decision harder."
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "worried",
+          "say": "A person could also get lost, injured, or separated from the group. A storm could hide landmarks and cover tracks. A small problem could become a crisis when help was far away."
+        },
+        {
+          "type": "draw",
+          "bg": "camp",
+          "props": [
+            "wood",
+            "hide_bundle",
+            "map_marks"
+          ],
+          "ai": "Ice Age camp preparing firewood, dry hides and travel bundles before a storm",
+          "say": "That is why preparation mattered. Dry materials had to be protected. Fuel had to be gathered before it was urgently needed. People needed to know where they were going and when to turn back."
+        },
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "serious",
+          "text": "KNOW WHEN NOT TO GO",
+          "say": "The cleverest survival choice might have been refusing a dangerous hunt, staying in camp during a storm, or moving before the weather became deadly. Sometimes the best way to survive was not to take the risk."
+        }
+      ],
+      "say": "Cold was dangerous, but it was not the only threat. Wet clothing could pull heat away from the body. Wind could strip away the warm layer of air around skin. Exhaustion could make every decision harder. A person could also get lost, injured, or separated from the group. A storm could hide landmarks and cover tracks. A small problem could become a crisis when help was far away. That is why preparation mattered. Dry materials had to be protected. Fuel had to be gathered before it was urgently needed. People needed to know where they were going and when to turn back. The cleverest survival choice might have been refusing a dangerous hunt, staying in camp during a storm, or moving before the weather became deadly. Sometimes the best way to survive was not to take the risk."
+    },
+    {
+      "chapter": "A Winter Night, Step by Step",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "snow",
+          "props": [
+            "shelter",
+            "fire",
+            "wood"
+          ],
+          "ai": "wide view of a small Ice Age camp at night, hide shelter glowing with firelight",
+          "say": "So let's return to our group. The sky is dark. The wind is rising. The fire is burning low. But this time, the group is prepared. The shelter blocks the worst of the wind, and dry fuel is stacked nearby."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "props": [
+            "meat",
+            "bed"
+          ],
+          "say": "One person tends the embers. Another checks the entrance for gaps. Someone shares food. Children and older people sleep in the warmest protected area, while the group keeps watch and listens to the weather.",
+          "auto_visual": true
+        },
+        {
+          "type": "draw",
+          "bg": "shelter",
+          "people": [
+            {
+              "pose": "sleep",
+              "face": "peaceful",
+              "wear": "fur"
+            },
+            {
+              "pose": "tend_fire",
+              "face": "focused",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "fur_bedding",
+            "embers"
+          ],
+          "ai": "inside a prehistoric hide shelter, layered fur clothing and bedding, low hearth near the entrance",
+          "say": "Their clothing is layered. Their sleeping area is insulated from the frozen ground with whatever dry material is available. They are not comfortable by modern standards, but they are protected from the worst exposure."
+        },
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "serious",
+          "text": "A POCKET OF SAFETY",
+          "say": "Outside, the temperature keeps falling. Inside, the group has made a small pocket of safety. It is not magic. It is hundreds of practical decisions working together."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "props": [
+            "sunrise",
+            "tracks",
+            "shelter"
+          ],
+          "ai": "sunrise over an Ice Age camp after a blizzard, people emerging from a hide shelter",
+          "say": "By morning, the storm has passed. The group can look for tracks, check the surroundings, and decide whether to stay or move. They have not conquered winter. They have managed it, one night at a time."
+        }
+      ],
+      "say": "So let's return to our group. The sky is dark. The wind is rising. The fire is burning low. But this time, the group is prepared. The shelter blocks the worst of the wind, and dry fuel is stacked nearby. One person tends the embers. Another checks the entrance for gaps. Someone shares food. Children and older people sleep in the warmest protected area, while the group keeps watch and listens to the weather. Their clothing is layered. Their sleeping area is insulated from the frozen ground with whatever dry material is available. They are not comfortable by modern standards, but they are protected from the worst exposure. Outside, the temperature keeps falling. Inside, the group has made a small pocket of safety. It is not magic. It is hundreds of practical decisions working together. By morning, the storm has passed. The group can look for tracks, check the surroundings, and decide whether to stay or move. They have not conquered winter. They have managed it, one night at a time."
+    },
+    {
+      "chapter": "What the Evidence Can—and Cannot—Tell Us",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "grass",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "props": [
+            "fire"
+          ],
+          "say": "There is one final twist. We can reconstruct parts of this story, but we cannot see every detail. Fire leaves ash and burned stone. Needles and scrapers survive. Bones preserve clues about diet and injury.",
+          "auto_visual": true
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "props": [
+            "bone_needle",
+            "stone_scraper",
+            "ash",
+            "hide"
+          ],
+          "ai": "archaeological evidence arranged on a neutral background: bone needle, stone scraper, charred wood and hide reconstruction",
+          "say": "But wood, leather, fur, grass, and many shelters decay. Archaeologists are often working with fragments of a much larger picture. A missing object does not mean ancient people did not have it."
+        },
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "serious",
+          "text": "NO ONE-SIZE-FITS-ALL ANSWER",
+          "say": "And the story changed across hundreds of thousands of years. Different species, climates, and cultures used different solutions. There was no single ancient human winter survival kit."
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "smug",
+          "say": "What we can say is that humans became extraordinarily good at combining technology, cooperation, planning, and local knowledge. They did not need to be stronger than winter. They needed to be smarter together."
+        }
+      ],
+      "say": "There is one final twist. We can reconstruct parts of this story, but we cannot see every detail. Fire leaves ash and burned stone. Needles and scrapers survive. Bones preserve clues about diet and injury. But wood, leather, fur, grass, and many shelters decay. Archaeologists are often working with fragments of a much larger picture. A missing object does not mean ancient people did not have it. And the story changed across hundreds of thousands of years. Different species, climates, and cultures used different solutions. There was no single ancient human winter survival kit. What we can say is that humans became extraordinarily good at combining technology, cooperation, planning, and local knowledge. They did not need to be stronger than winter. They needed to be smarter together."
+    },
+    {
+      "chapter": "The Warmest Thing Was the Group",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "split",
+          "props": [
+            "modern_heater",
+            "fur_cloak",
+            "fire"
+          ],
+          "ai": "split-screen contrast between modern warm home and Ice Age campfire shelter",
+          "say": "So the next time you turn on a heater, pull on a warm jacket, or climb into a comfortable bed, remember how much engineering is hidden inside those ordinary comforts."
+        },
+        {
+          "type": "me",
+          "pose": "hold",
+          "face": "warm",
+          "prop": "fire",
+          "say": "Ancient humans faced freezing nights with no central heating, no glass windows, and no modern insulation. But they had fire, fitted clothing, shelters, food knowledge, and each other."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "point_up",
+              "face": "emotional"
+            }
+          ],
+          "props": [
+            "meat",
+            "sword"
+          ],
+          "say": "The real answer to how they survived winter is surprisingly simple: they made warmth together. One person gathered fuel. Another made clothing. Someone found food. Someone protected the children. And everyone shared what they knew.",
+          "auto_visual": true,
+          "text": "WARMTH WAS A TEAM EFFORT"
+        },
+        {
+          "type": "big",
+          "say": "Winter was brutal. But humans were never meant to face it alone.",
+          "text": "..."
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "wave",
+              "face": "smug"
+            }
+          ],
+          "props": [
+            "meat",
+            "fire"
+          ],
+          "say": "And that is how our ancestors made it through the coldest nights—not by defeating nature, but by learning how to live with it. If you had to survive one Ice Age winter, which would you trust most: fire, clothing, or shelter?",
+          "auto_visual": true,
+          "text": "FIRE, CLOTHES OR SHELTER?"
+        }
+      ],
+      "say": "So the next time you turn on a heater, pull on a warm jacket, or climb into a comfortable bed, remember how much engineering is hidden inside those ordinary comforts. Ancient humans faced freezing nights with no central heating, no glass windows, and no modern insulation. But they had fire, fitted clothing, shelters, food knowledge, and each other. The real answer to how they survived winter is surprisingly simple: they made warmth together. One person gathered fuel. Another made clothing. Someone found food. Someone protected the children. And everyone shared what they knew. Winter was brutal. But humans were never meant to face it alone. And that is how our ancestors made it through the coldest nights—not by defeating nature, but by learning how to live with it. If you had to survive one Ice Age winter, which would you trust most: fire, clothing, or shelter?"
+    }
+  ]
+}

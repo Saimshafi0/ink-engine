@@ -15,7 +15,7 @@ WHITE = (255, 255, 255)
 YELLOW = (255, 225, 53)
 RED = (214, 58, 47)
 GREEN = (62, 160, 82)
-C = dict(  # muted earthy palette
+C = dict(  # muted earthy palettea
     sand=(228, 204, 152), sand2=(209, 180, 125), olive=(134, 146, 86), leaf=(112, 156, 92),
     leaf2=(80, 124, 74), dleaf=(58, 96, 60), bark=(128, 88, 58), brown=(150, 104, 66),
     clay=(196, 112, 76), clay2=(170, 92, 62), stone=(166, 160, 150), stone2=(130, 125, 118),
@@ -1573,6 +1573,19 @@ def prop_name(n):
         return n
     if n.endswith("s") and n[:-1] in PROPS:
         return n[:-1]
+    if n.endswith("es") and n[:-2] in PROPS:
+        return n[:-2]
+    # smart match: "stone_axe" -> "axe", "pile_of_wood" -> "wood", "fur_blanket" -> "blanket"
+    parts = [x for x in n.split("_") if x]
+    if len(parts) > 1:
+        generic = {"cross", "person", "of", "the", "and", "big", "small", "old", "new", "stone", "ancient"}
+        cands = [parts[-1], parts[0], "_".join(parts[-2:]), "_".join(parts[:2])]
+        for c in cands:
+            if c in generic:
+                continue
+            for cc in (c, c[:-1] if c.endswith("s") else None):
+                if cc and cc in PROPS:
+                    return cc
     return None
 
 
@@ -2123,3 +2136,617 @@ PROPS.update({"pregnancy_test": _preg_test, "test_stick": _preg_test, "baby": _b
               "sack": _sack, "grain_bag": _sack, "seed_bag": _sack, "barley": _sack, "urine": _urine, "pee": _urine,
               "urine_glass": _urine, "microscope": _microscope})
 ANIMALS = set(ANIMALS) | {"mouse", "mice", "rat"}
+
+
+# =====================================================================
+#  ICE AGE / SURVIVAL / WEATHER PROPS  (added)
+#  centre x,y ; s = rough size ; lw = line width
+# =====================================================================
+ICE = (120, 170, 200)
+BONE = (244, 236, 214)
+SMOKE = (196, 192, 188)
+
+
+def _flake(p, x, y, r, lw, col=ICE):
+    for i in range(3):
+        a = math.radians(i * 60 + 15)
+        dx, dy = r * math.cos(a), r * math.sin(a)
+        p.line([(x - dx, y - dy), (x + dx, y + dy)], max(1.5, lw * .7), col, wob=0)
+        for sgn in (-1, 1):
+            tx, ty = x + sgn * dx * .65, y + sgn * dy * .65
+            for d in (-.6, .6):
+                b = a + d
+                p.line([(tx, ty), (tx + sgn * r * .28 * math.cos(b), ty + sgn * r * .28 * math.sin(b))],
+                       max(1.2, lw * .5), col, wob=0)
+
+
+def _snow(p, x, y, s, lw):
+    mound = p.ell_pts(x, y + .4 * s, .52 * s, .2 * s, n=24, a0=180, a1=360, wob=False)
+    p.poly(mound, fill=C["snow"], w=lw)
+    for fx, fy, fr in ((-.35, -.3, .09), (-.1, -.42, .07), (.15, -.28, .1), (.38, -.4, .07),
+                       (-.25, -.08, .06), (.05, -.1, .08), (.32, -.12, .06)):
+        _flake(p, x + fx * s, y + fy * s, fr * s, lw)
+
+
+def _snowflake(p, x, y, s, lw):
+    _flake(p, x, y, .42 * s, lw * 1.3)
+
+
+def _snowball(p, x, y, s, lw):
+    p.circle(x, y, .3 * s, fill=C["snow"], w=lw)
+    p.arc(x, y, .22 * s, .22 * s, 20, 120, lw * .6, ICE)
+    p.dot(x - .1 * s, y - .1 * s, .05 * s, WHITE)
+
+
+def _snowman(p, x, y, s, lw):
+    p.circle(x, y + .27 * s, .24 * s, fill=C["snow"], w=lw)
+    p.circle(x, y - .02 * s, .18 * s, fill=C["snow"], w=lw)
+    p.circle(x, y - .26 * s, .13 * s, fill=C["snow"], w=lw)
+    p.poly([(x, y - .26 * s), (x + .17 * s, y - .24 * s), (x, y - .21 * s)], fill=C["fire"], w=lw * .6)
+    for dx in (-.045, .045):
+        p.dot(x + dx * s, y - .31 * s, .015 * s)
+    for dy in (-.04, .06):
+        p.dot(x, y + dy * s, .018 * s)
+    p.line([(x - .17 * s, y - .02 * s), (x - .4 * s, y - .16 * s)], lw, C["bark"])
+    p.line([(x + .17 * s, y - .02 * s), (x + .4 * s, y - .16 * s)], lw, C["bark"])
+
+
+def _wind(p, x, y, s, lw):
+    col = (120, 150, 172)
+    for dy, ln, cr in ((-.22, .5, 1), (0, .62, -1), (.22, .42, 1)):
+        x0, x1 = x - ln * s * .7, x + ln * s * .5
+        pts = p.bez((x0, y + dy * s), (x, y + (dy - .12 * cr) * s), (x1, y + dy * s))
+        p.line(pts, lw * 1.3, col, wob=.3)
+        if cr > 0:
+            p.arc(x1, y + dy * s - .07 * s, .07 * s, .07 * s, 90, 360, lw * 1.3, col)
+        else:
+            p.arc(x1, y + dy * s + .07 * s, .07 * s, .07 * s, -90, 180, lw * 1.3, col)
+
+
+def _blizzard(p, x, y, s, lw):
+    _snow(p, x, y, s, lw)
+    _wind(p, x, y - .05 * s, s * .9, lw)
+
+
+def _cloud_col(p, x, y, s, lw, col):
+    for cx, cy, rr in ((-.25, .05, .18), (0, -.08, .26), (.25, .05, .18)):
+        p.circle(x + cx * s, y + cy * s, rr * s, fill=col, w=lw)
+    p.rect(x - .25 * s, y + .02 * s, x + .25 * s, y + .22 * s, fill=col, w=0)
+    p.line([(x - .26 * s, y + .23 * s), (x + .26 * s, y + .23 * s)], lw)
+    for cx, cy, rr in ((-.25, .05, .16), (0, -.08, .24), (.25, .05, .16)):
+        p.circle(x + cx * s, y + cy * s, rr * s, fill=col, w=0)
+
+
+def _rain(p, x, y, s, lw):
+    _cloud_col(p, x, y - .2 * s, s, lw, (180, 188, 198))
+    for i in range(6):
+        xx = x - .35 * s + i * .14 * s
+        yy = y + .1 * s + (i % 2) * .1 * s
+        p.line([(xx, yy), (xx - .06 * s, yy + .2 * s)], lw * 1.3, C["sea2"], wob=0)
+
+
+def _storm(p, x, y, s, lw):
+    _cloud_col(p, x, y - .2 * s, s, lw, (150, 156, 170))
+    _lightning(p, x, y + .15 * s, s * .6, lw)
+
+
+def _sunrise(p, x, y, s, lw):
+    for i in range(7):
+        a = math.radians(180 + i * 30)
+        p.line([(x + .34 * s * math.cos(a), y + .1 * s + .34 * s * math.sin(a)),
+                (x + .5 * s * math.cos(a), y + .1 * s + .5 * s * math.sin(a))], lw, wob=.1)
+    half = p.ell_pts(x, y + .1 * s, .28 * s, .28 * s, n=24, a0=180, a1=360, wob=False)
+    p.poly(half, fill=C["fire2"], w=lw)
+    p.line([(x - .55 * s, y + .1 * s), (x + .55 * s, y + .1 * s)], lw * 1.2)
+
+
+def _icicle(p, x, y, s, lw):
+    p.line([(x - .45 * s, y - .3 * s), (x + .45 * s, y - .3 * s)], lw * 1.5, C["stone2"])
+    for dx, h in ((-.36, .45), (-.2, .7), (-.04, .5), (.12, .8), (.28, .55), (.4, .35)):
+        p.poly([(x + (dx - .06) * s, y - .3 * s), (x + (dx + .06) * s, y - .3 * s), (x + dx * s, y + (h - .3) * s)],
+               fill=C["ice"], w=lw * .8)
+
+
+def _igloo(p, x, y, s, lw):
+    dome = p.ell_pts(x, y + .3 * s, .5 * s, .5 * s, n=30, a0=180, a1=360, wob=False)
+    p.poly(dome, fill=C["snow"], w=lw)
+    for yy in (-.0, -.2):
+        half = .5 * math.sqrt(max(0.0, 1 - (yy / .5) ** 2))
+        p.line([(x - half * s, y + (.3 + yy) * s), (x + half * s, y + (.3 + yy) * s)], lw * .5, ICE, wob=.3)
+    for dx in (-.3, -.1, .15, .32):
+        p.line([(x + dx * s, y + .3 * s - .08 * s), (x + dx * s, y + .3 * s)], lw * .4, ICE, wob=0)
+    door = p.ell_pts(x, y + .3 * s, .14 * s, .22 * s, n=14, a0=180, a1=360, wob=False)
+    p.poly(door, fill=(50, 46, 52), w=lw)
+
+
+def _log(p, x, y, s, lw, w=.7, h=.2):
+    p.rect(x - w / 2 * s, y - h / 2 * s, x + w / 2 * s, y + h / 2 * s, fill=C["bark"], w=lw)
+    for i in range(3):
+        yy = y - h * .25 * s + i * h * .25 * s
+        p.line([(x - w * .4 * s, yy), (x + w * .25 * s, yy)], max(1, lw * .4), C["fur2"], wob=.3)
+    p.ellipse(x + w / 2 * s, y, h * .28 * s, h / 2 * s, fill=C["sand"], w=lw)
+    p.ellipse(x + w / 2 * s, y, h * .14 * s, h * .25 * s, fill=None, w=lw * .5)
+
+
+def _wood(p, x, y, s, lw):
+    _log(p, x - .05 * s, y + .28 * s, s, lw)
+    _log(p, x + .05 * s, y + .06 * s, s, lw)
+    _log(p, x - .03 * s, y - .16 * s, s, lw)
+
+
+def _single_log(p, x, y, s, lw):
+    _log(p, x - .1 * s, y, s * 1.2, lw, w=.7, h=.26)
+
+
+def _branches(p, x, y, s, lw):
+    main = [(-.45, .3), (-.1, .05), (.15, -.1), (.42, -.38)]
+    p.line([(x + a * s, y + b * s) for a, b in main], lw * 1.6, C["bark"])
+    for (a, b), (c, d) in (((-.1, .05), (-.2, -.25)), ((.15, -.1), (.05, -.4)), ((.15, -.1), (.4, .1)),
+                           ((-.28, .14), (-.1, .38)), ((.3, -.25), (.5, -.1))):
+        p.line([(x + a * s, y + b * s), (x + c * s, y + d * s)], lw * 1.1, C["bark"])
+
+
+def _dead_tree(p, x, y, s, lw):
+    p.poly([(x - .07 * s, y + .5 * s), (x - .04 * s, y - .1 * s), (x + .04 * s, y - .1 * s), (x + .07 * s, y + .5 * s)],
+           fill=C["bark"], w=lw)
+    for (a, b), (c, d) in (((0, -.1), (-.3, -.38)), ((0, -.1), (.28, -.4)), ((0, .1), (-.3, -.02)),
+                           ((0, .15), (.3, .0)), ((-.3, -.38), (-.42, -.34)), ((.28, -.4), (.2, -.52)),
+                           ((-.3, -.38), (-.28, -.52)), ((0, -.1), (0, -.55))):
+        p.line([(x + a * s, y + b * s), (x + c * s, y + d * s)], lw * 1.2, C["bark"])
+
+
+def _empty_bushes(p, x, y, s, lw):
+    col = (120, 96, 72)
+
+    def bush(bx, by, bs):
+        for ang in (-100, -80, -60, -120, -40, -140):
+            a = math.radians(ang)
+            L = bs * (.8 + .15 * ((ang // 20) % 2))
+            mx, my = bx + L * .55 * math.cos(a), by + L * .55 * math.sin(a)
+            tx, ty = bx + L * math.cos(a), by + L * math.sin(a)
+            p.line([(bx, by), (mx, my), (tx, ty)], lw * .9, col, wob=.8)
+            for d in (-.6, .6):
+                b = a + d
+                p.line([(mx, my), (mx + L * .35 * math.cos(b), my + L * .35 * math.sin(b))], lw * .7, col, wob=.5)
+
+    bush(x - .2 * s, y + .3 * s, .5 * s)
+    bush(x + .22 * s, y + .3 * s, .42 * s)
+    p.line([(x - .5 * s, y + .32 * s), (x + .5 * s, y + .32 * s)], lw * .7, C["stone2"], wob=1)
+
+
+def _embers(p, x, y, s, lw):
+    mound = p.ell_pts(x, y + .25 * s, .45 * s, .17 * s, n=20, a0=180, a1=360, wob=False)
+    p.poly(mound, fill=(70, 62, 58), w=lw)
+    for dx, dy, r, col in ((-.25, .12, .07, C["fire"]), (-.05, .05, .09, C["fire2"]), (.15, .1, .07, C["fire"]),
+                           (.3, .17, .05, C["fire2"]), (-.12, .18, .05, C["fire"])):
+        p.circle(x + dx * s, y + dy * s, r * s, fill=col, w=lw * .5)
+    for dx, dy in ((-.2, -.12), (.05, -.25), (.25, -.1)):
+        p.dot(x + dx * s, y + dy * s, .025 * s, C["fire2"])
+
+
+def _ash(p, x, y, s, lw):
+    mound = p.ell_pts(x, y + .25 * s, .45 * s, .2 * s, n=20, a0=180, a1=360, wob=False)
+    p.poly(mound, fill=(196, 194, 190), w=lw)
+    for dx, dy in ((-.25, .17), (-.1, .1), (.08, .14), (.22, .18), (.0, .2), (.3, .22)):
+        p.dot(x + dx * s, y + dy * s, .022 * s, (150, 148, 144))
+    for dx in (-.1, .12):
+        pts = [(x + dx * s + .04 * s * math.sin(i / 2), y + .05 * s - i * .07 * s) for i in range(6)]
+        p.line(pts, lw * .8, SMOKE, wob=0)
+
+
+def _smoke(p, x, y, s, lw):
+    for cx, cy, rr in ((0, .35, .1), (.06, .18, .13), (-.04, -.02, .16), (.05, -.24, .19)):
+        p.circle(x + cx * s, y + cy * s, rr * s, fill=(218, 214, 210), w=lw * .8)
+
+
+def _spark(p, x, y, s, lw):
+    for i in range(8):
+        a = math.radians(i * 45)
+        r1, r2 = (.14, .42) if i % 2 == 0 else (.12, .26)
+        p.line([(x + r1 * s * math.cos(a), y + r1 * s * math.sin(a)), (x + r2 * s * math.cos(a), y + r2 * s * math.sin(a))],
+               lw * 1.2, C["fire"], wob=0)
+    p.dot(x, y, .08 * s, C["fire2"])
+
+
+def _flint(p, x, y, s, lw):
+    _rock(p, x - .1 * s, y + .05 * s, s * .8, lw)
+    _spark(p, x + .3 * s, y - .25 * s, s * .5, lw)
+
+
+def _fire_pit(p, x, y, s, lw):
+    for i in range(7):
+        a = math.radians(i * 360 / 7)
+        p.circle(x + .4 * s * math.cos(a), y + .32 * s + .08 * s * math.sin(a), .09 * s, fill=C["stone"], w=lw * .8)
+    _fire(p, x, y, s * .8, lw)
+
+
+def _hide_shape(p, x, y, s, lw, col, col2):
+    pts = [(-.45, -.3), (-.3, -.2), (-.1, -.28), (.1, -.2), (.3, -.3), (.48, -.2), (.4, -.02), (.5, .2), (.3, .3),
+           (.1, .18), (-.1, .3), (-.3, .2), (-.5, .28), (-.42, .05), (-.5, -.1)]
+    p.poly([(x + a * s, y + b * s) for a, b in pts], fill=col, w=lw)
+    for dx, dy, ln in ((-.2, -.02, .3), (.0, .06, .26), (.18, -.06, .2)):
+        p.line([(x + dx * s, y + dy * s), (x + (dx + ln) * s, y + (dy + .03) * s)], lw * .5, col2, wob=.4)
+    for dx, dy in ((-.3, .02), (.28, .1), (.05, -.15)):
+        p.dot(x + dx * s, y + dy * s, .02 * s, col2)
+
+
+def _hide(p, x, y, s, lw):
+    _hide_shape(p, x, y, s, lw, C["fur"], C["fur2"])
+
+
+def _leather(p, x, y, s, lw):
+    _hide_shape(p, x, y, s, lw, C["sand2"], C["brown"])
+
+
+def _hide_bundle(p, x, y, s, lw):
+    p.rrect(x - .42 * s, y - .16 * s, x + .42 * s, y + .16 * s, .14 * s, fill=C["fur"], w=lw)
+    p.ellipse(x + .42 * s, y, .08 * s, .16 * s, fill=C["fur2"], w=lw * .8)
+    p.ellipse(x + .42 * s, y, .035 * s, .08 * s, fill=None, w=lw * .5)
+    for dx in (-.22, .12):
+        p.line([(x + dx * s, y - .17 * s), (x + (dx + .02) * s, y + .17 * s)], lw * 1.6, C["bark"], wob=.2)
+
+
+def _bundle(p, x, y, s, lw):
+    p.ellipse(x, y + .12 * s, .3 * s, .26 * s, fill=C["sand2"], w=lw)
+    p.poly([(x - .1 * s, y - .12 * s), (x, y - .3 * s), (x + .1 * s, y - .12 * s)], fill=C["sand2"], w=lw)
+    p.line([(x - .28 * s, y + .05 * s), (x + .28 * s, y + .05 * s)], lw * 1.2, C["bark"], wob=.3)
+    p.line([(x - .15 * s, y - .1 * s), (x + .15 * s, y + .34 * s)], lw * .9, C["bark"], wob=.3)
+    p.line([(x + .15 * s, y - .1 * s), (x - .15 * s, y + .34 * s)], lw * .9, C["bark"], wob=.3)
+
+
+def _bone_needle(p, x, y, s, lw):
+    a, b = (x - .42 * s, y + .28 * s), (x + .42 * s, y - .28 * s)
+    p.line([a, b], lw * 3.4, INK, wob=0)
+    p.line([a, b], lw * 2, BONE, wob=0)
+    ex, ey = x + .34 * s, y - .22 * s
+    p.circle(ex, ey, .03 * s, fill=WHITE, w=lw * .6)
+    p.line(p.bez((ex, ey), (x + .55 * s, y + .1 * s), (x + .2 * s, y + .35 * s)), lw * .8, C["clay2"])
+
+
+def _sinew(p, x, y, s, lw):
+    col = (222, 200, 160)
+    pts = [(x + .3 * s * t / 14 * math.cos(t), y + .22 * s * t / 14 * math.sin(t)) for t in [i * .3 for i in range(50)]]
+    p.line(pts, lw * 2.2, INK, wob=0)
+    p.line(pts, lw * 1.2, col, wob=0)
+    p.line(p.bez(pts[-1], (x + .5 * s, y + .1 * s), (x + .5 * s, y + .4 * s)), lw * 1.2, col, wob=.3)
+
+
+def _stone_scraper(p, x, y, s, lw):
+    p.line([(x - .5 * s, y + .3 * s), (x - .1 * s, y + .02 * s)], lw * 2.2, C["bark"])
+    p.poly([(x - .15 * s, y + .1 * s), (x - .05 * s, y - .2 * s), (x + .25 * s, y - .3 * s), (x + .45 * s, y - .12 * s),
+            (x + .38 * s, y + .12 * s), (x + .1 * s, y + .2 * s)], fill=C["stone"], w=lw)
+    for k in range(4):
+        t = k / 3
+        p.line([(x + (.25 + .2 * t) * s, y + (-.3 + .18 * t) * s), (x + (.2 + .2 * t) * s, y + (-.2 + .2 * t) * s)],
+               lw * .5, C["stone2"], wob=0)
+    p.line([(x - .17 * s, y + .12 * s), (x - .04 * s, y - .02 * s)], lw * 1.2, (222, 200, 160), wob=0)
+
+
+def _boot(p, x, y, s, lw):
+    p.poly([(x - .14 * s, y - .28 * s), (x + .12 * s, y - .28 * s), (x + .12 * s, y + .06 * s), (x + .34 * s, y + .12 * s),
+            (x + .36 * s, y + .3 * s), (x - .16 * s, y + .3 * s)], fill=C["brown"], w=lw)
+    p.line([(x - .17 * s, y + .3 * s), (x + .37 * s, y + .3 * s)], lw * 1.4, wob=.2)
+    p.rrect(x - .18 * s, y - .36 * s, x + .16 * s, y - .2 * s, .06 * s, fill=(240, 236, 226), w=lw)
+    for i in range(5):
+        xx = x - .16 * s + i * .075 * s
+        p.line([(xx, y - .22 * s), (xx + .03 * s, y - .15 * s)], lw * .5, wob=0)
+
+
+def _fur_boots(p, x, y, s, lw):
+    _boot(p, x - .3 * s, y, s * .85, lw)
+    _boot(p, x + .22 * s, y, s * .85, lw)
+
+
+def _mitten(p, x, y, s, lw, flip=1):
+    p.rrect(x - .13 * s, y - .32 * s, x + .13 * s, y + .05 * s, .12 * s, fill=C["clay"], w=lw)
+    p.ellipse(x + flip * .16 * s, y - .05 * s, .06 * s, .1 * s, fill=C["clay"], w=lw)
+    p.rect(x - .14 * s, y + .05 * s, x + .14 * s, y + .2 * s, fill=(240, 236, 226), w=lw)
+    for i in range(4):
+        xx = x - .1 * s + i * .066 * s
+        p.line([(xx, y + .07 * s), (xx + .02 * s, y + .14 * s)], lw * .5, wob=0)
+
+
+def _mittens(p, x, y, s, lw):
+    _mitten(p, x - .22 * s, y, s * .9, lw, 1)
+    _mitten(p, x + .22 * s, y, s * .9, lw, -1)
+
+
+def _fur_hat(p, x, y, s, lw):
+    dome = p.ell_pts(x, y + .1 * s, .32 * s, .32 * s, n=20, a0=180, a1=360, wob=False)
+    p.poly(dome, fill=C["fur"], w=lw)
+    p.rrect(x - .36 * s, y + .08 * s, x + .36 * s, y + .24 * s, .07 * s, fill=(240, 236, 226), w=lw)
+    for d in (-1, 1):
+        p.rrect(x + d * .36 * s - .06 * s, y + .1 * s, x + d * .36 * s + .06 * s, y + .4 * s, .05 * s, fill=C["fur2"], w=lw * .8)
+    for i in range(4):
+        xx = x - .2 * s + i * .13 * s
+        p.line([(xx, y - .1 * s), (xx + .03 * s, y - .02 * s)], lw * .5, C["fur2"], wob=0)
+
+
+def _fur_cloak(p, x, y, s, lw):
+    p.poly([(x - .2 * s, y - .38 * s), (x + .2 * s, y - .38 * s), (x + .42 * s, y + .42 * s), (x - .42 * s, y + .42 * s)],
+           fill=C["fur"], w=lw)
+    for i in range(8):
+        xx = x - .4 * s + i * .1 * s
+        p.poly([(xx, y + .42 * s), (xx + .05 * s, y + .52 * s), (xx + .1 * s, y + .42 * s)], fill=C["fur"], w=lw * .6)
+    p.line([(x, y - .3 * s), (x, y + .42 * s)], lw * .6, C["fur2"])
+    for i in range(5):
+        p.circle(x - .2 * s + i * .1 * s, y - .36 * s, .08 * s, fill=(240, 236, 226), w=lw * .7)
+    p.circle(x, y - .26 * s, .04 * s, fill=C["gold"], w=lw * .6)
+
+
+def _fur_bedding(p, x, y, s, lw):
+    p.ellipse(x, y + .12 * s, .48 * s, .2 * s, fill=C["fur"], w=lw)
+    p.ellipse(x + .03 * s, y + .1 * s, .36 * s, .13 * s, fill=C["fur2"], w=lw * .6)
+    p.ellipse(x - .3 * s, y - .02 * s, .14 * s, .1 * s, fill=(240, 236, 226), w=lw)
+    for i in range(5):
+        xx = x - .15 * s + i * .1 * s
+        p.line([(xx, y + .06 * s), (xx + .03 * s, y + .14 * s)], lw * .5, C["fur"], wob=0)
+
+
+def _shelter(p, x, y, s, lw):
+    p.poly([(x - .55 * s, y + .4 * s), (x, y - .35 * s), (x + .55 * s, y + .4 * s)], fill=C["fur2"], w=lw)
+    for d in (-1, 1):
+        p.line([(x, y - .35 * s), (x + d * .1 * s, y - .55 * s)], lw * 1.3, C["bark"])
+    p.poly([(x - .14 * s, y + .4 * s), (x, y + .0 * s), (x + .14 * s, y + .4 * s)], fill=(50, 40, 34), w=lw)
+    for dx, dy in ((-.3, .15), (.28, .12), (-.18, -.05), (.2, -.08)):
+        p.line([(x + dx * s, y + dy * s), (x + (dx + .08) * s, y + (dy + .06) * s)], lw * .5, C["fur"], wob=0)
+
+
+def _lean_to(p, x, y, s, lw):
+    p.line([(x - .45 * s, y + .4 * s), (x - .45 * s, y - .25 * s)], lw * 1.6, C["bark"])
+    p.line([(x + .45 * s, y + .4 * s), (x + .45 * s, y + .0 * s)], lw * 1.6, C["bark"])
+    p.poly([(x - .52 * s, y - .28 * s), (x + .52 * s, y - .02 * s), (x + .52 * s, y + .1 * s), (x - .52 * s, y - .16 * s)],
+           fill=C["fur2"], w=lw)
+    p.line([(x - .6 * s, y + .4 * s), (x + .6 * s, y + .4 * s)], lw * .8, C["stone2"], wob=.8)
+
+
+def _mammoth_bones(p, x, y, s, lw):
+    p.line([(x - .45 * s, y - .1 * s), (x + .1 * s, y - .12 * s)], lw * 3.6, INK, wob=0)
+    p.line([(x - .45 * s, y - .1 * s), (x + .1 * s, y - .12 * s)], lw * 2, BONE, wob=0)
+    for i in range(5):
+        xx = x - .38 * s + i * .1 * s
+        p.arc(xx, y - .1 * s, .06 * s, .28 * s, 0, 180, lw * 2.4, INK)
+        p.arc(xx, y - .1 * s, .06 * s, .28 * s, 0, 180, lw * 1.2, BONE)
+    tusk = p.bez((x + .2 * s, y + .3 * s), (x + .6 * s, y + .25 * s), (x + .5 * s, y - .2 * s))
+    p.line(tusk, lw * 3.6, INK, wob=0)
+    p.line(tusk, lw * 2, BONE, wob=0)
+
+
+def _tusk(p, x, y, s, lw):
+    tusk = p.bez((x - .3 * s, y + .35 * s), (x + .5 * s, y + .3 * s), (x + .35 * s, y - .35 * s))
+    p.line(tusk, lw * 4.2, INK, wob=0)
+    p.line(tusk, lw * 2.6, BONE, wob=0)
+
+
+def _paw(p, x, y, r, ang=0.0, col=(112, 102, 94)):
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def R(dx, dy):
+        return (x + dx * ca - dy * sa, y + dx * sa + dy * ca)
+
+    cx, cy = R(0, .25 * r)
+    p.ellipse(cx, cy, .55 * r, .45 * r, fill=col, w=0)
+    for dx, dy in ((-.6, -.15), (-.22, -.5), (.22, -.5), (.6, -.15)):
+        tx, ty = R(dx * r, dy * r)
+        p.ellipse(tx, ty, .2 * r, .26 * r, fill=col, w=0)
+
+
+def _tracks(p, x, y, s, lw):
+    for i in range(5):
+        px = x - .4 * s + i * .2 * s
+        py = y + (.1 if i % 2 else -.1) * s
+        _paw(p, px, py, .13 * s, math.radians(90 + (6 if i % 2 else -6)))
+
+
+def _footprints(p, x, y, s, lw):
+    col = (112, 102, 94)
+    for i in range(4):
+        fx = x - .36 * s + i * .24 * s
+        fy = y + (.1 if i % 2 else -.1) * s
+        p.ellipse(fx, fy, .09 * s, .05 * s, fill=col, w=0)
+        for k, dy in enumerate((-.03, 0, .03)):
+            p.ellipse(fx + .13 * s, fy + dy * s, .02 * s, .02 * s, fill=col, w=0)
+
+
+def _map_marks(p, x, y, s, lw):
+    p.rect(x - .42 * s, y - .32 * s, x + .42 * s, y + .32 * s, fill=C["paper"], w=lw)
+    p.poly([(x - .34 * s, y - .02 * s), (x - .22 * s, y - .22 * s), (x - .1 * s, y - .02 * s)], fill=C["stone"], w=lw * .7)
+    p.line(p.bez((x + .05 * s, y - .28 * s), (x + .35 * s, y - .05 * s), (x + .1 * s, y + .25 * s)), lw * .8, C["sea2"], wob=.3)
+    for i in range(7):
+        t = i / 6
+        p.dot(x - .3 * s + .5 * s * t, y + .2 * s - .12 * s * math.sin(t * math.pi), .016 * s)
+    p.line([(x + .14 * s, y + .04 * s), (x + .3 * s, y + .2 * s)], lw * 1.2, RED, wob=0)
+    p.line([(x + .3 * s, y + .04 * s), (x + .14 * s, y + .2 * s)], lw * 1.2, RED, wob=0)
+
+
+def _thermometer(p, x, y, s, lw, level=.2):
+    p.rrect(x - .07 * s, y - .45 * s, x + .07 * s, y + .22 * s, .07 * s, fill=WHITE, w=lw)
+    p.circle(x, y + .3 * s, .14 * s, fill=C["blue"] if level < .5 else RED, w=lw)
+    top = y + .2 * s - level * .6 * s
+    p.rect(x - .03 * s, top, x + .03 * s, y + .25 * s, fill=C["blue"] if level < .5 else RED, w=0)
+
+
+def _modern_heater(p, x, y, s, lw):
+    p.rrect(x - .36 * s, y - .32 * s, x + .36 * s, y + .3 * s, .08 * s, fill=(226, 228, 232), w=lw)
+    p.rrect(x - .28 * s, y - .24 * s, x + .2 * s, y + .2 * s, .04 * s, fill=(70, 72, 80), w=lw * .8)
+    for i in range(5):
+        xx = x - .22 * s + i * .09 * s
+        p.line([(xx, y - .2 * s), (xx, y + .16 * s)], lw * 1.5, C["fire"], wob=0)
+    p.circle(x + .28 * s, y - .15 * s, .05 * s, fill=RED, w=lw * .7)
+    p.circle(x + .28 * s, y + .02 * s, .035 * s, fill=C["grey"], w=lw * .6)
+    for dx in (-.28, .28):
+        p.line([(x + dx * s, y + .3 * s), (x + dx * s, y + .4 * s)], lw * 1.6)
+    for dx in (-.2, 0, .2):
+        pts = [(x + dx * s + .04 * s * math.sin(i / 2), y - .4 * s - i * .06 * s) for i in range(6)]
+        p.line(pts, lw * 1.1, C["fire"], wob=0)
+
+
+def _radiator(p, x, y, s, lw):
+    p.rrect(x - .42 * s, y - .3 * s, x + .42 * s, y + .3 * s, .05 * s, fill=(236, 238, 240), w=lw)
+    for i in range(7):
+        xx = x - .33 * s + i * .11 * s
+        p.line([(xx, y - .24 * s), (xx, y + .24 * s)], lw * .9, (170, 174, 180), wob=0)
+    p.line([(x - .42 * s, y + .3 * s), (x - .42 * s, y + .42 * s)], lw * 1.4)
+    p.line([(x + .42 * s, y + .3 * s), (x + .42 * s, y + .42 * s)], lw * 1.4)
+
+
+def _fireplace(p, x, y, s, lw):
+    p.rect(x - .5 * s, y - .35 * s, x + .5 * s, y + .45 * s, fill=C["stone"], w=lw)
+    p.rect(x - .56 * s, y - .42 * s, x + .56 * s, y - .35 * s, fill=C["stone2"], w=lw)
+    arch = p.ell_pts(x, y + .45 * s, .3 * s, .45 * s, n=20, a0=180, a1=360, wob=False)
+    p.poly(arch, fill=(50, 44, 42), w=lw)
+    _fire(p, x, y + .25 * s, s * .4, lw * .8)
+
+
+def _lantern(p, x, y, s, lw):
+    p.arc(x, y - .3 * s, .14 * s, .14 * s, 180, 360, lw)
+    p.rect(x - .16 * s, y - .28 * s, x + .16 * s, y - .22 * s, fill=INK, w=lw * .6)
+    p.rrect(x - .17 * s, y - .22 * s, x + .17 * s, y + .3 * s, .04 * s, fill=C["fire2"], w=lw)
+    p.rect(x - .2 * s, y + .3 * s, x + .2 * s, y + .38 * s, fill=INK, w=lw * .6)
+    p.line([(x, y - .12 * s), (x, y + .2 * s)], lw * .5, C["fire"], wob=0)
+
+
+def _compass(p, x, y, s, lw):
+    p.circle(x, y, .4 * s, fill=C["paper"], w=lw * 1.2)
+    p.poly([(x, y - .3 * s), (x + .07 * s, y), (x - .07 * s, y)], fill=RED, w=lw * .6)
+    p.poly([(x, y + .3 * s), (x + .07 * s, y), (x - .07 * s, y)], fill=WHITE, w=lw * .6)
+
+
+def _backpack(p, x, y, s, lw):
+    p.rrect(x - .3 * s, y - .35 * s, x + .3 * s, y + .4 * s, .12 * s, fill=C["clay2"], w=lw)
+    p.rrect(x - .2 * s, y + .05 * s, x + .2 * s, y + .3 * s, .06 * s, fill=C["clay"], w=lw * .8)
+    p.arc(x, y - .35 * s, .16 * s, .12 * s, 180, 360, lw)
+    p.line([(x - .3 * s, y - .15 * s), (x - .36 * s, y + .2 * s)], lw * 1.3, C["bark"])
+
+
+def _hide_rack(p, x, y, s, lw):
+    p.line([(x - .45 * s, y + .45 * s), (x - .45 * s, y - .4 * s)], lw * 1.6, C["bark"])
+    p.line([(x + .45 * s, y + .45 * s), (x + .45 * s, y - .4 * s)], lw * 1.6, C["bark"])
+    p.line([(x - .5 * s, y - .35 * s), (x + .5 * s, y - .35 * s)], lw * 1.6, C["bark"])
+    p.poly([(x - .3 * s, y - .33 * s), (x + .3 * s, y - .33 * s), (x + .34 * s, y + .05 * s), (x + .22 * s, y + .3 * s),
+            (x + .0 * s, y + .22 * s), (x - .22 * s, y + .32 * s), (x - .34 * s, y + .04 * s)], fill=C["fur"], w=lw)
+
+
+def _breath(p, x, y, s, lw):
+    for cx, cy, rr in ((0, 0, .14), (.18, -.06, .18), (.4, -.02, .15)):
+        p.circle(x + (cx - .2) * s, y + cy * s, rr * s, fill=WHITE, w=lw * .8, color=C["sea2"])
+
+
+def _shiver(p, x, y, s, lw):
+    for dx in (-.3, .3):
+        pts = [(x + dx * s + (.04 if i % 2 else -.04) * s, y - .3 * s + i * .1 * s) for i in range(7)]
+        p.line(pts, lw * 1.1, C["sea2"], wob=0)
+
+
+PROPS.update({
+    "snow": _snow, "snowfall": _snow, "snowflakes": _snow, "snowdrift": _snow, "snowflake": _snowflake,
+    "snowball": _snowball, "snowman": _snowman, "wind": _wind, "breeze": _wind, "gust": _wind, "blizzard": _blizzard,
+    "rain": _rain, "rainfall": _rain, "storm": _storm, "sunrise": _sunrise, "dawn": _sunrise, "icicle": _icicle,
+    "icicles": _icicle, "igloo": _igloo, "wood": _wood, "firewood": _wood, "logs": _wood, "log": _single_log,
+    "branches": _branches, "branch": _branches, "twigs": _branches, "dead_tree": _dead_tree, "bare_tree": _dead_tree,
+    "empty_bushes": _empty_bushes, "bare_bushes": _empty_bushes, "dry_bushes": _empty_bushes,
+    "embers": _embers, "ember": _embers, "coals": _embers, "ash": _ash, "ashes": _ash, "smoke": _smoke,
+    "spark": _spark, "sparks": _spark, "flint": _flint, "fire_pit": _fire_pit, "firepit": _fire_pit,
+    "hide": _hide, "hides": _hide, "skin": _hide, "pelt": _hide, "fur": _hide, "leather": _leather,
+    "hide_bundle": _hide_bundle, "bundle": _bundle, "bone_needle": _bone_needle, "sinew": _sinew,
+    "thread": _sinew, "rope": _sinew, "stone_scraper": _stone_scraper, "scraper": _stone_scraper,
+    "fur_boots": _fur_boots, "boots": _fur_boots, "boot": _fur_boots, "mittens": _mittens, "mitten": _mittens,
+    "gloves": _mittens, "fur_hat": _fur_hat, "hat": _fur_hat, "fur_cloak": _fur_cloak, "cloak": _fur_cloak,
+    "fur_bedding": _fur_bedding, "bedding": _fur_bedding, "sleeping_furs": _fur_bedding,
+    "shelter": _shelter, "hide_tent": _shelter, "lean_to": _lean_to, "mammoth_bones": _mammoth_bones,
+    "mammoth_skeleton": _mammoth_bones, "ribcage": _mammoth_bones, "tusk": _tusk, "mammoth_tusk": _tusk,
+    "tracks": _tracks, "animal_tracks": _tracks, "paw_prints": _tracks, "paws": _tracks, "footprints": _footprints,
+    "footprint": _footprints, "map_marks": _map_marks, "map": _map_marks, "treasure_map": _map_marks,
+    "thermometer": _thermometer, "modern_heater": _modern_heater, "heater": _modern_heater,
+    "electric_heater": _modern_heater, "radiator": _radiator, "fireplace": _fireplace, "lantern": _lantern,
+    "lamp": _lantern, "compass": _compass, "backpack": _backpack, "bag_pack": _backpack,
+    "hide_rack": _hide_rack, "drying_rack": _hide_rack, "breath": _breath, "cold_breath": _breath,
+    "shiver": _shiver, "shivering": _shiver,
+})
+
+
+# ---------------------------------------------------------------- batch 2: more cold / survival props
+def _sled(p, x, y, s, lw):
+    p.line([(x - .45 * s, y + .32 * s), (x + .35 * s, y + .32 * s), (x + .5 * s, y + .2 * s)], lw * 1.8, C["bark"])
+    p.rect(x - .4 * s, y + .1 * s, x + .34 * s, y + .22 * s, fill=C["brown"], w=lw)
+    for dx in (-.3, .2):
+        p.line([(x + dx * s, y + .22 * s), (x + dx * s, y + .32 * s)], lw * 1.4, C["bark"])
+
+
+def _snowshoe(p, x, y, s, lw):
+    p.ellipse(x, y, .14 * s, .36 * s, fill=C["sand"], w=lw)
+    for k in range(-2, 3):
+        p.line([(x - .12 * s, y + k * .12 * s), (x + .12 * s, y + k * .12 * s)], lw * .4, C["bark"], wob=0)
+    p.line([(x, y - .36 * s), (x, y + .36 * s)], lw * .5, C["bark"], wob=0)
+
+
+def _snowshoes(p, x, y, s, lw):
+    _snowshoe(p, x - .2 * s, y, s, lw)
+    _snowshoe(p, x + .2 * s, y, s, lw)
+
+
+def _scarf(p, x, y, s, lw):
+    p.rrect(x - .4 * s, y - .2 * s, x + .4 * s, y + .0 * s, .06 * s, fill=C["clay"], w=lw)
+    p.rect(x + .15 * s, y - .02 * s, x + .3 * s, y + .38 * s, fill=C["clay"], w=lw)
+    for i in range(4):
+        p.line([(x + .15 * s + i * .05 * s, y + .38 * s), (x + .15 * s + i * .05 * s, y + .46 * s)], lw * .7, wob=0)
+    p.line([(x - .3 * s, y - .12 * s), (x + .3 * s, y - .12 * s)], lw * .5, C["clay2"], wob=0)
+
+
+def _waterskin(p, x, y, s, lw):
+    p.ellipse(x, y + .1 * s, .26 * s, .32 * s, fill=C["sand2"], w=lw)
+    p.rect(x - .06 * s, y - .32 * s, x + .06 * s, y - .18 * s, fill=C["sand2"], w=lw)
+    p.rect(x - .08 * s, y - .38 * s, x + .08 * s, y - .32 * s, fill=C["bark"], w=lw * .8)
+    p.line(p.bez((x - .2 * s, y - .15 * s), (x, y - .3 * s), (x + .2 * s, y - .15 * s)), lw * .8, C["bark"])
+
+
+def _fire_drill(p, x, y, s, lw):
+    p.rect(x - .4 * s, y + .3 * s, x + .4 * s, y + .4 * s, fill=C["brown"], w=lw)
+    p.line([(x, y + .3 * s), (x, y - .4 * s)], lw * 1.6, C["bark"], wob=.2)
+    p.dot(x, y + .3 * s, .04 * s, C["fire"])
+    for dx in (-.1, .1):
+        pts = [(x + dx * s + .04 * s * math.sin(i / 2), y + .22 * s - i * .07 * s) for i in range(5)]
+        p.line(pts, lw * .8, SMOKE, wob=0)
+
+
+def _cooking_pot(p, x, y, s, lw):
+    _fire(p, x, y + .22 * s, s * .75, lw)
+    _pot(p, x, y - .05 * s, s * .7, lw)
+    for dx in (-.15, .0, .15):
+        pts = [(x + dx * s + .03 * s * math.sin(i / 2), y - .4 * s - i * .06 * s) for i in range(5)]
+        p.line(pts, lw * .8, SMOKE, wob=0)
+
+
+def _bow(p, x, y, s, lw):
+    p.arc(x - .25 * s, y, .35 * s, .45 * s, -60, 60, lw * 1.6, C["bark"])
+    top, bot = (x - .25 * s + .175 * s, y - .39 * s), (x - .25 * s + .175 * s, y + .39 * s)
+    p.line([top, (x - .3 * s, y), bot], lw * .5, wob=0)
+    p.line([(x - .3 * s, y), (x + .45 * s, y)], lw * .9, C["bark"], wob=0)
+    p.poly([(x + .45 * s, y - .05 * s), (x + .55 * s, y), (x + .45 * s, y + .05 * s)], fill=C["stone"], w=lw * .7)
+
+
+def _frozen_lake(p, x, y, s, lw):
+    p.ellipse(x, y, .5 * s, .25 * s, fill=C["ice"], w=lw)
+    for (a, b), (c, d) in (((-.2, -.05), (0, .05)), ((0, .05), (.15, -.05)), ((0, .05), (-.05, .15))):
+        p.line([(x + a * s, y + b * s), (x + c * s, y + d * s)], lw * .6, ICE, wob=0)
+    p.line([(x - .3 * s, y - .1 * s), (x - .15 * s, y - .13 * s)], lw * .8, WHITE, wob=0)
+
+
+def _ice_pick(p, x, y, s, lw):
+    _axe(p, x, y, s, lw)
+
+
+PROPS.update({
+    "sled": _sled, "sledge": _sled, "snowshoes": _snowshoes, "snow_shoes": _snowshoes, "snowshoe": _snowshoes,
+    "scarf": _scarf, "waterskin": _waterskin, "water_skin": _waterskin, "fire_drill": _fire_drill,
+    "firestarter": _fire_drill, "fire_starter": _fire_drill, "cooking_pot": _cooking_pot, "stew": _cooking_pot,
+    "soup": _cooking_pot, "bow": _bow, "bow_and_arrow": _bow, "frozen_lake": _frozen_lake, "ice_lake": _frozen_lake,
+    "ice_pick": _ice_pick, "stone_axe": _axe, "stone_tool": _axe, "bonfire": _fire, "hot_coals": _embers,
+    "furs": _hide, "animal_skin": _hide, "pelts": _hide, "blanket": _fur_bedding, "knife": _stone_scraper,
+    "flint_knife": _stone_scraper, "sewing": _bone_needle, "needle_and_thread": _bone_needle,
+    "frost": _snowflake, "freezing": _shiver, "cold": _shiver, "winter": _snow, "hailstorm": _storm,
+    "thunder": _storm, "mammoth_meat": _meat, "log_pile": _wood, "woodpile": _wood, "stick_bundle": _branches,
+    "firewood_bundle": _wood, "fur_blanket": _fur_bedding, "sleeping_bag": _fur_bedding, "tipi": _shelter,
+    "wigwam": _shelter, "windbreak": _lean_to, "cave_fire": _fire_pit, "heat": _modern_heater,
+    "space_heater": _modern_heater, "central_heating": _radiator, "winter_coat": _fur_cloak, "parka": _fur_cloak,
+})

@@ -88,8 +88,13 @@ def validate(data, kind="video"):
                 if not D.prop_name(p):
                     warn.append(f"Scene {n} shot {j + 1}: prop '{p}' library mein nahi, label box banega.")
             if s["type"] == "big" and not s.get("text"):
-                s["text"] = "..."
-                warn.append(f"Scene {n} shot {j + 1}: big text khaali tha.")
+                src = (s.get("say") or say or "").strip()
+                words = src.split()[:7]
+                txt = " ".join(words).upper().strip(" ,;:")
+                if txt and txt[-1] not in ".!?":
+                    txt += "."
+                s["text"] = txt or "..."
+                warn.append(f"Scene {n} shot {j + 1}: big text khaali tha, narration se bana diya.")
         clean.append(dict(sc, say=say, shots=shots, chapter=sc.get("chapter") or f"Part {n}"))
     if not clean:
         raise ScriptError("Koi bhi scene sahi nahi tha. Script dobara banayein.")
