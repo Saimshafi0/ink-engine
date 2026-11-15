@@ -1,0 +1,429 @@
+{
+  "voice": "am_fenrir",
+  "speed": 1.05,
+  "shorts": [
+    {
+      "topic": "Casually Explained: Illuminati",
+      "title": "The Illuminati Were Just Broke Nerds",
+      "description": "The terrifying secret society was just five college students evading library fees. #shorts #history #illuminati",
+      "pinned": "Would you join a secret society if the meetings were just venting about work?",
+      "cover": "Adam Weishaupt holding an owl while broke",
+      "shots": [
+        {
+          "type": "big",
+          "text": "THE ILLUMINATI WERE JUST BROKE NERDS.",
+          "say": "The Illuminati were just broke nerds."
+        },
+        {
+          "type": "me",
+          "pose": "shrug",
+          "face": "smug",
+          "text": "NOT JAY-Z",
+          "say": "You think they run the global financial system."
+        },
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "think",
+              "face": "confused",
+              "hold": "book",
+              "wear": "robe"
+            }
+          ],
+          "props": [
+            "owl",
+            "lantern",
+            "book"
+          ],
+          "text": "1776 BAVARIA",
+          "say": "Honestly, they started in 1776 Bavaria with five college students."
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "facepalm",
+              "face": "sad",
+              "hold": "coin"
+            }
+          ],
+          "props": [
+            "beer_mug"
+          ],
+          "say": "Their founder, Adam Weishaupt, literally could not afford Freemason club fees."
+        },
+        {
+          "type": "me",
+          "pose": "present",
+          "face": "unimpressed",
+          "text": "BUDGET SECRET SOCIETY",
+          "say": "So he made his own budget club to read banned philosophy."
+        },
+        {
+          "type": "list",
+          "title": "DORKY CODENAMES",
+          "items": [
+            [
+              "owl",
+              "Adam = Spartacus"
+            ],
+            [
+              "book",
+              "Library study club"
+            ]
+          ],
+          "say": "They gave each other ancient nicknames, which is wild."
+        },
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "think",
+              "face": "scared",
+              "hold": "scroll"
+            }
+          ],
+          "props": [
+            "owl"
+          ],
+          "say": "Weishaupt called himself Spartacus and chose a tiny owl logo."
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "smug",
+              "hold": "beer_mug",
+              "wear": "robe"
+            },
+            {
+              "pose": "celebrate",
+              "face": "laugh",
+              "hold": "scroll",
+              "wear": "robe"
+            }
+          ],
+          "props": [
+            "wine",
+            "beer"
+          ],
+          "label": "SECRET MEETING",
+          "text": "JUST VENTING",
+          "say": "Their main secret activity was basically gossiping about local priests."
+        },
+        {
+          "type": "timeline",
+          "title": "ILLUMINATI LIFESPAN",
+          "points": [
+            [
+              "1776",
+              "book"
+            ],
+            [
+              "1785",
+              "cross"
+            ]
+          ],
+          "say": "The entire thing lasted nine whole years before completely collapsing."
+        },
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "run",
+              "face": "shocked",
+              "hold": "scroll"
+            }
+          ],
+          "props": [
+            "lightning",
+            "dead_tree"
+          ],
+          "say": "A courier got struck by lightning while carrying their secret papers."
+        },
+        {
+          "type": "me",
+          "pose": "facepalm",
+          "face": "disgusted",
+          "text": "EXPOSED BY THUNDER",
+          "say": "The Duke banned them, and Weishaupt got fired from his job."
+        },
+        {
+          "type": "crowd",
+          "bg": "city",
+          "count": 8,
+          "poses": [
+            "look",
+            "point",
+            "shrug",
+            "confused",
+            "celebrate",
+            "look",
+            "shrug",
+            "point"
+          ],
+          "faces": [
+            "confused",
+            "smug",
+            "laugh",
+            "confused",
+            "neutral",
+            "confused",
+            "laugh",
+            "smug"
+          ],
+          "hold": "pyramid",
+          "say": "Yet today people think they put secret triangles on pop stars."
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "REALITY",
+            "prop": "owl",
+            "mark": "x"
+          },
+          "right": {
+            "title": "HOLLYWOOD",
+            "prop": "pyramid",
+            "mark": "tick"
+          },
+          "say": "In reality, your middle school group chat was better organized."
+        },
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "smug",
+          "text": "NEVER FORGET",
+          "say": "Next time someone whispers about world rulers, remember:"
+        },
+        {
+          "type": "big",
+          "text": "THE ILLUMINATI WERE JUST BROKE NERDS.",
+          "say": "The Illuminati were just broke nerds."
+        }
+      ]
+    },
+    {
+      "topic": "The Hellfire Club",
+      "title": "The Secret British Baboon Cult",
+      "description": "British politicians roleplaying pagan rituals until someone brought an angry baboon. #shorts #history #weirdhistory",
+      "pinned": "What would you do if a monkey crashed your elite secret ritual?",
+      "cover": "British lords fleeing a dressed-up baboon in a torchlit cave",
+      "shots": [
+        {
+          "type": "big",
+          "text": "BRITISH LORDS WORSHIPPED BABOONS IN CAVES.",
+          "say": "British lords worshipped baboons in caves."
+        },
+        {
+          "type": "me",
+          "pose": "shrug",
+          "face": "unimpressed",
+          "text": "PARLIAMENT'S FINEST",
+          "say": "You think modern politicians behave badly at parties."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "smug",
+              "hold": "wine",
+              "wear": "robe"
+            },
+            {
+              "pose": "bow",
+              "face": "laugh",
+              "hold": "beer_mug",
+              "wear": "robe"
+            }
+          ],
+          "props": [
+            "torch",
+            "wine"
+          ],
+          "label": "WEST WYCOMBE CAVES",
+          "text": "THE HELLFIRE CLUB",
+          "say": "In seventeen fifty, Britain's top ministers created the Hellfire Club."
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "present",
+              "face": "smug",
+              "hold": "scroll",
+              "wear": "rich"
+            }
+          ],
+          "props": [
+            "crown",
+            "gold"
+          ],
+          "text": "SIR FRANCIS DASHWOOD",
+          "say": "He was literally the Chancellor in charge of national taxes."
+        },
+        {
+          "type": "me",
+          "pose": "lean",
+          "face": "thinking",
+          "text": "ROLEPLAY NIGHT",
+          "say": "They dug underground tunnels and dressed in fake monk robes."
+        },
+        {
+          "type": "list",
+          "title": "CLUB ACTIVITIES",
+          "items": [
+            [
+              "wine",
+              "Pagan drinking chants"
+            ],
+            [
+              "scroll",
+              "Mocking the church"
+            ]
+          ],
+          "say": "Their agenda was heavy drinking and parodying religious ceremonies."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "dance",
+              "face": "excited",
+              "hold": "wine",
+              "wear": "robe"
+            }
+          ],
+          "props": [
+            "bonfire",
+            "torch"
+          ],
+          "text": "CAVE PARTY",
+          "say": "Their motto was literally do whatever you want, which is wild."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "shocked",
+              "hold": "torch",
+              "wear": "robe"
+            }
+          ],
+          "props": [
+            "monkey",
+            "demon"
+          ],
+          "text": "THE PRANK",
+          "say": "Until one member snuck an actual dressed-up baboon inside."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "laugh",
+              "hold": "rope",
+              "wear": "robe"
+            }
+          ],
+          "props": [
+            "monkey",
+            "torch"
+          ],
+          "text": "PRANK TIME",
+          "say": "They released the screaming animal during a fake dark ritual."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "run",
+              "face": "scared",
+              "wear": "robe"
+            },
+            {
+              "pose": "run",
+              "face": "scared",
+              "wear": "robe"
+            }
+          ],
+          "props": [
+            "monkey"
+          ],
+          "label": "CHAOS",
+          "text": "RUN FOR YOUR LIFE",
+          "say": "The lords thought Satan had personally arrived and lost their minds."
+        },
+        {
+          "type": "me",
+          "pose": "facepalm",
+          "face": "disgusted",
+          "text": "EXPOSED",
+          "say": "They begged the monkey for mercy on their knees, honestly."
+        },
+        {
+          "type": "timeline",
+          "title": "CLUB COLLAPSE",
+          "points": [
+            [
+              "1750",
+              "wine"
+            ],
+            [
+              "1766",
+              "monkey"
+            ],
+            [
+              "1780",
+              "cross"
+            ]
+          ],
+          "say": "The scandal ruined their political careers and shut the caves forever."
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "CONSPIRACY",
+            "prop": "crown",
+            "mark": "x"
+          },
+          "right": {
+            "title": "REALITY",
+            "prop": "monkey",
+            "mark": "tick"
+          },
+          "say": "Secret societies are usually just rich people doing dumb pranks."
+        },
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "smug",
+          "text": "NEVER FORGET",
+          "say": "Next time someone claims the elite rule in secret caves, remember:"
+        },
+        {
+          "type": "big",
+          "text": "BRITISH LORDS WORSHIPPED BABOONS IN CAVES.",
+          "say": "British lords worshipped baboons in caves."
+        }
+      ]
+    }
+  ],
+  "topic": "Casually Explained: Illuminati"
+}
