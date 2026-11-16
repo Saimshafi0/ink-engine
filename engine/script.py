@@ -88,20 +88,15 @@ def validate(data, kind="video"):
                 if not D.prop_name(p):
                     warn.append(f"Scene {n} shot {j + 1}: prop '{p}' library mein nahi, label box banega.")
             if s["type"] == "big" and not s.get("text"):
-                src = (s.get("say") or say or "").strip()
-                words = src.split()[:7]
-                txt = " ".join(words).upper().strip(" ,;:")
-                if txt and txt[-1] not in ".!?":
-                    txt += "."
-                s["text"] = txt or "..."
-                warn.append(f"Scene {n} shot {j + 1}: big text khaali tha, narration se bana diya.")
+                s["text"] = "..."
+                warn.append(f"Scene {n} shot {j + 1}: big text khaali tha.")
         clean.append(dict(sc, say=say, shots=shots, chapter=sc.get("chapter") or f"Part {n}"))
     if not clean:
         raise ScriptError("Koi bhi scene sahi nahi tha. Script dobara banayein.")
     data["scenes"] = clean
     if data.get("more_visuals", True):
         from . import visual as V
-        n = V.boost([sc["shots"] for sc in clean], float(data.get("max_narrator", .12)))
+        n = V.boost([sc["shots"] for sc in clean], float(data.get("max_narrator", .3)))
         if n:
             warn.append(f"{n} narrator shots ko scenes mein badal diya (zyada visuals).")
     return data, warn

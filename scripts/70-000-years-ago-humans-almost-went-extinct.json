@@ -1,0 +1,513 @@
+{
+  "title": "70,000 Years Ago Humans Almost Went Extinct",
+  "thumbnail_text": "WE ALMOST DIED?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "thumbnails": [
+    {
+      "text": "WE ALMOST DIED?",
+      "title": "The Supervolcano That Almost Wiped Out Humanity",
+      "color": "red",
+      "hero": "person",
+      "pose": "scared",
+      "face": "shocked",
+      "wear": "fur",
+      "above": "volcano",
+      "arrow": true,
+      "effects": [
+        "sweat",
+        "exclaim"
+      ]
+    },
+    {
+      "text": "ONLY 1,000 LEFT?",
+      "title": "How Humans Survived the Worst Disaster in History",
+      "color": "dark",
+      "hero": "person",
+      "pose": "facepalm",
+      "face": "scared",
+      "props": [
+        "skull",
+        "fire"
+      ],
+      "marks": [
+        "x"
+      ]
+    },
+    {
+      "text": "TOBA VOLCANO",
+      "title": "The Eruption That Changed Human DNA Forever",
+      "color": "orange",
+      "hero": "volcano",
+      "effects": [
+        "stars"
+      ]
+    }
+  ],
+  "seo": {
+    "titles": [
+      "70,000 Years Ago Humans Almost Went Extinct",
+      "The Supervolcano That Almost Killed Us All",
+      "How Humanity Survived the Toba Catastrophe",
+      "Only 1,000 Humans Left? The Real Story",
+      "This Eruption Changed Human Evolution Forever"
+    ],
+    "best_title": "70,000 Years Ago Humans Almost Went Extinct",
+    "description_hook": "70,000 years ago a single supervolcano almost wiped out every human on Earth. Here’s what the genetic evidence actually shows.",
+    "paragraphs": [
+      "Around 74,000 years ago the Toba supervolcano in Indonesia erupted with a force that makes every modern eruption look tiny. The ash cloud blocked sunlight for years.",
+      "Genetic studies show that human populations crashed to just a few thousand individuals. Some scientists believe we came within a hair of total extinction.",
+      "This bottleneck still shapes our DNA today. Here’s the full story of how we survived."
+    ],
+    "sources": [
+      "Ambrose, S.H. (1998) – Late Pleistocene human population bottlenecks, volcanic winter, and differentiation of modern humans",
+      "Petraglia et al. (2007) – Middle Paleolithic assemblages from the Indian subcontinent before and after the Toba super-eruption"
+    ],
+    "tags": [
+      "toba volcano",
+      "human extinction",
+      "genetic bottleneck",
+      "supervolcano",
+      "human evolution",
+      "almost went extinct",
+      "toba catastrophe",
+      "how humans survived",
+      "ancient disaster",
+      "population bottleneck"
+    ],
+    "hashtags": [
+      "#Toba",
+      "#HumanEvolution",
+      "#Supervolcano",
+      "#History"
+    ],
+    "pinned_comment": "Do you think another supervolcano could almost wipe us out again?"
+  },
+  "shorts": [
+    {
+      "scenes": [
+        2
+      ],
+      "hook": "ONLY 1,000 HUMANS LEFT?",
+      "title": "Humans Almost Went Extinct 70,000 Years Ago",
+      "description": "The genetic evidence is shocking.",
+      "hashtags": [
+        "#shorts",
+        "#history",
+        "#toba"
+      ],
+      "pinned": "Would we survive it today?"
+    },
+    {
+      "scenes": [
+        4
+      ],
+      "hook": "THE SUN DISAPPEARED",
+      "title": "How a Volcano Blocked the Sun for Years",
+      "description": "Volcanic winter lasted a decade.",
+      "hashtags": [
+        "#shorts",
+        "#volcano",
+        "#extinction"
+      ],
+      "pinned": "How cold do you think it got?"
+    },
+    {
+      "scenes": [
+        6
+      ],
+      "hook": "WE WERE THIS CLOSE",
+      "title": "The Closest Humans Ever Came to Extinction",
+      "description": "Some groups vanished completely.",
+      "hashtags": [
+        "#shorts",
+        "#humanity",
+        "#survival"
+      ],
+      "pinned": "Which group do you think died first?"
+    },
+    {
+      "scenes": [
+        8
+      ],
+      "hook": "OUR DNA STILL SHOWS IT",
+      "title": "The Disaster Still Hidden in Your DNA",
+      "description": "The bottleneck never fully disappeared.",
+      "hashtags": [
+        "#shorts",
+        "#DNA",
+        "#evolution"
+      ],
+      "pinned": "Have you ever checked your ancient DNA?"
+    }
+  ],
+  "scenes": [
+    {
+      "chapter": "Almost Gone",
+      "shots": [
+        {
+          "type": "big",
+          "text": "WE ALMOST WENT EXTINCT.",
+          "say": "Seventy thousand years ago, humans almost disappeared forever."
+        },
+        {
+          "type": "map",
+          "region": "Indonesia",
+          "label": "TOBA",
+          "groups": [
+            {
+              "region": "Africa",
+              "label": "SURVIVORS",
+              "count": 2
+            },
+            {
+              "region": "Asia",
+              "label": "DYING",
+              "count": 3
+            }
+          ],
+          "say": "One supervolcano in Indonesia changed everything."
+        },
+        {
+          "type": "draw",
+          "bg": "jungle",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "shocked",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "volcano"
+          ],
+          "text": "TOBA",
+          "say": "The eruption was so big it made the sky go dark."
+        },
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "serious",
+          "text": "NOT A THEORY.",
+          "say": "This isn’t a movie. The genetic evidence is real."
+        }
+      ],
+      "say": "Seventy thousand years ago, humans almost disappeared forever. One supervolcano in Indonesia changed everything. The eruption was so big it made the sky go dark. This isn’t a movie. The genetic evidence is real."
+    },
+    {
+      "chapter": "The Eruption",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "jungle",
+          "people": [
+            {
+              "pose": "run",
+              "face": "scared",
+              "wear": "fur"
+            },
+            {
+              "pose": "scared",
+              "face": "shocked",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "volcano",
+            "fire"
+          ],
+          "say": "Ash rained down for weeks. Whole regions turned grey."
+        },
+        {
+          "type": "me",
+          "panels": [
+            {
+              "bg": "jungle",
+              "text": "BEFORE",
+              "people": [
+                {
+                  "pose": "stand",
+                  "wear": "fur"
+                }
+              ]
+            },
+            {
+              "bg": "desert",
+              "text": "AFTER",
+              "props": [
+                "skull"
+              ]
+            }
+          ],
+          "say": "Forests died. Rivers dried. Animals vanished."
+        },
+        {
+          "type": "big",
+          "text": "10 YEARS OF DARKNESS.",
+          "say": "The volcanic winter lasted almost a decade."
+        },
+        {
+          "type": "crowd",
+          "bg": "snow",
+          "count": 6,
+          "poses": [
+            "scared",
+            "walk"
+          ],
+          "faces": [
+            "shocked",
+            "sad"
+          ],
+          "wear": "fur",
+          "say": "Temperatures dropped worldwide."
+        }
+      ],
+      "say": "Ash rained down for weeks. Whole regions turned grey. Forests died. Rivers dried. Animals vanished. The volcanic winter lasted almost a decade. Temperatures dropped worldwide."
+    },
+    {
+      "chapter": "The Bottleneck",
+      "shots": [
+        {
+          "type": "diagram",
+          "title": "POPULATION CRASH",
+          "steps": [
+            [
+              "person",
+              "10,000+"
+            ],
+            [
+              "skull",
+              "1,000"
+            ],
+            [
+              "person",
+              "Survivors"
+            ]
+          ],
+          "say": "Geneticists say our entire species dropped to just a few thousand people."
+        },
+        {
+          "type": "me",
+          "pose": "shrug",
+          "face": "shocked",
+          "text": "ONLY 1,000?",
+          "say": "Some estimates say as low as one thousand breeding individuals."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "sad",
+              "wear": "fur"
+            },
+            {
+              "pose": "sit",
+              "face": "neutral",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "fire"
+          ],
+          "say": "Small groups huddled in caves, hoping the cold would end."
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "BEFORE",
+            "prop": "crowd",
+            "mark": "x"
+          },
+          "right": {
+            "title": "AFTER",
+            "prop": "person",
+            "mark": "tick"
+          },
+          "say": "Almost every human lineage outside Africa disappeared."
+        }
+      ],
+      "say": "Geneticists say our entire species dropped to just a few thousand people. Some estimates say as low as one thousand breeding individuals. Small groups huddled in caves, hoping the cold would end. Almost every human lineage outside Africa disappeared."
+    },
+    {
+      "chapter": "Who Survived",
+      "shots": [
+        {
+          "type": "map",
+          "region": "Africa",
+          "label": "SURVIVORS",
+          "groups": [
+            {
+              "region": "Africa",
+              "label": "SAFE",
+              "count": 4
+            }
+          ],
+          "say": "The people who made it were mostly in Africa, far from the ash."
+        },
+        {
+          "type": "draw",
+          "bg": "grass",
+          "people": [
+            {
+              "pose": "point",
+              "face": "serious",
+              "wear": "fur",
+              "beard": true
+            },
+            {
+              "pose": "walk",
+              "face": "neutral",
+              "wear": "fur"
+            }
+          ],
+          "props": [
+            "spear"
+          ],
+          "say": "They had better tools, better planning, and just enough luck."
+        },
+        {
+          "type": "timeline",
+          "title": "THE RECOVERY",
+          "points": [
+            [
+              "74,000 YA",
+              "volcano"
+            ],
+            [
+              "60,000 YA",
+              "person"
+            ],
+            [
+              "50,000 YA",
+              "boat"
+            ]
+          ],
+          "say": "It took thousands of years for numbers to climb again."
+        },
+        {
+          "type": "me",
+          "pose": "think",
+          "face": "confused",
+          "text": "WHY US?",
+          "say": "Why did we survive when so many other human groups didn’t?"
+        }
+      ],
+      "say": "The people who made it were mostly in Africa, far from the ash. They had better tools, better planning, and just enough luck. It took thousands of years for numbers to climb again. Why did we survive when so many other human groups didn’t?"
+    },
+    {
+      "chapter": "The Evidence",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "lab",
+          "people": [
+            {
+              "pose": "point",
+              "face": "serious",
+              "wear": "white"
+            }
+          ],
+          "props": [
+            "dna",
+            "skull"
+          ],
+          "text": "DNA PROOF",
+          "say": "Every living human today shares an unusually small amount of genetic diversity."
+        },
+        {
+          "type": "big",
+          "text": "IT'S IN YOUR DNA.",
+          "say": "The bottleneck is still written in your genes."
+        },
+        {
+          "type": "list",
+          "title": "WHAT DIED",
+          "items": [
+            [
+              "mammoth",
+              "Many large animals"
+            ],
+            [
+              "tree",
+              "Forests"
+            ],
+            [
+              "person",
+              "Most human groups"
+            ]
+          ],
+          "say": "Whole ecosystems collapsed."
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "serious",
+          "say": "Some scientists still argue about how bad it really was. But the genetic crash is hard to deny."
+        }
+      ],
+      "say": "Every living human today shares an unusually small amount of genetic diversity. The bottleneck is still written in your genes. Whole ecosystems collapsed. Some scientists still argue about how bad it really was. But the genetic crash is hard to deny."
+    },
+    {
+      "chapter": "The Aftermath",
+      "shots": [
+        {
+          "type": "crowd",
+          "bg": "grass",
+          "count": 8,
+          "poses": [
+            "walk",
+            "point"
+          ],
+          "wear": "fur",
+          "say": "Once the skies cleared, the survivors started expanding again."
+        },
+        {
+          "type": "map",
+          "region": "world",
+          "label": "EXPANSION",
+          "groups": [
+            {
+              "region": "Africa",
+              "label": "START",
+              "count": 2
+            },
+            {
+              "region": "Europe",
+              "label": "LATER",
+              "count": 2
+            },
+            {
+              "region": "Asia",
+              "label": "LATER",
+              "count": 2
+            }
+          ],
+          "say": "They left Africa and slowly filled the planet."
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "present",
+              "face": "happy",
+              "wear": "robe"
+            }
+          ],
+          "props": [
+            "scroll"
+          ],
+          "say": "Everything we are today comes from that tiny group of survivors."
+        },
+        {
+          "type": "big",
+          "text": "WE GOT LUCKY.",
+          "say": "One eruption. One decade of darkness. And we almost didn’t make it."
+        }
+      ],
+      "say": "Once the skies cleared, the survivors started expanding again. They left Africa and slowly filled the planet. Everything we are today comes from that tiny group of survivors. One eruption. One decade of darkness. And we almost didn’t make it."
+    }
+  ]
+}

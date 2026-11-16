@@ -45,42 +45,47 @@ EX_THUMBS = """   {"text":"DRUNK APES?","title":"Humans Were Drinking Before The
    {"text":"13,000 YEAR OLD BEER?","title":"Who Made the First Beer in History?","color":"dark","hero":"person","pose":"carry","face":"shocked","wear":"fur","above":"beer_bowl","arrow":true},
    {"text":"PAID IN BEER?!","title":"How Did Ancient Humans Discover Alcohol?","color":"orange","hero":"person","pose":"celebrate","face":"excited","hold":"beer","bg_prop":"pyramid","props":["coin","beer"],"marks":["x","tick"]}"""
 
-HOOK_RULE = """- First 12-18 seconds are everything. Structure:
-  1) Pattern interrupt or relatable open ("Right now you're sitting on something that used to be a death sentence.")
-  2) Immediate surprising fact with a number or name.
-  3) Clear promise of what they'll understand by the end.
-  Never start with "In this video", "Today we're going to", or "Have you ever wondered"."""
+HOOK_RULE = """- First 15 seconds: talk straight to the viewer about their own life ("Right now, millions of people are..."),
+  then hit them with a surprising fact ("It's older than writing. Older than farming. Older than humans."),
+  then promise what they will learn. Never start with "In this video"."""
 
 
 def long_script_prompt(topic, minutes=8):
-    words = int(minutes * 155)
-    return f"""You are the head writer of a top-performing English YouTube channel that makes people unable to stop watching. Stick-figure animation, dry confident humour, Casually Explained energy mixed with modern high-retention history channels.
+    words = int(minutes * 150)
+    return f"""You are the head writer of a hugely successful English YouTube channel (US audience) that explains
+"how did ancient / old-time humans do everyday things?" with simple stick-figure animation and calm,
+dry, friendly humour (like Casually Explained meets a history teacher). Write a COMPLETE video script.
 
 TOPIC: {topic}
-LENGTH: about {words} words of narration (~{minutes} minutes). Every second must earn the next.
+LENGTH: about {words} words of narration (~{minutes} minutes).
 
-STORY RULES (non-negotiable)
-- First 15 seconds must create an open loop the viewer needs closed. Start with a pattern interrupt, shocking fact, or direct challenge to the viewer. Never start with "In this video", "Today", or "Have you ever wondered".
-- SOUND LIKE A PERSON talking to one friend. Mix short punches with flowing sentences. Use connectors: "So picture this,", "Here's the thing though,", "And honestly?", "Which is wild when you think about it.", "Okay but wait.", "You know what the crazy part is?"
-- Talk directly to the viewer ("you", "imagine you're..."). React to the facts. Explain WHY it mattered and what it felt like, not just what happened.
-- Dry joke or sharp observation every 20-30 seconds. No cringe, no like-and-subscribe.
-- Real history only: real dates, places, archaeology, named sources. If historians disagree, say so clearly.
-- One clear twist in the middle. End on a line that makes people want the next video or leaves a strong final image.
-- Inject a pattern interrupt or mini-surprise roughly every 40-50 seconds.
-- 10-18 scenes. Each scene = one short chapter name (2-4 words with a keyword). End each chapter with a mini-hook into the next.
-- Each scene has 8-16 shots. Every shot has its own "say" (one natural spoken thought, 5-18 words). A new picture must appear every 2-3 seconds.
-- VISUAL DOMINANCE: Maximum 12% "me" shots. Prefer "draw", "crowd", "diagram", "compare", "map", "timeline", "list". Never two "me" shots in a row. Whenever the narration describes an action, object, place, or person, draw it as a scene with specific props, poses, and faces.
-- Prefer expressive poses: flex, panic, whisper, celebrate, facepalm, shrug, point_up, lean, present, clap, look, bow.
-- Numbers as digits ("10,000", "3000 BC").
+STORY RULES
+{HOOK_RULE}
+- SOUND LIKE A PERSON, NOT A LIST OF FACTS. Write like a funny friend telling a story out loud:
+  * Sentences flow into each other. A "say" can end with a comma and the next shot continues the sentence.
+  * Mix short punchy lines with longer flowing ones. Never 5 tiny "Fact. Fact. Fact." lines in a row.
+  * Use spoken connectors: "So picture this,", "Now, here's the thing.", "And honestly?", "Which, to be fair,",
+    "Okay, quick question.", "Let me guess.", "You know what?", "...and that's where it gets weird."
+  * Talk to the viewer ("you", "imagine you're..."), react to the facts ("Pleats. Somebody pleated this."),
+    and make small jokes about yourself and modern life. Explain WHY things matter, not just WHAT happened.
+  * Each "say" is 6-20 words (one natural spoken thought). Dry joke every 20-30 seconds. No cringe, no "smash that like button".
+- Real history only: real dates, places, archaeology, named sources. If historians disagree, say so.
+- A twist in the middle ("but here's the weird part..."). End with a line that makes people want the next video.
+- 8-22 scenes (more for longer videos). Each scene = one chapter (2-4 word chapter name with a keyword).
+- Each scene has 6-14 shots; every shot has its own "say" (one spoken thought, 6-20 words),
+  so a new picture appears every 2-3 seconds. SHOW, DON'T TALK: only about 20% "me" (narrator), 10% "big",
+  70% visuals ("draw" scenes with backgrounds, people and props, "crowd", "map", "diagram", "compare", "timeline", "list").
+  Never two "me" shots in a row. Whenever the line describes something, DRAW it as a scene.
+- Numbers can be written as digits ("10,000", "3000 BC"); the voice reads them correctly.
 
 {SHOT_DOC}
 
 {THUMB_DOC}
 
-OUTPUT: ONLY valid JSON (no markdown, no comments) in exactly this shape. Thumbnails below are examples only — invent strong new ones for this topic:
+OUTPUT: ONLY valid JSON (no markdown, no comments) in exactly this shape (the thumbnails below are only examples, make your own for this topic):
 {{
  "title": "curiosity question under 60 characters, main keyword in first 4 words",
- "thumbnail_text": "2-4 WORDS?",
+ "thumbnail_text": "2-3 WORDS?",
  "voice": "am_michael", "speed": 1.0,
  "thumbnails": [
 {EX_THUMBS}
@@ -99,45 +104,46 @@ OUTPUT: ONLY valid JSON (no markdown, no comments) in exactly this shape. Thumbn
    {{"scenes":[3],"hook":"3-6 WORD HOOK?","title":"curiosity title under 50 chars","description":"1-2 lines","hashtags":["#shorts","#history","#topic"],"pinned":"question"}}
  ],
  "scenes": [
-   {{"chapter":"Chapter Name","shots":[ {{"type":"draw","bg":"grass","people":[{{"pose":"shrug","face":"confused"}}],"props":["toilet"],"text":"NO TOILET.","say":"So picture this. No toilet paper."}} ]}}
+   {{"chapter":"Chapter Name","shots":[ {{"type":"me","pose":"shrug","face":"confused","text":"NO TOILET PAPER.","say":"So, no toilet paper."}} ]}}
  ]
 }}
 Give 4 "shorts", each pointing to one scene (scene numbers start at 1) that is surprising on its own (30-55 s)."""
 
 
 def quick_shorts_prompt(topic, variation=0):
-    return f"""You write elite, high-retention YouTube Shorts in a dry, deadpan, slightly smug style (Casually Explained + modern viral history channels).
+    return f"""You write viral YouTube Shorts in a dry, deadpan, funny style like "Casually Explained":
+a stick-figure narrator on a white background, quick drawn props, charts, labels, red X / green tick, big text.
 
 USER TOPIC: {topic}
 Write TWO different Shorts:
  1) exactly the user's topic
- 2) a NEW related topic that is even more surprising or shareable (you invent it — put the real topic name in "topic")
-{"Variation " + str(variation) + ": deliberately avoid the most obvious angle and jokes. Find a fresher, weirder, or more specific angle." if variation else ""}
+ 2) a NEW related topic in the same style that you choose (say what it is in "topic").
+{"Use completely different jokes and angles than the obvious ones (variation " + str(variation) + ")." if variation else ""}
 
-VIRAL RULES (non-negotiable):
-- Length: 110-140 words total spoken (≈42-52 seconds). 15-20 shots.
-- Shot 1 MUST be type "big". The text + say must be identical, max 7 words, and create an open loop or pattern interrupt.
-  Good examples: "ROMANS BRUSHED TEETH WITH PEE", "THE OLDEST JOKE IS A FART", "OK WAS LITERALLY A JOKE"
-  Bad examples: "Interesting fact about history", "Have you ever wondered..."
-- Structure: 1) Pattern-interrupt hook  2) Quick confirmation  3) Origin  4) Weird twist  5) Modern comparison  6) Rewatch loop ending
-- Voice: smart, slightly tired friend. Use "you", "honestly", "which is wild". Never lecture.
-- Every "say" = 4-13 words. Real specific facts. Max 30% "me" shots. Never two "me" in a row.
-- Prefer expressive poses: lean, present, clap, look, bow, flex, celebrate, facepalm, shrug, point_up, hips.
-- Title under 48 chars. Description 1-2 punchy lines + hashtags. Pinned = spicy question.
+RULES for each Short (100-130 words total, 35-50 seconds):
+- Shot 1 = the hook: a scroll-stopping line, type "big", same words in "text" and "say" (max 7 words).
+  Make it a surprising claim or a question everyone has but never asked ("Why do we say bless you?").
+- Then fast points: a new shot every 1.5-2.5 seconds. 14-20 shots in total.
+- SOUND LIKE A FUNNY FRIEND TALKING, NOT A LIST OF FACTS:
+  * Each "say" is one spoken thought (4-14 words). Lines can flow into each other with commas.
+  * Use spoken connectors: "So,", "Okay, but", "Here's the thing.", "And honestly?", "Which, to be fair,".
+  * Talk to the viewer ("you"), react to the facts, deadpan jokes. Never 4 tiny "Fact. Fact." lines in a row.
+- Real facts only (if it's history or science). Simple words, US English.
+- A funny twist near the end. The LAST line must loop naturally back into the first line so people rewatch.
+- No "subscribe"/"follow" at the start. No emojis in "say".
+- Mostly VISUAL shots: "draw" scenes (background + people + props), "compare", "list", "diagram", "map", "big".
+  Only about 30% "me" shots, never two "me" in a row.
+  Use animals and props from the lists below so every shot has something to look at.
 
 {SHOT_DOC}
 
-OUTPUT: ONLY valid JSON (no markdown):
+OUTPUT: ONLY valid JSON:
 {{
  "voice": "am_michael", "speed": 1.0,
  "shorts": [
-  {{
-   "topic": "...", "title": "curiosity title under 48 chars",
-   "description": "1-2 strong lines + #shorts #history #tag",
-   "pinned": "one question people will answer",
-   "cover": "best visual moment",
-   "shots": [ {{"type":"big","text":"HOOK IN CAPS.","say":"Hook in caps."}}, {{"type":"me","pose":"shrug","face":"unimpressed","text":"YES. REALLY.","say":"Yes. Really."}} ]
-  }},
-  {{ ... second short ... }}
+  {{"topic":"...", "title":"curiosity title under 50 chars", "description":"1-2 lines + #shorts #tag1 #tag2",
+    "pinned":"one question for viewers", "cover":"which moment makes the best cover frame",
+    "shots":[ {{"type":"big","text":"IS SHE INTO YOU?","say":"Is she into you?"}}, {{"type":"me","pose":"think","face":"thinking","say":"..."}} ]}},
+  {{ ...second short... }}
  ]
 }}"""
