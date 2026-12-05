@@ -6,114 +6,124 @@
  "more_visuals": true,
  "scenes": [
   {
-   "chapter": "Three Minutes vs Ten Days",
+   "chapter": "Pee on the Grain, 1350 BC",
    "shots": [
     {
      "type": "draw",
-     "bg": "city",
+     "bg": "desert",
      "people": [
       {
-       "pose": "hold",
-       "face": "worried",
-       "hold": "pregnancy_test",
-       "wear": "blue",
-       "hat": "long_hair"
+       "pose": "walk",
+       "face": "neutral",
+       "wear": "white",
+       "hat": "egypt_hair",
+       "hold": "urine"
       }
      ],
      "props": [
-      "clock"
+      "pyramid"
      ],
-     "say": "Right now, if you want to know if you're pregnant, it takes about three minutes.",
-     "text": "3 MINUTES"
-    },
-    {
-     "type": "draw",
-     "bg": "city",
-     "people": [
-      {
-       "pose": "hold",
-       "face": "sweating",
-       "hold": "pregnancy_test",
-       "wear": "blue",
-       "hat": "long_hair"
-      }
-     ],
-     "props": [
-      "exclaim"
-     ],
-     "say": "You pee on a little stick, you wait, and you stare at it like it owes you money."
+     "say": "Egypt, 1350 BC. A young woman walks out behind her house holding a cup of her own pee."
     },
     {
      "type": "draw",
      "bg": "desert",
      "people": [
       {
-       "pose": "stand",
+       "pose": "hold",
        "face": "thinking",
        "wear": "white",
-       "hat": "egypt_hair"
-      }
-     ],
-     "props": [
-      "pyramid",
-      "sun"
-     ],
-     "say": "Three and a half thousand years ago, in Egypt, it took about ten days.",
-     "text": "10 DAYS"
-    },
-    {
-     "type": "draw",
-     "bg": "desert",
-     "people": [
-      {
-       "pose": "shrug",
-       "face": "confused",
-       "wear": "white",
-       "hat": "egypt_hair"
+       "hat": "egypt_hair",
+       "hold": "urine"
       }
      ],
      "props": [
       "sack",
       "sack"
      ],
-     "say": "And instead of a stick, you got two bags of grain."
-    },
-    {
-     "type": "compare",
-     "left": {
-      "title": "1350 BC",
-      "prop": "sack"
-     },
-     "right": {
-      "title": "TODAY",
-      "prop": "pregnancy_test"
-     },
-     "say": "Same question. Very different method."
+     "say": "In front of her are two little bags. One full of wheat, one full of barley.",
+     "frame": "medium"
     },
     {
      "type": "big",
-     "text": "PEE ON WHEAT.",
-     "say": "And yes, you had to pee on them."
+     "text": "SHE POURS IT ON THEM.",
+     "say": "And she pours it on them."
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "give",
+       "face": "smug",
+       "wear": "white",
+       "hat": "egypt_hair"
+      },
+      {
+       "pose": "scared",
+       "face": "shocked",
+       "hat": "black_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "sack"
+     ],
+     "say": "Every single day. While the neighbours watch and say absolutely nothing."
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "excited",
+       "wear": "white",
+       "hat": "egypt_hair"
+      }
+     ],
+     "props": [
+      "sprout",
+      "sprout"
+     ],
+     "say": "Because if those seeds start to sprout, she's pregnant.",
+     "frame": "close"
     },
     {
      "type": "me",
-     "pose": "point_up",
-     "face": "shocked",
-     "say": "And here's the crazy part. Scientists tested it. And it kind of worked.",
-     "prop": "sprout",
-     "tick": true
+     "pose": "shrug",
+     "face": "unimpressed",
+     "text": "A PREGNANCY TEST.",
+     "say": "This is a pregnancy test. The oldest one we know of."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "shocked",
+       "hold": "sprout",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "microscope"
+     ],
+     "say": "And here's the crazy part. In 1963, scientists actually tested it. It worked about 70 percent of the time.",
+     "text": "70%"
     },
     {
      "type": "timeline",
-     "title": "PREGNANCY TESTS",
+     "title": "HOW WE FOUND OUT",
      "points": [
       [
        "1350 BC",
        "sack"
       ],
       [
-       "1600s",
-       "urine"
+       "1500s",
+       "needle"
       ],
       [
        "1930s",
@@ -124,7 +134,7 @@
        "pregnancy_test"
       ]
      ],
-     "say": "So today, we're going from bags of grain, to garlic, to rabbits, to frogs, to the little plastic stick."
+     "say": "So today, we're going from bags of grain, to needles, to frogs, to the little plastic stick."
     },
     {
      "type": "big",
@@ -1200,7 +1210,8 @@
        "face": "smug",
        "hold": "scroll",
        "wear": "white",
-       "hat": "black_hair"
+       "hat": "short_hair",
+       "beard": true
       }
      ],
      "props": [],

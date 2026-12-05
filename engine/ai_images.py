@@ -133,6 +133,94 @@ def _gen(account, token, prompt, seed, w, h, ref):
     return img
 
 
+BG_STYLE = ("Flat 2D cartoon BACKGROUND illustration for an educational history video, wide 16:9 shot at eye level. "
+            "Muted earthy colours, thin clean black outlines, simple flat shapes, no shading, soft light. "
+            "The ground is flat and fills the bottom fifth of the picture. EMPTY scene: NO people, NO animals, "
+            "NO text, NO letters, NO watermark. Place: ")
+
+BG_WORDS = {"jungle": "a lush jungle clearing", "desert": "a sunny desert with dunes", "snow": "a snowy landscape",
+            "cave": "inside a big prehistoric cave with a campfire glow", "night": "a quiet village at night under stars",
+            "village": "a small old village street with simple houses", "sea": "a calm sea shore with a beach",
+            "city": "a city street", "grass": "green grassy hills", "market": "a busy old market with stalls (no people)",
+            "lab": "a simple science lab or museum room", "river": "a river bank with trees",
+            "mountains": "mountain valley", "ancient": "an ancient Greek / Roman city square with temples and columns",
+            "white": "a simple plain room"}
+
+
+def background_prompt(shot, chapter, title):
+    bg = D.norm_bg(shot.get("bg"))
+    where = BG_WORDS.get(bg, bg)
+    extra = (shot.get("ai") or "").strip()
+    return f"{where}. Setting for a story about '{title}', chapter '{chapter}'. {extra}"
+
+
+def fetch_backgrounds(flat, data, settings, log):
+    """Hybrid Mode B: one AI background per scene+place; our own characters are drawn on top.
+    Returns {id(shot): path}. Shots get shot['_aibg']=True."""
+    account = (settings.get("cf_account") or "").strip()
+    token = (settings.get("cf_token") or "").strip()
+    if not account or not token:
+        return {}
+    os.makedirs(CACHE, exist_ok=True)
+    want = {}
+    for f in flat:
+        s = f["shot"]
+        if s.get("type") not in ("draw", "crowd") or D.norm_bg(s.get("bg")) == "white":
+            continue
+        p = background_prompt(s, f.get("chapter", ""), data.get("title", ""))
+        key = hashlib.sha1(f"bg|{FALLBACK}|{BG_STYLE}|{p}".encode()).hexdigest()[:20]
+        want.setdefault(key, (p, []))[1].append(s)
+    keys = list(want)[:MAX_IMAGES]
+    result, todo = {}, []
+    for k in keys:
+        path = os.path.join(CACHE, k + ".png")
+        if os.path.exists(path):
+            for s in want[k][1]:
+                result[id(s)] = path
+                s["_aibg"] = True
+        else:
+            todo.append(k)
+    log(f"AI backgrounds: {len(keys) - len(todo)} cache se, {len(todo)} nayi banengi (aaj tak use: ~{used_today()} neurons)")
+    stop = threading.Event()
+    url = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/"
+    auth = {"Authorization": f"Bearer {token}"}
+
+    def one(k):
+        if stop.is_set() or used_today() + COST_FALLBACK > DAILY_LIMIT:
+            stop.set()
+            return
+        p, ss = want[k]
+        seed = int(k[:8], 16) % 1000000
+        try:
+            js = json.dumps({"prompt": BG_STYLE + p, "steps": 6, "seed": seed}).encode()
+            st, hd, b = net.request(url + FALLBACK, "POST", dict(auth, **{"Content-Type": "application/json"}), js,
+                                    timeout=120, retries=2)
+            img = _decode(st, hd, b)
+            _spend(COST_FALLBACK)
+        except QuotaHit:
+            stop.set()
+            return
+        except PermissionError as e:
+            stop.set()
+            log("AI ERROR: " + str(e))
+            return
+        except Exception as e:
+            log(f"AI background fail (drawn background use hoga): {str(e)[:120]}")
+            return
+        path = os.path.join(CACHE, k + ".png")
+        img.save(path + ".tmp.png")
+        os.replace(path + ".tmp.png", path)
+        for s in ss:
+            result[id(s)] = path
+            s["_aibg"] = True
+
+    with ThreadPoolExecutor(3) as ex:
+        list(ex.map(one, todo))
+    if stop.is_set():
+        log("NOTE: " + QUOTA_MSG)
+    return result
+
+
 def fetch_for_shots(shots, data, settings, log, vertical=False):
     account = (settings.get("cf_account") or "").strip()
     token = (settings.get("cf_token") or "").strip()

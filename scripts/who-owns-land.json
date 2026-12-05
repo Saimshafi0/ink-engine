@@ -1,0 +1,2604 @@
+{
+ "title": "How Did Humans Decide Who Owns Land?",
+ "thumbnail_text": "WHO OWNS LAND?",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "more_visuals": true,
+ "scenes": [
+  {
+   "chapter": "The Cursed Stone",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "give",
+       "face": "smug",
+       "hold": "deed",
+       "wear": "rich",
+       "hat": "crown",
+       "beard": true
+      },
+      {
+       "pose": "stand",
+       "face": "happy",
+       "wear": "red",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "field"
+     ],
+     "say": "Babylon, around 1100 BC. A king gives one of his soldiers a field."
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "confused",
+       "wear": "red",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "boundary_stone"
+     ],
+     "say": "But the soldier doesn't get a piece of paper. He gets a rock."
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "point",
+       "face": "shocked",
+       "wear": "red",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "boundary_stone"
+     ],
+     "say": "A big carved stone, covered in pictures of the gods, called a kudurru.",
+     "label": "KUDURRU"
+    },
+    {
+     "type": "big",
+     "text": "AND CURSES.",
+     "say": "And curses."
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "scared",
+       "wear": "robe",
+       "beard": true,
+       "hat": "black_hair"
+      }
+     ],
+     "props": [
+      "boundary_stone",
+      "lightning"
+     ],
+     "say": "Whoever moves this stone, or tries to take this field, may the gods destroy him and his whole family."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "point",
+       "face": "shocked",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "boundary_stone"
+     ],
+     "say": "And people took those curses seriously. Some of these stones survived 3,000 years, and you can see them today in the Louvre and the British Museum.",
+     "text": "STILL HERE"
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "hips",
+       "face": "smug",
+       "wear": "rich",
+       "hat": "crown",
+       "beard": true
+      },
+      {
+       "pose": "celebrate",
+       "face": "excited",
+       "wear": "red",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "field"
+     ],
+     "say": "That was the deal. The king gave you dirt, and the gods guarded it."
+    },
+    {
+     "type": "me",
+     "pose": "think",
+     "face": "thinking",
+     "say": "Which raises a weird question nobody really asks.",
+     "think": "question"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "confused",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "field",
+      "question"
+     ],
+     "say": "Nobody made land. It was here before us. So how did anyone decide that a piece of dirt belongs to them?"
+    },
+    {
+     "type": "timeline",
+     "title": "WHO OWNS LAND?",
+     "points": [
+      [
+       "10,000 BC",
+       "spear"
+      ],
+      [
+       "1100 BC",
+       "boundary_stone"
+      ],
+      [
+       "1086",
+       "crown"
+      ],
+      [
+       "1980",
+       "moon"
+      ]
+     ],
+     "say": "Today we're going from hunters who owned nothing, to kings who owned everything, to a man who sells the Moon."
+    },
+    {
+     "type": "big",
+     "text": "HOW DID HUMANS DECIDE WHO OWNS LAND?",
+     "say": "How did humans decide who owns land?"
+    }
+   ]
+  },
+  {
+   "chapter": "Nobody Owned Anything",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "happy",
+       "hold": "spear",
+       "wear": "fur",
+       "beard": true,
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "walk",
+       "face": "happy",
+       "hold": "basket",
+       "wear": "fur",
+       "hat": "long_hair"
+      }
+     ],
+     "props": [
+      "deer"
+     ],
+     "say": "For most of human history, the answer was simple. Nobody owned land."
+    },
+    {
+     "type": "draw",
+     "bg": "jungle",
+     "people": [
+      {
+       "pose": "run",
+       "face": "excited",
+       "hold": "spear",
+       "wear": "fur",
+       "beard": true,
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "deer",
+      "berries"
+     ],
+     "say": "Hunter gatherers moved with the seasons, following animals and ripe fruit."
+    },
+    {
+     "type": "draw",
+     "bg": "mountains",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "hold": "spear",
+       "wear": "fur",
+       "beard": true,
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "crossed",
+       "face": "angry",
+       "wear": "fur",
+       "beard": true,
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "water"
+     ],
+     "say": "A group might guard a hunting ground or a good water hole. But owning a hill? That made no sense."
+    },
+    {
+     "type": "me",
+     "pose": "shrug",
+     "face": "unimpressed",
+     "say": "You can't carry a hill. So why would you want one?",
+     "prop": "mountain"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "happy",
+       "wear": "fur",
+       "beard": true,
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "walk",
+       "face": "happy",
+       "wear": "fur",
+       "hat": "long_hair"
+      }
+     ],
+     "props": [
+      "tent"
+     ],
+     "say": "If one group wanted to move somewhere else, they just walked there. No rent, no landlord, no paperwork."
+    },
+    {
+     "type": "draw",
+     "bg": "cave",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "smug",
+       "hold": "spear",
+       "wear": "fur",
+       "beard": true,
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "knife",
+      "necklace"
+     ],
+     "say": "What you owned was what you could carry. A spear, a knife, maybe a nice necklace."
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "give",
+       "face": "happy",
+       "hold": "meat",
+       "wear": "fur",
+       "beard": true,
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "sit",
+       "face": "happy",
+       "wear": "fur",
+       "hat": "long_hair"
+      }
+     ],
+     "props": [
+      "campfire"
+     ],
+     "say": "And food was shared, because today's lucky hunter was tomorrow's hungry one."
+    },
+    {
+     "type": "me",
+     "pose": "point_up",
+     "face": "excited",
+     "say": "Then, about 12,000 years ago, somebody did something that changed everything."
+    }
+   ]
+  },
+  {
+   "chapter": "The Farm Changes Everything",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "dig",
+       "face": "thinking",
+       "hold": "seedling",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "seedling"
+     ],
+     "say": "They planted a seed."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "sleepy",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "seedling",
+      "clock"
+     ],
+     "say": "And here's the problem with planting. A seed takes months to become food."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "dig",
+       "face": "sweating",
+       "hold": "shovel",
+       "wear": "fur",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "walk",
+       "face": "smug",
+       "hold": "wheat",
+       "wear": "fur",
+       "beard": true,
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "wheat"
+     ],
+     "say": "If you spend all spring digging, planting and watering, and then someone else walks in and eats your harvest,"
+    },
+    {
+     "type": "big",
+     "text": "YOU STARVE.",
+     "say": "you starve."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "crossed",
+       "face": "angry",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "field",
+      "fence"
+     ],
+     "say": "So farmers needed a new rule. If you worked this land, the food on it is yours."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "thinking",
+       "hold": "book",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "field"
+     ],
+     "say": "Some economists think this is exactly how private property was born. Farming and owning grew up together.",
+     "label": "BOWLES & CHOI, 2013"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "point",
+       "face": "worried",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "fence"
+     ],
+     "say": "And the moment people owned land, they also needed one more thing."
+    },
+    {
+     "type": "big",
+     "text": "A LINE.",
+     "say": "A line."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "fur",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "boundary_stone"
+     ],
+     "say": "Where does my field end, and where does yours begin?"
+    }
+   ]
+  },
+  {
+   "chapter": "The First Border War",
+   "shots": [
+    {
+     "type": "map",
+     "region": "sumer",
+     "label": "SUMER, 2500 BC",
+     "say": "And that question started one of the first wars we have records of.",
+     "prop": "sword"
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "hold": "spear",
+       "wear": "red",
+       "hat": "helmet"
+      },
+      {
+       "pose": "point",
+       "face": "angry",
+       "hold": "spear",
+       "wear": "red",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "field"
+     ],
+     "say": "Two neighbouring cities, Lagash and Umma, both wanted the same strip of farmland between them.",
+     "text": "LAGASH VS UMMA"
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "throw",
+       "face": "angry",
+       "hold": "spear",
+       "wear": "red",
+       "hat": "helmet"
+      },
+      {
+       "pose": "scared",
+       "face": "scared",
+       "hold": "shield",
+       "wear": "red",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "field"
+     ],
+     "say": "They fought over it for more than a hundred years."
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "smug",
+       "wear": "rich",
+       "hat": "crown",
+       "beard": true
+      }
+     ],
+     "props": [
+      "boundary_stone",
+      "eagle"
+     ],
+     "say": "And when Lagash finally won, its king carved the victory on a huge stone, with vultures eating the enemy soldiers.",
+     "label": "STELE OF THE VULTURES"
+    },
+    {
+     "type": "me",
+     "pose": "facepalm",
+     "face": "unimpressed",
+     "say": "Four and a half thousand years ago, and the fight was already about a fence line.",
+     "prop": "fence"
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "blue",
+       "hat": "short_hair"
+      },
+      {
+       "pose": "crossed",
+       "face": "angry",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "fence"
+     ],
+     "say": "Honestly, half the neighbours in America are still having the same fight."
+    }
+   ]
+  },
+  {
+   "chapter": "The River That Erased Property",
+   "shots": [
+    {
+     "type": "map",
+     "region": "egypt",
+     "label": "EGYPT",
+     "say": "Now in Egypt, owning land came with an extra problem.",
+     "prop": "boat"
+    },
+    {
+     "type": "draw",
+     "bg": "river",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "shocked",
+       "wear": "white",
+       "hat": "egypt_hair"
+      }
+     ],
+     "props": [
+      "water",
+      "wheat"
+     ],
+     "say": "Every summer the Nile flooded, and covered the fields with water and mud."
+    },
+    {
+     "type": "draw",
+     "bg": "river",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "confused",
+       "wear": "white",
+       "hat": "egypt_hair"
+      },
+      {
+       "pose": "shrug",
+       "face": "confused",
+       "wear": "white",
+       "hat": "egypt_hair"
+      }
+     ],
+     "props": [
+      "field",
+      "question"
+     ],
+     "say": "Great for farming. Terrible for property. Because when the water went away, every boundary marker was gone."
+    },
+    {
+     "type": "me",
+     "pose": "facepalm",
+     "face": "sweating",
+     "say": "Imagine waking up every year and your whole yard has been deleted.",
+     "text": "DELETED"
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "smug",
+       "hold": "rope",
+       "wear": "white",
+       "hat": "egypt_hair"
+      },
+      {
+       "pose": "hold",
+       "face": "thinking",
+       "hold": "rope",
+       "wear": "white",
+       "hat": "egypt_hair"
+      }
+     ],
+     "props": [
+      "field"
+     ],
+     "say": "So the pharaoh had a team for it. Men with long knotted ropes, called rope stretchers.",
+     "label": "ROPE STRETCHERS"
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "happy",
+       "hold": "rope",
+       "wear": "white",
+       "hat": "egypt_hair"
+      },
+      {
+       "pose": "point",
+       "face": "smug",
+       "wear": "white",
+       "hat": "egypt_hair"
+      }
+     ],
+     "props": [
+      "pyramid"
+     ],
+     "say": "You can still see them in Egyptian tomb paintings, stretching their ropes across the fields."
+    },
+    {
+     "type": "diagram",
+     "title": "AFTER EVERY FLOOD",
+     "steps": [
+      [
+       "water",
+       "Flood"
+      ],
+      [
+       "rope",
+       "Measure again"
+      ],
+      [
+       "coin",
+       "Pay tax"
+      ]
+     ],
+     "say": "Every year they measured the fields again, and every farmer paid tax on exactly what he had."
+    },
+    {
+     "type": "draw",
+     "bg": "ancient",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "smug",
+       "hold": "scroll",
+       "wear": "toga",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "ruler"
+     ],
+     "say": "The Greek historian Herodotus said this is where geometry came from. Literally, earth measuring.",
+     "label": "GEO = EARTH"
+    },
+    {
+     "type": "me",
+     "pose": "point",
+     "face": "laugh",
+     "say": "So if you hated geometry in school, blame the Nile.",
+     "prop": "water"
+    }
+   ]
+  },
+  {
+   "chapter": "Laws About Dirt",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "present",
+       "face": "smug",
+       "hold": "scroll",
+       "wear": "rich",
+       "hat": "crown",
+       "beard": true
+      }
+     ],
+     "props": [
+      "boundary_stone"
+     ],
+     "say": "Back in Babylon, King Hammurabi wrote one of the oldest law codes in history, around 1750 BC.",
+     "label": "HAMMURABI"
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "thinking",
+       "hold": "scroll",
+       "wear": "robe",
+       "beard": true,
+       "hat": "black_hair"
+      }
+     ],
+     "props": [
+      "field"
+     ],
+     "say": "And a surprising number of those laws are about fields."
+    },
+    {
+     "type": "draw",
+     "bg": "river",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "sleepy",
+       "wear": "robe",
+       "beard": true,
+       "hat": "black_hair"
+      },
+      {
+       "pose": "crossed",
+       "face": "angry",
+       "wear": "robe",
+       "beard": true,
+       "hat": "black_hair"
+      }
+     ],
+     "props": [
+      "water",
+      "wheat"
+     ],
+     "say": "If you were lazy and didn't fix your dam, and the water flooded your neighbour's crops, you paid him back in grain."
+    },
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "scared",
+       "wear": "robe",
+       "beard": true,
+       "hat": "black_hair"
+      }
+     ],
+     "props": [
+      "chains"
+     ],
+     "say": "And if you couldn't pay? They could sell you and everything you owned.",
+     "cross": false
+    },
+    {
+     "type": "me",
+     "pose": "hips",
+     "face": "smug",
+     "say": "Ancient Babylon had home owners association energy.",
+     "text": "HOA ENERGY"
+    }
+   ]
+  },
+  {
+   "chapter": "The God of Fences",
+   "shots": [
+    {
+     "type": "map",
+     "region": "rome",
+     "label": "ROME",
+     "say": "The Romans took boundaries even more seriously. They turned them into a god.",
+     "prop": "boundary_stone"
+    },
+    {
+     "type": "draw",
+     "bg": "ancient",
+     "people": [
+      {
+       "pose": "point",
+       "face": "excited",
+       "wear": "toga",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "boundary_stone"
+     ],
+     "say": "His name was Terminus, the god of boundary stones. That's where we get the word terminal, the end.",
+     "label": "TERMINUS"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "happy",
+       "wear": "toga",
+       "hat": "short_hair"
+      },
+      {
+       "pose": "walk",
+       "face": "happy",
+       "wear": "toga",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "boundary_stone"
+     ],
+     "say": "Every year on February 23rd, neighbours met at the stone between their farms.",
+     "text": "FEB 23"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "dance",
+       "face": "laugh",
+       "hold": "wine",
+       "wear": "toga",
+       "hat": "short_hair"
+      },
+      {
+       "pose": "give",
+       "face": "happy",
+       "hold": "honey",
+       "wear": "toga",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "boundary_stone",
+      "flower"
+     ],
+     "say": "They put flowers on it, poured wine, offered honey and cakes, and then had a big party together."
+    },
+    {
+     "type": "me",
+     "pose": "point",
+     "face": "smug",
+     "say": "Which is a lovely way to say, don't you dare move this rock.",
+     "prop": "boundary_stone"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "scared",
+       "wear": "toga",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "plow",
+      "cow"
+     ],
+     "say": "And Roman writers said one of the early kings made a law: if you ploughed up a boundary stone, you and your oxen were cursed."
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "run",
+       "face": "scared",
+       "wear": "toga",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "lightning"
+     ],
+     "say": "Cursed meaning anyone could kill you, and the gods wouldn't mind."
+    },
+    {
+     "type": "me",
+     "pose": "shrug",
+     "face": "unimpressed",
+     "say": "And yes, they cursed the cows too. The cows had no idea.",
+     "prop": "cow"
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "present",
+       "face": "thinking",
+       "hold": "scroll",
+       "wear": "robe",
+       "beard": true,
+       "hat": "black_hair"
+      }
+     ],
+     "props": [
+      "boundary_stone"
+     ],
+     "say": "They weren't the only ones. The Bible says it too: do not move your neighbour's boundary stone."
+    },
+    {
+     "type": "me",
+     "pose": "point",
+     "face": "smug",
+     "say": "Every ancient culture had the same rule. Which tells you everybody was trying it.",
+     "text": "EVERYBODY TRIED"
+    }
+   ]
+  },
+  {
+   "chapter": "Rome Draws a Grid",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "thinking",
+       "hold": "map",
+       "wear": "toga",
+       "hat": "short_hair"
+      },
+      {
+       "pose": "point",
+       "face": "neutral",
+       "wear": "red",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "field"
+     ],
+     "say": "When Rome conquered new land, it sent surveyors to chop it into perfect squares, about 700 meters on each side.",
+     "label": "SURVEYOR"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "excited",
+       "hold": "deed",
+       "wear": "red",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "house"
+     ],
+     "say": "Each square went to a retired soldier as a thank you for his service."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "point",
+       "face": "shocked",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "airplane",
+      "field"
+     ],
+     "say": "And here's the crazy part. In parts of Italy and Tunisia, you can still see those Roman squares from the air today.",
+     "text": "STILL THERE"
+    },
+    {
+     "type": "draw",
+     "bg": "ancient",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "smug",
+       "wear": "toga",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "tent",
+      "clock"
+     ],
+     "say": "Romans also gave us an idea that still exists. If you openly use land long enough, and nobody complains, it can become yours."
+    },
+    {
+     "type": "me",
+     "pose": "point_up",
+     "face": "smug",
+     "say": "That rule is still around. Today we call it squatter's rights.",
+     "text": "SQUATTER'S RIGHTS"
+    }
+   ]
+  },
+  {
+   "chapter": "The King Owns Everything",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "hips",
+       "face": "smug",
+       "wear": "rich",
+       "hat": "crown",
+       "beard": true
+      }
+     ],
+     "props": [
+      "castle"
+     ],
+     "say": "Then Rome fell, and Europe got a new system. Simple version: the king owns everything."
+    },
+    {
+     "type": "diagram",
+     "title": "WHO OWNS WHAT",
+     "steps": [
+      [
+       "crown",
+       "King"
+      ],
+      [
+       "castle",
+       "Lords"
+      ],
+      [
+       "shield",
+       "Knights"
+      ],
+      [
+       "wheat",
+       "Peasants"
+      ]
+     ],
+     "say": "He lends land to lords, the lords lend it to knights, and peasants do all the actual farming."
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "dig",
+       "face": "sad",
+       "hold": "shovel",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "field",
+      "chains"
+     ],
+     "say": "The peasant couldn't just leave. He belonged to the land, almost like a piece of furniture."
+    },
+    {
+     "type": "map",
+     "region": "england",
+     "label": "ENGLAND, 1086",
+     "say": "Then, in 1066, William the Conqueror invaded England. And twenty years later he wanted to know exactly what he owned.",
+     "prop": "crown"
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "thinking",
+       "hold": "scroll",
+       "wear": "red",
+       "hat": "helmet"
+      },
+      {
+       "pose": "scared",
+       "face": "worried",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "pig",
+      "plow"
+     ],
+     "say": "So he sent men into nearly every village in England to count everything. Every field, every pig, every plow."
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "hips",
+       "face": "smug",
+       "hold": "money_bag",
+       "wear": "rich",
+       "hat": "crown",
+       "beard": true
+      }
+     ],
+     "props": [
+      "coin"
+     ],
+     "say": "And he wasn't doing it to be nice. He wanted to know exactly how much tax every single person owed him."
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "present",
+       "face": "smug",
+       "hold": "book",
+       "wear": "rich",
+       "hat": "crown",
+       "beard": true
+      }
+     ],
+     "props": [
+      "book"
+     ],
+     "say": "The result was a giant book listing more than 13,000 places.",
+     "text": "13,000 PLACES"
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "shocked",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "book",
+      "skull"
+     ],
+     "say": "People called it the Domesday Book, because like the final day of judgment, there was no appeal.",
+     "label": "DOMESDAY BOOK"
+    },
+    {
+     "type": "me",
+     "pose": "shrug",
+     "face": "laugh",
+     "say": "The first property tax database. Written by hand. By people on horses.",
+     "prop": "horse"
+    }
+   ]
+  },
+  {
+   "chapter": "Bump the Kid",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "think",
+       "face": "confused",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "question",
+      "boundary_stone"
+     ],
+     "say": "But most villages had no maps at all. So how did people remember where their land ended?"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "happy",
+       "hold": "stick",
+       "wear": "fur",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "walk",
+       "face": "happy",
+       "hold": "stick",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "boundary_stone"
+     ],
+     "say": "In England they had a tradition called beating the bounds. The whole village walked around its border, hitting the markers with sticks.",
+     "label": "BEATING THE BOUNDS"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "smug",
+       "wear": "fur",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "walk",
+       "face": "happy",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "boundary_stone"
+     ],
+     "say": "And to make sure the next generation remembered, they brought boys along."
+    },
+    {
+     "type": "draw",
+     "bg": "river",
+     "people": [
+      {
+       "pose": "throw",
+       "face": "laugh",
+       "wear": "fur",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "scared",
+       "face": "scared",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "boundary_stone",
+      "water"
+     ],
+     "say": "And at important spots, the boys got bumped against the boundary stone, whipped, or dunked in a stream."
+    },
+    {
+     "type": "me",
+     "pose": "facepalm",
+     "face": "laugh",
+     "say": "Because nothing helps you remember a border like your head hitting it.",
+     "text": "OUCH"
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "stand",
+       "face": "sad",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "clock"
+     ],
+     "say": "The logic was actually smart. A kid would live the longest, so he'd be the witness for the next fifty years."
+    },
+    {
+     "type": "me",
+     "pose": "shrug",
+     "face": "smug",
+     "say": "Some English towns still beat the bounds today. With fewer bruises, hopefully."
+    }
+   ]
+  },
+  {
+   "chapter": "Sheep Eat Men",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "happy",
+       "hold": "axe",
+       "wear": "fur",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "walk",
+       "face": "happy",
+       "wear": "brown",
+       "hat": "long_hair"
+      }
+     ],
+     "props": [
+      "cow",
+      "tree"
+     ],
+     "say": "Now, for centuries, every English village also had common land. Fields and forests anyone could use.",
+     "text": "THE COMMONS"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "give",
+       "face": "happy",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "cow",
+      "tree"
+     ],
+     "say": "Your cow could graze there. You could collect firewood there. It belonged to everybody."
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "smug",
+       "hold": "money_bag",
+       "wear": "rich",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "sheep",
+      "coin"
+     ],
+     "say": "Then rich landowners realized something. Wool was making a fortune."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "point",
+       "face": "smug",
+       "wear": "rich",
+       "hat": "short_hair",
+       "beard": true
+      },
+      {
+       "pose": "walk",
+       "face": "sad",
+       "hold": "bag",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "fence",
+      "sheep"
+     ],
+     "say": "So they fenced the common land, kicked the peasants out, and filled it with sheep."
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "angry",
+       "hold": "book",
+       "wear": "rich",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "sheep"
+     ],
+     "say": "In 1516, the writer Thomas More complained that the sheep had become so greedy, they were eating men.",
+     "label": "THOMAS MORE"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "smug",
+       "hold": "deed",
+       "wear": "rich",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "fence",
+      "fence"
+     ],
+     "say": "Over the next few hundred years, Parliament passed more than 5,000 enclosure laws, fencing off nearly seven million acres.",
+     "text": "5,000+ LAWS"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "throw",
+       "face": "angry",
+       "hold": "stick",
+       "wear": "fur",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "run",
+       "face": "angry",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "fence"
+     ],
+     "say": "People fought back. In 1549, a farmer named Robert Kett led thousands of rebels in Norfolk, tearing down the new fences.",
+     "label": "KETT'S REBELLION"
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "hold": "sword",
+       "wear": "red",
+       "hat": "helmet"
+      },
+      {
+       "pose": "scared",
+       "face": "scared",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "castle"
+     ],
+     "say": "They even captured the city of Norwich for a while. But the king's army crushed them, and Kett was hanged."
+    },
+    {
+     "type": "me",
+     "pose": "point",
+     "face": "sad",
+     "say": "And a lot of those kicked out farmers ended up in the new factory cities.",
+     "prop": "factory"
+    }
+   ]
+  },
+  {
+   "chapter": "A Line Across the World",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "sea",
+     "people": [
+      {
+       "pose": "point",
+       "face": "excited",
+       "wear": "rich",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "boat"
+     ],
+     "say": "Meanwhile, Europeans were sailing to lands that were already full of people. And they asked a very strange question."
+    },
+    {
+     "type": "big",
+     "text": "WHO OWNS THE NEW WORLD?",
+     "say": "Who owns the New World?"
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "trade",
+       "face": "smug",
+       "hold": "deed",
+       "wear": "rich",
+       "hat": "crown",
+       "beard": true
+      },
+      {
+       "pose": "trade",
+       "face": "smug",
+       "hold": "deed",
+       "wear": "rich",
+       "hat": "crown",
+       "beard": true
+      }
+     ],
+     "props": [
+      "map"
+     ],
+     "say": "In 1494, Spain and Portugal signed a treaty in a town called Tordesillas, with the blessing of the Pope.",
+     "label": "TORDESILLAS, 1494"
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "smug",
+       "hold": "map",
+       "wear": "white",
+       "hat": "mitre"
+      }
+     ],
+     "props": [
+      "globe"
+     ],
+     "say": "They drew one line down the map of the world. West for Spain, east for Portugal."
+    },
+    {
+     "type": "me",
+     "pose": "facepalm",
+     "face": "unimpressed",
+     "say": "The people actually living there were not invited to the meeting.",
+     "text": "NOT INVITED"
+    },
+    {
+     "type": "map",
+     "region": "brazil",
+     "label": "BRAZIL",
+     "say": "That line is the reason people in Brazil speak Portuguese today, while most of South America speaks Spanish.",
+     "prop": "flag"
+    }
+   ]
+  },
+  {
+   "chapter": "Two Ideas of Owning",
+   "shots": [
+    {
+     "type": "map",
+     "region": "new york",
+     "label": "MANHATTAN, 1626",
+     "say": "And in 1626, on an island in North America, a Dutchman named Peter Minuit made a deal.",
+     "prop": "boat"
+    },
+    {
+     "type": "draw",
+     "bg": "river",
+     "people": [
+      {
+       "pose": "give",
+       "face": "smug",
+       "hold": "money_bag",
+       "wear": "rich",
+       "hat": "short_hair"
+      },
+      {
+       "pose": "hold",
+       "face": "happy",
+       "hold": "beads",
+       "wear": "fur",
+       "hat": "black_hair"
+      }
+     ],
+     "props": [
+      "tree"
+     ],
+     "say": "He gave the local Lenape people goods worth 60 Dutch guilders, and the Dutch said: great, we bought Manhattan."
+    },
+    {
+     "type": "draw",
+     "bg": "jungle",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "thinking",
+       "wear": "fur",
+       "hat": "black_hair"
+      }
+     ],
+     "props": [
+      "tree",
+      "deer"
+     ],
+     "say": "But many historians think the Lenape saw it very differently. To them, you could share land, use it, live on it."
+    },
+    {
+     "type": "draw",
+     "bg": "jungle",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "confused",
+       "wear": "fur",
+       "hat": "black_hair"
+      }
+     ],
+     "props": [
+      "field",
+      "question"
+     ],
+     "say": "Selling the ground forever? That idea simply didn't exist in their world."
+    },
+    {
+     "type": "me",
+     "pose": "shrug",
+     "face": "worried",
+     "say": "Two groups shook hands on the same deal, and each thought it meant something completely different."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "point",
+       "face": "shocked",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "money_bag"
+     ],
+     "say": "Today, that island is some of the most expensive land on Earth.",
+     "text": "$$$"
+    }
+   ]
+  },
+  {
+   "chapter": "The Empty Land That Wasn't",
+   "shots": [
+    {
+     "type": "map",
+     "region": "australia",
+     "label": "AUSTRALIA, 1788",
+     "say": "On the other side of the world, the British arrived in Australia in 1788.",
+     "prop": "boat"
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "smug",
+       "hold": "flag",
+       "wear": "red",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "flag"
+     ],
+     "say": "And they used a Latin phrase for it. Terra nullius. Land belonging to no one.",
+     "label": "TERRA NULLIUS"
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "fur",
+       "hat": "black_hair"
+      },
+      {
+       "pose": "crossed",
+       "face": "angry",
+       "wear": "fur",
+       "hat": "curly_hair"
+      }
+     ],
+     "props": [
+      "campfire"
+     ],
+     "say": "Except it wasn't empty. Aboriginal people had lived there for tens of thousands of years."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "unimpressed",
+       "hold": "gavel",
+       "wear": "rich",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "deed"
+     ],
+     "say": "But the law said no one owned it before the British. And that stayed the law for more than 200 years.",
+     "text": "200 YEARS"
+    },
+    {
+     "type": "draw",
+     "bg": "sea",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "blue",
+       "hat": "curly_hair"
+      }
+     ],
+     "props": [
+      "boat"
+     ],
+     "say": "Until a man named Eddie Mabo, from Murray Island in the Torres Strait, took the government to court.",
+     "text": "EDDIE MABO"
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "worried",
+       "hold": "deed",
+       "wear": "blue",
+       "hat": "curly_hair"
+      }
+     ],
+     "props": [
+      "gavel",
+      "clock"
+     ],
+     "say": "He fought for about ten years to prove his family's land had always been theirs."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "excited",
+       "wear": "blue",
+       "hat": "curly_hair"
+      }
+     ],
+     "props": [
+      "gavel"
+     ],
+     "say": "In 1992, Australia's High Court agreed. Terra nullius was wrong.",
+     "tick": true
+    },
+    {
+     "type": "me",
+     "pose": "stand",
+     "face": "sad",
+     "say": "The sad part? Eddie Mabo had died a few months before the decision. He never heard that he won."
+    }
+   ]
+  },
+  {
+   "chapter": "The Race for Free Land",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "excited",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "field"
+     ],
+     "say": "Then America came up with an idea that sounds almost fake. Free land.",
+     "text": "FREE LAND"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "dig",
+       "face": "happy",
+       "hold": "shovel",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "house",
+      "field"
+     ],
+     "say": "The Homestead Act of 1862 said: live on 160 acres for five years, farm it, and it's yours.",
+     "text": "HOMESTEAD ACT, 1862"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "present",
+       "face": "excited",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "field",
+      "house"
+     ],
+     "say": "Over the years, about 270 million acres were given away like this. Roughly ten percent of all the land in the United States.",
+     "text": "10% OF THE USA"
+    },
+    {
+     "type": "draw",
+     "bg": "mountains",
+     "people": [
+      {
+       "pose": "stand",
+       "face": "sad",
+       "wear": "fur",
+       "hat": "black_hair"
+      }
+     ],
+     "props": [
+      "tent"
+     ],
+     "say": "Of course, most of that land had been taken from Native American nations first."
+    },
+    {
+     "type": "map",
+     "region": "usa",
+     "label": "OKLAHOMA, 1889",
+     "say": "And in 1889, the government opened two million acres in Oklahoma, with one rule. Nobody goes in before noon.",
+     "prop": "clock"
+    },
+    {
+     "type": "crowd",
+     "bg": "grass",
+     "count": 12,
+     "poses": [
+      "stand",
+      "hold"
+     ],
+     "faces": [
+      "excited",
+      "sweating"
+     ],
+     "say": "On April 22nd, about 50,000 people lined up on horses, wagons and on foot.",
+     "hold": "flag"
+    },
+    {
+     "type": "big",
+     "text": "BANG.",
+     "say": "At noon, a gun fired."
+    },
+    {
+     "type": "crowd",
+     "bg": "grass",
+     "count": 12,
+     "poses": [
+      "run"
+     ],
+     "faces": [
+      "excited",
+      "scared"
+     ],
+     "say": "And everyone raced to grab a piece of land and hammer in a stake.",
+     "hold": "flag"
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "happy",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "tent",
+      "campfire"
+     ],
+     "say": "By the evening, whole towns of tents had appeared out of nowhere."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "point",
+       "face": "smug",
+       "hold": "flag",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      },
+      {
+       "pose": "scared",
+       "face": "angry",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "tree"
+     ],
+     "say": "But some people cheated. They sneaked in early, hid in the bushes, and jumped out to claim the best spots."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "hips",
+       "face": "smug",
+       "hold": "flag",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "flag"
+     ],
+     "say": "They were called Sooners. Which is why Oklahoma is still called the Sooner State.",
+     "label": "SOONERS"
+    },
+    {
+     "type": "me",
+     "pose": "facepalm",
+     "face": "laugh",
+     "say": "The state is literally named after the cheaters.",
+     "text": "THE CHEATERS"
+    }
+   ]
+  },
+  {
+   "chapter": "How High Do You Own?",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "think",
+       "face": "thinking",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "house",
+      "question"
+     ],
+     "say": "Okay, so you own a piece of land. But how far does it go?"
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "smug",
+       "hold": "book",
+       "wear": "rich",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "cloud",
+      "fire"
+     ],
+     "say": "Medieval lawyers had an answer. Whoever owns the soil owns everything up to heaven and down to hell.",
+     "text": "UP TO HEAVEN"
+    },
+    {
+     "type": "me",
+     "pose": "point_up",
+     "face": "worried",
+     "say": "Which was fine. Until humans invented airplanes.",
+     "prop": "airplane"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "stand",
+       "face": "neutral",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "chicken",
+      "house"
+     ],
+     "say": "In the 1940s, a farmer named Thomas Causby lived next to an airfield in North Carolina.",
+     "label": "THOMAS CAUSBY"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "shocked",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "airplane",
+      "chicken"
+     ],
+     "say": "Military planes flew over his farm as low as 83 feet. So low, they scared his chickens to death.",
+     "text": "83 FEET"
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "gavel",
+      "chicken"
+     ],
+     "say": "More than 150 chickens died. So he sued the United States government."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "unimpressed",
+       "hold": "gavel",
+       "wear": "rich",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "airplane"
+     ],
+     "say": "In 1946 the Supreme Court said: you're right, they owe you money. But you don't own the sky up to heaven.",
+     "label": "SUPREME COURT, 1946"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "sad",
+       "wear": "yellow",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "airplane",
+      "cloud"
+     ],
+     "say": "The high sky, the judges said, is a public highway."
+    },
+    {
+     "type": "me",
+     "pose": "shrug",
+     "face": "laugh",
+     "say": "So yes. A pile of scared chickens helped decide who owns the sky.",
+     "prop": "chicken"
+    }
+   ]
+  },
+  {
+   "chapter": "Paper Is Power",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "happy",
+       "hold": "deed",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "house"
+     ],
+     "say": "Today, owning land mostly means one thing. Your name is written in the right government book.",
+     "text": "YOUR NAME"
+    },
+    {
+     "type": "draw",
+     "bg": "white",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "neutral",
+       "hold": "book",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "deed",
+      "computer"
+     ],
+     "say": "No curses, no gods, no kids being bumped into stones. Just a land registry."
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "stand",
+       "face": "worried",
+       "wear": "fur",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "stand",
+       "face": "worried",
+       "wear": "pink",
+       "hat": "long_hair"
+      }
+     ],
+     "props": [
+      "house",
+      "question"
+     ],
+     "say": "But here's the twist. The World Bank estimates that around 70 percent of people on Earth don't have their land officially registered.",
+     "text": "70%"
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "sad",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "deed"
+     ],
+     "say": "They live there, they farm there, their grandparents lived there. But on paper, it isn't theirs.",
+     "cross": true
+    },
+    {
+     "type": "me",
+     "pose": "point",
+     "face": "smug",
+     "say": "And even if you do own your land, try not paying the property tax and see what happens.",
+     "prop": "money_bag"
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "shocked",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "house",
+      "locomotive"
+     ],
+     "say": "Governments can also take land for roads or railways, as long as they pay you for it."
+    },
+    {
+     "type": "me",
+     "pose": "think",
+     "face": "thinking",
+     "say": "So in a way, you don't fully own land. You just own it more than anybody else does."
+    }
+   ]
+  },
+  {
+   "chapter": "Who Owns the Moon?",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "point_up",
+       "face": "thinking",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "moon"
+     ],
+     "say": "Which brings us to the final question. What about land that nobody lives on?"
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "present",
+       "face": "smug",
+       "hold": "deed",
+       "wear": "rich",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "moon",
+      "flag"
+     ],
+     "say": "In 1967, more than a hundred countries signed the Outer Space Treaty. No country can claim the Moon.",
+     "label": "OUTER SPACE TREATY"
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "think",
+       "face": "smug",
+       "hold": "deed",
+       "wear": "blue",
+       "hat": "curly_hair"
+      }
+     ],
+     "props": [
+      "moon"
+     ],
+     "say": "But in 1980, an American man named Dennis Hope noticed something. The treaty talks about countries. Not about people.",
+     "label": "DENNIS HOPE"
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "excited",
+       "hold": "deed",
+       "wear": "blue",
+       "hat": "curly_hair"
+      }
+     ],
+     "props": [
+      "moon",
+      "money_bag"
+     ],
+     "say": "So he declared that he owned the Moon. And he started selling it, one acre at a time."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "give",
+       "face": "happy",
+       "hold": "coin",
+       "wear": "blue",
+       "hat": "short_hair"
+      },
+      {
+       "pose": "give",
+       "face": "happy",
+       "hold": "coin",
+       "wear": "pink",
+       "hat": "long_hair"
+      }
+     ],
+     "props": [
+      "moon",
+      "deed"
+     ],
+     "say": "And people bought it. Lots of people."
+    },
+    {
+     "type": "me",
+     "pose": "hips",
+     "face": "smug",
+     "say": "Do those deeds mean anything legally? Almost certainly not. Did he make money? Absolutely.",
+     "tick": true
+    }
+   ]
+  },
+  {
+   "chapter": "This Is Mine",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "thinking",
+       "hold": "book",
+       "wear": "rich",
+       "hat": "curly_hair"
+      }
+     ],
+     "props": [
+      "book"
+     ],
+     "say": "Back in 1755, the philosopher Jean-Jacques Rousseau wrote about the very first owner of land.",
+     "label": "ROUSSEAU, 1755"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "point",
+       "face": "smug",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "fence",
+      "field"
+     ],
+     "say": "The first man who put a fence around a piece of ground, said this is mine,"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "hips",
+       "face": "smug",
+       "wear": "fur",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "shrug",
+       "face": "confused",
+       "wear": "fur",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "shrug",
+       "face": "confused",
+       "wear": "fur",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "fence"
+     ],
+     "say": "and found people simple enough to believe him."
+    },
+    {
+     "type": "draw",
+     "bg": "white",
+     "people": [],
+     "props": [
+      "boundary_stone",
+      "sheep",
+      "chicken"
+     ],
+     "say": "Think about everything we just saw. Curses, rope stretchers, a god of rocks, bumped kids, sheep, cheaters and chickens."
+    },
+    {
+     "type": "me",
+     "pose": "explain",
+     "face": "thinking",
+     "say": "Because that's the secret. Land isn't owned because of the dirt. It's owned because everyone agrees it is."
+    },
+    {
+     "type": "draw",
+     "bg": "white",
+     "people": [],
+     "props": [
+      "boundary_stone",
+      "fence",
+      "deed"
+     ],
+     "say": "A carved stone, a rope, a book, a fence, a piece of paper. They all do the same job."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "happy",
+       "hold": "deed",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "house"
+     ],
+     "say": "They make everyone else agree. This bit is yours."
+    },
+    {
+     "type": "draw",
+     "bg": "desert",
+     "people": [
+      {
+       "pose": "hips",
+       "face": "smug",
+       "wear": "rich",
+       "hat": "crown",
+       "beard": true
+      }
+     ],
+     "props": [
+      "boundary_stone",
+      "gavel"
+     ],
+     "say": "The Babylonians just used curses for it. Honestly? Probably cheaper than a lawyer."
+    },
+    {
+     "type": "me",
+     "pose": "point",
+     "face": "smug",
+     "say": "So, if you found an empty island tomorrow, how would you prove it's yours? Tell me in the comments.",
+     "prop": "flag"
+    }
+   ]
+  }
+ ],
+ "thumbnails": [
+  {
+   "text": "WHO OWNS LAND?",
+   "title": "How Did Humans Decide Who Owns Land?"
+  },
+  {
+   "text": "CURSED FENCE?!",
+   "title": "Why Ancient Kings Put Curses on Land"
+  },
+  {
+   "text": "THEY SOLD THE MOON?!",
+   "title": "Who Owns the Moon?"
+  }
+ ],
+ "seo": {
+  "titles": [
+   "How Did Humans Decide Who Owns Land?",
+   "The History of Land Ownership",
+   "Who Invented Private Property?",
+   "Why Ancient Kings Put Curses on Land",
+   "Who Owns the Moon?"
+  ],
+  "best_title": "How Did Humans Decide Who Owns Land?",
+  "description_hook": "Nobody made land, so how did anyone decide it belongs to them? From Babylonian boundary stones covered in curses to the man who sells the Moon, this is the strange history of land ownership.",
+  "paragraphs": [
+   "Hunter-gatherers owned almost nothing. Farming changed everything: once people planted crops, they needed fields, fences and borders. We look at the Lagash and Umma border war, Egypt's rope stretchers and the birth of geometry, Hammurabi's laws about fields and Terminus, the Roman god of boundary stones.",
+   "Then the Domesday Book, beating the bounds, the English enclosures and Kett's Rebellion, the Treaty of Tordesillas, the Manhattan deal of 1626, terra nullius and Eddie Mabo, the Homestead Act and the 1889 Oklahoma Land Run.",
+   "Finally, United States v. Causby (the chickens that decided who owns the sky), land registries today, and the Outer Space Treaty."
+  ],
+  "sources": [
+   "Kudurru boundary stones - British Museum / Louvre collections",
+   "Stele of the Vultures (c. 2450 BC)",
+   "Herodotus, Histories 2.109",
+   "Code of Hammurabi (c. 1754 BC)",
+   "Bowles & Choi (2013), PNAS - Coevolution of farming and private property",
+   "Domesday Book (1086)",
+   "Thomas More, Utopia (1516)",
+   "Treaty of Tordesillas (1494)",
+   "Mabo v Queensland (No 2), High Court of Australia (1992)",
+   "Homestead Act (1862); Oklahoma Historical Society - Land Run of 1889",
+   "United States v. Causby, 328 U.S. 256 (1946)",
+   "Outer Space Treaty (1967)",
+   "Rousseau, Discourse on Inequality (1755)"
+  ],
+  "tags": [
+   "how did humans decide who owns land",
+   "history of land ownership",
+   "who invented private property",
+   "land ownership history",
+   "history of property",
+   "first border",
+   "boundary stone",
+   "kudurru",
+   "domesday book",
+   "enclosure acts",
+   "treaty of tordesillas",
+   "manhattan purchase",
+   "terra nullius",
+   "eddie mabo",
+   "homestead act",
+   "oklahoma land rush",
+   "sooners",
+   "united states v causby",
+   "who owns the moon",
+   "history explained"
+  ],
+  "hashtags": [
+   "#history",
+   "#land",
+   "#property"
+  ],
+  "pinned_comment": "If you found an empty island tomorrow, how would you prove it's yours? 👇"
+ }
+}

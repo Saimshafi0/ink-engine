@@ -23,6 +23,16 @@ def load_settings():
         s["cf_account"] = os.environ["CF_ACCOUNT_ID"]
     if os.environ.get("CF_API_TOKEN"):
         s["cf_token"] = os.environ["CF_API_TOKEN"]
+    if os.environ.get("GEMINI_API_KEY"):
+        s["gemini_key"] = os.environ["GEMINI_API_KEY"]
+    # cloud: non-secret options from the app (voice, AI thumbnails...)
+    try:
+        opts = json.loads(os.environ.get("INK_OPTS") or "{}")
+        for k in ("voice", "voice_override", "ai_thumbs", "shorts"):
+            if k in opts and opts[k] not in ("", None):
+                s[k] = opts[k]
+    except Exception:
+        pass
     return s
 
 
@@ -43,8 +53,9 @@ def main():
     from engine import pipeline, quickshorts
     try:
         if a.kind == "video":
+            want_shorts = (not a.no_shorts) and settings.get("shorts", True) is not False
             pipeline.make_video(a.script, preview=a.preview, mode=mode, settings=settings, out_name=a.out,
-                                shorts=not a.no_shorts)
+                                shorts=want_shorts)
         else:
             quickshorts.render_pair(a.script, mode=mode, settings=settings, out_name=a.out)
     except KeyboardInterrupt:

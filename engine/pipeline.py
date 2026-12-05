@@ -93,6 +93,7 @@ def split_long(flat, max_len=5.5):
     """Very long shots get a second 'camera' segment so the picture never sits still too long."""
     out = []
     for f in flat:
+        f["sf0"], f["sf1"] = f["f0"], f["f1"]
         n = f["f1"] - f["f0"]
         if n > max_len * R.FPS:
             parts = int(np.ceil(n / (4.0 * R.FPS)))
@@ -107,6 +108,44 @@ def split_long(flat, max_len=5.5):
             f["part"] = 0
             out.append(f)
     return out
+
+
+def framing(shot, run_len, part):
+    """Camera distance: the same people several shots in a row -> wide, medium, close, wide...
+    so it looks like a filmed scene, not one fixed camera."""
+    if S.norm_type(shot.get("type")) != "draw" or not shot.get("people"):
+        return "wide"
+    if shot.get("frame") in ("wide", "medium", "close"):
+        return shot["frame"]
+    n = len(shot.get("people") or [])
+    k = (run_len + part) % 3
+    words_on_top = bool(shot.get("text") or shot.get("label") or shot.get("think"))
+    if n >= 3 or words_on_top:
+        return "wide"           # never cut text, labels or a crowd
+    p0 = (shot.get("people") or [{}])[0]
+    pose = str(p0.get("pose", "")) if isinstance(p0, dict) else ""
+    if n >= 2 or pose in ("celebrate", "point_up", "flex", "scared", "throw", "lie", "walk", "run"):
+        return ("wide", "medium", "wide")[k]
+    return ("wide", "medium", "close")[k]
+
+
+def people_sig(shot):
+    """Who is on screen (ignoring poses): same people in the next shot -> no pop-in, it feels continuous."""
+    if S.norm_type(shot.get("type")) != "draw":
+        return None
+    ppl = shot.get("people") or []
+    if not isinstance(ppl, list):
+        return None
+    return (str(shot.get("bg")), tuple((str(p.get("hat")), str(p.get("wear")), bool(p.get("beard"))) if isinstance(p, dict) else ""
+                                     for p in ppl))
+
+
+def shot_timing(f):
+    """Word times relative to the start of the shot (all parts of a long shot share them)."""
+    s0 = f.get("sf0", f["f0"]) / R.FPS
+    return dict(words=[(R._norm_word(w["w"]), round(w["s"] - s0, 3)) for w in f.get("words", [])],
+                offset=round((f["f0"] - f.get("sf0", f["f0"])) / R.FPS, 3),
+                dur=round((f.get("sf1", f["f1"]) - f.get("sf0", f["f0"])) / R.FPS, 3))
 
 
 def sfx_events(flat):
@@ -149,7 +188,12 @@ def ai_paths(flat, data, mode, settings, log):
     except Exception as e:
         log(f"AI module error: {e}")
         return {}
-    return AI.fetch_for_shots([f["shot"] for f in flat if not f.get("part")], data, settings, log)
+    # hybrid: AI background + our own animated characters (characters stay the same in every shot)
+    try:
+        return AI.fetch_backgrounds([f for f in flat if not f.get("part")], data, settings, log)
+    except Exception as e:
+        log(f"AI backgrounds nahi bane ({str(e)[:120]}). Drawn backgrounds use honge.")
+        return {}
 
 
 # ---------------------------------------------------------------------
@@ -170,32 +214,83 @@ def make_video(script_path, preview=False, mode="A", settings=None, out_name=Non
             log("NOTE: " + w)
         if preview:
             data = SC.preview_cut(data, 60)
+        # scene check: rules first, then (if a Gemini key is there) the Gemini art director looks at every shot
+        try:
+            from . import qa
+            for n, msg in qa.lint(data)[:40]:
+                log(f"CHECK shot {n}: {msg}")
+            if settings.get("gemini_key") and settings.get("director", True) is not False:
+                pr.set(0, .5, "Director: har scene check ho raha hai (Gemini)")
+                nfix = qa.director(data, settings["gemini_key"], os.path.join(folder, "storyboard-before"), log)
+                log(f"Director: {nfix} shots theek kiye.")
+            if settings.get("storyboard", True) is not False:
+                qa.sheets(data, os.path.join(folder, "storyboard"))
+        except Exception as e:
+            log(f"NOTE: scene check skip ({str(e)[:140]})")
         voice, speed = data.get("voice", "am_michael"), data.get("speed", 1.0)
+        if settings.get("voice"):
+            voice = settings["voice"] if settings.get("voice_override") else voice
+        V.GEMINI_KEY = settings.get("gemini_key") or V.GEMINI_KEY
+        if data.get("voice_style"):
+            V.GEMINI_STYLE = data["voice_style"]
         pr.set(1, 0)
-        audio, words = V.narrate([sc["say"] for sc in data["scenes"]], voice, speed,
-                                 progress=lambda f: pr.set(1, f, f"{int(f * 100)}%"))
+        try:
+            audio, words = V.narrate([sc["say"] for sc in data["scenes"]], voice, speed,
+                                     progress=lambda f: pr.set(1, f, f"{int(f * 100)}%"))
+        except V.GeminiVoiceFailed as e:
+            log(f"NOTE: Gemini awaaz nahi bani ({str(e)[:140]}). Kokoro awaaz (am_michael) use ho rahi hai.")
+            voice = "am_michael"
+            audio, words = V.narrate([sc["say"] for sc in data["scenes"]], voice, speed,
+                                     progress=lambda f: pr.set(1, f, f"Kokoro {int(f * 100)}%"))
         total = len(audio) / V.SR
         pr.set(2, 0, f"{total / 60:.1f} min")
         flat = plan_timeline(data, words)
         flat = assign_ends(flat, total)
         flat = split_long(flat)
         pr.set(3, 0)
+        try:
+            from . import anyprop
+            anyprop.prefetch_ai_icons(anyprop.script_prop_names(data), settings, log)
+        except Exception as e:
+            log(f"NOTE: AI icons step skip ({str(e)[:100]})")
         aimap = ai_paths(flat, data, mode, settings, log)
         work = os.path.join(folder, "_work")
         os.makedirs(work, exist_ok=True)
         tasks = []
+        prev_scene = -1
+        prev_sig = None
+        run_len = 0
         for i, f in enumerate(flat):
             n = f["f1"] - f["f0"]
             cam, pop = camera_style(i, f)
-            key = hashlib.sha1((json.dumps(f["shot"], sort_keys=True) + f"{n}{cam}{pop}{f['f0']}").encode()).hexdigest()[:10]
+            timing = shot_timing(f)
+            sig = people_sig(f["shot"])
+            same = bool(sig and sig == prev_sig)
+            timing["enter"] = not (f.get("part") or same)
+            run_len = (run_len + 1) if same and not f.get("part") else (run_len if f.get("part") else 0)
+            timing["frame"] = framing(f["shot"], run_len, f.get("part", 0))
+            prev_sig = sig
+            trans = (not f.get("part")) and f["scene"] != prev_scene and i > 0
+            prev_scene = f["scene"]
+            key = hashlib.sha1((json.dumps(f["shot"], sort_keys=True) + json.dumps(timing) +
+                                f"v3{n}{cam}{pop}{trans}{f['f0']}").encode()).hexdigest()[:10]
             tasks.append(dict(idx=i, shot=f["shot"], frames=n, W=1920, H=1080, seed=i * 7 + 1, cam=cam, pop=pop,
                               env=R.mouth_envelope(audio, f["f0"] / R.FPS, n), out=os.path.join(work, f"seg_{i:04d}_{key}.mp4"),
-                              reuse=True, stopfile=pr.stop, ai_path=aimap.get(id(f["shot"]))))
+                              reuse=True, stopfile=pr.stop, ai_path=aimap.get(id(f["shot"])), timing=timing,
+                              transition=trans))
         pr.set(4, 0, f"{len(tasks)} shots")
         res = R.run_pool(tasks, progress=lambda fr: pr.set(4, fr, f"{int(fr * len(tasks))}/{len(tasks)} shots"))
         segs = [res[i] for i in range(len(tasks))]
         pr.set(5, 0)
-        mixd = A.mix(audio, sfx_events(flat), seed=abs(hash(data.get("title", ""))) % 3)
+        evs = sfx_events(flat)
+        last_pop = -9.0
+        for tk in tasks:
+            for (te, kind) in R.segment_events(tk["out"]):
+                ta = tk["timing"]["offset"] * 0 + flat[tk["idx"]]["f0"] / R.FPS + te
+                if ta - last_pop > .35:
+                    evs.append((ta, "soft"))
+                    last_pop = ta
+        mixd = A.mix(audio, sorted(evs), seed=abs(hash(data.get("title", ""))) % 3)
         wav = os.path.join(work, "audio.wav")
         A.write_wav(wav, mixd)
         pr.set(6, 0)
@@ -204,6 +299,11 @@ def make_video(script_path, preview=False, mode="A", settings=None, out_name=Non
         pr.set(7, 0)
         CAP.write_srt(words, os.path.join(folder, "captions.srt"))
         tspecs = make_thumbs(data, folder, aimap, flat)
+        try:
+            from . import thumbai
+            thumbai.make(data, tspecs, folder, settings, log)
+        except Exception as e:
+            log(f"NOTE: AI thumbnails nahi bane ({str(e)[:120]}). Drawn thumbnails tayyar hain.")
         seo_ = data.setdefault("seo", {})
         paired = [t["title"] for t in tspecs if t.get("title")]
         if paired:

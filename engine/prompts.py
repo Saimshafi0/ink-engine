@@ -10,6 +10,7 @@ SHOT_DOC = f"""SHOT TYPES (each shot = one picture, 2-3 seconds of narration):
 - {{"type":"me","pose":P,"face":F,"text":"SHORT CAPS TEXT","prop":PROP,"cross":true|"tick":true}}  narrator stick figure on white (text/prop/cross optional)
 - {{"type":"big","text":"40,000 YEARS AGO."}}  huge black text, ends with a full stop
 - {{"type":"draw","bg":BG,"people":[{{"pose":P,"face":F,"hold":PROP,"wear":"fur|robe|toga|rich"}}],"props":[PROP,...],"label":"CAVE NAME","think":PROP,"cross":true,"text":"CAPS","ai":"one-line picture description"}}  a scene (max 3 people, max 3 props)
+  (optional on draw: "frame":"wide|medium|close" = camera distance; the engine also varies it by itself)
 - {{"type":"crowd","bg":BG,"count":8,"poses":[P,...],"faces":[F,...],"hold":PROP}}  many small people doing something
 - {{"type":"diagram","title":"CAPS TITLE","steps":[[PROP,"Caption"],[PROP,"Caption"],[PROP,"Caption"]]}}  process with arrows (2-4 steps)
 - {{"type":"map","region":"Mesopotamia","label":"FIRST COINS?","prop":PROP}}  world map with a highlighted place
@@ -24,7 +25,8 @@ Sky props (sun, moon, cloud, star, bird) float in the sky; outdoor scenes get fl
 POSES: {", ".join(POSES)}
 FACES: {", ".join(FACES)}
 BG: {", ".join(BGS)}
-PROPS (only these!): {", ".join(PROPS)}
+PROPS: ANY simple object noun works (e.g. "telescope", "pizza", "cannon", "dinosaur", "volcano") - the engine has
+  150+ hand-drawn props and 1,400+ picture icons. Drawn ones look best: {", ".join(PROPS)}
 MAP REGIONS: Mesopotamia, Egypt, Africa, Europe, Greece, Rome, Britain, Levant, Turkey, Persia, Arabia, India, Indus, Pakistan, China, Japan, Siberia, Australia, Americas, Mexico, Maya, Peru, Scandinavia, Spain, France, world"""
 
 
@@ -45,9 +47,13 @@ EX_THUMBS = """   {"text":"DRUNK APES?","title":"Humans Were Drinking Before The
    {"text":"13,000 YEAR OLD BEER?","title":"Who Made the First Beer in History?","color":"dark","hero":"person","pose":"carry","face":"shocked","wear":"fur","above":"beer_bowl","arrow":true},
    {"text":"PAID IN BEER?!","title":"How Did Ancient Humans Discover Alcohol?","color":"orange","hero":"person","pose":"celebrate","face":"excited","hold":"beer","bg_prop":"pyramid","props":["coin","beer"],"marks":["x","tick"]}"""
 
-HOOK_RULE = """- First 15 seconds: talk straight to the viewer about their own life ("Right now, millions of people are..."),
-  then hit them with a surprising fact ("It's older than writing. Older than farming. Older than humans."),
-  then promise what they will learn. Never start with "In this video"."""
+HOOK_RULE = """- THE FIRST 10 SECONDS DECIDE EVERYTHING. Start INSIDE the most shocking or funny moment of the story:
+  a real person, a real place, a strange action happening ("Egypt, 1350 BC. A woman squats over two bags of grain.").
+  Line 1 must make people ask "wait, what?". Then one surprising fact with a number or name, then a one-line promise.
+- BANNED openings: "Right now", "Have you ever wondered", "Imagine", "Did you know", "In this video", "Today we",
+  "Welcome", "Hey guys", "Let's talk about", any greeting or channel talk.
+- Every 45-60 seconds open a new question ("but that's not the weird part") and answer an old one. End on a callback
+  to the opening image."""
 
 
 def long_script_prompt(topic, minutes=8):
@@ -73,9 +79,11 @@ STORY RULES
 - A twist in the middle ("but here's the weird part..."). End with a line that makes people want the next video.
 - 8-22 scenes (more for longer videos). Each scene = one chapter (2-4 word chapter name with a keyword).
 - Each scene has 6-14 shots; every shot has its own "say" (one spoken thought, 6-20 words),
-  so a new picture appears every 2-3 seconds. SHOW, DON'T TALK: only about 20% "me" (narrator), 10% "big",
+  so a new picture appears every 2-3 seconds. SHOW, DON'T TALK: only about 10-15% "me" (narrator), 10% "big",
   70% visuals ("draw" scenes with backgrounds, people and props, "crowd", "map", "diagram", "compare", "timeline", "list").
   Never two "me" shots in a row. Whenever the line describes something, DRAW it as a scene.
+  Put the prop's word inside the "say": the picture pops in exactly when that word is spoken.
+  Lists / timelines / diagrams appear item by item as their words are spoken.
 - Numbers can be written as digits ("10,000", "3000 BC"); the voice reads them correctly.
 
 {SHOT_DOC}

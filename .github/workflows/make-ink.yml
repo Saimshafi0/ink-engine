@@ -8,6 +8,7 @@ on:
       preview: { description: "yes = 60 sec test", required: false, default: "no" }
       mode:    { description: "A = drawn, B = AI scenes", required: false, default: "A" }
       tag:     { description: "id used by the app", required: false, default: "manual" }
+      opts:    { description: "app options (json, no secrets)", required: false, default: "{}" }
 
 permissions:
   contents: read
@@ -61,7 +62,7 @@ jobs:
           path: models
           key: ink-models-v1
 
-      - name: Make the video (voice, pictures, music, captions, Shorts)
+      - name: Make the video (voice, pictures, music, captions, thumbnails)
         env:
           KIND: ${{ inputs.kind }}
           SCRIPT: ${{ inputs.script }}
@@ -69,6 +70,8 @@ jobs:
           MODE: ${{ inputs.mode }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INK_OPTS: ${{ inputs.opts }}
         run: |
           case "$KIND" in video|qshorts) ;; *) echo "bad kind"; exit 1;; esac
           case "$MODE" in A|B) ;; *) MODE=A;; esac

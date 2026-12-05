@@ -1,0 +1,2470 @@
+{
+  "title": "What Did Ancient Humans Do For Pleasure?",
+  "thumbnail_text": "BANNED FOR A KISS?!",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "more_visuals": true,
+  "thumbnails": [
+    {
+      "text": "BANNED FOR A KISS?!",
+      "title": "What Did Ancient Humans Do For Pleasure?",
+      "ai_prompt": "an ancient Roman senator in a white toga giving his wife a quick kiss on the cheek in a sunny Roman street with temples, while a furious old bald Roman man in a toga points at them in shock"
+    },
+    {
+      "text": "CROCODILE POOP?!",
+      "title": "Ancient Birth Control Was Insane",
+      "ai_prompt": "an ancient Egyptian woman in white linen holding her nose in disgust next to a smoking clay bowl, a grumpy crocodile beside her, the Nile river and palm trees behind"
+    },
+    {
+      "text": "LOCKED AWAY?!",
+      "title": "The Pompeii Paintings They Hid for 200 Years",
+      "ai_prompt": "a shocked museum guard from the 1800s in a dark suit bricking up a secret door with a huge padlock, Roman ruins and a smoking volcano (Vesuvius) in the background"
+    }
+  ],
+  "seo": {
+    "titles": [
+      "What Did Ancient Humans Do For Pleasure?",
+      "The Strange History of Love in the Ancient World",
+      "Ancient Birth Control Was Insane",
+      "The Pompeii Paintings They Hid for 200 Years",
+      "Why a Roman Senator Was Banned for a Kiss"
+    ],
+    "best_title": "What Did Ancient Humans Do For Pleasure?",
+    "description_hook": "A Roman senator was thrown out of the Senate for kissing his own wife. A few hundred miles away, Pompeii painted love on its walls. So were ancient people prudes, or wild?",
+    "paragraphs": [
+      "We start with why humans are different from most animals, our Neanderthal ancestors, and a 28,000-year-old stone from Hohle Fels cave. Then the oldest love poem in the world, written to King Shu-Sin of Sumer.",
+      "Egypt's lettuce god Min and the crocodile-dung birth control of the Kahun papyrus. Silphium, the plant the ancient world loved to extinction. Aristophanes' Lysistrata, the Greek game of kottabos, and Ovid, the dating guru Augustus exiled.",
+      "Pompeii's love graffiti and the Secret Museum of Naples, a Roman-Egyptian love spell with 13 needles, what the Kama Sutra really is, the temples of Khajuraho, and the myths the internet gets wrong."
+    ],
+    "sources": [
+      "Plutarch, Life of Cato the Elder 17 (Manilius, 184 BC)",
+      "Max Planck Institute (2024): Neanderthal gene flow about 47,000 years ago",
+      "Hohle Fels siltstone object, University of Tubingen (2005)",
+      "Istanbul 2461, Sumerian love poem to Shu-Sin (S. N. Kramer, 1951)",
+      "Kahun Gynaecological Papyrus (c. 1825 BC)",
+      "Pliny the Elder, Natural History 19.15 (silphium)",
+      "Aristophanes, Lysistrata (411 BC)",
+      "Ovid, Ars Amatoria (c. 2 AD); Tristia",
+      "Pompeii inscriptions CIL IV 8408 and 4342",
+      "Gabinetto Segreto, National Archaeological Museum of Naples",
+      "Louvre E 27145, pierced figurine and lead love spell (3rd-4th century AD)",
+      "Vatsyayana, Kama Sutra (trans. Doniger & Kakar)",
+      "UNESCO: Khajuraho Group of Monuments",
+      "Dudley Castle condoms (c. 1640s)"
+    ],
+    "tags": [
+      "what did ancient humans do for pleasure",
+      "history of love",
+      "ancient history",
+      "ancient rome",
+      "pompeii",
+      "pompeii secret museum",
+      "kama sutra history",
+      "ancient egypt",
+      "ancient birth control",
+      "silphium",
+      "lysistrata",
+      "ovid art of love",
+      "neanderthal dna",
+      "oldest love poem",
+      "khajuraho",
+      "kottabos",
+      "cato the elder",
+      "history explained",
+      "ancient greece",
+      "weird history"
+    ],
+    "hashtags": [
+      "#history",
+      "#ancienthistory",
+      "#love"
+    ],
+    "pinned_comment": "Which ancient culture was the most romantic? Rome, Greece, Egypt or India? 👇"
+  },
+  "scenes": [
+    {
+      "chapter": "Banned For a Kiss",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "walk",
+              "face": "happy",
+              "wear": "toga",
+              "hat": "curly_hair"
+            },
+            {
+              "pose": "walk",
+              "face": "happy",
+              "wear": "pink",
+              "hat": "long_hair"
+            }
+          ],
+          "say": "Rome, 184 BC. A senator named Manilius is out walking with his wife.",
+          "label": "MANILIUS"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "lean",
+              "face": "happy",
+              "wear": "toga",
+              "hat": "curly_hair"
+            },
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "pink",
+              "hat": "long_hair"
+            }
+          ],
+          "say": "In broad daylight, he leans over and gives her a kiss.",
+          "props": [
+            "heart"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "toga",
+              "hat": "curly_hair"
+            },
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "pink",
+              "hat": "long_hair"
+            },
+            {
+              "pose": "crossed",
+              "face": "angry",
+              "wear": "toga",
+              "hat": "short_hair",
+              "beard": true
+            }
+          ],
+          "say": "Right in front of their daughter. And the wrong man heard about it.",
+          "props": [
+            "heart"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "angry",
+              "wear": "toga",
+              "hat": "short_hair",
+              "beard": true
+            }
+          ],
+          "say": "Marcus Cato. The strictest man in Rome, and his job was to keep the Senate respectable.",
+          "props": [
+            "scroll"
+          ],
+          "label": "CATO"
+        },
+        {
+          "type": "big",
+          "text": "KICKED OUT.",
+          "say": "So he threw Manilius out of the Senate."
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "shrug",
+              "face": "shocked",
+              "wear": "toga",
+              "hat": "curly_hair"
+            }
+          ],
+          "say": "For one kiss. With his own wife.",
+          "props": [
+            "heart"
+          ],
+          "cross": true
+        },
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "hips",
+              "face": "smug",
+              "wear": "toga",
+              "hat": "short_hair",
+              "beard": true
+            }
+          ],
+          "say": "Cato even joked that he only hugged his own wife when there was loud thunder.",
+          "props": [
+            "lightning",
+            "cloud"
+          ]
+        },
+        {
+          "type": "me",
+          "pose": "think",
+          "face": "thinking",
+          "say": "So the ancient world must have been super strict about love, right?",
+          "think": "question"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "present",
+              "face": "smug",
+              "hold": "brush",
+              "wear": "toga",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "Well, in the Roman town of Pompeii, people painted love scenes right on their walls.",
+          "props": [
+            "painting",
+            "heart"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "shocked",
+              "wear": "blue",
+              "hat": "short_hair",
+              "beard": true
+            }
+          ],
+          "say": "Paintings so shocking to people in the 1800s that they locked them away in a secret room.",
+          "props": [
+            "lock",
+            "painting"
+          ],
+          "label": "SECRET ROOM"
+        },
+        {
+          "type": "timeline",
+          "title": "LOVE THROUGH TIME",
+          "points": [
+            [
+              "28,000 YRS AGO",
+              "rock"
+            ],
+            [
+              "2030 BC",
+              "love_letter"
+            ],
+            [
+              "184 BC",
+              "heart"
+            ],
+            [
+              "300 AD",
+              "book"
+            ]
+          ],
+          "say": "So were ancient people prudes, or wild? Let's find out, from a 28,000-year-old stone to the Kama Sutra."
+        }
+      ],
+      "say": "Rome, 184 BC. A senator named Manilius is out walking with his wife. In broad daylight, he leans over and gives her a kiss. Right in front of their daughter. And the wrong man heard about it. Marcus Cato. The strictest man in Rome, and his job was to keep the Senate respectable. So he threw Manilius out of the Senate. For one kiss. With his own wife. Cato even joked that he only hugged his own wife when there was loud thunder. So the ancient world must have been super strict about love, right? Well, in the Roman town of Pompeii, people painted love scenes right on their walls. Paintings so shocking to people in the 1800s that they locked them away in a secret room. So were ancient people prudes, or wild? Let's find out, from a 28,000-year-old stone to the Kama Sutra."
+    },
+    {
+      "chapter": "Why Humans Are Weird",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "grass",
+          "people": [],
+          "say": "First, a strange fact. Most mammals only mate in one short season, when the female is fertile.",
+          "props": [
+            "deer",
+            "flower"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "grass",
+          "people": [],
+          "say": "And the males can usually see it, or smell it.",
+          "props": [
+            "deer",
+            "smell"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "shrug",
+              "face": "confused",
+              "wear": "pink",
+              "hat": "long_hair"
+            }
+          ],
+          "say": "Humans can't. A woman's fertile days are hidden, unless she tracks them.",
+          "props": [
+            "calendar",
+            "question"
+          ]
+        },
+        {
+          "type": "big",
+          "text": "ALL YEAR.",
+          "say": "So humans are interested in each other all year round."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "happy",
+              "wear": "fur",
+              "hat": "messy_hair",
+              "beard": true
+            },
+            {
+              "pose": "sit",
+              "face": "happy",
+              "wear": "fur",
+              "hat": "long_hair"
+            }
+          ],
+          "say": "Scientists think that's a big reason pleasure matters so much to us. It's not only about babies. It's about bonding.",
+          "props": [
+            "campfire",
+            "heart"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "happy",
+              "hold": "meat",
+              "wear": "fur",
+              "hat": "messy_hair",
+              "beard": true
+            },
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "fur",
+              "hat": "long_hair"
+            }
+          ],
+          "say": "Two people who enjoy each other are more likely to stay together and raise their kids.",
+          "props": [
+            "heart"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "jungle",
+          "people": [],
+          "say": "Only a few other animals seem to do it for fun too, like bonobos and dolphins.",
+          "props": [
+            "chimpanzee",
+            "dolphin",
+            "heart"
+          ]
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "happy",
+          "say": "So pleasure isn't a modern invention. It's built into us.",
+          "text": "BUILT IN"
+        }
+      ],
+      "say": "First, a strange fact. Most mammals only mate in one short season, when the female is fertile. And the males can usually see it, or smell it. Humans can't. A woman's fertile days are hidden, unless she tracks them. So humans are interested in each other all year round. Scientists think that's a big reason pleasure matters so much to us. It's not only about babies. It's about bonding. Two people who enjoy each other are more likely to stay together and raise their kids. Only a few other animals seem to do it for fun too, like bonobos and dolphins. So pleasure isn't a modern invention. It's built into us."
+    },
+    {
+      "chapter": "Your Neanderthal Ancestor",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "look",
+              "face": "happy",
+              "wear": "fur",
+              "hat": "long_hair"
+            },
+            {
+              "pose": "wave",
+              "face": "happy",
+              "wear": "fur",
+              "hat": "red_hair",
+              "beard": true
+            }
+          ],
+          "say": "And our ancestors didn't only fall for their own kind."
+        },
+        {
+          "type": "map",
+          "region": "europe",
+          "label": "47,000 YEARS AGO",
+          "say": "About 47,000 years ago, modern humans coming out of Africa met the Neanderthals.",
+          "prop": "heart"
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "flex",
+              "face": "smug",
+              "wear": "fur",
+              "hat": "red_hair",
+              "beard": true
+            }
+          ],
+          "say": "Shorter, stronger, with big brows. A different kind of human.",
+          "props": [
+            "spear"
+          ],
+          "label": "NEANDERTHAL"
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "fur",
+              "hat": "long_hair"
+            },
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "fur",
+              "hat": "red_hair",
+              "beard": true
+            }
+          ],
+          "say": "And they didn't just meet. They had children together, again and again, for about seven thousand years.",
+          "props": [
+            "heart",
+            "campfire"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "lab",
+          "people": [
+            {
+              "pose": "present",
+              "face": "smug",
+              "wear": "white",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "We know because it's written in your DNA.",
+          "props": [
+            "dna",
+            "microscope"
+          ]
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "98% US",
+            "prop": "dna"
+          },
+          "right": {
+            "title": "2% NEANDERTHAL",
+            "prop": "skull"
+          },
+          "say": "If your family comes from outside Africa, about one to two percent of your DNA is Neanderthal."
+        },
+        {
+          "type": "me",
+          "pose": "laugh",
+          "face": "laugh",
+          "say": "So somewhere in your family tree, there was a very interesting first date.",
+          "text": "FIRST DATE"
+        }
+      ],
+      "say": "And our ancestors didn't only fall for their own kind. About 47,000 years ago, modern humans coming out of Africa met the Neanderthals. Shorter, stronger, with big brows. A different kind of human. And they didn't just meet. They had children together, again and again, for about seven thousand years. We know because it's written in your DNA. If your family comes from outside Africa, about one to two percent of your DNA is Neanderthal. So somewhere in your family tree, there was a very interesting first date."
+    },
+    {
+      "chapter": "Who Invented Kissing?",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "grass",
+          "people": [
+            {
+              "pose": "think",
+              "face": "thinking",
+              "wear": "blue",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "And what about kissing? Who started that?",
+          "props": [
+            "lips",
+            "question"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "yellow",
+              "hat": "turban"
+            },
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "pink",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "For years, the oldest record of a romantic kiss was thought to come from South Asia, around 1500 BC.",
+          "props": [
+            "heart"
+          ],
+          "text": "1500 BC?"
+        },
+        {
+          "type": "map",
+          "region": "mesopotamia",
+          "label": "2500 BC",
+          "say": "Then in 2023, two researchers in Denmark pointed to clay tablets from Mesopotamia, about a thousand years older.",
+          "prop": "lips"
+        },
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "wave",
+              "face": "happy",
+              "wear": "robe",
+              "hat": "black_hair"
+            },
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "rich",
+              "hat": "crown",
+              "beard": true
+            }
+          ],
+          "say": "Kissing was part of romance there, but people also kissed friends and family.",
+          "props": [
+            "heart"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "3 ROMAN KISSES",
+          "items": [
+            [
+              "hand",
+              "Osculum: respect"
+            ],
+            [
+              "heart",
+              "Basium: affection"
+            ],
+            [
+              "fire",
+              "Savium: passion"
+            ]
+          ],
+          "say": "The Romans loved it so much they had three different words for a kiss."
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "angry",
+              "wear": "rich",
+              "hat": "crown",
+              "beard": true
+            }
+          ],
+          "say": "And later, Emperor Tiberius banned everyday kissing in public, by law.",
+          "props": [
+            "lips"
+          ],
+          "cross": true,
+          "label": "TIBERIUS"
+        },
+        {
+          "type": "me",
+          "pose": "laugh",
+          "face": "laugh",
+          "say": "So Manilius wasn't the last Roman to get in trouble for a kiss.",
+          "prop": "lips"
+        }
+      ],
+      "say": "And what about kissing? Who started that? For years, the oldest record of a romantic kiss was thought to come from South Asia, around 1500 BC. Then in 2023, two researchers in Denmark pointed to clay tablets from Mesopotamia, about a thousand years older. Kissing was part of romance there, but people also kissed friends and family. The Romans loved it so much they had three different words for a kiss. And later, Emperor Tiberius banned everyday kissing in public, by law. So Manilius wasn't the last Roman to get in trouble for a kiss."
+    },
+    {
+      "chapter": "The 28,000-Year-Old Stone",
+      "shots": [
+        {
+          "type": "map",
+          "region": "germany",
+          "label": "HOHLE FELS CAVE",
+          "say": "Germany, 2005. Archaeologists in a cave called Hohle Fels glue together fourteen broken pieces of stone.",
+          "prop": "rock"
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "happy",
+              "hold": "rock",
+              "wear": "white",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "When they put it together, they get a polished stone, about twenty centimetres long."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "facepalm",
+              "face": "sweating",
+              "wear": "white",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "Shaped like... well. A part of the male body.",
+          "props": [
+            "rock"
+          ]
+        },
+        {
+          "type": "big",
+          "text": "28,000 YEARS OLD.",
+          "say": "And it was 28,000 years old."
+        },
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "thinking",
+              "hold": "rock",
+              "wear": "fur",
+              "hat": "messy_hair",
+              "beard": true
+            }
+          ],
+          "say": "The lead scientist called it a symbol, and it has marks showing it was also used as a tool for chipping flint.",
+          "props": [
+            "hand_axe"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "lab",
+          "people": [
+            {
+              "pose": "shrug",
+              "face": "smug",
+              "wear": "white",
+              "hat": "short_hair"
+            },
+            {
+              "pose": "look",
+              "face": "unimpressed",
+              "wear": "white",
+              "hat": "curly_hair",
+              "beard": true
+            }
+          ],
+          "say": "Other people noticed it's life-sized and very smooth, and drew their own conclusions.",
+          "props": [
+            "question"
+          ]
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "smug",
+          "say": "Either way, Ice Age people clearly had more on their minds than mammoths.",
+          "prop": "mammoth"
+        }
+      ],
+      "say": "Germany, 2005. Archaeologists in a cave called Hohle Fels glue together fourteen broken pieces of stone. When they put it together, they get a polished stone, about twenty centimetres long. Shaped like... well. A part of the male body. And it was 28,000 years old. The lead scientist called it a symbol, and it has marks showing it was also used as a tool for chipping flint. Other people noticed it's life-sized and very smooth, and drew their own conclusions. Either way, Ice Age people clearly had more on their minds than mammoths."
+    },
+    {
+      "chapter": "The First Love Poem",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "happy",
+              "hold": "tablet",
+              "wear": "robe",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "Now jump to Sumer, about 2030 BC. A woman writes a poem on a clay tablet."
+        },
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "hips",
+              "face": "smug",
+              "wear": "rich",
+              "hat": "crown",
+              "beard": true
+            },
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "robe",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "It's for King Shu-Sin, and it's not a polite poem.",
+          "props": [
+            "heart"
+          ],
+          "label": "SHU-SIN"
+        },
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "shrug",
+              "face": "shocked",
+              "wear": "rich",
+              "hat": "crown",
+              "beard": true
+            },
+            {
+              "pose": "present",
+              "face": "happy",
+              "wear": "robe",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "She calls him her lion, says he's sweeter than honey, and invites him to her bedroom.",
+          "props": [
+            "lion",
+            "honey",
+            "bed"
+          ]
+        },
+        {
+          "type": "map",
+          "region": "turkey",
+          "label": "ISTANBUL, 1951",
+          "say": "The tablet sat forgotten for four thousand years. Then in 1951, a scholar found it in a museum in Istanbul.",
+          "prop": "tablet"
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "excited",
+              "hold": "tablet",
+              "wear": "white",
+              "hat": "curly_hair",
+              "beard": true
+            }
+          ],
+          "say": "Samuel Kramer called it the oldest love poem in the world.",
+          "text": "OLDEST LOVE POEM",
+          "label": "SAMUEL KRAMER"
+        },
+        {
+          "type": "me",
+          "pose": "laugh",
+          "face": "laugh",
+          "say": "So the first love letter we know of was basically a flirty message to a king.",
+          "prop": "love_letter"
+        }
+      ],
+      "say": "Now jump to Sumer, about 2030 BC. A woman writes a poem on a clay tablet. It's for King Shu-Sin, and it's not a polite poem. She calls him her lion, says he's sweeter than honey, and invites him to her bedroom. The tablet sat forgotten for four thousand years. Then in 1951, a scholar found it in a museum in Istanbul. Samuel Kramer called it the oldest love poem in the world. So the first love letter we know of was basically a flirty message to a king."
+    },
+    {
+      "chapter": "The Lettuce God",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "flex",
+              "face": "smug",
+              "wear": "gold",
+              "hat": "egypt_hair",
+              "beard": true
+            }
+          ],
+          "say": "In Egypt, the god of fertility was called Min.",
+          "props": [
+            "pyramid"
+          ],
+          "label": "MIN"
+        },
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "happy",
+              "hold": "leafy_green",
+              "wear": "gold",
+              "hat": "egypt_hair",
+              "beard": true
+            }
+          ],
+          "say": "And his sacred food was... lettuce.",
+          "props": [
+            "leafy_green"
+          ],
+          "text": "LETTUCE?!"
+        },
+        {
+          "type": "draw",
+          "bg": "river",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "thinking",
+              "hold": "leafy_green",
+              "wear": "white",
+              "hat": "egypt_hair"
+            }
+          ],
+          "say": "Egyptian lettuce grew tall and straight, and when you snapped it, it leaked a milky white juice.",
+          "props": [
+            "milk"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "river",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "unimpressed",
+              "wear": "white",
+              "hat": "black_hair"
+            },
+            {
+              "pose": "hold",
+              "face": "smug",
+              "hold": "leafy_green",
+              "wear": "white",
+              "hat": "egypt_hair"
+            }
+          ],
+          "say": "You can probably guess what that reminded them of."
+        },
+        {
+          "type": "crowd",
+          "bg": "desert",
+          "count": 9,
+          "poses": [
+            "walk",
+            "carry"
+          ],
+          "faces": [
+            "happy",
+            "excited"
+          ],
+          "say": "At Min's festival, priests carried lettuce in a parade, and people ate it hoping for more children.",
+          "hold": "leafy_green"
+        },
+        {
+          "type": "me",
+          "pose": "point",
+          "face": "smug",
+          "say": "So next time someone says salad is boring, tell them the Egyptians disagree.",
+          "prop": "salad"
+        }
+      ],
+      "say": "In Egypt, the god of fertility was called Min. And his sacred food was... lettuce. Egyptian lettuce grew tall and straight, and when you snapped it, it leaked a milky white juice. You can probably guess what that reminded them of. At Min's festival, priests carried lettuce in a parade, and people ate it hoping for more children. So next time someone says salad is boring, tell them the Egyptians disagree."
+    },
+    {
+      "chapter": "Crocodile Birth Control",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "river",
+          "people": [
+            {
+              "pose": "think",
+              "face": "thinking",
+              "wear": "white",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "But what if you didn't want more children? Egyptians had ideas for that too.",
+          "props": [
+            "question"
+          ]
+        },
+        {
+          "type": "map",
+          "region": "egypt",
+          "label": "KAHUN PAPYRUS, 1825 BC",
+          "say": "The Kahun papyrus, written around 1825 BC, has some of the oldest birth control recipes ever found.",
+          "prop": "scroll"
+        },
+        {
+          "type": "draw",
+          "bg": "river",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "disgusted",
+              "wear": "white",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "One of them uses crocodile dung.",
+          "props": [
+            "crocodile",
+            "poop"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "river",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "disgusted",
+              "wear": "white",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "Most likely burned, so the smoke could do its job.",
+          "props": [
+            "fire",
+            "crocodile"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "river",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "thinking",
+              "hold": "honey",
+              "wear": "white",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "Another one used honey and a natural salt called natron.",
+          "props": [
+            "salt"
+          ]
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "neutral",
+          "say": "Did it work? Probably not. But four thousand years ago, people were already trying to plan their families.",
+          "text": "1825 BC"
+        }
+      ],
+      "say": "But what if you didn't want more children? Egyptians had ideas for that too. The Kahun papyrus, written around 1825 BC, has some of the oldest birth control recipes ever found. One of them uses crocodile dung. Most likely burned, so the smoke could do its job. Another one used honey and a natural salt called natron. Did it work? Probably not. But four thousand years ago, people were already trying to plan their families."
+    },
+    {
+      "chapter": "The Plant They Loved to Death",
+      "shots": [
+        {
+          "type": "map",
+          "region": "cyrene",
+          "label": "CYRENE",
+          "say": "Across the desert, in a Greek city called Cyrene, in today's Libya, grew a plant called silphium.",
+          "prop": "herb"
+        },
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "smug",
+              "hold": "herb",
+              "wear": "toga",
+              "hat": "curly_hair",
+              "beard": true
+            }
+          ],
+          "say": "People used it as a spice and a medicine, and many believed it could stop a pregnancy.",
+          "props": [
+            "herb"
+          ],
+          "label": "SILPHIUM"
+        },
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "present",
+              "face": "happy",
+              "hold": "coin",
+              "wear": "toga",
+              "hat": "curly_hair",
+              "beard": true
+            }
+          ],
+          "say": "It made Cyrene so rich that they put the plant on their coins.",
+          "props": [
+            "herb",
+            "coins"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "hips",
+              "face": "smug",
+              "wear": "toga",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "In Rome it was kept in the treasury, next to the gold. Julius Caesar's treasury held 1,500 pounds of it.",
+          "props": [
+            "gold",
+            "herb"
+          ],
+          "text": "1,500 POUNDS"
+        },
+        {
+          "type": "crowd",
+          "bg": "desert",
+          "count": 10,
+          "poses": [
+            "carry",
+            "dig"
+          ],
+          "faces": [
+            "happy",
+            "sweating"
+          ],
+          "say": "Everyone wanted it. Nobody could grow it anywhere else. So they picked it, and picked it, and picked it.",
+          "hold": "herb"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "confused",
+              "hold": "herb",
+              "wear": "rich",
+              "hat": "crown",
+              "beard": true
+            }
+          ],
+          "say": "The last stalk anyone could find was sent to Emperor Nero, as a curiosity.",
+          "props": [
+            "question"
+          ],
+          "label": "NERO"
+        },
+        {
+          "type": "big",
+          "text": "GONE.",
+          "say": "And then it was gone. Used up by people who loved it too much."
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "present",
+              "face": "thinking",
+              "wear": "white",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "Some historians even think the shape of its seed gave us the heart symbol.",
+          "props": [
+            "seed",
+            "heart"
+          ],
+          "text": "THE HEART SHAPE?"
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "happy",
+          "say": "We'll never know for sure. But every Valentine's card might be a tiny ancient plant.",
+          "prop": "heart"
+        }
+      ],
+      "say": "Across the desert, in a Greek city called Cyrene, in today's Libya, grew a plant called silphium. People used it as a spice and a medicine, and many believed it could stop a pregnancy. It made Cyrene so rich that they put the plant on their coins. In Rome it was kept in the treasury, next to the gold. Julius Caesar's treasury held 1,500 pounds of it. Everyone wanted it. Nobody could grow it anywhere else. So they picked it, and picked it, and picked it. The last stalk anyone could find was sent to Emperor Nero, as a curiosity. And then it was gone. Used up by people who loved it too much. Some historians even think the shape of its seed gave us the heart symbol. We'll never know for sure. But every Valentine's card might be a tiny ancient plant."
+    },
+    {
+      "chapter": "The Sex Strike",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "point",
+              "face": "angry",
+              "hold": "sword",
+              "wear": "red",
+              "hat": "helmet",
+              "beard": true
+            },
+            {
+              "pose": "crossed",
+              "face": "angry",
+              "wear": "red",
+              "hat": "helmet",
+              "beard": true
+            }
+          ],
+          "say": "Athens, 411 BC. Greece has been at war for twenty years.",
+          "props": [
+            "shield"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "present",
+              "face": "smug",
+              "hold": "scroll",
+              "wear": "toga",
+              "hat": "curly_hair",
+              "beard": true
+            }
+          ],
+          "say": "And a writer named Aristophanes puts on a comedy called Lysistrata.",
+          "props": [
+            "performing_arts"
+          ],
+          "label": "ARISTOPHANES"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "smug",
+              "wear": "white",
+              "hat": "long_hair"
+            },
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "purple",
+              "hat": "blonde_hair"
+            }
+          ],
+          "say": "In it, a woman named Lysistrata gathers the women from both sides of the war.",
+          "label": "LYSISTRATA"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "smug",
+              "wear": "white",
+              "hat": "long_hair"
+            },
+            {
+              "pose": "crossed",
+              "face": "smug",
+              "wear": "purple",
+              "hat": "blonde_hair"
+            }
+          ],
+          "say": "Her plan: no romance for any man, until the men make peace.",
+          "props": [
+            "broken_heart"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "hips",
+              "face": "smug",
+              "wear": "white",
+              "hat": "long_hair"
+            }
+          ],
+          "say": "The women take over the Acropolis, where the city keeps its money for the war.",
+          "props": [
+            "lock",
+            "coins"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "give",
+              "face": "sweating",
+              "hold": "scroll",
+              "wear": "red",
+              "hat": "helmet",
+              "beard": true
+            },
+            {
+              "pose": "trade",
+              "face": "sweating",
+              "wear": "red",
+              "hat": "helmet",
+              "beard": true
+            }
+          ],
+          "say": "The men last a surprisingly short time. They sign the peace.",
+          "props": [
+            "scroll"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "clap",
+              "face": "laugh",
+              "wear": "blue",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "In real life, the war went on for seven more years. But people are still staging that play today, 2,400 years later.",
+          "props": [
+            "performing_arts"
+          ],
+          "text": "STILL PERFORMED"
+        }
+      ],
+      "say": "Athens, 411 BC. Greece has been at war for twenty years. And a writer named Aristophanes puts on a comedy called Lysistrata. In it, a woman named Lysistrata gathers the women from both sides of the war. Her plan: no romance for any man, until the men make peace. The women take over the Acropolis, where the city keeps its money for the war. The men last a surprisingly short time. They sign the peace. In real life, the war went on for seven more years. But people are still staging that play today, 2,400 years later."
+    },
+    {
+      "chapter": "The Wine-Flinging Game",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "happy",
+              "hold": "bowl",
+              "wear": "toga",
+              "hat": "curly_hair",
+              "beard": true
+            },
+            {
+              "pose": "sit",
+              "face": "laugh",
+              "wear": "toga",
+              "hat": "curly_hair",
+              "beard": true
+            }
+          ],
+          "say": "Greek men also loved a party called the symposium. Wine, music, and lots of talk about love.",
+          "props": [
+            "harp",
+            "amphora"
+          ],
+          "label": "SYMPOSIUM"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "throw",
+              "face": "excited",
+              "wear": "toga",
+              "hat": "curly_hair",
+              "beard": true
+            }
+          ],
+          "say": "And a game called kottabos. You flicked the last drops of wine from your cup at a little target.",
+          "props": [
+            "bullseye",
+            "amphora"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "point",
+              "face": "happy",
+              "hold": "bowl",
+              "wear": "toga",
+              "hat": "curly_hair",
+              "beard": true
+            }
+          ],
+          "say": "Before you threw, you said the name of the person you loved.",
+          "props": [
+            "bullseye",
+            "heart"
+          ],
+          "text": "THIS ONE'S FOR YOU"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "celebrate",
+              "face": "excited",
+              "wear": "toga",
+              "hat": "curly_hair",
+              "beard": true
+            }
+          ],
+          "say": "If you knocked the target down with a ring, it meant your love would work out.",
+          "props": [
+            "bell",
+            "heart"
+          ]
+        },
+        {
+          "type": "me",
+          "pose": "laugh",
+          "face": "laugh",
+          "say": "Basically ancient beer pong, but for your love life.",
+          "prop": "amphora"
+        }
+      ],
+      "say": "Greek men also loved a party called the symposium. Wine, music, and lots of talk about love. And a game called kottabos. You flicked the last drops of wine from your cup at a little target. Before you threw, you said the name of the person you loved. If you knocked the target down with a ring, it meant your love would work out. Basically ancient beer pong, but for your love life."
+    },
+    {
+      "chapter": "Rome's Wildest Festival",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "celebrate",
+              "face": "excited",
+              "wear": "toga",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "Back in Rome, every year on February 15th, there was a festival called Lupercalia.",
+          "props": [
+            "goat"
+          ],
+          "text": "FEB 15",
+          "label": "LUPERCALIA"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "point",
+              "face": "neutral",
+              "wear": "toga",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "Priests sacrificed goats, and cut the goat skins into long strips.",
+          "props": [
+            "goat",
+            "goat"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "run",
+              "face": "excited",
+              "wear": "toga",
+              "hat": "short_hair"
+            },
+            {
+              "pose": "run",
+              "face": "laugh",
+              "wear": "toga",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "Then young men ran through the streets, barely dressed, slapping people with the strips.",
+          "props": [
+            "goat"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "purple",
+              "hat": "long_hair"
+            },
+            {
+              "pose": "throw",
+              "face": "excited",
+              "wear": "toga",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "And women stepped forward to be hit on purpose, because they believed it helped them have babies.",
+          "props": [
+            "heart"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "angry",
+              "wear": "white",
+              "hat": "mitre",
+              "beard": true
+            }
+          ],
+          "say": "Church leaders hated it. Around 494 AD, Pope Gelasius tried to shut it down.",
+          "props": [
+            "scroll"
+          ],
+          "label": "POPE GELASIUS"
+        },
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "present",
+              "face": "smug",
+              "hold": "love_letter",
+              "wear": "green",
+              "hat": "short_hair",
+              "beard": true
+            }
+          ],
+          "say": "You'll hear it's the origin of Valentine's Day. But Valentine's only became a lovers' day with the poet Chaucer, in the 1300s.",
+          "props": [
+            "heart"
+          ],
+          "label": "CHAUCER"
+        }
+      ],
+      "say": "Back in Rome, every year on February 15th, there was a festival called Lupercalia. Priests sacrificed goats, and cut the goat skins into long strips. Then young men ran through the streets, barely dressed, slapping people with the strips. And women stepped forward to be hit on purpose, because they believed it helped them have babies. Church leaders hated it. Around 494 AD, Pope Gelasius tried to shut it down. You'll hear it's the origin of Valentine's Day. But Valentine's only became a lovers' day with the poet Chaucer, in the 1300s."
+    },
+    {
+      "chapter": "The Dating Guru Who Got Exiled",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "present",
+              "face": "smug",
+              "hold": "book",
+              "wear": "toga",
+              "hat": "curly_hair"
+            }
+          ],
+          "say": "Around 2 AD, a poet named Ovid wrote a bestseller: The Art of Love.",
+          "label": "OVID"
+        },
+        {
+          "type": "list",
+          "title": "THE ART OF LOVE",
+          "items": [
+            [
+              "magnifier",
+              "Book 1: Find"
+            ],
+            [
+              "heart",
+              "Book 2: Keep"
+            ],
+            [
+              "rose",
+              "Book 3: For women"
+            ]
+          ],
+          "say": "A dating guide in three books. How to find a lover, how to keep them, and a whole book of advice for women."
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "point",
+              "face": "happy",
+              "wear": "toga",
+              "hat": "curly_hair"
+            }
+          ],
+          "say": "Where to meet people? Ovid said the theatre, and the crowds at the games.",
+          "props": [
+            "performing_arts"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "smug",
+              "wear": "toga",
+              "hat": "curly_hair"
+            }
+          ],
+          "say": "His tips: remember her birthday. And never, ever ask her age.",
+          "props": [
+            "gift",
+            "calendar"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "angry",
+              "wear": "rich",
+              "hat": "crown"
+            }
+          ],
+          "say": "Rome loved it. The emperor Augustus did not.",
+          "props": [
+            "book"
+          ],
+          "label": "AUGUSTUS"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "point",
+              "face": "angry",
+              "hold": "scroll",
+              "wear": "rich",
+              "hat": "crown"
+            },
+            {
+              "pose": "scared",
+              "face": "scared",
+              "wear": "toga",
+              "hat": "curly_hair"
+            }
+          ],
+          "say": "Augustus was passing strict laws against cheating, and here was a famous poet writing a how-to guide."
+        },
+        {
+          "type": "map",
+          "region": "tomis",
+          "label": "TOMIS, 8 AD",
+          "say": "In 8 AD, Augustus banished Ovid to Tomis, a cold town on the Black Sea, in today's Romania.",
+          "prop": "snowflake"
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "shrug",
+              "face": "sad",
+              "wear": "toga",
+              "hat": "curly_hair"
+            }
+          ],
+          "say": "Ovid said he was punished for 'a poem and a mistake'. He never told anyone what the mistake was.",
+          "props": [
+            "book",
+            "question"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "snow",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "sad",
+              "hold": "love_letter",
+              "wear": "toga",
+              "hat": "curly_hair"
+            }
+          ],
+          "say": "He begged to come home for about ten years. He never did."
+        }
+      ],
+      "say": "Around 2 AD, a poet named Ovid wrote a bestseller: The Art of Love. A dating guide in three books. How to find a lover, how to keep them, and a whole book of advice for women. Where to meet people? Ovid said the theatre, and the crowds at the games. His tips: remember her birthday. And never, ever ask her age. Rome loved it. The emperor Augustus did not. Augustus was passing strict laws against cheating, and here was a famous poet writing a how-to guide. In 8 AD, Augustus banished Ovid to Tomis, a cold town on the Black Sea, in today's Romania. Ovid said he was punished for 'a poem and a mistake'. He never told anyone what the mistake was. He begged to come home for about ten years. He never did."
+    },
+    {
+      "chapter": "What Pompeii's Walls Say",
+      "shots": [
+        {
+          "type": "map",
+          "region": "pompeii",
+          "label": "POMPEII, 79 AD",
+          "say": "Now, back to Pompeii. When the volcano buried it in 79 AD, it froze the whole town like a time capsule.",
+          "prop": "volcano"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "point",
+              "face": "excited",
+              "wear": "toga",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "Including its walls. And those walls are covered in graffiti.",
+          "props": [
+            "graffiti"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "present",
+              "face": "happy",
+              "wear": "purple",
+              "hat": "long_hair"
+            }
+          ],
+          "say": "A lot of it is about love. One says: lovers, like bees, live a life as sweet as honey.",
+          "props": [
+            "bee",
+            "honey"
+          ],
+          "text": "LIKE BEES"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "unimpressed",
+              "wear": "toga",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "And someone else wrote underneath it: I wish.",
+          "props": [
+            "graffiti"
+          ],
+          "text": "I WISH"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "flex",
+              "face": "smug",
+              "hold": "sword",
+              "wear": "red",
+              "hat": "helmet"
+            }
+          ],
+          "say": "Gladiators had fans too. One wall says Celadus the gladiator makes all the girls sigh.",
+          "props": [
+            "shield",
+            "heart"
+          ],
+          "label": "CELADUS"
+        },
+        {
+          "type": "me",
+          "pose": "laugh",
+          "face": "laugh",
+          "say": "So Roman walls were basically social media. Love posts, fan pages, and people replying to everything.",
+          "text": "ROMAN SOCIAL MEDIA"
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "shocked",
+              "wear": "blue",
+              "hat": "short_hair",
+              "beard": true
+            }
+          ],
+          "say": "When diggers uncovered Pompeii's more daring paintings and statues, the 1800s were horrified.",
+          "props": [
+            "painting"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "smug",
+              "hold": "key",
+              "wear": "blue",
+              "hat": "short_hair",
+              "beard": true
+            }
+          ],
+          "say": "In 1821, they were locked in a Secret Museum in Naples.",
+          "props": [
+            "lock",
+            "door"
+          ],
+          "label": "SECRET MUSEUM"
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "smug",
+              "wear": "blue",
+              "hat": "short_hair",
+              "beard": true
+            },
+            {
+              "pose": "crossed",
+              "face": "angry",
+              "wear": "purple",
+              "hat": "long_hair"
+            }
+          ],
+          "say": "Only men 'of mature age and respected morals' could go in. Women weren't allowed at all.",
+          "props": [
+            "lock"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "hips",
+              "face": "smug",
+              "wear": "blue",
+              "hat": "short_hair",
+              "beard": true
+            }
+          ],
+          "say": "In 1849, they bricked up the door completely.",
+          "props": [
+            "brick",
+            "door"
+          ]
+        },
+        {
+          "type": "big",
+          "text": "2000.",
+          "say": "It wasn't properly opened to the public until the year 2000."
+        },
+        {
+          "type": "me",
+          "pose": "think",
+          "face": "smug",
+          "say": "So who were the real prudes here? It wasn't the Romans.",
+          "text": "WHO'S THE PRUDE?"
+        }
+      ],
+      "say": "Now, back to Pompeii. When the volcano buried it in 79 AD, it froze the whole town like a time capsule. Including its walls. And those walls are covered in graffiti. A lot of it is about love. One says: lovers, like bees, live a life as sweet as honey. And someone else wrote underneath it: I wish. Gladiators had fans too. One wall says Celadus the gladiator makes all the girls sigh. So Roman walls were basically social media. Love posts, fan pages, and people replying to everything. When diggers uncovered Pompeii's more daring paintings and statues, the 1800s were horrified. In 1821, they were locked in a Secret Museum in Naples. Only men 'of mature age and respected morals' could go in. Women weren't allowed at all. In 1849, they bricked up the door completely. It wasn't properly opened to the public until the year 2000. So who were the real prudes here? It wasn't the Romans."
+    },
+    {
+      "chapter": "The Doll With Thirteen Needles",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "think",
+              "face": "thinking",
+              "wear": "white",
+              "hat": "egypt_hair"
+            }
+          ],
+          "say": "Of course, not everyone waited for love to find them. Some people tried magic.",
+          "props": [
+            "sparkles"
+          ]
+        },
+        {
+          "type": "map",
+          "region": "egypt",
+          "label": "ROMAN EGYPT",
+          "say": "In Roman Egypt, people paid magicians for love spells, written on papyrus and lead.",
+          "prop": "scroll"
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "point",
+              "face": "shocked",
+              "wear": "white",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "In the Louvre today, there's a tiny clay figure of a woman, about nine centimetres tall, with her hands tied.",
+          "props": [
+            "magnifier"
+          ],
+          "text": "9 CM",
+          "label": "THE LOUVRE"
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "scared",
+              "wear": "white",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "And she's pierced with thirteen needles.",
+          "props": [
+            "needle"
+          ],
+          "text": "13 NEEDLES"
+        },
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "smug",
+              "hold": "tablet",
+              "wear": "white",
+              "hat": "egypt_hair"
+            },
+            {
+              "pose": "stand",
+              "face": "neutral",
+              "wear": "white",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "It was found with a lead tablet. A man named Sarapammon wanted a woman named Ptolemais.",
+          "props": [
+            "heart"
+          ],
+          "label": "SARAPAMMON"
+        },
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "worried",
+              "wear": "white",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "The spell asks the spirits to stop her eating, drinking or sleeping, until she comes to him.",
+          "props": [
+            "moon",
+            "broken_heart"
+          ]
+        },
+        {
+          "type": "me",
+          "pose": "shrug",
+          "face": "confused",
+          "say": "Romantic? Creepy? Definitely creepy.",
+          "text": "ROMANTIC?",
+          "cross": true
+        }
+      ],
+      "say": "Of course, not everyone waited for love to find them. Some people tried magic. In Roman Egypt, people paid magicians for love spells, written on papyrus and lead. In the Louvre today, there's a tiny clay figure of a woman, about nine centimetres tall, with her hands tied. And she's pierced with thirteen needles. It was found with a lead tablet. A man named Sarapammon wanted a woman named Ptolemais. The spell asks the spirits to stop her eating, drinking or sleeping, until she comes to him. Romantic? Creepy? Definitely creepy."
+    },
+    {
+      "chapter": "The Book Everyone Gets Wrong",
+      "shots": [
+        {
+          "type": "map",
+          "region": "india",
+          "label": "INDIA, 3RD CENTURY",
+          "say": "Now let's go to India, around the third century AD.",
+          "prop": "book"
+        },
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "present",
+              "face": "smug",
+              "hold": "book",
+              "wear": "yellow",
+              "hat": "turban"
+            }
+          ],
+          "say": "A man named Vatsyayana writes the Kama Sutra.",
+          "label": "VATSYAYANA"
+        },
+        {
+          "type": "me",
+          "pose": "think",
+          "face": "smug",
+          "say": "And today, everyone thinks it's just a book of positions.",
+          "text": "JUST POSITIONS?",
+          "cross": true
+        },
+        {
+          "type": "list",
+          "title": "THE KAMA SUTRA",
+          "items": [
+            [
+              "book",
+              "7 books"
+            ],
+            [
+              "heart",
+              "1 about the act"
+            ],
+            [
+              "sun",
+              "6 about life & love"
+            ]
+          ],
+          "say": "But only one of its seven books is mostly about that. The rest is about how to live and love well."
+        },
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "happy",
+              "wear": "yellow",
+              "hat": "turban"
+            },
+            {
+              "pose": "sit",
+              "face": "happy",
+              "wear": "pink",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "How to find a partner. How to make them feel loved. How to run a happy home.",
+          "props": [
+            "heart",
+            "house"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "present",
+              "face": "happy",
+              "wear": "pink",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "It lists 64 arts a cultured person should learn. Music, cooking, perfume, poetry...",
+          "props": [
+            "harp",
+            "rose"
+          ],
+          "text": "64 ARTS"
+        },
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "point",
+              "face": "laugh",
+              "wear": "yellow",
+              "hat": "turban"
+            }
+          ],
+          "say": "And teaching a parrot to talk.",
+          "props": [
+            "parrot"
+          ]
+        },
+        {
+          "type": "diagram",
+          "title": "3 GOALS OF LIFE",
+          "steps": [
+            [
+              "scale",
+              "Duty"
+            ],
+            [
+              "coin",
+              "Wealth"
+            ],
+            [
+              "heart",
+              "Pleasure"
+            ]
+          ],
+          "say": "The idea was simple. A good life has three goals, and pleasure is one of them."
+        }
+      ],
+      "say": "Now let's go to India, around the third century AD. A man named Vatsyayana writes the Kama Sutra. And today, everyone thinks it's just a book of positions. But only one of its seven books is mostly about that. The rest is about how to live and love well. How to find a partner. How to make them feel loved. How to run a happy home. It lists 64 arts a cultured person should learn. Music, cooking, perfume, poetry... And teaching a parrot to talk. The idea was simple. A good life has three goals, and pleasure is one of them."
+    },
+    {
+      "chapter": "The Temples of Love",
+      "shots": [
+        {
+          "type": "map",
+          "region": "india",
+          "label": "KHAJURAHO",
+          "say": "About a thousand years ago, kings in central India built a group of temples at Khajuraho.",
+          "prop": "hindu_temple"
+        },
+        {
+          "type": "draw",
+          "bg": "grass",
+          "people": [
+            {
+              "pose": "point",
+              "face": "happy",
+              "wear": "yellow",
+              "hat": "turban"
+            }
+          ],
+          "say": "Out of about 85 temples, around 25 still stand.",
+          "props": [
+            "hindu_temple",
+            "hindu_temple"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "grass",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "excited",
+              "hold": "camera",
+              "wear": "blue",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "They're famous for their love carvings, so tourists show up expecting... a lot.",
+          "props": [
+            "hindu_temple"
+          ]
+        },
+        {
+          "type": "big",
+          "text": "LESS THAN 10%.",
+          "say": "But less than ten percent of the carvings are about love."
+        },
+        {
+          "type": "draw",
+          "bg": "grass",
+          "people": [
+            {
+              "pose": "dance",
+              "face": "happy",
+              "wear": "pink",
+              "hat": "black_hair"
+            },
+            {
+              "pose": "hold",
+              "face": "happy",
+              "hold": "drum",
+              "wear": "yellow",
+              "hat": "turban"
+            }
+          ],
+          "say": "The rest show gods, musicians, dancers, warriors and everyday life.",
+          "props": [
+            "hindu_temple"
+          ]
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "happy",
+          "say": "Love was just part of life. So they carved it into the walls, with everything else.",
+          "prop": "hindu_temple"
+        }
+      ],
+      "say": "About a thousand years ago, kings in central India built a group of temples at Khajuraho. Out of about 85 temples, around 25 still stand. They're famous for their love carvings, so tourists show up expecting... a lot. But less than ten percent of the carvings are about love. The rest show gods, musicians, dancers, warriors and everyday life. Love was just part of life. So they carved it into the walls, with everything else."
+    },
+    {
+      "chapter": "Myths You Probably Believed",
+      "shots": [
+        {
+          "type": "me",
+          "pose": "point_up",
+          "face": "smug",
+          "say": "Now, a few things the internet gets wrong.",
+          "text": "MYTH BUSTING"
+        },
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "smug",
+              "hold": "box",
+              "wear": "gold",
+              "hat": "crown"
+            }
+          ],
+          "say": "You may have heard that Cleopatra used a box full of buzzing bees as a... device.",
+          "props": [
+            "bee"
+          ],
+          "label": "CLEOPATRA"
+        },
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "unimpressed",
+              "wear": "gold",
+              "hat": "crown"
+            }
+          ],
+          "say": "There's no ancient evidence for that at all. It's a modern story.",
+          "props": [
+            "bee"
+          ],
+          "cross": true,
+          "text": "NO EVIDENCE"
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "think",
+              "face": "thinking",
+              "wear": "rich",
+              "hat": "crown",
+              "beard": true
+            }
+          ],
+          "say": "A Greek legend says King Minos used a goat's bladder for protection. But that's a myth too.",
+          "props": [
+            "goat"
+          ],
+          "text": "JUST A MYTH"
+        },
+        {
+          "type": "map",
+          "region": "england",
+          "label": "DUDLEY CASTLE, 1640s",
+          "say": "The oldest condoms we've actually found were dug out of a toilet pit at Dudley Castle, in England. From the 1640s.",
+          "prop": "castle"
+        },
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "disgusted",
+              "wear": "white",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "Made from animal gut. And probably reused.",
+          "props": [
+            "sheep",
+            "castle"
+          ],
+          "text": "REUSED?!"
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "smug",
+          "say": "History is weird. But it's rarely as weird as the internet wants it to be."
+        }
+      ],
+      "say": "Now, a few things the internet gets wrong. You may have heard that Cleopatra used a box full of buzzing bees as a... device. There's no ancient evidence for that at all. It's a modern story. A Greek legend says King Minos used a goat's bladder for protection. But that's a myth too. The oldest condoms we've actually found were dug out of a toilet pit at Dudley Castle, in England. From the 1640s. Made from animal gut. And probably reused. History is weird. But it's rarely as weird as the internet wants it to be."
+    },
+    {
+      "chapter": "Nothing Has Changed",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "cave",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "happy",
+              "wear": "fur",
+              "hat": "messy_hair",
+              "beard": true
+            },
+            {
+              "pose": "sit",
+              "face": "happy",
+              "wear": "fur",
+              "hat": "long_hair"
+            }
+          ],
+          "say": "So, what did ancient humans do for pleasure? Pretty much what we do.",
+          "props": [
+            "campfire",
+            "heart"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "desert",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "happy",
+              "hold": "tablet",
+              "wear": "robe",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "Sumerians wrote love poems to kings.",
+          "props": [
+            "heart"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "river",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "smug",
+              "hold": "leafy_green",
+              "wear": "white",
+              "hat": "egypt_hair"
+            }
+          ],
+          "say": "Egyptians ate lettuce and hoped for the best."
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "throw",
+              "face": "excited",
+              "wear": "toga",
+              "hat": "curly_hair",
+              "beard": true
+            }
+          ],
+          "say": "Greeks threw wine at targets and shouted names.",
+          "props": [
+            "bullseye",
+            "amphora"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "present",
+              "face": "happy",
+              "wear": "purple",
+              "hat": "long_hair"
+            }
+          ],
+          "say": "Romans wrote love notes on walls, and argued about who was allowed to kiss.",
+          "props": [
+            "graffiti",
+            "heart"
+          ]
+        },
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "hold",
+              "face": "happy",
+              "hold": "book",
+              "wear": "yellow",
+              "hat": "turban"
+            },
+            {
+              "pose": "stand",
+              "face": "happy",
+              "wear": "pink",
+              "hat": "black_hair"
+            }
+          ],
+          "say": "And in India, someone wrote a whole guide to treating each other well.",
+          "props": [
+            "heart"
+          ]
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "SHH!",
+            "prop": "lock",
+            "mark": "x"
+          },
+          "right": {
+            "title": "TALK",
+            "prop": "speech_bubble",
+            "mark": "tick"
+          },
+          "say": "The big difference isn't how people loved. It's who was allowed to talk about it."
+        },
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "crossed",
+              "face": "angry",
+              "wear": "toga",
+              "hat": "short_hair",
+              "beard": true
+            },
+            {
+              "pose": "present",
+              "face": "happy",
+              "hold": "brush",
+              "wear": "toga",
+              "hat": "short_hair"
+            }
+          ],
+          "say": "In the same Roman world, one man banned a kiss, while others painted love on their walls.",
+          "props": [
+            "painting"
+          ]
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "neutral",
+          "say": "Every age thinks it invented both the rules and the rule breakers. It didn't."
+        },
+        {
+          "type": "list",
+          "title": "MOST ROMANTIC?",
+          "items": [
+            [
+              "love_letter",
+              "Sumer"
+            ],
+            [
+              "leafy_green",
+              "Egypt"
+            ],
+            [
+              "bullseye",
+              "Greece"
+            ],
+            [
+              "graffiti",
+              "Rome"
+            ],
+            [
+              "book",
+              "India"
+            ]
+          ],
+          "say": "So, which ancient culture do you think was the most romantic? Tell me in the comments."
+        },
+        {
+          "type": "me",
+          "pose": "wave",
+          "face": "happy",
+          "say": "And subscribe, because the history of marriage is even stranger than this.",
+          "prop": "ring"
+        }
+      ],
+      "say": "So, what did ancient humans do for pleasure? Pretty much what we do. Sumerians wrote love poems to kings. Egyptians ate lettuce and hoped for the best. Greeks threw wine at targets and shouted names. Romans wrote love notes on walls, and argued about who was allowed to kiss. And in India, someone wrote a whole guide to treating each other well. The big difference isn't how people loved. It's who was allowed to talk about it. In the same Roman world, one man banned a kiss, while others painted love on their walls. Every age thinks it invented both the rules and the rule breakers. It didn't. So, which ancient culture do you think was the most romantic? Tell me in the comments. And subscribe, because the history of marriage is even stranger than this."
+    }
+  ]
+}

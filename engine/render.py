@@ -30,7 +30,7 @@ def ease(t):
 
 def animate_flags(shot):
     t = S.norm_type(shot.get("type"))
-    if shot.get("_ai"):
+    if shot.get("_ai") and not shot.get("_aibg"):
         return False, False
     if t == "me":
         return True, True
@@ -81,10 +81,80 @@ def _bird_imgs(px):
     return imgs
 
 
-class ShotSource:
-    """Lazily renders the variants (blink / mouth / bob) of one shot, plus its moving parts."""
+POP = (0.35, 0.62, 0.88, 1.06, 1.12, 1.07, 1.02, 1.0)
+POP_P = (0.7, 0.86, 0.98, 1.04, 1.02, 1.0)
+STAMP = (1.9, 1.55, 1.25, 1.02, .94, .98, 1.0, 1.0)
 
-    def __init__(self, shot, W, H, ai_path=None, native=False, seed=1):
+
+def _norm_word(w):
+    return "".join(ch for ch in str(w).lower() if ch.isalnum())
+
+
+def _tokens(text):
+    out = []
+    for raw in str(text or "").replace("_", " ").replace("-", " ").split():
+        w = _norm_word(raw)
+        if len(w) >= 3 and w not in ("the", "and", "with", "for", "from", "that", "this", "was", "were", "are", "you", "his", "her"):
+            out.append(w)
+    return out
+
+
+def _sing(w):
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 3 and w.endswith("es") and w[-3] in "sxzh":
+        return w[:-2]
+    if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        return w[:-1]
+    return w
+
+
+def match_time(kw, words, default=None):
+    """First time (s, relative to shot start) a keyword of kw is spoken."""
+    toks = list({_sing(k) for k in _tokens(kw)} | set(_tokens(kw)))
+    if not toks or not words:
+        return default
+    for w, t in words:
+        if len(w) < 3:
+            continue
+        w = _sing(w)
+        for k in toks:
+            if w == k or (len(k) >= 4 and len(w) >= 4 and (w.startswith(k[:5]) or k.startswith(w[:5]))):
+                return t
+            if k.isdigit() and k in w:
+                return t
+    return default
+
+
+_ALIAS = None
+
+
+def prop_words(name):
+    """The prop's name plus every other name that draws the same picture (so 'stick' finds pregnancy_test)."""
+    global _ALIAS
+    if _ALIAS is None:
+        _ALIAS = {}
+        for k, fn in D.PROPS.items():
+            _ALIAS.setdefault(fn, []).append(k)
+        try:
+            from .anyprop import SYN
+            for k, v in SYN.items():
+                if v in D.PROPS:
+                    _ALIAS.setdefault(D.PROPS[v], []).append(k)
+        except Exception:
+            pass
+    n = D.prop_name(name)
+    words = [str(name)]
+    if n:
+        words += _ALIAS.get(D.PROPS[n], [])
+    return " ".join(words)
+
+
+class ShotSource:
+    """Renders one shot: a still base picture (background, narrator) plus animated layers
+    (people, props, labels, marks) that appear exactly when their word is spoken."""
+
+    def __init__(self, shot, W, H, ai_path=None, native=False, seed=1, timing=None):
         self.shot, self.W, self.H = shot, W, H
         self.cache = {}
         self.ai = None
@@ -97,32 +167,86 @@ class ShotSource:
         self.focus, self.zoom_hint = (.5, .5), 1.0
         self.native = native
         self.specs = None
+        self.reveals = None
         self.sprites = []
+        self.people = []
+        self.rev = []
         self.birds = []
         self.snow = None
+        self.events = []
         self.rnd = random.Random(seed)
+        tm = timing or {}
+        self.words = tm.get("words") or []          # [(word, t_rel_to_shot_start)]
+        self.offset = tm.get("offset", 0.0)         # this segment starts this many seconds into the shot
+        self.dur = tm.get("dur", 4.0)               # whole shot length (s)
+        self.live = timing is not None
+        self.frame = tm.get("frame", "wide")       # wide / medium / close (camera distance)
+        self.sc = OVERSCAN * {"wide": 1.0, "medium": 1.2, "close": 1.45}.get(self.frame, 1.0)
+        self.enter = tm.get("enter", True)          # False: same people as the shot before -> no pop-in
+        self.emph = []                              # (t, x, y) camera punch-ins when a key word is spoken
 
-    def get(self, blink=False, mouth=0, bob=0):
-        key = (blink, mouth, bob)
+    # ---------- base picture ----------
+    def get(self, blink=False, mouth=0, bob=0, sway=0):
+        key = (blink, mouth, bob, sway)
         if key not in self.cache:
-            if len(self.cache) > 8:
+            if len(self.cache) > 40:
                 self.cache.pop(next(iter(self.cache)))
             first = self.specs is None
-            specs = [] if first else []
+            specs, revs = [], []
             img, f, z = S.render(self.shot, self.W, self.H, K=2, blink=blink, mouth=0.8 if mouth else 0.0,
-                                 bob=bob * self.H * .004, out_scale=OVERSCAN, ai_image=self.ai, sprites=specs)
+                                 bob=bob * self.H * .004, out_scale=self.sc, ai_image=self.ai, sprites=specs,
+                                 reveals=revs if self.live else None, sway=sway * 6.0)
             self.focus, self.zoom_hint = f, z
             self.cache[key] = img
             if first:
-                self.specs = specs
+                self.specs, self.reveals = specs, revs
                 self._prepare()
         return self.cache[key]
 
+    def _appear(self, kw, order, default_gap=.45, first=.2):
+        if not self.live:
+            return -1.0 + 0.1 * order          # old behaviour: already there / quick pops
+        lim = max(.2, self.dur * .6)
+        t = match_time(kw, self.words)
+        if t is None:
+            t = min(lim, first + default_gap * order)
+        return max(0.0, min(t - 0.12, self.dur - .4))
+
     def _prepare(self):
-        sc = OVERSCAN
+        sc = self.sc
+        W, H = self.W, self.H
+        props_unmatched = 0
         for i, sp in enumerate(self.specs):
+            kind = sp.get("kind", "prop")
             try:
-                im = _sprite_image(sp, self.H, sc)
+                if kind == "person":
+                    enter = self.live and self.enter
+                    t0 = (min(.25 * sp.get("order", 0), self.dur * .3) if enter else -1.0)
+                    self.people.append(dict(sp=sp, cache={}, t0=t0, ph=self.rnd.uniform(0, 6.28),
+                                            walk=D.norm_pose(sp["kw"].get("pose")) in ("walk", "run")))
+                    if self.live and sp.get("name"):
+                        mt = match_time(prop_words(sp["name"]), self.words)
+                        if mt is not None and mt > .3:     # the thing in his hand is mentioned: zoom to it
+                            self.emph.append((mt - .1, sp["x"] / W, (sp["feet"] - sp["H"] * .75) / H))
+                    continue
+                if kind == "overlay":
+                    im, x, y = self._overlay_image(sp, sc)
+                    if im is None:
+                        continue
+                    what = sp["what"]
+                    if what == "mark":
+                        t0 = (self.dur * .5 if self.live else -1)
+                        t0 = self._appear(sp.get("kw"), 0) if match_time(sp.get("kw"), self.words) is not None else t0
+                        anim = "stamp"
+                    elif what == "caption":
+                        t0, anim = (0.05 if self.live else -1), "wipe"
+                    elif what == "label":
+                        t0, anim = self._appear(sp.get("kw"), 1, first=.6), "wipe"
+                    else:
+                        t0, anim = self._appear(sp.get("kw"), 0, first=.25), "pop"
+                    self.sprites.append(dict(img=im, alt=None, x=x, y=y, anim=anim, ph=0, t0=t0, kind=what))
+                    continue
+                im = _sprite_image(sp, H, sc)
             except Exception:
                 continue
             alt = None
@@ -131,35 +255,149 @@ class ShotSource:
                 alt = Image.new("RGBA", im.size, (0, 0, 0, 0))
                 tall = im.resize((w, int(h * 1.07)), Image.BILINEAR)
                 alt.paste(tall, (0, h - tall.size[1]), tall)
+            name = sp.get("name", "")
+            if self.live:
+                mt = match_time(prop_words(name), self.words)
+                if mt is None:
+                    t0 = min(max(.2, self.dur * .6), .35 + .4 * props_unmatched)
+                    props_unmatched += 1
+                else:
+                    t0 = min(max(0.0, mt - .12), max(.3, self.dur * .55))
+                    if sp["anim"] not in ("drift",) and t0 > .3:
+                        self.emph.append((t0, sp["x"] / W, sp["y"] / H))
+            else:
+                t0 = (3 + 5 * i) / FPS
             self.sprites.append(dict(img=im, alt=alt, x=sp["x"] * sc, y=sp["y"] * sc, anim=sp["anim"],
-                                     ph=self.rnd.uniform(0, 6.28), start=3 + 5 * i))
+                                     ph=self.rnd.uniform(0, 6.28), t0=t0, kind="prop"))
+        # items that appear one by one (lists, timelines, diagrams, compare, big text)
+        if self.live and self.reveals:
+            n = len(self.reveals)
+            for r in sorted(self.reveals, key=lambda r: r["order"]):
+                k = r["order"]
+                if k == 0:
+                    t0 = 0.0
+                else:
+                    t0 = match_time(r["kw"], self.words)
+                    if t0 is None:
+                        t0 = (self.dur * .75) * k / max(1, n)
+                    t0 = max(0.0, t0 - .15)
+                x0, y0, x1, y1 = (v * sc for v in r["box"])
+                self.rev.append(dict(box=(int(x0), int(y0), int(x1), int(y1)), t0=t0))
+            # keep them in time order
+            last = 0.0
+            for r in self.rev:
+                r["t0"] = max(r["t0"], last)
+                last = r["t0"]
         t = S.norm_type(self.shot.get("type"))
         bg = D.norm_bg(self.shot.get("bg"))
-        if self.ai is None and t in ("draw", "crowd") and bg in OUTDOOR and self.shot.get("birds", True):
+        if t in ("draw", "crowd") and bg in OUTDOOR and self.shot.get("birds", True) and (self.ai is None or self.shot.get("_aibg")):
             n = self.rnd.choice((1, 2, 2, 3))
-            imgs = _bird_imgs(self.H * .026 * sc)
+            imgs = _bird_imgs(H * .026 * sc)
             for k in range(n):
-                self.birds.append(dict(imgs=imgs, x0=self.rnd.uniform(-.05, .55) * self.W * sc,
-                                       y0=self.rnd.uniform(.08, .26) * self.H * sc,
-                                       v=self.rnd.uniform(.05, .09) * self.W * sc, ph=self.rnd.uniform(0, 6.28),
+                self.birds.append(dict(imgs=imgs, x0=self.rnd.uniform(-.05, .55) * W * sc,
+                                       y0=self.rnd.uniform(.08, .26) * H * sc,
+                                       v=self.rnd.uniform(.05, .09) * W * sc, ph=self.rnd.uniform(0, 6.28),
                                        flap=self.rnd.randint(3, 5)))
         if bg == "snow" and self.ai is None and t in ("draw", "crowd"):
             self.snow = [(self.rnd.uniform(0, 1), self.rnd.uniform(0, 1), self.rnd.uniform(2, 5), self.rnd.uniform(.04, .09))
                          for _ in range(70)]
+        # sound pops for things that arrive with a word
+        for sp in self.sprites:
+            if sp["kind"] in ("prop", "mark", "stamp") and sp["t0"] >= self.offset and sp["t0"] > .25:
+                self.events.append((sp["t0"] - self.offset, "pop"))
+
+    def _overlay_image(self, sp, sc):
+        W, H, K = self.W, self.H, 2
+        im = Image.new("RGBA", (W * K, H * K), (0, 0, 0, 0))
+        pen = D.Pen(im, K, seed=11)
+        S.draw_overlay(pen, sp["what"], sp["args"], W, H)
+        bb = im.getbbox()
+        if not bb:
+            return None, 0, 0
+        pad = 6
+        bb = (max(0, bb[0] - pad), max(0, bb[1] - pad), min(im.size[0], bb[2] + pad), min(im.size[1], bb[3] + pad))
+        crop = im.crop(bb)
+        f = sc / K
+        crop = crop.resize((max(2, int(crop.size[0] * f)), max(2, int(crop.size[1] * f))), Image.LANCZOS)
+        return crop, (bb[0] + bb[2]) / 2 * f, (bb[1] + bb[3]) / 2 * f
+
+    def _person_img(self, P, blink, sway_q, step_q):
+        key = (blink, sway_q, step_q)
+        if key not in P["cache"]:
+            if len(P["cache"]) > 30:
+                P["cache"].pop(next(iter(P["cache"])))
+            sp = P["sp"]
+            K, sc = 2, self.sc
+            ph = sp["H"]
+            bw, bh = ph * 2.4, ph * 1.55
+            im = Image.new("RGBA", (int(bw * K), int(bh * K)), (0, 0, 0, 0))
+            pen = D.Pen(im, K, seed=5 + sp.get("order", 0))
+            D.draw_person(pen, bw / 2, bh * .9, ph, blink=blink, sway=sway_q * 3.0,
+                          step=(None if step_q is None else step_q / 2.0), shadow=False, **sp["kw"])
+            f = sc / K
+            im = im.resize((max(2, int(im.size[0] * f)), max(2, int(im.size[1] * f))), Image.LANCZOS)
+            P["cache"][key] = (im, bw / 2 * sc, bh * .9 * sc)
+        return P["cache"][key]
 
     def animated(self):
-        return bool(self.sprites or self.birds or self.snow)
+        return bool(self.sprites or self.birds or self.snow or self.people or self.rev)
 
     def compose(self, base, i):
         if not self.animated():
             return base
-        t = i / FPS
+        t = self.offset + i / FPS
         img = base.copy()
         W, H = img.size
+        # items still hidden (lists, timelines...) are covered with the page colour
+        if self.rev:
+            d = ImageDraw.Draw(img)
+            for r in self.rev:
+                k = (t - r["t0"]) * FPS
+                if k >= 7:
+                    continue
+                x0, y0, x1, y1 = r["box"]
+                if k <= 0:
+                    d.rectangle([x0, y0, x1, y1], fill=(255, 255, 255))
+                else:   # quick wipe from left to right
+                    xs = x0 + (x1 - x0) * ease(k / 7)
+                    d.rectangle([int(xs), y0, x1, y1], fill=(255, 255, 255))
+        for b in self.birds:
+            im = b["imgs"][(i // b["flap"]) % 2]
+            x = int(b["x0"] + b["v"] * t)
+            if x > W + 50:
+                continue
+            y = int(b["y0"] + math.sin(t * 1.7 + b["ph"]) * H * .012)
+            img.paste(im, (x, y), im)
+        # people
+        for P in self.people:
+            k = (t - P["t0"]) * FPS
+            if k < 0:
+                continue
+            sp = P["sp"]
+            blink = (int((t + P["ph"]) * 10) % 37) in (0, 1)
+            sway_q = int(round(math.sin(t * 2.6 + P["ph"]) * 2))
+            step_q = None
+            x = sp["x"] * self.sc
+            if P["walk"]:
+                step_q = int(round(math.sin(t * 9.0 + P["ph"]) * 2))
+                prog = ease(min(1.0, t / max(.6, self.dur * .7)))
+                dirn = -1 if sp["kw"].get("flip") else 1
+                x = x - dirn * (1 - prog) * W * .28
+            pim, ax, ay = self._person_img(P, blink, sway_q, step_q)
+            bob = -abs(math.sin(t * 9.0)) * H * .006 if P["walk"] else 0
+            if k < len(POP_P):
+                z = POP_P[int(k)]
+                pim = pim.resize((max(2, int(pim.size[0] * z)), max(2, int(pim.size[1] * z))), Image.BILINEAR)
+                ax, ay = ax * z, ay * z
+            img.paste(pim, (int(x - ax), int(sp["feet"] * self.sc - ay + bob)), pim)
+        # props, labels, marks
         for sp in self.sprites:
             im = sp["img"]
             dx = dy = 0.0
             a = sp["anim"]
+            k = (t - sp["t0"]) * FPS
+            if a in ("pop", "float", "idle", "drift", "stamp", "wipe", "grow") and k < 0:
+                continue
             if a == "float":
                 dy = math.sin(t * 2.1 + sp["ph"]) * H * .009
             elif a == "drift":
@@ -167,27 +405,38 @@ class ShotSource:
                 dy = math.sin(t * 1.1 + sp["ph"]) * H * .004
             elif a == "idle":
                 dy = -abs(math.sin(t * 2.6 + sp["ph"])) * H * .006
-            elif a == "pop":
+            elif a == "pop" and sp["kind"] == "prop":
                 dy = math.sin(t * 1.8 + sp["ph"]) * H * .005
             elif a == "flicker" and sp["alt"] is not None and (i // 3) % 2:
                 im = sp["alt"]
-            if a in ("pop", "float", "idle"):
-                k = i - sp.get("start", 0)
+            if a == "grow":
                 if k < 0:
-                    continue          # not on screen yet
-                if k < 8:             # pop in: 0 -> 1.12 -> 1
-                    z = (0.35, 0.6, 0.85, 1.05, 1.12, 1.08, 1.03, 1.0)[k]
-                    w0, h0 = im.size
-                    im = im.resize((max(2, int(w0 * z)), max(2, int(h0 * z))), Image.BILINEAR)
+                    continue
+                g = ease(min(1.0, k / 14))
+                if g < 1:
+                    h2 = max(2, int(im.size[1] * g))
+                    w2 = max(2, int(im.size[0] * (.6 + .4 * g)))
+                    gi = im.resize((w2, h2), Image.BILINEAR)
+                    x = int(sp["x"] - w2 / 2)
+                    y = int(sp["y"] + im.size[1] / 2 - h2)
+                    img.paste(gi, (x, y), gi)
+                    continue
+                dx = math.sin(t * 1.6 + sp["ph"]) * W * .002
+            if a in ("pop", "float", "idle", "drift") and k < len(POP):
+                z = POP[int(k)]
+                im = im.resize((max(2, int(im.size[0] * z)), max(2, int(im.size[1] * z))), Image.BILINEAR)
+            elif a == "stamp" and k < len(STAMP):
+                z = STAMP[int(k)]
+                im = im.resize((max(2, int(im.size[0] * z)), max(2, int(im.size[1] * z))), Image.BILINEAR)
+            elif a == "wipe" and k < 9:
+                w = max(1, int(im.size[0] * ease(k / 9)))
+                im = im.crop((0, 0, w, im.size[1]))
+                x = int(sp["x"] - sp["img"].size[0] / 2)
+                y = int(sp["y"] - im.size[1] / 2)
+                img.paste(im, (x, y), im)
+                continue
             x = int(sp["x"] + dx - im.size[0] / 2)
             y = int(sp["y"] + dy - im.size[1] / 2)
-            img.paste(im, (x, y), im)
-        for b in self.birds:
-            im = b["imgs"][(i // b["flap"]) % 2]
-            x = int(b["x0"] + b["v"] * t)
-            if x > W + 50:
-                continue
-            y = int(b["y0"] + math.sin(t * 1.7 + b["ph"]) * H * .012)
             img.paste(im, (x, y), im)
         if self.snow:
             d = ImageDraw.Draw(img)
@@ -198,8 +447,8 @@ class ShotSource:
         return img
 
 
-def frame_states(shot, n, mouth_env, seed):
-    """Per-frame (blink, mouth, bob)."""
+def frame_states(shot, n, mouth_env, seed, t0=0.0):
+    """Per-frame (blink, mouth, bob, sway). sway = -2..2 arm swing steps for the talking narrator."""
     anim, talk = animate_flags(shot)
     rnd = random.Random(seed)
     out = []
@@ -207,7 +456,7 @@ def frame_states(shot, n, mouth_env, seed):
     talk_phase = 0
     for i in range(n):
         if not anim:
-            out.append((False, 0, 0))
+            out.append((False, 0, 0, 0))
             continue
         blink = next_blink <= i < next_blink + 3
         if i >= next_blink + 3:
@@ -219,13 +468,24 @@ def frame_states(shot, n, mouth_env, seed):
             m = 1 if (talk_phase // 3) % 2 == 0 else 0
         else:
             talk_phase = 0
-        out.append((blink, m, bob))
+        sw = 0
+        if talk:
+            tt = t0 + i / FPS
+            sw = int(round(math.sin(tt * 3.1 + seed) * 1.6 + math.sin(tt * 1.3) * .6))
+            sw = max(-2, min(2, sw))
+        out.append((blink, m, bob, sw))
     return out
 
 
-def camera(i, n, style, focus, zh, pop):
+def camera(i, n, style, focus, zh, pop, frame="wide"):
     """Return view scale v (>=1) and center (fx, fy) in 0..1 for frame i."""
     t = i / max(1, n - 1)
+    if frame in ("medium", "close"):
+        base = 1.2 if frame == "medium" else 1.45
+        v = base + .035 * ease(t) * (1 if i % 2 == 0 or True else -1)
+        fx, fy = focus
+        fy = fy - (.1 if frame == "close" else .04)
+        return v, 0.5 + (fx - 0.5) * .9, 0.5 + (fy - 0.5) * .9
     if style == "in":
         v = 1.0 + 0.055 * ease(t) * zh
     elif style == "out":
@@ -255,9 +515,13 @@ def render_segment(task):
     stopf = task.get("stopfile")
     W, H = task["W"], task["H"]
     n = task["frames"]
-    src = ShotSource(task["shot"], W, H, task.get("ai_path"), seed=task["seed"])
-    states = frame_states(task["shot"], n, task.get("env"), task["seed"])
-    first = src.get(False, 0, 0)
+    tm = task.get("timing")
+    src = ShotSource(task["shot"], W, H, task.get("ai_path"), seed=task["seed"], timing=tm)
+    states = frame_states(task["shot"], n, task.get("env"), task["seed"], t0=(tm or {}).get("offset", 0.0))
+    if tm is not None and S.norm_type(task["shot"].get("type")) in ("draw",):
+        states = [(False, 0, 0, 0)] * n      # people are animated layers; the background stays still
+    first = src.get(False, 0, 0, 0)
+    trans = task.get("transition")
     style = task.get("cam", "in")
     pop = task.get("pop", False)
     ow, oh = W, H
@@ -269,13 +533,28 @@ def render_segment(task):
         for i in range(n):
             if stopf and i % 30 == 0 and os.path.exists(stopf):
                 raise KeyboardInterrupt("stopped")
-            b, m, bb = states[i]
-            img = src.compose(src.get(b, m, bb), i)
+            img = src.compose(src.get(*states[i]), i)
             IW, IH = img.size
-            v, cx, cy = camera(i, n, style, src.focus, src.zoom_hint, pop)
+            v, cx, cy = camera(i, n, style, src.focus, src.zoom_hint, pop, src.frame)
+            if src.emph and src.frame == "wide":
+                tt = src.offset + i / FPS
+                for (te, ex, ey) in src.emph:
+                    d = tt - te
+                    if 0 <= d < 1.6:
+                        b = ease(d / .22) if d < .22 else max(0.0, 1 - (d - .22) / 1.38) ** 2
+                        v *= 1 + .085 * b
+                        cx += (ex - cx) * .35 * b
+                        cy += (ey - cy) * .25 * b
             cw, ch = IW / v, IH / v
             box = _clamp_box(cx * IW, cy * IH, cw, ch, IW, IH)
             fr = img.crop(tuple(int(round(c)) for c in box)).resize((ow, oh), Image.BILINEAR)
+            if trans and i < 8:      # new chapter: the page slides in from the right
+                k = ease((i + 1) / 8)
+                sh_ = int(ow * (1 - k))
+                if sh_ > 0:
+                    can = Image.new("RGB", (ow, oh), (255, 255, 255))
+                    can.paste(fr, (sh_, 0))
+                    fr = can
             p.stdin.write(fr.tobytes())
         p.stdin.close()
         err = p.stderr.read()
@@ -283,6 +562,11 @@ def render_segment(task):
         if p.returncode != 0:
             raise RuntimeError("ffmpeg segment error: " + err.decode(errors="ignore")[-400:])
         os.replace(out + ".tmp.mp4", out)
+        try:
+            with open(out + ".ev.json", "w") as fh:
+                json.dump(src.events, fh)
+        except Exception:
+            pass
     except BaseException:
         try:
             p.stdin.close()
@@ -292,6 +576,14 @@ def render_segment(task):
         p.wait()
         raise
     return task["idx"], out
+
+
+def segment_events(out):
+    try:
+        with open(out + ".ev.json") as fh:
+            return [tuple(e) for e in json.load(fh)]
+    except Exception:
+        return []
 
 
 def run_pool(tasks, progress=None, procs=None):

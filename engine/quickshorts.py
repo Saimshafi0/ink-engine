@@ -28,7 +28,7 @@ def validate_pair(data):
                 s["text"] = s["say"].upper()
         if data.get("more_visuals", True):
             from . import visual as V
-            V.boost([shots], float(data.get("max_narrator", .35)))
+            V.boost([shots], float(data.get("max_narrator", .2)))
         sh["shots"] = shots
         sh.setdefault("topic", data.get("topic", "Short"))
         sh.setdefault("title", sh["topic"][:48])

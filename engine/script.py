@@ -81,11 +81,12 @@ def validate(data, kind="video"):
             s["type"] = S.norm_type(t0)
             if t0 and S.TYPE_ALIAS.get(str(t0).lower(), str(t0).lower()) not in S.SHOT_TYPES:
                 warn.append(f"Scene {n} shot {j + 1}: type '{t0}' samajh nahi aaya, narrator use hoga.")
+            from .anyprop import known
             for key in ("prop", "think"):
-                if s.get(key) and not D.prop_name(s[key]):
+                if s.get(key) and not known(s[key]):
                     warn.append(f"Scene {n} shot {j + 1}: prop '{s[key]}' library mein nahi, label box banega.")
             for p in (s.get("props") or []) if isinstance(s.get("props"), list) else []:
-                if not D.prop_name(p):
+                if not known(p):
                     warn.append(f"Scene {n} shot {j + 1}: prop '{p}' library mein nahi, label box banega.")
             if s["type"] == "big" and not s.get("text"):
                 s["text"] = "..."
@@ -96,7 +97,7 @@ def validate(data, kind="video"):
     data["scenes"] = clean
     if data.get("more_visuals", True):
         from . import visual as V
-        n = V.boost([sc["shots"] for sc in clean], float(data.get("max_narrator", .3)))
+        n = V.boost([sc["shots"] for sc in clean], float(data.get("max_narrator", .15)))
         if n:
             warn.append(f"{n} narrator shots ko scenes mein badal diya (zyada visuals).")
     return data, warn

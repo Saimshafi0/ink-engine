@@ -194,17 +194,56 @@ POSES = {
     "explain":   dict(L=[(-.35, .75), (-.45, 1.45)], R=[(.7, .6), (1.3, .25)], LL=[(-.25, .8), (-.32, 1.6)], RL=[(.25, .8), (.32, 1.6)], open_hands=True),
     "throw":     dict(L=[(-.6, .3), (-1.2, .05)], R=[(.65, -.2), (.4, -1.0)], LL=[(-.4, .75), (-.65, 1.55)], RL=[(.35, .8), (.45, 1.6)], holds="R"),
     "dig":       dict(L=[(.5, .5), (1.0, .9)], R=[(.6, .45), (1.15, .6)], LL=[(-.3, .75), (-.5, 1.6)], RL=[(.3, .8), (.4, 1.6)], lean=.15),
+    "lean":      dict(L=[(-.45, .7), (-.55, 1.4)], R=[(.55, .65), (.7, 1.35)], LL=[(-.15, .85), (-.1, 1.65)], RL=[(.4, .75), (.55, 1.55)], lean=.18),
+    "present":   dict(L=[(-.7, .4), (-1.3, -.1)], R=[(.7, .4), (1.3, -.1)], LL=[(-.25, .8), (-.32, 1.6)], RL=[(.25, .8), (.32, 1.6)], open_hands=True),
+    "clap":      dict(L=[(-.15, .55), (.25, .45)], R=[(.15, .55), (-.25, .45)], LL=[(-.25, .8), (-.32, 1.6)], RL=[(.25, .8), (.32, 1.6)]),
+    "look":      dict(L=[(-.35, .75), (-.45, 1.45)], R=[(.35, .75), (.45, 1.45)], LL=[(-.25, .8), (-.32, 1.6)], RL=[(.25, .8), (.32, 1.6)], lean=.12),
+    "bow":       dict(L=[(-.5, .9), (-.7, 1.4)], R=[(.5, .9), (.7, 1.4)], LL=[(-.3, .85), (-.4, 1.55)], RL=[(.3, .85), (.4, 1.55)], lean=.35),
+    "flex":      dict(L=[(-.9, .2), (-1.1, -.6)], R=[(.9, .2), (1.1, -.6)], LL=[(-.3, .8), (-.4, 1.6)], RL=[(.3, .8), (.4, 1.6)]),
     "lie":       dict(L=[(-.35, .75), (-.45, 1.45)], R=[(.35, .75), (.45, 1.45)], LL=[(-.12, .8), (-.12, 1.6)], RL=[(.12, .8), (.12, 1.6)], lie=True),
 }
 FACES = ["neutral", "happy", "smug", "thinking", "confused", "shocked", "sad", "scared", "angry",
          "sweating", "laugh", "unimpressed", "disgusted", "sleepy", "excited", "worried"]
 POSE_ALIAS = {"point_right": "point", "arms_crossed": "crossed", "cross": "crossed", "hands_on_hips": "hips",
               "happy": "celebrate", "cheer": "celebrate", "idle": "stand", "neutral": "stand",
-              "thinking": "think", "talk": "explain", "present": "explain", "hunt": "throw",
-              "sleep": "lie", "farm": "dig", "work": "dig", "eat": "hold", "drink": "hold", "afraid": "scared"}
+              "thinking": "think", "talk": "explain", "hunt": "throw",
+              "sleep": "lie", "farm": "dig", "work": "dig", "eat": "hold", "drink": "hold", "afraid": "scared", "leaning": "lean", "show": "present", "applause": "clap", "look_around": "look", "bowing": "bow", "strong": "flex", "muscle": "flex"}
 FACE_ALIAS = {"surprised": "shocked", "confused": "confused", "curious": "thinking", "smirk": "smug",
               "joy": "happy", "fear": "scared", "mad": "angry", "bored": "unimpressed", "tired": "sleepy",
               "nervous": "worried", "proud": "smug", "gross": "disgusted", "think": "thinking"}
+
+
+def _rot(pt, deg):
+    a = math.radians(deg)
+    return (pt[0] * math.cos(a) - pt[1] * math.sin(a), pt[0] * math.sin(a) + pt[1] * math.cos(a))
+
+
+def _animate_pose(P, sway, step):
+    Q = dict(P)
+    if sway:
+        Q["R"] = [_rot(q, -sway * (1.0 if i else .7)) for i, q in enumerate(P["R"])]
+        Q["L"] = [_rot(q, sway * (.55 if i else .4)) for i, q in enumerate(P["L"])]
+    if step is not None and not P.get("sit") and not P.get("lie"):
+        a, b = P["LL"], P["RL"]
+        m = (step + 1) / 2          # 0..1
+        def mix(u, v, k):
+            return [(u[i][0] * (1 - k) + v[i][0] * k, u[i][1] * (1 - k) + v[i][1] * k) for i in range(2)]
+        mirror = lambda L: [(-q[0], q[1]) for q in L]
+        Q["LL"] = mix(a, mirror(b) if a[1][0] * b[1][0] > 0 else b, m)
+        Q["RL"] = mix(b, mirror(a) if a[1][0] * b[1][0] > 0 else a, m)
+    return Q
+
+
+def pose_facing(pose):
+    """+1 if the pose reaches/points to the right, -1 to the left, 0 if it doesn't point anywhere."""
+    P = POSES[norm_pose(pose)]
+    if P.get("lean") and abs(P["lean"]) >= .2:
+        return 1 if P["lean"] > 0 else -1
+    r, l = P["R"][1][0], P["L"][1][0]
+    if abs(r) >= 1.0 and abs(l) >= 1.0 and r * l < 0:
+        return 0                                    # arms open both ways
+    best = r if abs(r) >= abs(l) else l
+    return (1 if best > 0 else -1) if abs(best) >= 1.0 else 0
 
 
 def norm_pose(p):
@@ -349,11 +388,15 @@ def draw_face(pen, cx, cy, r, face, blink=False, mouth=0.0, flip=False, lw=5):
 
 def draw_person(pen, x, feet_y, H, pose="stand", face="neutral", blink=False, mouth=0.0,
                 flip=False, lw=None, holding=None, bob=0.0, skin=CREAM, outfit=None, shadow=False,
-                hat=None, beard=None):
-    """Draw one stick person. x = centre, feet_y = ground line, H = total height."""
+                hat=None, beard=None, sway=0.0, step=None):
+    """Draw one stick person. x = centre, feet_y = ground line, H = total height.
+    sway: degrees, arms swing around the shoulder (talking / idle motion).
+    step: -1..1 walking phase (legs swap), None = legs from the pose."""
     pose_n = norm_pose(pose)
     face = norm_face(face)
     P = POSES[pose_n]
+    if sway or step is not None:
+        P = _animate_pose(P, sway, step)
     r = H * 0.25
     lw = lw or max(2.4, H * 0.013)
     s = -1 if flip else 1
@@ -363,6 +406,10 @@ def draw_person(pen, x, feet_y, H, pose="stand", face="neutral", blink=False, mo
         # lying on the ground, head on the left
         cy = feet_y - r * .9
         hx = x - H * .35
+        # a mat / bed under the body so lying down reads clearly on any background
+        pen.rrect(hx - r * 1.25, cy + r * .45, x + H * .62, cy + r * 1.05, r * .3, fill=(214, 196, 160), w=lw * .8)
+        pen.rrect(hx - r * 1.1, cy - r * .1, hx + r * .2, cy + r * .6, r * .3, fill=(246, 244, 236), w=lw * .7)
+        pen.rrect(hx + r * .9, cy + r * .05, x + H * .5, cy + r * .5, r * .2, fill=(120, 150, 200), w=lw * .7)
         pen.line([(hx + r, cy + r * .2), (x + H * .25, cy + r * .2)], lw)
         pen.line([(x + H * .25, cy + r * .2), (x + H * .55, cy + r * .1)], lw)
         pen.line([(x + H * .25, cy + r * .2), (x + H * .55, cy + r * .4)], lw)
@@ -435,12 +482,14 @@ def draw_person(pen, x, feet_y, H, pose="stand", face="neutral", blink=False, mo
         hands["R"] = arm("R")
     if holding:
         hk = P.get("holds", "R")
+        if pose_n in ("facepalm", "think") and hk == "R":
+            hk = "L"     # the right hand is on the face: hold things in the other hand
         if hk == "top":
             hx = (hands["L"][0] + hands["R"][0]) / 2
             hy = min(hands["L"][1], hands["R"][1]) - r * .45
         else:
             hx, hy = hands.get(hk, hands["R"])
-        draw_prop(pen, holding, hx, hy - r * .1, r * 1.0)
+        draw_prop(pen, holding, hx, hy - r * .15, r * 1.35)
     return dict(head=(head_cx, head_cy, r), hands=hands)
 
 
@@ -1472,6 +1521,11 @@ def draw_hat(pen, cx, cy, r, lw, kind="turban"):
         _crown(pen, cx, cy - r * 1.0, r * 1.1, lw)
     elif kind in HAIR_STYLES:
         _hair(pen, cx, cy, r, lw, kind)
+    elif kind in ("mitre", "pope", "bishop"):
+        pen.poly([(cx - r * .62, cy - r * .55), (cx - r * .5, cy - r * 1.5), (cx, cy - r * 1.95), (cx + r * .5, cy - r * 1.5),
+                  (cx + r * .62, cy - r * .55)], fill=(250, 248, 240), w=lw)
+        pen.line([(cx, cy - r * 1.6), (cx, cy - r * .8)], lw * 1.4, C["gold"], wob=0)
+        pen.line([(cx - r * .25, cy - r * 1.3), (cx + r * .25, cy - r * 1.3)], lw * 1.4, C["gold"], wob=0)
 
 
 HAIR_STYLES = {"long_hair": (96, 60, 36), "hair": (96, 60, 36), "woman": (96, 60, 36), "blonde_hair": (226, 184, 92),
@@ -1566,6 +1620,15 @@ def prop_name(n):
         return n
     if n.endswith("s") and n[:-1] in PROPS:
         return n[:-1]
+    from .anyprop import SYN, _singular
+    for k in (n, _singular(n)):
+        t = SYN.get(k)
+        if t and t in PROPS:
+            return t
+    if "_" in n and not n.startswith("__"):
+        head = n.rsplit("_", 1)[1]         # "boundary_stone" -> "stone", "old_fence" -> "fence"
+        if head and head != n:
+            return prop_name(head)
     return None
 
 
@@ -1573,7 +1636,17 @@ def draw_prop(pen, name, x, y, s, lw=None):
     n = prop_name(name)
     lw = lw or max(2.2, s * 0.028)
     if n is None:
-        # unknown prop -> a small labelled box so nothing crashes
+        # any other object -> emoji / AI icon picture
+        try:
+            from .anyprop import picture
+            im = picture(name, s * pen.k * 1.0)
+        except Exception:
+            im = None
+        if im is not None:
+            pen.img.alpha_composite(im, (int(x * pen.k - im.size[0] / 2), int(y * pen.k - im.size[1] / 2))) \
+                if pen.img.mode == "RGBA" else pen.img.paste(im, (int(x * pen.k - im.size[0] / 2), int(y * pen.k - im.size[1] / 2)), im)
+            return
+        # nothing at all -> a small labelled box so nothing crashes
         pen.rrect(x - .45 * s, y - .25 * s, x + .45 * s, y + .25 * s, 10, fill=C["paper"], w=lw)
         pen.text(x, y, str(name)[:10].upper(), int(s * .2), "hand")
         return
@@ -1608,6 +1681,14 @@ def _temple(p, x, gy, s, lw):
         p.line([(cx, gy - s * .66), (cx, gy - s * .2)], lw * .4, stone2, wob=0)
     p.rect(x - wdt / 2 + s * .02, gy - s * .8, x + wdt / 2 - s * .02, gy - s * .7, fill=stone, w=lw)
     p.poly([(x - wdt / 2 - s * .02, gy - s * .8), (x, gy - s * 1.0), (x + wdt / 2 + s * .02, gy - s * .8)], fill=stone2, w=lw)
+
+
+def _flask(p, x, y, s, lw, col):
+    """Science flask for the lab background."""
+    p.poly([(x - .08 * s, y - .5 * s), (x + .08 * s, y - .5 * s), (x + .08 * s, y - .15 * s), (x + .38 * s, y + .42 * s),
+            (x - .38 * s, y + .42 * s), (x - .08 * s, y - .15 * s)], fill=(236, 244, 248), w=lw)
+    p.poly([(x - .22 * s, y + .14 * s), (x + .22 * s, y + .14 * s), (x + .36 * s, y + .4 * s), (x - .36 * s, y + .4 * s)], fill=col, w=0)
+    p.line([(x - .12 * s, y - .5 * s), (x + .12 * s, y - .5 * s)], lw * 1.3)
 
 
 def ground_y(bg, h):
@@ -1744,8 +1825,9 @@ def draw_bg(pen, bg, w, h, seed=0):
         fill((236, 242, 244))
         pen.line([(0, h * .55), (w, h * .55)], lw * .6, (200, 210, 214))
         pen.rect(w * .05, gy - h * .18, w * .95, gy, fill=(220, 226, 230), w=lw)
+        cols = [(120, 190, 120), (120, 170, 230), (236, 170, 90), (200, 130, 200), (120, 190, 120)]
         for i in range(5):
-            _bottle(pen, w * (.15 + i * .17), gy - h * .25, h * .12, lw * .7)
+            _flask(pen, w * (.15 + i * .17), gy - h * .25, h * .12, lw * .7, cols[i])
         ground((210, 214, 216))
     elif bg == "river":
         fill(C["sky"])
@@ -2116,3 +2198,97 @@ PROPS.update({"pregnancy_test": _preg_test, "test_stick": _preg_test, "baby": _b
               "sack": _sack, "grain_bag": _sack, "seed_bag": _sack, "barley": _sack, "urine": _urine, "pee": _urine,
               "urine_glass": _urine, "microscope": _microscope})
 ANIMALS = set(ANIMALS) | {"mouse", "mice", "rat"}
+
+
+
+# ---------------------------------------------------------------- land props
+def _fence(p, x, y, s, lw):
+    wood = (176, 128, 84)
+    for i in range(5):
+        px = x - .44 * s + i * .22 * s
+        p.poly([(px - .05 * s, y + .35 * s), (px - .05 * s, y - .25 * s), (px, y - .33 * s), (px + .05 * s, y - .25 * s),
+                (px + .05 * s, y + .35 * s)], fill=wood, w=lw)
+    for yy in (-.12, .16):
+        p.rect(x - .5 * s, y + (yy - .04) * s, x + .5 * s, y + (yy + .04) * s, fill=(196, 146, 100), w=lw)
+
+
+def _boundary_stone(p, x, y, s, lw):
+    p.poly([(x - .22 * s, y + .45 * s), (x - .26 * s, y - .25 * s), (x - .12 * s, y - .45 * s), (x + .12 * s, y - .45 * s),
+            (x + .26 * s, y - .25 * s), (x + .22 * s, y + .45 * s)], fill=(150, 146, 138), w=lw)
+    # carved god symbols: a star, a crescent moon and a snake
+    _star(p, x - .1 * s, y - .3 * s, .14 * s, lw * .5)
+    p.arc(x + .1 * s, y - .3 * s, .06 * s, .06 * s, 40, 320, lw * .8, (70, 66, 60))
+    p.line([(x - .16 * s, y - .12 * s), (x - .08 * s, y - .17 * s), (x, y - .12 * s), (x + .08 * s, y - .17 * s),
+            (x + .16 * s, y - .12 * s)], lw * .7, (70, 66, 60), wob=.2)
+    for i in range(5):
+        yy = y - .02 * s + i * .08 * s
+        p.line([(x - .14 * s, yy), (x + .14 * s, yy)], lw * .45, (90, 86, 80), wob=.6)
+
+
+def _plow(p, x, y, s, lw):
+    wood = (150, 104, 66)
+    p.line([(x - .45 * s, y - .35 * s), (x + .1 * s, y + .1 * s)], lw * 1.8, wood, wob=0)
+    p.line([(x - .45 * s, y - .35 * s), (x - .55 * s, y - .25 * s)], lw * 1.4, wood, wob=0)
+    p.poly([(x + .05 * s, y + .05 * s), (x + .45 * s, y + .25 * s), (x + .1 * s, y + .3 * s)], fill=(140, 140, 146), w=lw)
+    p.line([(x - .1 * s, y - .02 * s), (x - .05 * s, y + .28 * s)], lw * 1.2, wood, wob=0)
+
+
+def _deed(p, x, y, s, lw):
+    p.rect(x - .3 * s, y - .4 * s, x + .3 * s, y + .4 * s, fill=C["paper"], w=lw)
+    p.text(x, y - .26 * s, "DEED", int(.14 * s), "oswald", INK, weight="Bold")
+    for i in range(3):
+        p.line([(x - .2 * s, y - .08 * s + i * .1 * s), (x + .2 * s, y - .08 * s + i * .1 * s)], lw * .45, wob=.3)
+    p.circle(x + .14 * s, y + .27 * s, .08 * s, fill=RED, w=lw * .6)
+
+
+def _field(p, x, y, s, lw):
+    p.poly([(x - .5 * s, y + .3 * s), (x - .3 * s, y - .15 * s), (x + .3 * s, y - .15 * s), (x + .5 * s, y + .3 * s)],
+           fill=(176, 150, 96), w=lw)
+    for i in range(5):
+        fx = -.3 + i * .15
+        p.line([(x + fx * s, y - .15 * s), (x + fx * 1.6 * s, y + .3 * s)], lw * .5, (130, 104, 64), wob=.2)
+        for j in range(3):
+            tx = x + (fx + (fx * .6) * j / 2.5) * s
+            ty = y - .1 * s + j * .15 * s
+            p.line([(tx, ty), (tx, ty - .1 * s)], lw * .6, GREEN, wob=.2)
+
+
+def _gavel(p, x, y, s, lw):
+    wood = (150, 96, 56)
+    p.line([(x - .35 * s, y + .35 * s), (x + .1 * s, y - .1 * s)], lw * 1.8, wood, wob=0)
+    p.poly([(x - .05 * s, y - .35 * s), (x + .35 * s, y + .05 * s), (x + .22 * s, y + .18 * s), (x - .18 * s, y - .22 * s)], fill=wood, w=lw)
+    p.rect(x - .4 * s, y + .38 * s, x + .1 * s, y + .48 * s, fill=wood, w=lw * .8)
+
+
+def _keep_out(p, x, y, s, lw):
+    p.line([(x, y - .05 * s), (x, y + .5 * s)], lw * 1.6, (150, 104, 66), wob=0)
+    p.rect(x - .38 * s, y - .38 * s, x + .38 * s, y + .02 * s, fill=(246, 236, 206), w=lw)
+    p.text(x, y - .18 * s, "KEEP OUT", int(.14 * s), "oswald", RED, weight="Bold")
+
+
+PROPS.update({"fence": _fence, "wall_fence": _fence, "boundary_stone": _boundary_stone, "kudurru": _boundary_stone,
+              "boundary": _boundary_stone, "marker": _boundary_stone, "plow": _plow, "plough": _plow, "deed": _deed,
+              "land_deed": _deed, "title_deed": _deed, "contract": _deed, "field": _field, "farm_field": _field,
+              "farmland": _field, "land": _field, "gavel": _gavel, "court": _gavel, "judge": _gavel,
+              "keep_out": _keep_out, "keep_out_sign": _keep_out, "no_trespassing": _keep_out})
+
+
+# ---------------------------------------------------------------- nicer animals (our old drawings were too crude)
+def _emoji_prop(ch, scale=1.05):
+    def fn(p, x, y, s, lw):
+        from .anyprop import emoji_image
+        im = emoji_image(ch, int(s * p.k * scale))
+        if im is None:
+            return
+        pos = (int(x * p.k - im.size[0] / 2), int(y * p.k - im.size[1] / 2))
+        if p.img.mode == "RGBA":
+            p.img.alpha_composite(im, pos)
+        else:
+            p.img.paste(im, pos, im)
+    return fn
+
+
+for _n, _ch in (("deer", "\U0001F98C"), ("cow", "\U0001F404"), ("horse", "\U0001F40E"), ("sheep", "\U0001F411"),
+                ("goat", "\U0001F410"), ("camel", "\U0001F42A"), ("ox", "\U0001F402"), ("oxen", "\U0001F402"),
+                ("donkey", "\U0001FACF")):
+    PROPS[_n] = _emoji_prop(_ch)

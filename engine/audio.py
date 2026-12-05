@@ -117,6 +117,8 @@ def _fit(x, n):
 
 
 def sfx(kind):
+    if kind == "soft":
+        return sfx("pop") * 0.45
     if kind == "pop":
         n = int(0.09 * SR)
         t = np.arange(n) / SR

@@ -27,6 +27,30 @@ VOICES = {
     "af_nicole": "Nicole (US female, soft)",
     "bf_emma": "Emma (UK female)",
 }
+# Gemini voices (very natural, need a Gemini key; free limit is small, Kokoro takes over if it runs out)
+GEMINI_VOICES = {
+    "g:Charon": "Gemini Charon (male, informative storyteller) *",
+    "g:Puck": "Gemini Puck (male, upbeat, funny)",
+    "g:Sadaltager": "Gemini Sadaltager (male, knowledgeable)",
+    "g:Algenib": "Gemini Algenib (male, gravelly)",
+    "g:Iapetus": "Gemini Iapetus (male, clear)",
+    "g:Achird": "Gemini Achird (male, friendly)",
+    "g:Zubenelgenubi": "Gemini Zubenelgenubi (male, casual)",
+    "g:Orus": "Gemini Orus (male, firm)",
+    "g:Kore": "Gemini Kore (female, firm)",
+    "g:Aoede": "Gemini Aoede (female, breezy)",
+    "g:Sulafat": "Gemini Sulafat (female, warm)",
+    "g:Leda": "Gemini Leda (female, youthful)",
+}
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY") or None     # set by the pipeline from settings
+GEMINI_STYLE = ("like a witty, curious friend telling a true story: relaxed pace, dry deadpan humour, "
+                "natural pauses, a slight smile in the voice")
+
+
+class GeminiVoiceFailed(Exception):
+    pass
+
+
 EDGE = {"am_": "en-US-AndrewNeural", "bm_": "en-GB-RyanNeural", "af_": "en-US-AvaNeural", "bf_": "en-GB-SoniaNeural"}
 
 
@@ -82,8 +106,23 @@ def _trim(a, thr=0.008):
     return a[s:e]
 
 
+def _gemini_tts(spoken, voice, speed):
+    from . import gemini as G
+    if not GEMINI_KEY:
+        raise GeminiVoiceFailed("Gemini voice ke liye Settings mein Gemini key daalein.")
+    style = GEMINI_STYLE + ("" if abs(speed - 1.0) < .05 else (", a bit faster" if speed > 1 else ", a bit slower"))
+    try:
+        raw = G.speech(GEMINI_KEY, spoken, voice.split(":", 1)[1], style)
+    except Exception as e:
+        raise GeminiVoiceFailed(str(e))
+    a = np.frombuffer(raw[: len(raw) // 2 * 2], dtype="<i2").astype(np.float32) / 32768.0
+    if len(a) < SR * .2:
+        raise GeminiVoiceFailed("Gemini ne khaali awaaz di.")
+    return a
+
+
 def tts(text, voice="am_michael", speed=1.0):
-    """Synthesize one sentence. Cached on disk."""
+    """Synthesize one sentence (or a few). Cached on disk."""
     spoken = speakable(text)
     key = hashlib.sha1(f"{voice}|{speed:.2f}|{spoken}".encode()).hexdigest()[:20]
     os.makedirs(CACHE, exist_ok=True)
@@ -94,6 +133,12 @@ def tts(text, voice="am_michael", speed=1.0):
         except Exception:
             pass
     a = None
+    if str(voice).startswith("g:"):
+        a = _trim(_gemini_tts(spoken, voice, speed))
+        tmp = path + ".tmp.npy"
+        np.save(tmp, a)
+        os.replace(tmp, path)
+        return a
     try:
         k = kokoro()
         v = voice if voice in k.get_voices() else "am_michael"
@@ -234,7 +279,9 @@ def narrate(chunks, voice="am_michael", speed=1.0, gap=0.28, chunk_gaps=None, pr
     word = dict(w, s, e, chunk, sent). natural=True speaks 2-3 sentences in one
     breath so the voice flows like a person, not a robot."""
     pieces, words, t = [], [], 0.0
-    allg = [(_groups(split_sentences(c)) if natural else [[x] for x in split_sentences(c)]) for c in chunks]
+    big = str(voice).startswith("g:")       # Gemini: fewer, longer requests (free limit is per request)
+    allg = [(_groups(split_sentences(c), max_chars=650, max_n=7) if big else
+             (_groups(split_sentences(c)) if natural else [[x] for x in split_sentences(c)])) for c in chunks]
     total = sum(len(g) for g in allg) or 1
     done = 0
     for ci, groups in enumerate(allg):
@@ -243,6 +290,8 @@ def narrate(chunks, voice="am_michael", speed=1.0, gap=0.28, chunk_gaps=None, pr
             try:
                 a = tts(text, voice, speed)
                 tw = group_words(grp, a)
+            except GeminiVoiceFailed:
+                raise
             except Exception:
                 a = np.concatenate([np.concatenate([tts(sg, voice, speed), np.zeros(int(.25 * SR), np.float32)]) for sg in grp])
                 tw = group_words(grp, a)

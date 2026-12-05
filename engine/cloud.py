@@ -107,7 +107,8 @@ def sync(token, login, branch, log=print):
     items = []
     for rel, data in changes:
         st, b = _req(token, "POST", f"/repos/{login}/{REPO}/git/blobs",
-                     {"content": base64.b64encode(data).decode(), "encoding": "base64"}, timeout=180)
+                     {"content": base64.b64encode(data).decode(), "encoding": "base64"},
+                     timeout=180 + len(data) // 20000)
         items.append({"path": rel, "mode": "100644", "type": "blob", "sha": b["sha"]})
     st, nt = _req(token, "POST", f"/repos/{login}/{REPO}/git/trees", {"base_tree": commit["tree"]["sha"], "tree": items})
     st, nc = _req(token, "POST", f"/repos/{login}/{REPO}/git/commits",
@@ -125,19 +126,32 @@ def set_secret(token, login, name, value):
          {"encrypted_value": base64.b64encode(sealed).decode(), "key_id": key["key_id"]})
 
 
+_PUSHED = {}
+
+
 def push_secrets(token, login, settings):
-    acc, tok = (settings.get("cf_account") or "").strip(), (settings.get("cf_token") or "").strip()
-    if acc and tok:
-        set_secret(token, login, "CF_ACCOUNT_ID", acc)
-        set_secret(token, login, "CF_API_TOKEN", tok)
-        return True
-    return False
+    """Keys go to GitHub only as encrypted Actions secrets (never files, never logs). Returns names pushed."""
+    import hashlib as _h
+    out = []
+    pairs = [("CF_ACCOUNT_ID", settings.get("cf_account")), ("CF_API_TOKEN", settings.get("cf_token")),
+             ("GEMINI_API_KEY", settings.get("gemini_key"))]
+    for name, val in pairs:
+        val = (val or "").strip()
+        if not val:
+            continue
+        fp = _h.sha256((login + name + val).encode()).hexdigest()
+        if _PUSHED.get(name) == fp:
+            continue
+        set_secret(token, login, name, val)
+        _PUSHED[name] = fp
+        out.append(name)
+    return out
 
 
-def dispatch(token, login, branch, kind, script_rel, preview, mode):
+def dispatch(token, login, branch, kind, script_rel, preview, mode, opts=None):
     tag = uuid.uuid4().hex[:10]
     body = {"ref": branch, "inputs": {"kind": kind, "script": script_rel, "preview": "yes" if preview else "no",
-                                      "mode": mode, "tag": tag}}
+                                      "mode": mode, "tag": tag, "opts": json.dumps(opts or {})}}
     for attempt in range(8):
         st, js = net.send_json(f"{API}/repos/{login}/{REPO}/actions/workflows/{WORKFLOW}/dispatches", body,
                                headers=_h(token), timeout=30)
