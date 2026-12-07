@@ -1,33 +1,36 @@
 {
-  "title": "How Billionaires Pay Zero Tax Legally",
+  "title": "How Billionaires Pay Zero Tax With 1 Trick",
   "music": "tension",
   "cast": {
-    "editor": {
-      "wear": "grey",
-      "hat": "short_hair"
-    },
-    "rettig": {
+    "worker": {
       "wear": "blue",
       "hat": "short_hair"
     },
-    "worker": {
-      "wear": "black",
+    "billionaire": {
+      "wear": "rich",
+      "hat": "slick_hair"
+    },
+    "leaker": {
+      "wear": "grey",
       "hat": "messy_hair"
+    },
+    "judge": {
+      "wear": "black",
+      "hat": "short_hair"
     }
   },
   "cover": {
-    "text": "THE SECRET IRS LEAK",
-    "shot": 1
+    "text": "PAY ZERO TAX",
+    "shot": 2
   },
   "seo": {
-    "title": "How Billionaires Use 'Buy, Borrow, Die' to Pay $0 Tax",
-    "description": "Inside the massive IRS data leak that exposed how the ultra-wealthy avoid income tax entirely. #shorts #finance #news",
+    "title": "How Billionaires Pay Zero Tax #shorts",
+    "description": "The secret 'Buy, Borrow, Die' tax strategy exposed. Why the ultra-wealthy never sell stock and pay zero income tax.\n#shorts #finance #wealth",
     "tags": [
       "finance",
-      "taxes",
-      "irs",
       "billionaires",
-      "propublica"
+      "taxes",
+      "shorts"
     ]
   },
   "scenes": [
@@ -35,377 +38,349 @@
       "chapter": "1",
       "shots": [
         {
-          "say": "Jeff Bezos paid zero dollars in federal income taxes. How?",
+          "say": "You pay twenty percent in taxes every week.",
           "type": "draw",
           "bg": "office_tower",
           "people": [
             {
-              "who": "editor",
-              "pose": "look",
-              "face": "shocked"
+              "who": "worker",
+              "pose": "stand",
+              "face": "sad"
             }
           ],
           "props": [
             {
-              "name": "laptop",
+              "name": "document",
               "at": "desk",
-              "size": 1.0,
-              "anim": "shake"
+              "size": 0.8
             }
           ],
-          "camera": "push",
           "size": "close_up",
-          "mood": "night",
+          "camera": "push",
+          "mood": "normal",
           "fx": [
-            "shake"
+            "dust"
+          ],
+          "sfx": [
+            "tick"
+          ],
+          "ambience": "room",
+          "music": "tension",
+          "clock": "8:00 AM",
+          "odds": 95,
+          "label": "W-2 WORKER",
+          "text": "loop:L1",
+          "tension": 9
+        },
+        {
+          "say": "Seventeen minutes earlier, an IRS contractor breaks the system.",
+          "type": "draw",
+          "bg": "control_room",
+          "people": [
+            {
+              "who": "leaker",
+              "pose": "sit",
+              "face": "sweating"
+            }
+          ],
+          "props": [
+            {
+              "name": "computer",
+              "at": "desk",
+              "size": 1.2
+            }
+          ],
+          "size": "medium",
+          "camera": "pan_left",
+          "mood": "dark",
+          "fx": [
+            "flicker"
           ],
           "sfx": [
             "alarm"
           ],
-          "music": "danger",
-          "clock": "5:30 AM",
-          "odds": 99,
-          "label": "PROPUBLICA HQ",
-          "tension": 10,
-          "loop": "plant:L1"
+          "ambience": "room",
+          "music": "tension",
+          "clock": "7:43 AM",
+          "odds": 90,
+          "label": "PLANT: L2",
+          "tension": 8
         },
         {
-          "say": "Seventeen minutes earlier, servers hum inside the newsroom.",
+          "say": "He downloads secret tax files of billionaires.",
           "type": "draw",
-          "bg": "office_tower",
+          "bg": "control_room",
           "people": [
             {
-              "who": "editor",
+              "who": "leaker",
               "pose": "type",
-              "face": "sweating"
+              "face": "scared"
             }
           ],
           "props": [
             {
               "name": "server",
               "at": "back",
-              "size": 1.5,
-              "anim": "flicker"
+              "size": 1.5
             }
           ],
-          "camera": "pan_left",
-          "size": "medium",
+          "size": "close_up",
+          "camera": "push",
           "mood": "dark",
           "fx": [
-            "dust"
+            "smoke"
           ],
           "sfx": [
-            "whoosh"
+            "rumble"
           ],
+          "ambience": "room",
           "music": "tension",
-          "clock": "5:13 AM",
-          "odds": 95,
-          "tension": 8,
-          "loop": "plant:L2"
-        },
-        {
-          "say": "A database of secret IRS files goes live online.",
-          "type": "draw",
-          "bg": "office_tower",
-          "people": [
-            {
-              "who": "editor",
-              "pose": "point",
-              "face": "tense"
-            }
-          ],
-          "props": [
-            {
-              "name": "monitor",
-              "at": "desk",
-              "size": 1.2,
-              "anim": "pulse"
-            }
-          ],
-          "camera": "push",
-          "size": "close_up",
-          "mood": "normal",
-          "fx": [],
-          "sfx": [
-            "impact"
-          ],
-          "music": "tension",
-          "clock": "5:30 AM",
-          "odds": 90,
+          "clock": "7:45 AM",
+          "odds": 85,
           "tension": 7
         },
         {
-          "say": "Morning news desks scramble to verify the math.",
-          "type": "draw",
-          "bg": "city",
-          "people": [
-            {
-              "who": "worker",
-              "pose": "run",
-              "face": "worried"
-            }
-          ],
-          "props": [
-            {
-              "name": "newspaper",
-              "at": "hand",
-              "size": 0.8,
-              "anim": "shake"
-            }
-          ],
-          "camera": "shake_at",
-          "size": "medium",
-          "mood": "normal",
-          "fx": [
-            "dust"
-          ],
-          "sfx": [
-            "crowd"
-          ],
-          "music": "tension",
-          "clock": "6:15 AM",
-          "odds": 85,
-          "tension": 6
-        },
-        {
-          "say": "The true tax rate of the ultra-wealthy is tiny.",
+          "say": "The headlines drop. Jeff Bezos pays zero in tax.",
           "type": "big",
-          "text": "3.4% TAX RATE"
+          "text": "$0 TAX",
+          "clock": "9:00 AM",
+          "odds": 80,
+          "tension": 8
         },
         {
-          "say": "By eight o'clock, IRS Commissioner Rettig gets the news.",
+          "say": "Elon Musk pays zero.",
           "type": "draw",
-          "bg": "room",
+          "bg": "street_night",
           "people": [
             {
-              "who": "rettig",
+              "who": "billionaire",
               "pose": "stand",
-              "face": "shocked"
+              "face": "neutral"
             }
           ],
           "props": [
             {
               "name": "phone",
-              "at": "desk",
-              "size": 0.5,
-              "anim": "shake"
-            }
-          ],
-          "camera": "push",
-          "size": "close_up",
-          "mood": "normal",
-          "fx": [],
-          "sfx": [
-            "boom"
-          ],
-          "music": "danger",
-          "clock": "8:00 AM",
-          "odds": 70,
-          "tension": 7
-        },
-        {
-          "say": "An emergency meeting is called at the Treasury.",
-          "type": "draw",
-          "bg": "room",
-          "people": [
-            {
-              "who": "rettig",
-              "pose": "sit",
-              "face": "worried"
-            }
-          ],
-          "props": [
-            {
-              "name": "table",
-              "at": "center",
-              "size": 1.2,
-              "anim": "static"
-            }
-          ],
-          "camera": "static",
-          "size": "medium",
-          "mood": "normal",
-          "fx": [],
-          "sfx": [
-            "rumble"
-          ],
-          "music": "tension",
-          "clock": "8:30 AM",
-          "odds": 60,
-          "tension": 5
-        },
-        {
-          "say": "Then, a senator demands answers in public.",
-          "type": "draw",
-          "bg": "control_room",
-          "people": [
-            {
-              "who": "rettig",
-              "pose": "stand",
-              "face": "sweating"
-            }
-          ],
-          "props": [
-            {
-              "name": "microphone",
-              "at": "desk",
-              "size": 0.7,
-              "anim": "static"
-            }
-          ],
-          "camera": "push",
-          "size": "close_up",
-          "mood": "normal",
-          "fx": [],
-          "sfx": [
-            "alarm"
-          ],
-          "music": "danger",
-          "clock": "10:15 AM",
-          "odds": 45,
-          "tension": 8,
-          "rehook": true
-        },
-        {
-          "say": "Ordinary workers look at their own paychecks and gasp.",
-          "type": "draw",
-          "bg": "street_night",
-          "people": [
-            {
-              "who": "worker",
-              "pose": "scared",
-              "face": "shocked"
-            }
-          ],
-          "props": [
-            {
-              "name": "smartphone",
               "at": "hand",
-              "size": 0.8,
-              "anim": "shake"
+              "size": 0.5
             }
           ],
-          "camera": "pull",
           "size": "medium",
+          "camera": "static",
           "mood": "night",
-          "fx": [
-            "flicker"
-          ],
-          "sfx": [
-            "impact"
-          ],
+          "fx": [],
+          "sfx": [],
+          "ambience": "city",
           "music": "tension",
-          "clock": "11:30 AM",
-          "odds": 40,
+          "clock": "9:05 AM",
+          "odds": 75,
           "tension": 8
         },
         {
-          "say": "ProPublica reveals the core trick: Buy, Borrow, Die.",
-          "type": "big",
-          "text": "BUY. BORROW. DIE."
-        },
-        {
-          "say": "They don't sell stock, so they never trigger income tax.",
+          "say": "How? They never sell their stock.",
           "type": "draw",
           "bg": "office_tower",
           "people": [
             {
-              "who": "editor",
-              "pose": "explain",
-              "face": "neutral"
+              "who": "billionaire",
+              "pose": "sit",
+              "face": "thinking"
             }
           ],
           "props": [
             {
               "name": "chart",
               "at": "wall",
-              "size": 1.5,
-              "anim": "static"
+              "size": 1.0
             }
           ],
-          "camera": "pan_right",
-          "size": "medium",
+          "size": "close_up",
+          "camera": "pull",
           "mood": "normal",
           "fx": [],
           "sfx": [],
-          "music": "calm",
-          "clock": "12:00 PM",
-          "odds": 30,
-          "tension": 5
+          "ambience": "room",
+          "music": "tension",
+          "clock": "9:12 AM",
+          "odds": 70,
+          "tension": 6
         },
         {
-          "say": "Instead, they borrow cash against their massive wealth.",
+          "say": "Loans aren't income, so the IRS can't touch them.",
           "type": "draw",
           "bg": "office_tower",
           "people": [
             {
-              "who": "worker",
-              "pose": "think",
-              "face": "thinking"
+              "who": "billionaire",
+              "pose": "point",
+              "face": "smug"
             }
           ],
           "props": [
             {
               "name": "money",
               "at": "desk",
-              "size": 1.0,
-              "anim": "slide_left"
+              "size": 1.0
             }
           ],
+          "size": "medium",
           "camera": "push",
-          "size": "close_up",
           "mood": "normal",
           "fx": [],
-          "sfx": [
-            "whoosh"
-          ],
+          "sfx": [],
+          "ambience": "room",
           "music": "tension",
-          "clock": "2:00 PM",
-          "odds": 20,
-          "tension": 6
+          "clock": "9:20 AM",
+          "odds": 65,
+          "tension": 5
         },
         {
-          "say": "By midnight, server traffic shatters records.",
+          "say": "False relief: Washington promises new billionaire taxes.",
+          "type": "draw",
+          "bg": "stairwell",
+          "people": [
+            {
+              "who": "worker",
+              "pose": "stand",
+              "face": "happy"
+            }
+          ],
+          "props": [
+            {
+              "name": "newspaper",
+              "at": "floor",
+              "size": 0.8
+            }
+          ],
+          "size": "medium",
+          "camera": "static",
+          "mood": "normal",
+          "fx": [],
+          "sfx": [],
+          "ambience": "room",
+          "music": "hope",
+          "clock": "10:00 AM",
+          "odds": 50,
+          "tension": 4
+        },
+        {
+          "say": "Then a federal judge hands down the real punishment.",
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "who": "judge",
+              "pose": "stand",
+              "face": "angry"
+            }
+          ],
+          "props": [
+            {
+              "name": "gavel",
+              "at": "desk",
+              "size": 1.0
+            }
+          ],
+          "size": "close_up",
+          "camera": "push",
+          "mood": "dark",
+          "fx": [],
+          "sfx": [
+            "impact"
+          ],
+          "ambience": "room",
+          "music": "danger",
+          "clock": "11:00 AM",
+          "odds": 30,
+          "rehook": true,
+          "tension": 9
+        },
+        {
+          "say": "The whistleblower gets five years in federal prison.",
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "who": "leaker",
+              "pose": "sit",
+              "face": "sad"
+            }
+          ],
+          "props": [
+            {
+              "name": "bars",
+              "at": "front",
+              "size": 1.5
+            }
+          ],
+          "size": "medium",
+          "camera": "static",
+          "mood": "dark",
+          "fx": [],
+          "sfx": [],
+          "ambience": "room",
+          "music": "sad",
+          "clock": "11:05 AM",
+          "odds": 20,
+          "tension": 9
+        },
+        {
+          "say": "The borrow-against-wealth strategy remains completely legal.",
           "type": "draw",
           "bg": "office_tower",
           "people": [
             {
-              "who": "editor",
+              "who": "billionaire",
+              "pose": "stand",
+              "face": "smug"
+            }
+          ],
+          "props": [
+            {
+              "name": "document",
+              "at": "desk",
+              "size": 1.0
+            }
+          ],
+          "size": "wide",
+          "camera": "pull",
+          "mood": "normal",
+          "fx": [],
+          "sfx": [],
+          "ambience": "room",
+          "music": "tension",
+          "clock": "11:15 AM",
+          "odds": 10,
+          "tension": 10
+        },
+        {
+          "say": "You pay twenty percent so they can borrow for free.",
+          "type": "draw",
+          "bg": "office_tower",
+          "people": [
+            {
+              "who": "worker",
               "pose": "stand",
               "face": "shocked"
             }
           ],
           "props": [
             {
-              "name": "server",
-              "at": "back",
-              "size": 1.5,
-              "anim": "shake"
+              "name": "document",
+              "at": "desk",
+              "size": 0.8
             }
           ],
-          "camera": "push",
           "size": "close_up",
-          "mood": "night",
-          "fx": [
-            "sparks",
-            "smoke"
-          ],
-          "sfx": [
-            "boom"
-          ],
-          "music": "danger",
-          "clock": "11:59 PM",
-          "odds": 10,
-          "tension": 9,
-          "pay": [
-            "L1",
-            "L2"
-          ]
-        },
-        {
-          "say": "Jeff Bezos paid zero in tax, and it was entirely legal.",
-          "type": "big",
-          "text": "100% LEGAL."
+          "camera": "static",
+          "mood": "normal",
+          "fx": [],
+          "sfx": [],
+          "ambience": "room",
+          "music": "tension",
+          "clock": "11:20 AM",
+          "odds": 5,
+          "tension": 10
         },
         {
           "type": "cta",
@@ -416,7 +391,7 @@
           "music": "hope",
           "people": [
             {
-              "wear": "grey",
+              "wear": "blue",
               "hat": "short_hair"
             }
           ],
@@ -425,7 +400,7 @@
           ]
         }
       ],
-      "say": "Jeff Bezos paid zero dollars in federal income taxes. How? Seventeen minutes earlier, servers hum inside the newsroom. A database of secret IRS files goes live online. Morning news desks scramble to verify the math. The true tax rate of the ultra-wealthy is tiny. By eight o'clock, IRS Commissioner Rettig gets the news. An emergency meeting is called at the Treasury. Then, a senator demands answers in public. Ordinary workers look at their own paychecks and gasp. ProPublica reveals the core trick: Buy, Borrow, Die. They don't sell stock, so they never trigger income tax. Instead, they borrow cash against their massive wealth. By midnight, server traffic shatters records. Jeff Bezos paid zero in tax, and it was entirely legal. Want the full video? Comment below. And subscribe."
+      "say": "You pay twenty percent in taxes every week. Seventeen minutes earlier, an IRS contractor breaks the system. He downloads secret tax files of billionaires. The headlines drop. Jeff Bezos pays zero in tax. Elon Musk pays zero. How? They never sell their stock. Loans aren't income, so the IRS can't touch them. False relief: Washington promises new billionaire taxes. Then a federal judge hands down the real punishment. The whistleblower gets five years in federal prison. The borrow-against-wealth strategy remains completely legal. You pay twenty percent so they can borrow for free. Want the full video? Comment below. And subscribe."
     }
   ],
   "format": "story_short",
