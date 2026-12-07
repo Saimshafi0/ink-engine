@@ -1,33 +1,33 @@
 {
-  "title": "How Billionaires Pay Zero Taxes legally",
+  "title": "How Billionaires Pay 0% Income Tax Legally",
   "music": "tension",
   "cast": {
-    "mark": {
+    "charles": {
       "wear": "grey",
       "hat": "short_hair"
     },
-    "rettig": {
-      "wear": "black",
-      "hat": "short_hair"
+    "billionaire": {
+      "wear": "rich",
+      "hat": "blonde_hair"
     },
-    "wyden": {
-      "wear": "blue",
-      "hat": "short_hair"
+    "agent": {
+      "wear": "black",
+      "hat": "flat_cap"
     }
   },
   "cover": {
     "text": "BUY BORROW DIE",
-    "shot": 4
+    "shot": 0
   },
   "seo": {
-    "title": "How Billionaires Legally Pay $0 In Taxes Explained | Secret IRS Files",
-    "description": "On June 8, 2021, leaked IRS records revealed how the world's richest people use Buy, Borrow, Die to avoid income tax.\n#shorts #finance #history",
+    "title": "How Billionaires Pay 0% Income Tax Legally | Witness",
+    "description": "Inside the Buy Borrow Die strategy exposed by the secret IRS files leak.\n#shorts #finance #tax #documentary",
     "tags": [
-      "shorts",
-      "irs",
-      "taxes",
-      "billionaires",
-      "finance"
+      "tax loopholes",
+      "buy borrow die",
+      "billionaire taxes",
+      "propublica",
+      "irs leak"
     ]
   },
   "scenes": [
@@ -35,274 +35,315 @@
       "chapter": "1",
       "shots": [
         {
-          "say": "The IRS chief confirms under oath: private tax files of the world's richest men were leaked.",
+          "say": "A billionaire pays zero dollars in income tax while living in a mega-mansion.",
           "type": "draw",
-          "bg": "room",
+          "bg": "office_tower",
           "people": [
             {
-              "who": "rettig",
-              "pose": "explain",
-              "face": "worried"
+              "who": "billionaire",
+              "pose": "sit",
+              "face": "smug"
             }
           ],
           "props": [
-            "microphone"
+            "money"
           ],
-          "size": "close_up",
           "camera": "push",
-          "mood": "dark",
+          "size": "close_up",
+          "mood": "normal",
           "fx": [
             "flicker"
           ],
           "sfx": [
-            "boom"
+            "alarm"
           ],
           "music": "danger",
           "transition": "flash",
-          "clock": "10:15 AM",
-          "odds": 20,
+          "clock": "5:00 AM",
+          "odds": 3,
           "tension": 9,
           "loop": "plant:L1",
-          "label": "SENATE HEARING"
+          "label": "TAX RETURN: $0",
+          "text": "ZERO TAX"
         },
         {
-          "say": "Five hours earlier, Mark opens his phone to a bombshell ProPublica leak.",
+          "say": "Two years earlier, IRS analyst Charles stares at confidential tax files in D.C.",
           "type": "draw",
-          "bg": "room",
+          "bg": "office_tower",
           "people": [
             {
-              "who": "mark",
-              "pose": "sit",
+              "who": "charles",
+              "pose": "think",
               "face": "shocked"
             }
           ],
           "props": [
-            "phone"
+            "paper"
           ],
-          "size": "medium",
           "camera": "static",
-          "mood": "dawn",
+          "size": "medium",
+          "mood": "dark",
+          "fx": [],
+          "sfx": [
+            "heartbeat"
+          ],
+          "music": "tension",
+          "transition": "fade",
+          "clock": "11:15 PM",
+          "odds": 15,
+          "tension": 4,
+          "loop": "plant:L2",
+          "label": "IRS HEADQUARTERS"
+        },
+        {
+          "say": "Ordinary W-two workers lose twenty-four percent automatically from every paycheck.",
+          "type": "card",
+          "text": "24% TAX",
+          "sub": "Automatically Withheld from W-2 Paychecks",
+          "transition": "whip",
+          "sfx": [
+            "impact"
+          ],
+          "clock": "11:20 PM",
+          "odds": 25,
+          "tension": 5
+        },
+        {
+          "say": "But corporate titans do not sell stock to buy private jets.",
+          "type": "draw",
+          "bg": "manhattan",
+          "people": [
+            {
+              "who": "billionaire",
+              "pose": "walk",
+              "face": "neutral"
+            }
+          ],
+          "props": [],
+          "camera": "pan_right",
+          "size": "establishing",
+          "mood": "normal",
           "fx": [],
           "sfx": [
             "whoosh"
           ],
           "music": "tension",
           "transition": "fade",
-          "clock": "5:00 AM",
-          "odds": 85,
-          "tension": 6,
-          "label": "WASHINGTON D.C."
+          "clock": "11:32 PM",
+          "odds": 35,
+          "tension": 6
         },
         {
-          "say": "The report exposes how top billionaires pay a true tax rate of three percent.",
-          "type": "card",
-          "text": "3.4% TAX RATE",
-          "sub": "$401 Billion Wealth Growth",
-          "transition": "whip",
-          "sfx": [
-            "impact"
-          ],
-          "clock": "5:15 AM",
-          "odds": 75,
-          "tension": 7,
-          "loop": "plant:L2"
-        },
-        {
-          "say": "Mark checks his own paycheck. He pays fourteen percent.",
+          "say": "They pledge stock to Wall Street banks as collateral for loans.",
           "type": "draw",
           "bg": "room",
           "people": [
             {
-              "who": "mark",
-              "pose": "hold",
-              "face": "angry"
+              "who": "billionaire",
+              "pose": "give",
+              "face": "smug"
             }
           ],
           "props": [
-            "paper"
+            "paper",
+            "money"
           ],
-          "size": "close_up",
           "camera": "push",
+          "size": "medium",
           "mood": "normal",
           "fx": [],
           "sfx": [],
           "music": "tension",
           "transition": "fade",
-          "clock": "6:00 AM",
-          "odds": 65,
-          "tension": 6
-        },
-        {
-          "say": "The secret trick is unveiled: Buy, Borrow, Die.",
-          "type": "big",
-          "text": "BUY. BORROW. DIE.",
-          "clock": "7:15 AM",
-          "odds": 55,
-          "tension": 7
-        },
-        {
-          "say": "Instead of selling stock, billionaires take tax-free bank loans against their untaxed wealth.",
-          "type": "diagram",
-          "title": "TAX FREE LIQUIDITY",
-          "steps": [
-            [
-              "stock",
-              "Assets Grow"
-            ],
-            [
-              "bank",
-              "Tax-Free Loan"
-            ],
-            [
-              "cash",
-              "$0 Tax Event"
-            ]
-          ],
-          "clock": "8:30 AM",
+          "clock": "11:45 PM",
           "odds": 45,
           "tension": 6
         },
         {
-          "say": "Mark walks into Senate Room 215, expecting lawmakers to fix the system.",
-          "type": "draw",
-          "bg": "room",
-          "people": [
-            {
-              "who": "mark",
-              "pose": "walk",
-              "face": "thinking"
-            }
-          ],
-          "props": [],
-          "size": "establishing",
-          "camera": "pull",
-          "mood": "normal",
-          "fx": [],
-          "sfx": [
-            "crowd"
-          ],
-          "music": "calm",
-          "transition": "fade",
-          "clock": "9:15 AM",
-          "odds": 80,
-          "tension": 4
+          "say": "Under federal law, borrowed loan money is not taxable income.",
+          "type": "big",
+          "text": "LOANS ≠ INCOME",
+          "clock": "11:50 PM",
+          "odds": 55,
+          "tension": 5
         },
         {
-          "say": "But as cameras flash, the hearing takes an alarming twist.",
-          "type": "draw",
-          "bg": "room",
-          "people": [
-            {
-              "who": "wyden",
-              "pose": "point",
-              "face": "angry"
-            }
-          ],
-          "props": [],
-          "size": "medium",
-          "camera": "crash",
-          "mood": "danger",
-          "fx": [
-            "flicker"
-          ],
-          "sfx": [
-            "impact"
-          ],
-          "music": "danger",
-          "transition": "whip",
-          "rehook": true,
-          "clock": "10:00 AM",
-          "odds": 35,
-          "tension": 8,
-          "label": "SENATE FINANCE COMMITTEE"
-        },
-        {
-          "say": "The IRS Commissioner announces the FBI has launched an urgent criminal investigation.",
-          "type": "draw",
-          "bg": "room",
-          "people": [
-            {
-              "who": "rettig",
-              "pose": "speak",
-              "face": "sweating"
-            }
-          ],
-          "props": [
-            "microphone"
-          ],
-          "size": "close_up",
-          "camera": "push",
-          "mood": "dark",
-          "fx": [],
-          "sfx": [
-            "heartbeat"
-          ],
-          "music": "danger",
-          "transition": "fade",
-          "clock": "10:15 AM",
-          "odds": 25,
-          "tension": 8
-        },
-        {
-          "say": "Outraged senators warn that releasing private records carries five years in federal prison.",
-          "type": "draw",
-          "bg": "room",
-          "people": [
-            {
-              "who": "wyden",
-              "pose": "explain",
-              "face": "angry"
-            }
-          ],
-          "props": [],
-          "size": "medium",
-          "camera": "static",
-          "mood": "danger",
-          "fx": [],
-          "sfx": [],
-          "music": "danger",
-          "transition": "fade",
-          "clock": "10:45 AM",
-          "odds": 15,
-          "tension": 9,
-          "loop": "pay:L2"
-        },
-        {
-          "say": "The White House condemns the illegal leak, ignoring the loophole entirely.",
+          "say": "Banks charge low interest rates, saving billionaires millions in taxes.",
           "type": "draw",
           "bg": "office_tower",
           "people": [
             {
-              "who": "mark",
-              "pose": "stand",
+              "who": "billionaire",
+              "pose": "celebrate",
+              "face": "happy"
+            }
+          ],
+          "props": [
+            "money"
+          ],
+          "camera": "pull",
+          "size": "medium",
+          "mood": "normal",
+          "fx": [],
+          "sfx": [],
+          "music": "calm",
+          "transition": "fade",
+          "clock": "12:05 AM",
+          "odds": 70,
+          "tension": 3
+        },
+        {
+          "say": "Then Charles secretly downloads thousands of confidential billionaire tax files.",
+          "type": "draw",
+          "bg": "office_tower",
+          "people": [
+            {
+              "who": "charles",
+              "pose": "scared",
+              "face": "sweating"
+            }
+          ],
+          "props": [
+            "paper"
+          ],
+          "camera": "crash",
+          "size": "close_up",
+          "mood": "dark",
+          "fx": [
+            "flicker"
+          ],
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger",
+          "transition": "flash",
+          "clock": "12:15 AM",
+          "odds": 30,
+          "tension": 8,
+          "rehook": true
+        },
+        {
+          "say": "ProPublica exposes that the top billionaires pay a true tax rate of three point four percent.",
+          "type": "card",
+          "text": "3.4% TAX RATE",
+          "sub": "Top 25 Wealthiest Americans (2014-2018)",
+          "transition": "whip",
+          "sfx": [
+            "impact"
+          ],
+          "clock": "5:00 AM",
+          "odds": 20,
+          "tension": 8
+        },
+        {
+          "say": "Federal agents launch a criminal investigation to hunt down the insider.",
+          "type": "draw",
+          "bg": "corridor",
+          "people": [
+            {
+              "who": "agent",
+              "pose": "run",
+              "face": "angry"
+            }
+          ],
+          "props": [],
+          "camera": "pan_left",
+          "size": "medium",
+          "mood": "danger",
+          "fx": [
+            "smoke"
+          ],
+          "sfx": [
+            "alarm"
+          ],
+          "music": "danger",
+          "transition": "fade",
+          "clock": "10:15 AM",
+          "odds": 15,
+          "tension": 9
+        },
+        {
+          "say": "At death, heirs reset the asset value tax-free under federal rules.",
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "who": "billionaire",
+              "pose": "lie",
+              "face": "neutral"
+            }
+          ],
+          "props": [
+            "money"
+          ],
+          "camera": "pull",
+          "size": "medium",
+          "mood": "dark",
+          "fx": [],
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "tension",
+          "transition": "fade",
+          "clock": "10:00 AM",
+          "odds": 10,
+          "tension": 9,
+          "pay": "pay:L2"
+        },
+        {
+          "say": "Charles gets five years in federal prison while the tax loophole stays legal.",
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "who": "charles",
+              "pose": "sit",
               "face": "sad"
             }
           ],
           "props": [],
-          "size": "medium",
-          "camera": "pull",
+          "camera": "push",
+          "size": "close_up",
           "mood": "dark",
           "fx": [],
-          "sfx": [],
-          "music": "sad",
-          "transition": "fade",
-          "clock": "1:00 PM",
-          "odds": 10,
-          "tension": 8
-        },
-        {
-          "say": "The leaker gets five years in prison, while billionaires keep paying zero dollars.",
-          "type": "card",
-          "text": "5 YEARS PRISON",
-          "sub": "The tax system remains unchanged.",
-          "transition": "flash",
           "sfx": [
             "boom"
           ],
-          "clock": "6:00 PM",
-          "odds": 0,
+          "music": "sad",
+          "transition": "fade",
+          "clock": "2:00 PM",
+          "odds": 5,
           "tension": 10,
-          "loop": "pay:L1"
+          "label": "SENTENCED: 5 YEARS"
+        },
+        {
+          "say": "And a billionaire pays zero dollars in income tax while living in a mega-mansion.",
+          "type": "draw",
+          "bg": "office_tower",
+          "people": [
+            {
+              "who": "billionaire",
+              "pose": "sit",
+              "face": "smug"
+            }
+          ],
+          "props": [
+            "money"
+          ],
+          "camera": "static",
+          "size": "close_up",
+          "mood": "normal",
+          "fx": [
+            "flicker"
+          ],
+          "sfx": [],
+          "music": "tension",
+          "transition": "flash",
+          "clock": "5:00 AM",
+          "odds": 3,
+          "tension": 9,
+          "pay": "pay:L1",
+          "text": "ZERO TAX"
         },
         {
           "type": "cta",
@@ -322,7 +363,7 @@
           ]
         }
       ],
-      "say": "The IRS chief confirms under oath: private tax files of the world's richest men were leaked. Five hours earlier, Mark opens his phone to a bombshell ProPublica leak. The report exposes how top billionaires pay a true tax rate of three percent. Mark checks his own paycheck. He pays fourteen percent. The secret trick is unveiled: Buy, Borrow, Die. Instead of selling stock, billionaires take tax-free bank loans against their untaxed wealth. Mark walks into Senate Room 215, expecting lawmakers to fix the system. But as cameras flash, the hearing takes an alarming twist. The IRS Commissioner announces the FBI has launched an urgent criminal investigation. Outraged senators warn that releasing private records carries five years in federal prison. The White House condemns the illegal leak, ignoring the loophole entirely. The leaker gets five years in prison, while billionaires keep paying zero dollars. Want the full video? Comment below. And subscribe."
+      "say": "A billionaire pays zero dollars in income tax while living in a mega-mansion. Two years earlier, IRS analyst Charles stares at confidential tax files in D.C. Ordinary W-two workers lose twenty-four percent automatically from every paycheck. But corporate titans do not sell stock to buy private jets. They pledge stock to Wall Street banks as collateral for loans. Under federal law, borrowed loan money is not taxable income. Banks charge low interest rates, saving billionaires millions in taxes. Then Charles secretly downloads thousands of confidential billionaire tax files. ProPublica exposes that the top billionaires pay a true tax rate of three point four percent. Federal agents launch a criminal investigation to hunt down the insider. At death, heirs reset the asset value tax-free under federal rules. Charles gets five years in federal prison while the tax loophole stays legal. And a billionaire pays zero dollars in income tax while living in a mega-mansion. Want the full video? Comment below. And subscribe."
     }
   ],
   "format": "story_short",
