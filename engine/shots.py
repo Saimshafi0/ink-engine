@@ -3,10 +3,11 @@ import random, math
 from PIL import Image
 from . import draw as D
 
-SHOT_TYPES = ["me", "big", "draw", "crowd", "diagram", "map", "compare", "timeline", "list"]
+SHOT_TYPES = ["me", "big", "draw", "crowd", "diagram", "map", "compare", "timeline", "list", "card", "cta"]
 TYPE_ALIAS = {"narrator": "me", "text": "big", "bigtext": "big", "scene": "draw", "process": "diagram",
               "vs": "compare", "comparison": "compare", "steps": "diagram", "people": "crowd", "image": "draw",
-              "ai": "draw", "bullets": "list"}
+              "ai": "draw", "bullets": "list", "title_card": "card", "chapter_card": "card", "time_card": "card",
+              "location_card": "card", "black": "card", "end_card": "cta", "outro": "cta", "subscribe": "cta", "establishing": "draw", "close_up": "draw", "pov": "draw"}
 
 
 def norm_type(t):
@@ -22,7 +23,7 @@ def _seed(shot):
 _SPR = None   # when a list: floating elements are collected here instead of drawn
 _REV = None   # when a list: boxes of items that appear one by one (lists, timelines, diagrams...)
 SKY = ("sun", "moon", "cloud", "star", "bird", "lightning")
-BG_SKY = {"desert": ("sun",), "sea": ("sun",), "grass": ("sun",), "jungle": ("sun",), "night": ("moon",)}
+BG_SKY = {"desert": ("sun",), "sea": ("sun",), "grass": ("sun",), "jungle": ("sun",), "night": ("moon",), "deck": ("moon",), "night_sea": ("moon",), "street_night": ("moon",), "lifeboat_night": ("moon",)}
 SYMBOLS = ("exclaim", "question", "x", "tick", "check", "green_tick", "red_x", "heart", "speech", "thought",
            "music", "stink", "smell", "lightning", "star")
 GROW = ("sprout", "seedling", "tree", "palm", "flower", "wheat", "plant", "leaf", "mushroom")
@@ -94,6 +95,10 @@ def _render(shot, W, H, K, blink, mouth, bob, out_scale, ai_image, sway=0.0):
         focus = _me(pen, shot, W, H, st)
     elif t == "big":
         _big(pen, shot, W, H)
+    elif t == "card":
+        _card(pen, shot, W, H)
+    elif t == "cta":
+        _cta(pen, shot, W, H)
     elif t == "draw":
         if ai_image is not None and shot.get("_aibg"):
             img = _ai_with_overlays(ai_image, shot, W, H, K)
@@ -189,12 +194,92 @@ def _big(pen, s, W, H):
             pen.line([(W / 2 - uw / 2, uy), (W / 2 + uw / 2, uy + 6)], H * .012, D.YELLOW, wob=2)
 
 
+def _cta(pen, s, W, H):
+    """End screen: WANT THE FULL VIDEO? / COMMENT BELOW + arrow / red SUBSCRIBE button, a character pointing at it."""
+    k = pen.k
+    for q in range(24):
+        f = q / 23
+        c = tuple(int(a + (b - a) * f) for a, b in zip((14, 14, 20), (40, 26, 30)))
+        pen.d.rectangle([0, int(H * q / 24 * k), int(W * k), int(H * (q + 1) / 24 * k) + 2], fill=c)
+    U = min(W, H)
+    top = (s.get("text") or "WANT THE FULL VIDEO?").upper()
+    size, lines = D.fit_text(pen, top, "oswald", W * .86, H * .2, int(U * .13), weight="Bold", line_gap=1.05)
+    y = H * .14
+    for l in lines:
+        pen.text(W / 2, y, l, size, "oswald", D.YELLOW, weight="Bold")
+        y += size * 1.05
+    sub = (s.get("sub") or "COMMENT BELOW").upper()
+    pen.text(W / 2, y + U * .05, sub, int(U * .085), "oswald", (245, 245, 240), weight="Bold")
+    ay = y + U * .13
+    pen.poly([(W / 2 - U * .05, ay), (W / 2 + U * .05, ay), (W / 2 + U * .05, ay + U * .06), (W / 2 + U * .1, ay + U * .06),
+              (W / 2, ay + U * .14), (W / 2 - U * .1, ay + U * .06), (W / 2 - U * .05, ay + U * .06)], fill=D.YELLOW, w=0)
+    by = H * (.78 if H > W else .8)
+    bw, bh = U * .62, U * .14
+    pen.rrect(W / 2 - bw / 2, by - bh / 2, W / 2 + bw / 2, by + bh / 2, bh / 2, fill=(222, 30, 30), w=0)
+    pen.text(W / 2 + U * .04, by, "SUBSCRIBE", int(U * .075), "oswald", (255, 255, 255), weight="Bold")
+    bx = W / 2 - bw / 2 + U * .1
+    pen.poly([(bx - U * .03, by + U * .025), (bx - U * .025, by - U * .015), (bx, by - U * .035), (bx + U * .025, by - U * .015),
+              (bx + U * .03, by + U * .025)], fill=(255, 255, 255), w=0)
+    pen.circle(bx, by + U * .035, U * .009, fill=(255, 255, 255), w=0)
+    who = s.get("people") or []
+    p = who[0] if who and isinstance(who[0], dict) else {}
+    D.draw_person(pen, W * (.5 if H > W else .18), by - bh * .6 - (U * .02), U * .36 if H > W else U * .5, "present", "happy",
+                  lw=U * .007, outfit=_outfit(p.get("wear")), hat=p.get("hat", "short_hair"))
+
+
+def _card(pen, s, W, H):
+    """Documentary title card: black page, big white time/place, small grey line under it."""
+    k = pen.k
+    pen.d.rectangle([0, 0, W * k, H * k], fill=(10, 10, 12))
+    text = (s.get("text") or "").strip() or "..."
+    sub = (s.get("sub") or "").strip()
+    size, lines = D.fit_text(pen, text.upper(), "oswald", W * .8, H * .34, int(H * .16), weight="Bold", line_gap=1.08)
+    total = len(lines) * size * 1.08 + (H * .09 if sub else 0)
+    y = H / 2 - total / 2 + size * .54
+    for k_, l in enumerate(lines):
+        pen.text(W / 2, y, l, size, "oswald", (245, 245, 240), weight="Bold")
+        y += size * 1.08
+    if sub:
+        pen.text(W / 2, y + H * .01, sub.upper(), int(H * .045), "oswald", (170, 170, 170))
+    pen.line([(W * .42, H * .5 + total / 2 + H * .05), (W * .58, H * .5 + total / 2 + H * .05)], H * .004, (200, 50, 45), wob=0)
+
+
 def _spread(n, x0, x1):
     if n <= 0:
         return []
     if n == 1:
         return [(x0 + x1) / 2]
     return [x0 + (x1 - x0) * i / (n - 1) for i in range(n)]
+
+
+ACT_KEYS = ("react", "react_pose", "at", "move", "move_at", "tremble", "look_at")
+PLACES = {"sky": (.5, .2), "sky_left": (.25, .2), "sky_right": (.75, .2), "window": (.55, .33), "center": (.5, .5),
+          "left": (.18, None), "right": (.82, None), "far": (.5, .45), "front": (.5, None), "top": (.5, .14)}
+
+
+def _place(m, x, y, sz, anim, W, H, gy, PS):
+    """A prop written as a dict: {"name": "airplane", "at": "window", "size": 1.4, "anim": "approach"}."""
+    at = str(m.get("at") or "").lower()
+    if at in PLACES:
+        fx, fy = PLACES[at]
+        x = W * fx
+        y = H * fy if fy is not None else y
+    if isinstance(m.get("x"), (int, float)):
+        x = W * float(m["x"])
+    if isinstance(m.get("y"), (int, float)):
+        y = H * float(m["y"])
+    try:
+        sz = sz * float(m.get("size", 1.0))
+    except Exception:
+        pass
+    if at in ("front",):
+        y = gy - sz * .32
+    a = str(m.get("anim") or "").lower()
+    if a in ("approach", "fall", "slide_left", "slide_right", "shake", "pop", "float", "drift", "grow", "flicker", "rise", "sink"):
+        anim = a
+    elif anim is None:
+        anim = "pop"
+    return x, y, sz, anim
 
 
 def _scene(pen, s, W, H, st, bg_drawn=False):
@@ -210,8 +295,19 @@ def _scene(pen, s, W, H, st, bg_drawn=False):
     if isinstance(people, int):
         people = [{} for _ in range(people)]
     props = s.get("props") or []
-    if isinstance(props, str):
+    if isinstance(props, (str, dict)):
         props = [props]
+    pmeta = {}
+    _pl = []
+    for _p in props:
+        if isinstance(_p, dict):
+            _n = str(_p.get("name") or _p.get("prop") or _p.get("what") or "")
+            if _n:
+                pmeta.setdefault(_n, _p)
+                _pl.append(_n)
+        elif _p:
+            _pl.append(str(_p))
+    props = _pl
     people = people[:6]
     # sky things the background already has (no second sun!)
     bgn = D.norm_bg(s.get("bg"))
@@ -263,7 +359,7 @@ def _scene(pen, s, W, H, st, bg_drawn=False):
             tmp = D.Pen(Image.new("RGBA", (8, 8)), 1)
             info = D.draw_person(tmp, x, feet, ph, **kw)
             _SPR.append(dict(kind="person", x=x, feet=feet, H=ph, kw=kw, order=i, anim="person",
-                             name=str(hold or "")))
+                             name=str(hold or ""), act={k_: p.get(k_) for k_ in ACT_KEYS if p.get(k_) is not None}))
         else:
             info = D.draw_person(pen, x, feet, ph, **kw, **st)
         centers.append(info["head"][:2])
@@ -303,7 +399,14 @@ def _scene(pen, s, W, H, st, bg_drawn=False):
             anim = "pop"   # props pop in one after another, then sway a little
         if (s.get("cross") or s.get("tick")) and i == 0:
             anim = None
-        if not (anim and _sprite(name, x, y, sz, anim, order=i)):
+        m = pmeta.get(name) or {}
+        if m:
+            x, y, sz, anim = _place(m, x, y, sz, anim, W, H, gy, PS)
+        if _live() and m and anim:
+            _SPR.append(dict(kind="prop", name=name, x=x, y=y, size=sz, anim=anim, mark=None, order=i,
+                             back=bool(m.get("behind") or m.get("at") in ("sky", "window", "back", "far")),
+                             at=m.get("when") or m.get("at_word")))
+        elif not (anim and _sprite(name, x, y, sz, anim, order=i)):
             D.draw_prop(pen, name, x, y, sz, lw=H * .0055)
         prop_pos.append((x, y, sz))
     _overlays(pen, s, W, H, gy, centers, prop_pos)
@@ -316,7 +419,9 @@ def _scene(pen, s, W, H, st, bg_drawn=False):
 
 def _outfit(w):
     return {"fur": D.C["fur"], "skin": D.C["fur"], "robe": D.C["paper"], "white": D.WHITE, "red": D.C["clay"],
-            "blue": D.C["blue"], "green": D.C["leaf"], "toga": D.WHITE, "rich": D.C["purple"], "gold": D.C["gold"], "pink": D.C["pink"], "purple": D.C["purple"], "dress": D.C["pink"], "yellow": D.YELLOW}.get((w or "").lower())
+            "blue": D.C["blue"], "green": D.C["leaf"], "toga": D.WHITE, "rich": D.C["purple"], "gold": D.C["gold"], "pink": D.C["pink"], "purple": D.C["purple"], "dress": D.C["pink"], "yellow": D.YELLOW,
+            "brown": (150, 104, 64), "black": (52, 52, 56), "uniform": (40, 52, 92), "navy": (40, 52, 92), "grey": (140, 140, 140),
+            "gray": (140, 140, 140), "orange": (236, 140, 50), "cream": (238, 226, 196), "coat": (120, 86, 60)}.get((w or "").lower())
 
 
 def _overlays(pen, s, W, H, gy, centers, prop_pos=()):
@@ -344,8 +449,8 @@ def _overlays(pen, s, W, H, gy, centers, prop_pos=()):
             ay -= H * .08
         else:
             ax, ay = W * .5, H * .5
-        tx = min(max(ax, W * .16), W * .84)
-        a = dict(tx=tx, ty=H * .12, ax=ax, ay=ay, text=str(s["label"]), size=int(H * .045))
+        tx = min(max(ax, W * .2), W * .6)          # keep clear of the clock (left) and odds (right) boxes
+        a = dict(tx=tx, ty=H * .145, ax=ax, ay=ay, text=str(s["label"]), size=int(H * .045))
         if not _overlay("label", s["label"], **a):
             draw_overlay(pen, "label", a, W, H)
     if s.get("text") and not s.get("label"):

@@ -4,6 +4,7 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw
 from . import shots as S
+from . import fx as FX
 from . import draw as D
 
 FPS = 30
@@ -47,7 +48,7 @@ OUTDOOR = ("jungle", "desert", "grass", "village", "sea", "river", "mountains", 
 def _sprite_image(spec, H, scale):
     """Render one floating element to an RGBA image. Returns (img, cx, cy) in output pixels."""
     size = spec["size"]
-    B = size * 1.7
+    B = size * (2.2 if D.prop_name(spec["name"]) in ("airplane", "titanic", "titanic_sinking", "steamer", "iceberg") else 1.7)
     k = 2
     im = Image.new("RGBA", (max(4, int(B * k)), max(4, int(B * k))), (0, 0, 0, 0))
     pen = D.Pen(im, k, seed=7)
@@ -189,7 +190,7 @@ class ShotSource:
     def get(self, blink=False, mouth=0, bob=0, sway=0):
         key = (blink, mouth, bob, sway)
         if key not in self.cache:
-            if len(self.cache) > 40:
+            if len(self.cache) > (40 if self.W * self.H <= 2.2e6 else 8):
                 self.cache.pop(next(iter(self.cache)))
             first = self.specs is None
             specs, revs = [], []
@@ -222,8 +223,20 @@ class ShotSource:
                 if kind == "person":
                     enter = self.live and self.enter
                     t0 = (min(.25 * sp.get("order", 0), self.dur * .3) if enter else -1.0)
-                    self.people.append(dict(sp=sp, cache={}, t0=t0, ph=self.rnd.uniform(0, 6.28),
-                                            walk=D.norm_pose(sp["kw"].get("pose")) in ("walk", "run")))
+                    act = sp.get("act") or {}
+                    tr = None
+                    if act.get("react") or act.get("react_pose") or act.get("move"):
+                        kw_ = act.get("at") or act.get("move_at")
+                        tr = match_time(prop_words(str(kw_)), self.words) if (kw_ and self.live) else None
+                        if tr is None:
+                            tr = self.dur * .45 if self.live else 99.0
+                        tr = max(0.0, tr - .08)
+                    face0 = D.norm_face(sp["kw"].get("face"))
+                    self.people.append(dict(sp=sp, cache={}, t0=t0, ph=self.rnd.uniform(0, 6.28), act=act, tr=tr,
+                                            walk=D.norm_pose(sp["kw"].get("pose")) in ("walk", "run"),
+                                            nervous=face0 in ("scared", "shocked", "sweating", "worried") or act.get("tremble")))
+                    if tr is not None and self.live and tr > .3 and (act.get("react") in ("shocked", "scared") or act.get("move") in ("duck", "fall")):
+                        self.events.append((tr - self.offset, "hit")) if tr >= self.offset else None
                     if self.live and sp.get("name"):
                         mt = match_time(prop_words(sp["name"]), self.words)
                         if mt is not None and mt > .3:     # the thing in his hand is mentioned: zoom to it
@@ -267,8 +280,20 @@ class ShotSource:
                         self.emph.append((t0, sp["x"] / W, sp["y"] / H))
             else:
                 t0 = (3 + 5 * i) / FPS
+            if self.live and sp.get("at"):
+                mt2 = match_time(prop_words(str(sp["at"])), self.words)
+                if mt2 is not None:
+                    t0 = max(0.0, mt2 - .12)
+            if sp["anim"] == "approach" and self.live:
+                t0 = min(t0, .1)
             self.sprites.append(dict(img=im, alt=alt, x=sp["x"] * sc, y=sp["y"] * sc, anim=sp["anim"],
-                                     ph=self.rnd.uniform(0, 6.28), t0=t0, kind="prop"))
+                                     ph=self.rnd.uniform(0, 6.28), t0=t0, kind="prop", back=bool(sp.get("back"))))
+        # a scene with only objects must never start empty: the first object is there almost at once
+        if self.live and not self.people:
+            pr = [sp for sp in self.sprites if sp["kind"] == "prop"]
+            if pr:
+                f = min(pr, key=lambda sp: sp["t0"])
+                f["t0"] = min(f["t0"], .3)
         # items that appear one by one (lists, timelines, diagrams, compare, big text)
         if self.live and self.reveals:
             n = len(self.reveals)
@@ -321,10 +346,10 @@ class ShotSource:
         crop = crop.resize((max(2, int(crop.size[0] * f)), max(2, int(crop.size[1] * f))), Image.LANCZOS)
         return crop, (bb[0] + bb[2]) / 2 * f, (bb[1] + bb[3]) / 2 * f
 
-    def _person_img(self, P, blink, sway_q, step_q):
-        key = (blink, sway_q, step_q)
+    def _person_img(self, P, blink, sway_q, step_q, reacted=False):
+        key = (blink, sway_q, step_q, reacted)
         if key not in P["cache"]:
-            if len(P["cache"]) > 30:
+            if len(P["cache"]) > (30 if self.W * self.H <= 2.2e6 else 12):
                 P["cache"].pop(next(iter(P["cache"])))
             sp = P["sp"]
             K, sc = 2, self.sc
@@ -332,8 +357,15 @@ class ShotSource:
             bw, bh = ph * 2.4, ph * 1.55
             im = Image.new("RGBA", (int(bw * K), int(bh * K)), (0, 0, 0, 0))
             pen = D.Pen(im, K, seed=5 + sp.get("order", 0))
-            D.draw_person(pen, bw / 2, bh * .9, ph, blink=blink, sway=sway_q * 3.0,
-                          step=(None if step_q is None else step_q / 2.0), shadow=False, **sp["kw"])
+            kw = dict(sp["kw"])
+            if reacted:
+                act = P.get("act") or {}
+                if act.get("react"):
+                    kw["face"] = act["react"]
+                if act.get("react_pose"):
+                    kw["pose"] = act["react_pose"]
+            D.draw_person(pen, bw / 2, bh * .9, ph, blink=blink and not reacted, sway=sway_q * 3.0,
+                          step=(None if step_q is None else step_q / 2.0), shadow=False, **kw)
             f = sc / K
             im = im.resize((max(2, int(im.size[0] * f)), max(2, int(im.size[1] * f))), Image.LANCZOS)
             P["cache"][key] = (im, bw / 2 * sc, bh * .9 * sc)
@@ -368,6 +400,9 @@ class ShotSource:
                 continue
             y = int(b["y0"] + math.sin(t * 1.7 + b["ph"]) * H * .012)
             img.paste(im, (x, y), im)
+        for sp in self.sprites:
+            if sp.get("back"):
+                self._draw_sprite(img, sp, t, i, W, H)
         # people
         for P in self.people:
             k = (t - P["t0"]) * FPS
@@ -383,21 +418,70 @@ class ShotSource:
                 prog = ease(min(1.0, t / max(.6, self.dur * .7)))
                 dirn = -1 if sp["kw"].get("flip") else 1
                 x = x - dirn * (1 - prog) * W * .28
-            pim, ax, ay = self._person_img(P, blink, sway_q, step_q)
-            bob = -abs(math.sin(t * 9.0)) * H * .006 if P["walk"] else 0
+            tr = P.get("tr")
+            reacted = tr is not None and t >= tr
+            dt = (t - tr) if tr is not None else -1
+            act = P.get("act") or {}
+            mv = str(act.get("move") or "").lower()
+            pim, ax, ay = self._person_img(P, blink, sway_q, step_q, reacted)
+            bob = -abs(math.sin(t * 9.0)) * H * .006 if P["walk"] else math.sin(t * 2.3 + P["ph"]) * H * .0018
+            jx = 0.0
+            if P.get("nervous") or (reacted and act.get("react") in ("scared", "shocked")):
+                jx = math.sin(t * 47 + P["ph"]) * H * .0016
+            z = 1.0
             if k < len(POP_P):
                 z = POP_P[int(k)]
+            if reacted and 0 <= dt < .2:         # the jolt of a reaction
+                z *= 1 + .06 * math.sin(dt / .2 * math.pi)
+            yoff = 0.0
+            rot = 0.0
+            dur_m = .45
+            mk = ease(min(1.0, max(0.0, dt / dur_m))) if tr is not None and dt >= 0 else 0.0
+            if mv in ("enter_left", "enter_right"):
+                kk = ease(min(1.0, t / .6))
+                x += (1 - kk) * W * .7 * (-1 if mv == "enter_left" else 1)
+            elif mv in ("exit_left", "exit_right") and mk > 0:
+                x += mk * mk * W * .8 * (-1 if mv == "exit_left" else 1)
+            elif mv == "duck" and mk > 0:
+                yoff = mk * sp["H"] * self.sc * .42
+            elif mv == "fall" and mk > 0:
+                rot = -88 * mk * (-1 if sp["kw"].get("flip") else 1)
+            elif mv == "jump" and 0 <= dt < .5:
+                yoff = -math.sin(dt / .5 * math.pi) * sp["H"] * self.sc * .25
+            elif mv == "approach":
+                z *= 1 + .22 * ease(min(1.0, t / max(.8, self.dur)))
+            elif mv in ("shake", "tremble"):
+                jx += math.sin(t * 61 + P["ph"]) * H * .004
+            if z != 1.0:
                 pim = pim.resize((max(2, int(pim.size[0] * z)), max(2, int(pim.size[1] * z))), Image.BILINEAR)
                 ax, ay = ax * z, ay * z
-            img.paste(pim, (int(x - ax), int(sp["feet"] * self.sc - ay + bob)), pim)
+            if rot:
+                pim = pim.rotate(rot, resample=Image.BILINEAR, center=(ax, ay))
+            if mv == "duck" and yoff > 0:      # sink behind the lower edge of the frame / furniture: cut off the bottom
+                keep = max(2, int(pim.size[1] - yoff * .25))
+                pim = pim.crop((0, 0, pim.size[0], keep))
+            img.paste(pim, (int(x - ax + jx), int(sp["feet"] * self.sc - ay + bob + yoff)), pim)
         # props, labels, marks
         for sp in self.sprites:
+            if sp.get("back"):
+                continue
+            self._draw_sprite(img, sp, t, i, W, H)
+        if self.snow:
+            d = ImageDraw.Draw(img)
+            for (fx, fy, r, sp_) in self.snow:
+                x = (fx * W + math.sin(t * 1.3 + fy * 9) * 12) % W
+                y = ((fy + sp_ * t) % 1.0) * H
+                d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255))
+        return img
+
+    def _draw_sprite(self, img, sp, t, i, W, H):
+        if True:
             im = sp["img"]
             dx = dy = 0.0
             a = sp["anim"]
             k = (t - sp["t0"]) * FPS
             if a in ("pop", "float", "idle", "drift", "stamp", "wipe", "grow") and k < 0:
-                continue
+                return
             if a == "float":
                 dy = math.sin(t * 2.1 + sp["ph"]) * H * .009
             elif a == "drift":
@@ -411,7 +495,7 @@ class ShotSource:
                 im = sp["alt"]
             if a == "grow":
                 if k < 0:
-                    continue
+                    return
                 g = ease(min(1.0, k / 14))
                 if g < 1:
                     h2 = max(2, int(im.size[1] * g))
@@ -420,7 +504,7 @@ class ShotSource:
                     x = int(sp["x"] - w2 / 2)
                     y = int(sp["y"] + im.size[1] / 2 - h2)
                     img.paste(gi, (x, y), gi)
-                    continue
+                    return
                 dx = math.sin(t * 1.6 + sp["ph"]) * W * .002
             if a in ("pop", "float", "idle", "drift") and k < len(POP):
                 z = POP[int(k)]
@@ -434,17 +518,37 @@ class ShotSource:
                 x = int(sp["x"] - sp["img"].size[0] / 2)
                 y = int(sp["y"] - im.size[1] / 2)
                 img.paste(im, (x, y), im)
-                continue
+                return
+            if a == "approach":
+                if k < 0:
+                    return
+                g = min(1.0, max(0.0, (t - sp["t0"]) / max(.6, self.dur - sp["t0"])))
+                z = .3 + 1.0 * g ** 1.6
+                im = im.resize((max(2, int(im.size[0] * z)), max(2, int(im.size[1] * z))), Image.BILINEAR)
+                dx = math.sin(t * 23) * W * .002 * g
+            elif a == "fall":
+                if k < 0:
+                    return
+                q = min(1.0, k / 9)
+                dy = -(1 - q) ** 2 * (sp["y"] + im.size[1])
+                if 9 <= k < 14:
+                    dy = -math.sin((k - 9) / 5 * math.pi) * H * .02
+            elif a in ("slide_left", "slide_right"):
+                if k < 0:
+                    return
+                q = ease(min(1.0, k / 10))
+                dx = (1 - q) * W * .8 * (1 if a == "slide_left" else -1)
+            elif a in ("rise", "sink"):
+                g = min(1.0, max(0.0, (t - sp["t0"]) / max(.6, self.dur - sp["t0"])))
+                dy = (1 - g) * H * .25 if a == "rise" else g * H * .3
+            elif a == "shake":
+                if k < 0:
+                    return
+                dx = math.sin(t * 53) * H * .006
+                dy = math.sin(t * 41) * H * .004
             x = int(sp["x"] + dx - im.size[0] / 2)
             y = int(sp["y"] + dy - im.size[1] / 2)
             img.paste(im, (x, y), im)
-        if self.snow:
-            d = ImageDraw.Draw(img)
-            for (fx, fy, r, sp_) in self.snow:
-                x = (fx * W + math.sin(t * 1.3 + fy * 9) * 12) % W
-                y = ((fy + sp_ * t) % 1.0) * H
-                d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255))
-        return img
 
 
 def frame_states(shot, n, mouth_env, seed, t0=0.0):
@@ -482,10 +586,35 @@ def camera(i, n, style, focus, zh, pop, frame="wide"):
     t = i / max(1, n - 1)
     if frame in ("medium", "close"):
         base = 1.2 if frame == "medium" else 1.45
-        v = base + .035 * ease(t) * (1 if i % 2 == 0 or True else -1)
+        mv = {"push": .14, "crash": .0, "pull": -.12}.get(style, .035)
+        v = base + mv * ease(t) + (.14 if style == "pull" else 0)
+        if style == "crash":
+            v = base * (1.0 + .3 * ease(min(1.0, i / 6)))
         fx, fy = focus
         fy = fy - (.1 if frame == "close" else .04)
+        if style in ("tilt_up", "tilt_down"):
+            fy += (.06 - .12 * ease(t)) * (1 if style == "tilt_up" else -1)
         return v, 0.5 + (fx - 0.5) * .9, 0.5 + (fy - 0.5) * .9
+    if style == "crash":                      # crash zoom: snaps in on the first frames, then holds
+        v = 1.0 + .32 * ease(min(1.0, i / 6)) + .03 * t
+        fx, fy = focus
+        return v, 0.5 + (fx - 0.5) * .9, 0.5 + (fy - 0.5) * .9
+    if style in ("tilt_up", "tilt_down"):     # camera tilts: reveals what is above / below
+        v = 1.22
+        d = 1 if style == "tilt_down" else -1
+        return v, 0.5, 0.5 + d * (-.08 + .16 * ease(t))
+    if style == "push":                       # slow dramatic push-in
+        v = 1.0 + 0.16 * ease(t)
+        fx, fy = focus
+        return v, 0.5 + (fx - 0.5) * .8, 0.5 + (fy - 0.5) * .8
+    if style == "pull":                       # reveal: start close, pull back
+        v = 1.18 - 0.16 * ease(t)
+        fx, fy = focus
+        return v, 0.5 + (fx - 0.5) * .8, 0.5 + (fy - 0.5) * .8
+    if style in ("pan_left", "pan_right"):
+        v = 1.14
+        d = 1 if style == "pan_right" else -1
+        return v, 0.5 + d * (-.055 + .11 * ease(t)), 0.5
     if style == "in":
         v = 1.0 + 0.055 * ease(t) * zh
     elif style == "out":
@@ -521,10 +650,35 @@ def render_segment(task):
     if tm is not None and S.norm_type(task["shot"].get("type")) in ("draw",):
         states = [(False, 0, 0, 0)] * n      # people are animated layers; the background stays still
     first = src.get(False, 0, 0, 0)
+    if tm is not None and task["shot"].get("punch"):
+        pt_ = match_time(prop_words(str(task["shot"]["punch"])), tm.get("words") or [])
+        if pt_ is not None:
+            src.emph.append((pt_ - .06, src.focus[0], src.focus[1] - .05))
+            src.punch = 1
     trans = task.get("transition")
     style = task.get("cam", "in")
     pop = task.get("pop", False)
     ow, oh = W, H
+    t0_abs = task.get("t0", 0.0)
+    hud_state = task.get("hud")
+    _fxl = FX.norm_fx(task["shot"].get("fx") or task["shot"].get("effects"))
+    shake = (1.6 if task["shot"].get("shake") == "strong" else 1.0) if "shake" in _fxl else 0.0
+    film = bool(hud_state or _fxl or FX.norm_mood(task["shot"].get("mood")) != "normal" or task["shot"].get("light")
+                or task["shot"].get("lights"))
+    tkind = (task["shot"].get("transition") or "").lower() if (tm is None or not tm.get("offset")) else ""
+    _sh = task["shot"]
+    handheld = bool(_sh.get("handheld") or FX.norm_mood(_sh.get("mood")) in ("danger", "fire", "smoke", "dark")
+                    or "shake" in _fxl) and style not in ("static",)
+    try:
+        dutch = float({"left": -4, "right": 4, True: 4}.get(_sh.get("dutch"), _sh.get("dutch") or 0))
+    except Exception:
+        dutch = 0.0
+    shake_at = None
+    if _sh.get("shake_at") and tm is not None:
+        shake_at = match_time(prop_words(str(_sh["shake_at"])), tm.get("words") or [])
+        shake_at = None if shake_at is None else shake_at - .05
+    capg = task.get("groups") or []
+    capcache = {}
     cmd = [ffmpeg_bin(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ow}x{oh}", "-r", str(FPS),
            "-i", "-", "-c:v", "libx264", "-preset", task.get("preset", "veryfast"), "-crf", str(task.get("crf", 20)),
            "-pix_fmt", "yuv420p", "-threads", "2", "-g", "60", out + ".tmp.mp4"]
@@ -536,18 +690,47 @@ def render_segment(task):
             img = src.compose(src.get(*states[i]), i)
             IW, IH = img.size
             v, cx, cy = camera(i, n, style, src.focus, src.zoom_hint, pop, src.frame)
-            if src.emph and src.frame == "wide":
+            if src.emph and (src.frame == "wide" or getattr(src, "punch", 0)):
                 tt = src.offset + i / FPS
                 for (te, ex, ey) in src.emph:
                     d = tt - te
                     if 0 <= d < 1.6:
                         b = ease(d / .22) if d < .22 else max(0.0, 1 - (d - .22) / 1.38) ** 2
-                        v *= 1 + .085 * b
+                        v *= 1 + (.16 if getattr(src, "punch", 0) else .085) * b
                         cx += (ex - cx) * .35 * b
                         cy += (ey - cy) * .25 * b
+            t_abs = t0_abs + i / FPS
+            if handheld:
+                v = max(v, 1.03)
+                cx += math.sin(t_abs * 1.3 + task["seed"]) * .006 + math.sin(t_abs * 2.9) * .003
+                cy += math.sin(t_abs * 1.7 + task["seed"] * 2) * .004
+            if shake_at:
+                d_ = (src.offset + i / FPS) - shake_at
+                if 0 <= d_ < .8:
+                    amp = (1 - d_ / .8) ** 2 * 3.0
+                    dx_, dy_ = FX.shake_offset(t_abs, amp, task["seed"])
+                    v = max(v, 1.08)
+                    cx, cy = cx + dx_, cy + dy_
+            if shake:
+                v = max(v, 1.05)
+                dx, dy = FX.shake_offset(t_abs, shake, task["seed"])
+                cx, cy = cx + dx, cy + dy
             cw, ch = IW / v, IH / v
             box = _clamp_box(cx * IW, cy * IH, cw, ch, IW, IH)
-            fr = img.crop(tuple(int(round(c)) for c in box)).resize((ow, oh), Image.BILINEAR)
+            if dutch:
+                crop = img.crop(tuple(int(round(c)) for c in box))
+                crop = crop.rotate(dutch, resample=Image.BILINEAR, expand=False)
+                m_ = .06
+                cw_, ch_ = crop.size
+                fr = crop.crop((int(cw_ * m_), int(ch_ * m_), int(cw_ * (1 - m_)), int(ch_ * (1 - m_)))).resize((ow, oh), Image.BILINEAR)
+            else:
+                fr = img.crop(tuple(int(round(c)) for c in box)).resize((ow, oh), Image.BILINEAR)
+            if film:
+                fr = FX.finish_frame(fr, task["shot"], t_abs, i, n, hud_state, task["seed"])
+            if tkind and not trans:
+                fr = FX.transition(fr, tkind, i)
+            if capg:
+                fr = _caption_on(fr, capg, t_abs, capcache, task.get("cap_y", .64))
             if trans and i < 8:      # new chapter: the page slides in from the right
                 k = ease((i + 1) / 8)
                 sh_ = int(ow * (1 - k))
@@ -578,6 +761,39 @@ def render_segment(task):
     return task["idx"], out
 
 
+def _caption_on(fr, groups, t, cache, cap_y):
+    """Word-synced captions burned into a full-screen frame (story shorts)."""
+    gi = None
+    for k, g in enumerate(groups):
+        nxt = groups[k + 1][0]["s"] - .05 if k + 1 < len(groups) else 1e9
+        if g[0]["s"] - .05 <= t < nxt and t <= g[-1]["e"] + .6:
+            gi = k
+            break
+    if gi is None:
+        return fr
+    g = groups[gi]
+    wi = 0
+    for j, w in enumerate(g):
+        if w["s"] - .05 <= t:
+            wi = j
+    key = (gi, wi)
+    W, H = fr.size
+    sc = W / 1080.0
+    if key not in cache:
+        im = caption_image(g, wi, width=960)
+        if abs(sc - 1) > .01:
+            im = im.resize((int(im.size[0] * sc), int(im.size[1] * sc)), Image.LANCZOS)
+        cache[key] = im
+    ci = cache[key]
+    age = t - (g[0]["s"] - .05)
+    if age < .12:
+        k = .82 + .18 * ease(age / .12)
+        ci = ci.resize((max(1, int(ci.size[0] * k)), max(1, int(ci.size[1] * k))), Image.BILINEAR)
+    fr = fr.copy()
+    fr.paste(ci, (int((W - ci.size[0]) / 2), int(H * cap_y - ci.size[1] / 2)), ci)
+    return fr
+
+
 def segment_events(out):
     try:
         with open(out + ".ev.json") as fh:
@@ -586,8 +802,46 @@ def segment_events(out):
         return []
 
 
+def free_mem_gb():
+    """Free RAM in GB (Linux /proc/meminfo, Windows GlobalMemoryStatusEx). None if unknown."""
+    try:
+        if os.name == "nt":
+            import ctypes
+
+            class MS(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong), ("ullTotalPhys", ctypes.c_ulonglong),
+                            ("ullAvailPhys", ctypes.c_ulonglong), ("ullTotalPageFile", ctypes.c_ulonglong),
+                            ("ullAvailPageFile", ctypes.c_ulonglong), ("ullTotalVirtual", ctypes.c_ulonglong),
+                            ("ullAvailVirtual", ctypes.c_ulonglong), ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+            m = MS()
+            m.dwLength = ctypes.sizeof(MS)
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+            return m.ullAvailPhys / 2 ** 30
+        with open("/proc/meminfo") as f:
+            for line in f:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1]) / 2 ** 20
+    except Exception:
+        return None
+    return None
+
+
+def safe_procs(tasks, cap=8):
+    """How many workers fit in RAM: a 4K worker needs ~2.5 GB, a 1080p one ~0.8 GB."""
+    n = max(1, min(os.cpu_count() or 2, cap))
+    if not tasks:
+        return n
+    px = max(t.get("W", 1920) * t.get("H", 1080) for t in tasks)
+    need = 0.8 * px / (1920 * 1080) ** 1.0
+    need = max(0.8, min(3.0, need * .8))
+    fm = free_mem_gb()
+    if fm:
+        n = max(1, min(n, int((fm - 1.0) / need)))
+    return n
+
+
 def run_pool(tasks, progress=None, procs=None):
-    procs = procs or max(1, min(os.cpu_count() or 2, 8))
+    procs = procs or safe_procs(tasks)
     done = 0
     results = {}
     if procs == 1:
@@ -598,12 +852,26 @@ def run_pool(tasks, progress=None, procs=None):
             if progress:
                 progress(done / len(tasks))
         return results
-    with Pool(procs) as pool:
-        for i, o in pool.imap_unordered(render_segment, tasks, chunksize=1):
-            results[i] = o
-            done += 1
-            if progress:
-                progress(done / len(tasks))
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    from concurrent.futures.process import BrokenProcessPool
+    left = list(tasks)
+    while left:
+        try:
+            with ProcessPoolExecutor(max_workers=procs) as ex:
+                futs = {ex.submit(render_segment, t): t for t in left}
+                for fu in as_completed(futs):
+                    i, o = fu.result()
+                    results[i] = o
+                    done += 1
+                    if progress:
+                        progress(done / len(tasks))
+            left = []
+        except BrokenProcessPool:
+            # a worker died (usually: not enough RAM) -> finish the rest with fewer workers
+            left = [t for t in left if t["idx"] not in results]
+            if procs == 1:
+                raise RuntimeError("Computer ki RAM kam pad gayi. Settings mein 1080p chunein ya doosre programs band karein.")
+            procs = max(1, procs // 2)
     return results
 
 
@@ -683,12 +951,13 @@ def caption_image(words, active, width=VW - 120):
     if line:
         lines.append(line)
     hgt = int(len(lines) * size * 1.05 + 40)
-    img = Image.new("RGBA", (VW, hgt), (0, 0, 0, 0))
+    CW = width + 120
+    img = Image.new("RGBA", (CW, hgt), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     y = 20
     for line in lines:
         tot = sum(l for _, _, l in line) + sp * (len(line) - 1)
-        x = (VW - tot) / 2
+        x = (CW - tot) / 2
         for i, t, l in line:
             col = D.YELLOW if i == active else (255, 255, 255)
             d.text((x, y), t, font=f, fill=col, stroke_width=9, stroke_fill=D.INK)

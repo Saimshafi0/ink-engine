@@ -1,0 +1,1666 @@
+{
+ "title": "She Had 2 Hours on the Titanic. This Is What Happened.",
+ "style": "witness",
+ "voice": "bm_george",
+ "speed": 1.0,
+ "more_visuals": true,
+ "max_narrator": 0.0,
+ "music": "tension",
+ "voice_style": "Calm, tense, intimate documentary storyteller. Slight urgency. Never cheerful, never shouting.",
+ "cast": {
+  "nora": {
+   "wear": "red",
+   "hat": "long_hair",
+   "name": "Nora Brennan"
+  },
+  "tom": {
+   "wear": "brown",
+   "hat": "flat_cap",
+   "name": "Tom"
+  }
+ },
+ "thumbnail_text": "THE LAST BOAT",
+ "thumbnails": [
+  {
+   "text": "THE LAST BOAT",
+   "title": "She Had 2 Hours on the Titanic. This Is What Happened.",
+   "ai_prompt": "a young Irish woman in a red coat climbing into the last small lifeboat on the tilting deck of the Titanic at night, panicked crowd, an officer holding people back, freezing black sea below"
+  },
+  {
+   "text": "2:20 AM",
+   "title": "What It Was Really Like on the Titanic's Last Night",
+   "ai_prompt": "the Titanic breaking in two at night under the stars, seen from a small lifeboat, a young woman in a red coat watching in horror"
+  },
+  {
+   "text": "ONLY 1 WENT BACK",
+   "title": "Why Only One Lifeboat Went Back for Titanic Survivors",
+   "ai_prompt": "a lone lifeboat with a lantern rowing towards dark freezing water full of floating wreckage at night, icebergs in the distance"
+  }
+ ],
+ "seo": {
+  "titles": [
+   "She Had 2 Hours on the Titanic. This Is What Happened.",
+   "What It Was Really Like on the Titanic's Last Night",
+   "Titanic Minute by Minute: A Third-Class Passenger's Story",
+   "Why Only One Lifeboat Went Back"
+  ],
+  "description_hook": "April 14, 1912. A 19-year-old Irish girl in third class wakes up to a shudder. 2 hours and 40 minutes later, the Titanic is gone. This is the real timeline of that night, through her eyes.",
+  "paragraphs": [
+   "Nora is a fictional composite of the real third-class passengers who boarded at Queenstown. Every event around her follows the real timeline: the iceberg at 11:40 PM, the first lifeboat with 28 people, the Californian, the Carpathia, and the last boat, Collapsible D.",
+   "Survival rates by class and the times in this video come from the British and US inquiries and Encyclopedia Titanica."
+  ],
+  "sources": [
+   "US Senate Inquiry into the Titanic disaster (1912)",
+   "British Wreck Commissioner's Inquiry (1912)",
+   "Encyclopedia Titanica",
+   "Walter Lord, A Night to Remember (1955)"
+  ],
+  "tags": [
+   "titanic",
+   "titanic story",
+   "titanic minute by minute",
+   "titanic third class",
+   "titanic survivors",
+   "history",
+   "true story",
+   "titanic sinking",
+   "rms titanic",
+   "1912",
+   "animated history",
+   "titanic lifeboats",
+   "carpathia",
+   "californian",
+   "history documentary",
+   "stick figure animation"
+  ],
+  "hashtags": [
+   "#titanic",
+   "#history",
+   "#truestory"
+  ],
+  "pinned_comment": "If you were Tom on that deck at 2 AM, what would you have done?"
+ },
+ "scenes": [
+  {
+   "chapter": "The Last Boat",
+   "shots": [
+    {
+     "type": "card",
+     "text": "2:05 AM",
+     "sub": "April 15, 1912 · RMS Titanic",
+     "say": "Five past two in the morning. April the fifteenth, 1912.",
+     "transition": "fade",
+     "sfx": [
+      "tick"
+     ],
+     "music": "tension",
+     "hud": false
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "run",
+       "face": "scared"
+      }
+     ],
+     "say": "Nora Brennan is running up a deck that is no longer flat.",
+     "props": [
+      "lifeboat"
+     ],
+     "clock": "2:05 AM",
+     "odds": 18,
+     "mood": "night",
+     "fx": [
+      "shake"
+     ],
+     "camera": "push",
+     "sfx": [
+      "creak"
+     ],
+     "ambience": "crowd",
+     "music": "danger",
+     "label": "NORA, 19"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "hold",
+       "face": "scared",
+       "hold": "envelope"
+      }
+     ],
+     "say": "In her fist, a letter. On it, her sister's address in New York.",
+     "size": "close_up",
+     "camera": "push",
+     "mood": "night"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "pose": "crossed",
+       "face": "angry",
+       "wear": "uniform",
+       "hat": "officer_cap",
+       "beard": true
+      },
+      {
+       "who": "nora",
+       "pose": "scared",
+       "face": "scared"
+      }
+     ],
+     "say": "Ahead of her, the very last lifeboat is going down the side, and an officer is holding back the crowd with his arms.",
+     "props": [
+      "lifeboat"
+     ],
+     "mood": "night",
+     "sfx": [
+      "crowd"
+     ]
+    },
+    {
+     "type": "big",
+     "text": "20 BOATS.",
+     "say": "There are twenty lifeboats on this ship. And more than two thousand people.",
+     "sfx": [
+      "hit"
+     ],
+     "music": "silence"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "look",
+       "face": "worried",
+       "hold": "envelope"
+      }
+     ],
+     "say": "Nora has about fifteen minutes left on this ship. Will she get a seat?",
+     "props": [
+      "lifeboat"
+     ],
+     "size": "close_up",
+     "mood": "night",
+     "camera": "push",
+     "sfx": [
+      "heartbeat"
+     ],
+     "music": "tension"
+    },
+    {
+     "type": "card",
+     "text": "4 DAYS EARLIER",
+     "sub": "Queenstown, Ireland",
+     "say": "To understand how she got here, we have to go back four days.",
+     "transition": "fade",
+     "music": "calm",
+     "hud": false
+    }
+   ]
+  },
+  {
+   "chapter": "The Unsinkable Ship",
+   "shots": [
+    {
+     "type": "map",
+     "region": "ireland",
+     "label": "QUEENSTOWN",
+     "prop": "titanic",
+     "say": "April the eleventh. The Titanic stops off the south coast of Ireland, at a harbour town called Queenstown.",
+     "hud": false
+    },
+    {
+     "type": "draw",
+     "bg": "white",
+     "people": [],
+     "say": "Small boats carry more than a hundred new passengers out to the giant ship.",
+     "props": [
+      "titanic",
+      "lifeboat"
+     ],
+     "hud": false,
+     "camera": "pan_right"
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "sit",
+       "face": "happy",
+       "hold": "ticket"
+      }
+     ],
+     "say": "One of them is Nora. Nineteen, from County Mayo, with a third-class ticket and one small bag.",
+     "props": [
+      "luggage"
+     ],
+     "hud": false,
+     "label": "NORA BRENNAN"
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "present",
+       "face": "happy",
+       "hold": "envelope"
+      }
+     ],
+     "say": "Her sister Kate went to New York two years ago. Kate's letter says a job is waiting in a hat shop.",
+     "props": [
+      "hat"
+     ],
+     "hud": false,
+     "size": "medium"
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "hold",
+       "face": "thinking",
+       "hold": "ticket"
+      }
+     ],
+     "say": "The ticket cost about seven pounds. For Nora's family, that is months of money.",
+     "props": [
+      "coin"
+     ],
+     "hud": false,
+     "size": "close_up"
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "walk",
+       "face": "happy"
+      },
+      {
+       "who": "tom",
+       "pose": "wave",
+       "face": "laugh"
+      }
+     ],
+     "say": "On the second night, in a long corridor below deck, she meets Tom, a farm boy from Cork who never stops talking.",
+     "hud": false,
+     "label": "TOM, 20"
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "who": "tom",
+       "pose": "explain",
+       "face": "smug"
+      },
+      {
+       "who": "nora",
+       "pose": "laugh",
+       "face": "laugh"
+      }
+     ],
+     "say": "Tom says this ship is so big you could get lost in it for a week. He is not wrong.",
+     "hud": false
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "sit",
+       "face": "excited"
+      }
+     ],
+     "say": "Third class on the Titanic is nicer than anywhere Nora has ever slept. Clean sheets. Running water. Three meals a day.",
+     "props": [
+      "bread"
+     ],
+     "hud": false,
+     "size": "medium"
+    },
+    {
+     "type": "crowd",
+     "bg": "corridor",
+     "count": 8,
+     "poses": [
+      "walk",
+      "talk",
+      "wave"
+     ],
+     "faces": [
+      "happy",
+      "neutral"
+     ],
+     "hud": false,
+     "say": "Around seven hundred people travel in third class, from dozens of countries. Families, farmers, kids, whole villages."
+    },
+    {
+     "type": "big",
+     "text": "UNSINKABLE.",
+     "say": "And everyone on board has heard the word people use for this ship. Unsinkable.",
+     "hud": false
+    },
+    {
+     "type": "diagram",
+     "title": "16 WATERTIGHT COMPARTMENTS",
+     "steps": [
+      [
+       "titanic",
+       "16 sections"
+      ],
+      [
+       "droplet",
+       "4 can flood"
+      ],
+      [
+       "tick",
+       "Still floats"
+      ]
+     ],
+     "say": "Her hull is split into sixteen watertight sections. Four of them can flood, and she still floats.",
+     "hud": false
+    },
+    {
+     "type": "draw",
+     "bg": "control_room",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "neutral",
+       "wear": "uniform",
+       "hat": "short_hair"
+      }
+     ],
+     "say": "Meanwhile, in the radio room, the operators have received at least six ice warnings today.",
+     "props": [
+      "radio"
+     ],
+     "hud": false,
+     "mood": "night",
+     "sfx": [
+      "static"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "control_room",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "uniform",
+       "hat": "short_hair"
+      }
+     ],
+     "say": "At eleven, one more comes in from a nearby ship. The busy operator tells it to shut up. He's sending passengers' messages.",
+     "props": [
+      "radio"
+     ],
+     "hud": false,
+     "mood": "night",
+     "text": "SHUT UP",
+     "sfx": [
+      "static"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea_moonless",
+     "people": [],
+     "say": "Sunday, April the fourteenth. The night is freezing, the sea is flat as glass, and there is no moon.",
+     "props": [
+      "titanic"
+     ],
+     "mood": "night",
+     "hud": false,
+     "camera": "pull",
+     "ambience": "sea",
+     "music": "tension"
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "lie",
+       "face": "happy"
+      }
+     ],
+     "say": "Nora goes to bed early. Tom promises to show her the stars from the deck tomorrow.",
+     "props": [
+      "envelope"
+     ],
+     "mood": "night",
+     "hud": false
+    }
+   ]
+  },
+  {
+   "chapter": "11:40 PM",
+   "shots": [
+    {
+     "type": "card",
+     "text": "11:40 PM",
+     "sub": "April 14 · North Atlantic",
+     "say": "Twenty to midnight.",
+     "transition": "fade",
+     "sfx": [
+      "tick"
+     ],
+     "music": "tension"
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea_moonless",
+     "people": [],
+     "say": "High in the crow's nest, a lookout named Frederick Fleet sees a dark shape straight ahead.",
+     "props": [
+      "titanic",
+      "iceberg"
+     ],
+     "clock": "11:40 PM",
+     "odds": 96,
+     "mood": "night",
+     "camera": "push",
+     "ambience": "sea",
+     "label": "ICEBERG"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "pose": "point",
+       "face": "scared",
+       "wear": "uniform",
+       "hat": "sailor_cap"
+      }
+     ],
+     "say": "He rings the warning bell three times and grabs the phone. Iceberg, right ahead.",
+     "props": [
+      "bell"
+     ],
+     "mood": "night",
+     "sfx": [
+      "bell"
+     ],
+     "text": "ICEBERG, RIGHT AHEAD!"
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea_moonless",
+     "people": [],
+     "say": "About thirty-seven seconds later, the ship scrapes along the ice.",
+     "props": [
+      "titanic",
+      "iceberg"
+     ],
+     "mood": "night",
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      "creak",
+      "rumble"
+     ],
+     "music": "danger"
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "sit",
+       "face": "shocked"
+      }
+     ],
+     "say": "Down on F deck, Nora wakes up. It isn't a crash. It's a long, low shudder, like a train passing under the floor.",
+     "props": [
+      "lantern"
+     ],
+     "odds": 80,
+     "mood": "night",
+     "fx": [
+      "shake"
+     ],
+     "camera": "push",
+     "sfx": [
+      "rumble"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "sit",
+       "face": "confused"
+      }
+     ],
+     "say": "Then something stranger. The engines stop.",
+     "props": [
+      "clock"
+     ],
+     "mood": "night",
+     "music": "silence",
+     "size": "close_up"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "pose": "throw",
+       "face": "laugh",
+       "wear": "rich",
+       "hat": "short_hair"
+      },
+      {
+       "pose": "clap",
+       "face": "laugh",
+       "wear": "purple",
+       "hat": "blonde_hair"
+      }
+     ],
+     "say": "Up on deck, a few passengers find chunks of ice and kick them around like footballs.",
+     "props": [
+      "ice",
+      "soccer"
+     ],
+     "mood": "night",
+     "music": "tension"
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "who": "tom",
+       "pose": "point",
+       "face": "excited"
+      }
+     ],
+     "say": "Tom knocks on her door, grinning. We hit an iceberg, he says. There's ice on the deck.",
+     "props": [
+      "ice"
+     ],
+     "mood": "night"
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "lie",
+       "face": "thinking"
+      }
+     ],
+     "say": "Most people go back to bed. Nora almost does too. Almost.",
+     "props": [
+      "lantern"
+     ],
+     "mood": "night",
+     "camera": "push"
+    }
+   ]
+  },
+  {
+   "chapter": "The Water Comes In",
+   "shots": [
+    {
+     "type": "card",
+     "text": "MIDNIGHT",
+     "sub": "F Deck, third class",
+     "say": "Midnight.",
+     "transition": "fade",
+     "sfx": [
+      "tick"
+     ]
+    },
+    {
+     "type": "diagram",
+     "title": "WHAT THE ICE DID",
+     "steps": [
+      [
+       "iceberg",
+       "Scrapes the side"
+      ],
+      [
+       "titanic",
+       "5 sections open"
+      ],
+      [
+       "droplet",
+       "Too many"
+      ]
+     ],
+     "say": "What nobody has told the passengers: the iceberg has opened at least five of those sections. The ship can survive four.",
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "think",
+       "face": "worried",
+       "wear": "black",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "say": "The ship's designer, Thomas Andrews, does the maths. The Titanic has an hour. Maybe two.",
+     "props": [
+      "clock"
+     ],
+     "label": "THOMAS ANDREWS",
+     "mood": "night",
+     "music": "danger"
+    },
+    {
+     "type": "draw",
+     "bg": "control_room",
+     "people": [
+      {
+       "pose": "run",
+       "face": "scared",
+       "wear": "black",
+       "hat": "messy_hair",
+       "beard": true,
+       "hold": "shovel"
+      }
+     ],
+     "say": "Far below, in the boiler rooms, stokers are suddenly knee-deep in freezing seawater.",
+     "props": [
+      "fire"
+     ],
+     "mood": "fire",
+     "fx": [
+      "water_rise",
+      "embers"
+     ],
+     "water_from": 0.05,
+     "water_to": 0.25,
+     "sfx": [
+      "water",
+      "alarm"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "look",
+       "face": "scared"
+      }
+     ],
+     "say": "Below, Nora steps into the corridor. Her feet are wet. Cold water is creeping along the floor.",
+     "props": [
+      "droplet"
+     ],
+     "clock": "12:05 AM",
+     "odds": 70,
+     "mood": "night",
+     "fx": [
+      "water_rise"
+     ],
+     "water_from": 0.0,
+     "water_to": 0.08,
+     "sfx": [
+      "water"
+     ],
+     "ambience": "hum"
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "white",
+       "hat": "short_hair"
+      },
+      {
+       "who": "tom",
+       "pose": "run",
+       "face": "scared"
+      }
+     ],
+     "say": "Stewards are banging on doors. Life jackets on. Go up on deck.",
+     "props": [
+      "life_jacket",
+      "door"
+     ],
+     "mood": "night",
+     "sfx": [
+      "door",
+      "crowd"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "hold",
+       "face": "confused",
+       "hold": "life_jacket"
+      }
+     ],
+     "say": "Nora pulls on a heavy life jacket. She has no idea how to get up on deck.",
+     "size": "close_up",
+     "mood": "night",
+     "fx": [
+      "water_rise"
+     ],
+     "water_from": 0.08,
+     "water_to": 0.1
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "THIRD CLASS",
+      "prop": "ticket"
+     },
+     "right": {
+      "title": "FIRST CLASS",
+      "prop": "crown"
+     },
+     "say": "Because third class is kept apart from first and second class. On purpose. Partly because of American immigration rules."
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "run",
+       "face": "scared"
+      },
+      {
+       "who": "tom",
+       "pose": "run",
+       "face": "scared"
+      }
+     ],
+     "say": "Corridors. Stairs. Dead ends. Some survivors said the gates to the upper decks were closed. Historians still argue about how many.",
+     "props": [
+      "door"
+     ],
+     "mood": "dark",
+     "fx": [
+      "flicker"
+     ],
+     "camera": "pan_right",
+     "sfx": [
+      "footsteps"
+     ]
+    },
+    {
+     "type": "card",
+     "text": "12:45 AM",
+     "sub": "Boat deck",
+     "say": "Quarter to one.",
+     "transition": "fade"
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea_moonless",
+     "people": [],
+     "say": "The first distress rocket goes up. White stars bursting over a black sea.",
+     "props": [
+      "titanic",
+      "flare"
+     ],
+     "clock": "12:45 AM",
+     "odds": 55,
+     "mood": "night",
+     "sfx": [
+      "boom"
+     ],
+     "fx": [
+      "sparks"
+     ],
+     "camera": "pull"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "pose": "point",
+       "face": "neutral",
+       "wear": "uniform",
+       "hat": "officer_cap",
+       "beard": true
+      }
+     ],
+     "say": "The same minute, the first lifeboat goes down the side. It can hold sixty-five people. It has twenty-eight.",
+     "props": [
+      "lifeboat"
+     ],
+     "mood": "night",
+     "text": "28 OUT OF 65"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "pose": "crossed",
+       "face": "smug",
+       "wear": "rich",
+       "hat": "short_hair"
+      },
+      {
+       "pose": "shrug",
+       "face": "unimpressed",
+       "wear": "purple",
+       "hat": "blonde_hair"
+      }
+     ],
+     "say": "Many people refuse to get in. The big ship feels solid. The little boats look dangerous.",
+     "props": [
+      "lifeboat"
+     ],
+     "mood": "night"
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea_moonless",
+     "people": [],
+     "say": "And on the horizon, about ten miles away, are the lights of another ship. The Californian.",
+     "props": [
+      "steamer"
+     ],
+     "mood": "night",
+     "label": "SS CALIFORNIAN",
+     "camera": "push"
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "pose": "lie",
+       "face": "neutral",
+       "wear": "uniform",
+       "hat": "short_hair"
+      }
+     ],
+     "say": "Its radio operator has switched off his set and gone to bed. Nobody on board hears the calls for help.",
+     "props": [
+      "radio"
+     ],
+     "mood": "night",
+     "music": "sad"
+    },
+    {
+     "type": "big",
+     "text": "58 MILES.",
+     "say": "The nearest ship that does hear them, the Carpathia, is fifty-eight miles away. About four hours.",
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "type": "card",
+     "text": "1:15 AM",
+     "sub": "F Deck",
+     "say": "Quarter past one.",
+     "transition": "fade",
+     "music": "danger"
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "scared",
+       "face": "scared"
+      },
+      {
+       "who": "tom",
+       "pose": "look",
+       "face": "worried"
+      }
+     ],
+     "say": "The water is now at the foot of the stairs Nora came down four nights ago.",
+     "clock": "1:15 AM",
+     "odds": 40,
+     "mood": "dark",
+     "fx": [
+      "water_rise",
+      "flicker"
+     ],
+     "water_from": 0.12,
+     "water_to": 0.22,
+     "sfx": [
+      "water"
+     ],
+     "camera": "push"
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "who": "tom",
+       "pose": "point",
+       "face": "excited"
+      }
+     ],
+     "say": "Tom finds a way. Up a crew ladder, through a kitchen, out onto a deck she has never seen.",
+     "props": [
+      "ladder"
+     ],
+     "mood": "dark",
+     "camera": "pan_left",
+     "sfx": [
+      "footsteps"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "hold",
+       "face": "sad",
+       "hold": "envelope"
+      }
+     ],
+     "say": "Nora stops. Her bag is still in the cabin. Kate's letter is in her hand. She leaves the bag.",
+     "props": [
+      "luggage"
+     ],
+     "size": "close_up",
+     "mood": "dark",
+     "camera": "push",
+     "music": "sad"
+    }
+   ]
+  },
+  {
+   "chapter": "The Choice",
+   "shots": [
+    {
+     "type": "card",
+     "text": "1:40 AM",
+     "sub": "Boat deck",
+     "say": "Twenty to two.",
+     "transition": "fade",
+     "music": "danger"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "look",
+       "face": "scared"
+      },
+      {
+       "who": "tom",
+       "pose": "look",
+       "face": "scared"
+      }
+     ],
+     "say": "They come out onto the boat deck, into the cold and the noise.",
+     "clock": "1:40 AM",
+     "odds": 30,
+     "mood": "cold",
+     "ambience": "crowd",
+     "sfx": [
+      "crowd"
+     ],
+     "camera": "pull"
+    },
+    {
+     "type": "crowd",
+     "bg": "deck_moonless",
+     "count": 9,
+     "poses": [
+      "run",
+      "scared",
+      "point"
+     ],
+     "faces": [
+      "scared",
+      "worried"
+     ],
+     "mood": "night",
+     "say": "Hundreds of people. Steam roaring out of the funnels. Rockets still going up.",
+     "sfx": [
+      "boom"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "neutral",
+       "wear": "black",
+       "hat": "curly_hair",
+       "hold": "violin"
+      },
+      {
+       "pose": "hold",
+       "face": "neutral",
+       "wear": "black",
+       "hat": "short_hair",
+       "beard": true,
+       "hold": "violin"
+      }
+     ],
+     "say": "And near the first-class entrance, the band is still playing.",
+     "props": [
+      "musical_note"
+     ],
+     "mood": "night",
+     "music": "sad"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "look",
+       "face": "shocked"
+      }
+     ],
+     "say": "Most of the lifeboats are already gone.",
+     "props": [
+      "lifeboat"
+     ],
+     "cross": true,
+     "odds": 25,
+     "mood": "night"
+    },
+    {
+     "type": "card",
+     "text": "2:00 AM",
+     "sub": "Port side",
+     "say": "Two o'clock.",
+     "transition": "fade",
+     "music": "tension"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "pose": "crossed",
+       "face": "angry",
+       "wear": "uniform",
+       "hat": "officer_cap",
+       "beard": true
+      }
+     ],
+     "say": "On the port side, Second Officer Charles Lightoller is loading the last boats. His rule is simple. Women and children only.",
+     "props": [
+      "lifeboat"
+     ],
+     "label": "LIGHTOLLER",
+     "clock": "2:00 AM",
+     "mood": "night"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "tom",
+       "pose": "give",
+       "face": "worried"
+      },
+      {
+       "who": "nora",
+       "pose": "walk",
+       "face": "scared"
+      }
+     ],
+     "say": "Tom pushes Nora forward through the crowd.",
+     "mood": "night",
+     "sfx": [
+      "crowd"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "scared",
+       "face": "sad"
+      }
+     ],
+     "say": "And Nora freezes. Because Tom can't come with her.",
+     "size": "close_up",
+     "odds": 20,
+     "mood": "night",
+     "camera": "push",
+     "music": "silence",
+     "sfx": [
+      "heartbeat"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "tom",
+       "pose": "wave",
+       "face": "happy"
+      }
+     ],
+     "say": "Tom smiles and says he'll get on the next one.",
+     "size": "close_up",
+     "mood": "night",
+     "music": "sad"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "hold",
+       "face": "sad",
+       "hold": "envelope"
+      },
+      {
+       "who": "tom",
+       "pose": "stand",
+       "face": "sad"
+      }
+     ],
+     "say": "There is no next one. Nora knows it. Tom knows it too.",
+     "mood": "night"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "uniform",
+       "hat": "officer_cap",
+       "beard": true
+      }
+     ],
+     "say": "At five past two, the last boat starts down. The sea is only about ten feet below the deck now.",
+     "props": [
+      "lifeboat"
+     ],
+     "clock": "2:05 AM",
+     "text": "THE LAST BOAT",
+     "mood": "night",
+     "fx": [
+      "shake"
+     ],
+     "music": "danger"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "run",
+       "face": "scared"
+      }
+     ],
+     "say": "Nora climbs in. She turns around.",
+     "props": [
+      "lifeboat"
+     ],
+     "odds": 70,
+     "mood": "night",
+     "camera": "push"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_moonless",
+     "people": [
+      {
+       "who": "tom",
+       "pose": "wave",
+       "face": "sad"
+      }
+     ],
+     "say": "Tom is waving. Then the crowd closes around him, and she can't see him any more.",
+     "size": "medium",
+     "mood": "night",
+     "camera": "pull",
+     "music": "sad"
+    }
+   ]
+  },
+  {
+   "chapter": "2:20 AM",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "lifeboat_night_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "sit",
+       "face": "scared"
+      }
+     ],
+     "say": "In the boat, they row away as fast as they can.",
+     "props": [
+      "rope"
+     ],
+     "ambience": "sea",
+     "mood": "night"
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea_moonless",
+     "people": [],
+     "say": "From the water, the Titanic looks wrong. The front is under the sea. The back is rising into the stars.",
+     "props": [
+      "titanic_sinking"
+     ],
+     "mood": "night",
+     "camera": "pull",
+     "music": "tension"
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea_moonless",
+     "people": [],
+     "say": "At eighteen minutes past two, the lights flash once, and go out.",
+     "props": [
+      "titanic_sinking"
+     ],
+     "clock": "2:18 AM",
+     "mood": "dark",
+     "fx": [
+      "flicker"
+     ],
+     "music": "silence"
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea_moonless",
+     "people": [],
+     "say": "In the dark there is a noise like thunder. The ship is breaking in two.",
+     "props": [
+      "titanic_sinking"
+     ],
+     "mood": "dark",
+     "fx": [
+      "shake"
+     ],
+     "sfx": [
+      "explosion"
+     ],
+     "music": "danger"
+    },
+    {
+     "type": "card",
+     "text": "2:20 AM",
+     "sub": "April 15, 1912",
+     "say": "At twenty past two, the Titanic is gone.",
+     "transition": "flash",
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "type": "big",
+     "text": "1,500 PEOPLE.",
+     "say": "More than fifteen hundred people are in the water. In the dark. At minus two degrees.",
+     "hud": false,
+     "music": "sad"
+    },
+    {
+     "type": "draw",
+     "bg": "lifeboat_night_moonless",
+     "people": [],
+     "say": "In water that cold, most people last fifteen to thirty minutes.",
+     "props": [
+      "thermometer",
+      "ice"
+     ],
+     "mood": "cold",
+     "text": "-2°C"
+    },
+    {
+     "type": "draw",
+     "bg": "lifeboat_night_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "sit",
+       "face": "sad"
+      }
+     ],
+     "say": "Nora can hear them calling across the water. For a long time.",
+     "size": "close_up",
+     "mood": "cold",
+     "ambience": "sea",
+     "sfx": [
+      "crowd"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "lifeboat_night_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "sit",
+       "face": "scared"
+      },
+      {
+       "pose": "sit",
+       "face": "scared",
+       "wear": "purple",
+       "hat": "long_hair"
+      }
+     ],
+     "say": "The people in her boat are afraid to go back. They're sure they'll be pulled under.",
+     "mood": "cold"
+    },
+    {
+     "type": "big",
+     "text": "ONLY 1 WENT BACK.",
+     "say": "Of the eighteen boats on the water that night, only one went back to look for survivors."
+    },
+    {
+     "type": "draw",
+     "bg": "lifeboat_night_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "sit",
+       "face": "sad",
+       "hold": "envelope"
+      }
+     ],
+     "say": "Nora holds the letter against her chest and waits for the sun.",
+     "mood": "cold",
+     "fx": [
+      "snow"
+     ],
+     "camera": "push"
+    }
+   ]
+  },
+  {
+   "chapter": "After",
+   "shots": [
+    {
+     "type": "card",
+     "text": "4:10 AM",
+     "sub": "North Atlantic",
+     "say": "Ten past four.",
+     "transition": "fade",
+     "music": "hope"
+    },
+    {
+     "type": "draw",
+     "bg": "lifeboat_night_moonless",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "point",
+       "face": "shocked"
+      }
+     ],
+     "say": "A rocket goes up on the horizon. The Carpathia.",
+     "props": [
+      "flare"
+     ],
+     "clock": "4:10 AM",
+     "odds": 95,
+     "mood": "dawn",
+     "sfx": [
+      "boom"
+     ]
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea_dawn",
+     "people": [],
+     "say": "Her captain has raced through the ice in the dark. Just after four, he picks up the first boat.",
+     "props": [
+      "lifeboat",
+      "steamer"
+     ],
+     "label": "RMS CARPATHIA"
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea_dawn",
+     "people": [],
+     "say": "In the morning light, the survivors see icebergs all around them. Some look two hundred feet tall.",
+     "props": [
+      "iceberg",
+      "iceberg"
+     ],
+     "camera": "pan_right"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_dawn",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "walk",
+       "face": "worried",
+       "hold": "envelope"
+      }
+     ],
+     "say": "On the Carpathia, Nora walks along the deck and looks at every face.",
+     "ambience": "sea"
+    },
+    {
+     "type": "draw",
+     "bg": "deck_dawn",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "stand",
+       "face": "sad"
+      }
+     ],
+     "say": "Tom is not there.",
+     "size": "close_up",
+     "music": "sad",
+     "camera": "push"
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "1ST CLASS WOMEN",
+      "prop": "crown"
+     },
+     "right": {
+      "title": "3RD CLASS MEN",
+      "prop": "ticket"
+     },
+     "say": "Of the first-class women on the Titanic, about ninety-seven percent survived. Of the third-class men, about sixteen percent."
+    },
+    {
+     "type": "list",
+     "title": "WHO SURVIVED",
+     "items": [
+      [
+       "crown",
+       "First class: about 62%"
+      ],
+      [
+       "coin",
+       "Second class: about 42%"
+      ],
+      [
+       "ticket",
+       "Third class: about 25%"
+      ],
+      [
+       "anchor",
+       "Crew: about 24%"
+      ]
+     ],
+     "say": "First class, about sixty-two percent. Second class, forty-two. Third class, twenty-five. And the crew, about twenty-four."
+    },
+    {
+     "type": "card",
+     "text": "APRIL 18, 1912",
+     "sub": "Pier 54, New York",
+     "say": "Three days later.",
+     "transition": "fade",
+     "music": "hope",
+     "hud": false
+    },
+    {
+     "type": "draw",
+     "bg": "street_night",
+     "people": [],
+     "say": "In the rain, the Carpathia reaches New York. Around forty thousand people are waiting at the pier.",
+     "props": [
+      "steamer",
+      "umbrella"
+     ],
+     "fx": [
+      "rain"
+     ],
+     "mood": "night",
+     "ambience": "rain",
+     "hud": false
+    },
+    {
+     "type": "draw",
+     "bg": "street_night",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "worried",
+       "wear": "green",
+       "hat": "black_hair",
+       "hold": "placard"
+      }
+     ],
+     "say": "Somewhere in that crowd, a young woman is holding up a sign with one name on it. Nora.",
+     "fx": [
+      "rain"
+     ],
+     "mood": "night",
+     "hud": false,
+     "label": "KATE"
+    },
+    {
+     "type": "draw",
+     "bg": "street_night",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "hold",
+       "face": "sad",
+       "hold": "envelope"
+      },
+      {
+       "pose": "stand",
+       "face": "happy",
+       "wear": "green",
+       "hat": "black_hair"
+      }
+     ],
+     "say": "Nora still has the letter. The sea has washed the address away. She doesn't need it any more.",
+     "size": "close_up",
+     "fx": [
+      "rain"
+     ],
+     "mood": "night",
+     "hud": false,
+     "music": "sad"
+    },
+    {
+     "type": "draw",
+     "bg": "white",
+     "people": [],
+     "say": "Tom's name ends up on the list of the dead, with hundreds of other young men from third class.",
+     "props": [
+      "scroll"
+     ],
+     "hud": false
+    },
+    {
+     "type": "draw",
+     "bg": "white",
+     "people": [
+      {
+       "who": "nora",
+       "pose": "stand",
+       "face": "neutral"
+      },
+      {
+       "who": "tom",
+       "pose": "stand",
+       "face": "neutral"
+      }
+     ],
+     "say": "Nora and Tom are made up. But every time, every number and every boat in this story is real.",
+     "props": [
+      "titanic"
+     ],
+     "hud": false,
+     "music": "hope"
+    },
+    {
+     "type": "big",
+     "text": "WHAT WOULD YOU DO?",
+     "say": "If you had been Tom, on that deck at two in the morning, what would you have done? Tell me in the comments.",
+     "hud": false
+    }
+   ]
+  }
+ ]
+}

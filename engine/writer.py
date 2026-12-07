@@ -237,14 +237,21 @@ def write(key, topic, minutes=12, voice="am_michael", speed=1.0, out_dir=None, p
     return path
 
 
-def start(key, topic, minutes, voice, speed):
+def start(key, topic, minutes, voice, speed, style="witness"):
     if STATUS.view().get("running"):
         raise RuntimeError("Ek script pehle se likhi ja rahi hai.")
     STATUS.set(running=True, step="", pct=0, msg="Shuru...", error=None, file=None, log=[])
 
     def run():
         try:
-            path = write(key, topic, minutes, voice, speed, progress=lambda p, m: STATUS.set(pct=p, msg=m))
+            if style == "studio":
+                from .studio import writer as SW
+                path = SW.write(key, topic, minutes, progress=lambda p, m: STATUS.set(pct=p, msg=m))
+            elif style == "witness":
+                from . import story
+                path = story.write(key, topic, minutes, voice, speed, progress=lambda p, m: STATUS.set(pct=p, msg=m))
+            else:
+                path = write(key, topic, minutes, voice, speed, progress=lambda p, m: STATUS.set(pct=p, msg=m))
             STATUS.set(running=False, file=os.path.basename(path), pct=100)
         except Exception as e:
             STATUS.set(running=False, error=str(e), msg="Ruk gaya: " + str(e))

@@ -98,6 +98,8 @@ def lint(data):
                 said = [x for x in said if x not in shown and x not in ("person", "people", "doctor", "king")
                         and R.match_time(R.prop_words(x), [(R._norm_word(w), 0) for w in held.replace("_", " ").split()]) is None]
                 said = [x for x in said if x not in HOMONYMS]
+                if data.get("style") == "witness":
+                    said = []                 # story scripts choose their own props; don't add extra ones
                 if said and not props and not any(R.match_time(R.prop_words(p), [(R._norm_word(w), 0) for w in say.split()])
                                                         is not None for p in props):
                     sh.setdefault("props", []).append(said[0])

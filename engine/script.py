@@ -41,6 +41,29 @@ def parse_json_text(txt):
                       "Ya ChatGPT ko ye error bata kar theek JSON maangein.")
 
 
+CAST_KEYS = ("wear", "hat", "beard", "hold", "skin")
+
+
+def apply_cast(shot, cast):
+    """People can be written as {"who": "anna", "pose": ..., "face": ...}: their fixed look comes from data["cast"]
+    so the same person looks the same in every shot."""
+    if not isinstance(cast, dict):
+        return
+    ppl = shot.get("people")
+    if not isinstance(ppl, list):
+        return
+    low = {str(k).lower(): v for k, v in cast.items() if isinstance(v, dict)}
+    for p in ppl:
+        if not isinstance(p, dict) or not p.get("who"):
+            continue
+        c = low.get(str(p["who"]).lower())
+        if not c:
+            continue
+        for k in CAST_KEYS:
+            if k in c and k not in p:
+                p[k] = c[k]
+
+
 def validate(data, kind="video"):
     """Returns (clean_data, warnings). Raises ScriptError for fatal problems."""
     warn = []
@@ -77,6 +100,7 @@ def validate(data, kind="video"):
             shots = [{"type": "me", "pose": "explain", "face": "neutral"}]
             warn.append(f"Scene {n} mein shots nahi the, narrator laga diya.")
         for j, s in enumerate(shots):
+            apply_cast(s, data.get("cast"))
             t0 = s.get("type")
             s["type"] = S.norm_type(t0)
             if t0 and S.TYPE_ALIAS.get(str(t0).lower(), str(t0).lower()) not in S.SHOT_TYPES:
@@ -88,6 +112,8 @@ def validate(data, kind="video"):
             for p in (s.get("props") or []) if isinstance(s.get("props"), list) else []:
                 if not known(p):
                     warn.append(f"Scene {n} shot {j + 1}: prop '{p}' library mein nahi, label box banega.")
+            if s["type"] == "card" and not s.get("text"):
+                s["text"] = s.get("clock") or sc.get("chapter") or "..."
             if s["type"] == "big" and not s.get("text"):
                 s["text"] = "..."
                 warn.append(f"Scene {n} shot {j + 1}: big text khaali tha.")

@@ -1,0 +1,446 @@
+"""Studio pipeline: studio script -> finished long video folder.
+
+Script format (scripts/<name>.json):
+{
+ "format": "studio", "title": "...", "topic": "...",
+ "narrator": {"voice": "g:Charon", "style": "warm, curious documentary storyteller", "kokoro": "bm_george"},
+ "cast": {"warren": {"name": "Warren Buffett", "look": {...chars.py look...}, "ages": {"kid": {...}, "young": {...}},
+                     "voice": "g:Algenib", "style": "dry, folksy, Nebraska humour", "kokoro": "am_adam"}},
+ "chapters": [{"title": "The Paperboy", "sub": "Omaha, 1941", "shots": [SHOT, ...]}],
+ "seo": {"title": "", "description": "", "tags": []}, "thumbnail": {"text": "", "shot": 0}
+}
+SHOT = {"say": "spoken line", "speaker": "narrator" | cast key,
+        "set": preset | {spec}, "sign": "SIGN TEXT", "time": "day|night|dusk",
+        "cast": [{"who": key, "age": "kid|young|adult|old", "x": 0..1, "pose": ..., "face": ..., "hold": "burger",
+                  "do": "enter_left|enter_right|exit_left|exit_right|walk_to:0.6|jump|sit|turn|tremble|duck|fall",
+                  "at": "word", "react": "shocked", "react_pose": "scared", "behind": true, "depth": "back"}],
+        "items": [{"kind": "prop", "name": "burger", "x": .6, "y": .6, "size": .14, "at": "burger", "anim": "pop|fall|slide_left|grow"},
+                  {"kind": "tag|label|note|stamp|speech|thought|price|big|calendar|ticker", "text": "...", "on": key | {"x","y"}, "at": "word"},
+                  {"kind": "newspaper|document|check|chart|list", ...}],
+        "full": {"kind": "chart|newspaper|document|check|list", ...}   (a full-screen paper/chart shot),
+        "type": "card", "card": "Chapter title", "sub": "...",          (black handwritten card)
+        "camera": "auto|wide|push|pull|pan_left|pan_right|crash|tilt_up|tilt_down|static|close:<who>",
+        "mood", "fx", "light", "sfx", "music", "transition"}
+"""
+import os, json, re, time, shutil, hashlib, traceback
+import numpy as np
+from .. import voice as V
+from .. import audio as A
+from .. import render as R
+from .. import script as SC
+from .. import captions as CAP
+from ..pipeline import OUT, Progress, safe_write_json, slug
+from . import stage as SG
+from . import genart as GA
+
+FPS = 30
+KOKORO_MEN = ["am_michael", "am_adam", "am_eric", "am_liam", "am_onyx", "am_fenrir", "bm_lewis", "bm_fable"]
+KOKORO_WOMEN = ["af_heart", "af_bella", "af_nicole", "bf_emma"]
+GEMINI_MEN = ["g:Charon", "g:Algenib", "g:Iapetus", "g:Achird", "g:Orus", "g:Sadaltager", "g:Zubenelgenubi", "g:Puck"]
+GEMINI_WOMEN = ["g:Kore", "g:Aoede", "g:Sulafat", "g:Leda"]
+
+
+# ------------------------------------------------------------------ script
+def load(path):
+    data = SC.read_json(path)
+    return normalize(data)
+
+
+def normalize(data):
+    data["format"] = "studio"
+    cast = data.get("cast") or {}
+    if isinstance(cast, list):
+        cast = {str(c.get("key") or c.get("name", f"p{i}")).split()[0].lower(): c for i, c in enumerate(cast) if isinstance(c, dict)}
+    data["cast"] = cast
+    chapters = data.get("chapters") or []
+    if not chapters and data.get("shots"):
+        chapters = [{"title": "", "shots": data["shots"]}]
+    out = []
+    for ch in chapters:
+        shots = []
+        for sh in ch.get("shots") or []:
+            if not isinstance(sh, dict):
+                continue
+            sh["say"] = str(sh.get("say") or "").strip()
+            sp = str(sh.get("speaker") or "narrator").lower()
+            sh["speaker"] = sp if (sp in cast or sp == "narrator") else "narrator"
+            if sh.get("card") and not sh.get("type"):
+                sh["type"] = "card"
+            shots.append(sh)
+        if shots:
+            out.append(dict(ch, shots=shots))
+    data["chapters"] = out
+    # auto voices for anyone without one (different voice per character)
+    used = set()
+    nar = data.setdefault("narrator", {})
+    nar.setdefault("voice", "g:Charon")
+    nar.setdefault("kokoro", "bm_george")
+    used.add(nar["voice"])
+    used.add(nar["kokoro"])
+    for k, c in cast.items():
+        look = c.get("look") or {}
+        fem = bool(look.get("female")) or str(c.get("gender", "")).lower().startswith("f")
+        if not c.get("voice"):
+            pool = GEMINI_WOMEN if fem else GEMINI_MEN
+            c["voice"] = next((v for v in pool if v not in used), pool[0])
+        used.add(c["voice"])
+        if not c.get("kokoro"):
+            pool = KOKORO_WOMEN if fem else KOKORO_MEN
+            c["kokoro"] = next((v for v in pool if v not in used), pool[0])
+        used.add(c["kokoro"])
+    return data
+
+
+def flat_shots(data):
+    out = []
+    for ci, ch in enumerate(data["chapters"]):
+        for k, sh in enumerate(ch["shots"]):
+            out.append(dict(shot=sh, chapter=ci, k=k))
+    return out
+
+
+# ------------------------------------------------------------------ voices (each speaker with their own voice)
+def _age_of(shot, speaker):
+    for c in shot.get("cast") or []:
+        if isinstance(c, dict) and c.get("who") == speaker:
+            return str(c.get("age") or "")
+    return ""
+
+
+def _voice_for(data, speaker, gemini_ok, age=""):
+    if speaker == "narrator":
+        c = data["narrator"]
+    else:
+        c = data["cast"].get(speaker) or data["narrator"]
+    v = c.get("voice") or "bm_george"
+    kok = c.get("kokoro") or "bm_george"
+    if age in ("kid", "child", "teen") and speaker != "narrator":
+        v = c.get("kid_voice") or v
+        kok = c.get("kid_kokoro") or kok
+    if v.startswith("g:") and not gemini_ok:
+        v = kok
+    style = c.get("style") or ("calm, warm documentary storyteller" if speaker == "narrator" else "natural, in character")
+    if age in ("kid", "child"):
+        style += ", sounding like an excited young kid"
+    return v, style, kok
+
+
+def make_audio(data, flat, settings, log=print, progress=None):
+    """Returns (audio24, words) where every word has 'shot' = index in flat, plus speaker spans."""
+    speed = float(data.get("speed", settings.get("speed") or 1.0))
+    gem = bool(settings.get("gemini_key"))
+    V.GEMINI_KEY = settings.get("gemini_key") or V.GEMINI_KEY
+    pieces, words, t = [], [], 0.0
+    spans = []
+    i = 0
+    n = len(flat)
+    prev_sp = None
+    while i < n:
+        sh = flat[i]["shot"]
+        sp = sh.get("speaker", "narrator")
+        if not sh.get("say"):
+            hold = float(sh.get("hold", 2.2 if sh.get("type") == "card" else .8))
+            pieces.append(np.zeros(int(hold * V.SR), np.float32))
+            flat[i]["t_start"], flat[i]["t_end"] = t, t + hold
+            t += hold
+            i += 1
+            continue
+        j = i
+        age = _age_of(sh, sp)
+        while j + 1 < n and flat[j + 1]["shot"].get("say") and flat[j + 1]["shot"].get("speaker", "narrator") == sp and \
+                flat[j + 1]["shot"].get("type") != "card" and sh.get("type") != "card" and (j + 1 - i) < 12 and \
+                _age_of(flat[j + 1]["shot"], sp) == age:
+            j += 1
+        texts = [flat[q]["shot"]["say"] for q in range(i, j + 1)]
+        voice, style, fallback = _voice_for(data, sp, gem, age)
+        V.GEMINI_STYLE = style
+        gap_before = .25 if prev_sp is not None and prev_sp != sp else .12
+        if prev_sp is not None:
+            pieces.append(np.zeros(int(gap_before * V.SR), np.float32))
+            t += gap_before
+        try:
+            a, ws = V.narrate([" ".join(texts)], voice, speed, gap=.16, chunk_gaps=[0.0])
+        except V.GeminiVoiceFailed as e:
+            log(f"NOTE: Gemini voice for '{sp}' failed ({str(e)[:80]}). Using Kokoro {fallback}.")
+            gem = False
+            a, ws = V.narrate([" ".join(texts)], fallback, speed, gap=.16, chunk_gaps=[0.0])
+        # map words back to shots
+        counts = [len(x.split()) for x in texts]
+        q, left = i, counts[0]
+        for w in ws:
+            while left <= 0 and q < j:
+                q += 1
+                left = counts[q - i]
+            words.append(dict(w=w["w"], s=t + w["s"], e=t + w["e"], shot=q))
+            left -= 1
+        spans.append((t, t + len(a) / V.SR, sp))
+        pieces.append(a)
+        t += len(a) / V.SR
+        prev_sp = sp
+        i = j + 1
+        if progress:
+            progress(i / n)
+    pieces.append(np.zeros(int(1.2 * V.SR), np.float32))
+    audio = np.concatenate(pieces) if pieces else np.zeros(V.SR, np.float32)
+    return audio, words, spans
+
+
+def timeline(flat, words, total):
+    by = {}
+    for w in words:
+        by.setdefault(w["shot"], []).append(w)
+    for i, f in enumerate(flat):
+        ws = by.get(i)
+        if ws:
+            f["t_start"] = ws[0]["s"] - .08
+            f["words"] = ws
+        else:
+            f.setdefault("words", [])
+    for i, f in enumerate(flat):
+        if "t_start" not in f:
+            f["t_start"] = flat[i - 1]["t_start"] + .5 if i else 0.0
+    flat[0]["t_start"] = 0.0
+    for i, f in enumerate(flat):
+        f["t_end"] = flat[i + 1]["t_start"] if i + 1 < len(flat) else total
+        f["f0"] = int(round(f["t_start"] * FPS))
+    for i, f in enumerate(flat):
+        f["f1"] = flat[i + 1]["f0"] if i + 1 < len(flat) else int(round(total * FPS))
+    return [f for f in flat if f["f1"] > f["f0"]]
+
+
+# ------------------------------------------------------------------ render pool
+def run_pool(tasks, progress=None):
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    from concurrent.futures.process import BrokenProcessPool
+    procs = R.safe_procs(tasks)
+    res, done = {}, 0
+    left = list(tasks)
+    while left:
+        try:
+            with ProcessPoolExecutor(max_workers=procs) as ex:
+                futs = [ex.submit(SG.render_shot, t) for t in left]
+                for fu in as_completed(futs):
+                    i, o = fu.result()
+                    res[i] = o
+                    done += 1
+                    if progress:
+                        progress(done / len(tasks))
+            left = []
+        except BrokenProcessPool:
+            left = [t for t in left if t["idx"] not in res]
+            if procs == 1:
+                raise RuntimeError("Computer ki RAM kam pad gayi. 1080p chunein ya doosre programs band karein.")
+            procs = max(1, procs // 2)
+    return res
+
+
+# ------------------------------------------------------------------ main
+def make_video(script_path, settings=None, out_name=None, preview=False, log=print):
+    settings = settings or {}
+    data = load(script_path)
+    steps = ["Reading script", "New drawings (objects)", "Voices (every character)", "Planning shots", "Drawing frames",
+             "Music + sound", "Joining video", "Captions, storyboard, thumbnail, SEO"]
+    name = out_name or ("studio-" + slug(os.path.splitext(os.path.basename(script_path))[0], 50) + ("-test" if preview else ""))
+    folder = os.path.join(OUT, name)
+    pr = Progress(folder, steps)
+    try:
+        pr.set(0)
+        flat = flat_shots(data)
+        if preview:
+            keep, wsum = [], 0
+            for f in flat:
+                keep.append(f)
+                wsum += len(f["shot"].get("say", "").split())
+                if wsum > 150:
+                    break
+            flat = keep
+        pr.set(1)
+        names = []
+        for f in flat:
+            sh = f["shot"]
+            names += [it.get("name") for it in (sh.get("items") or []) if isinstance(it, dict) and it.get("kind", "prop") == "prop"]
+            names += [c.get("hold") for c in (sh.get("cast") or []) if isinstance(c, dict) and c.get("hold")]
+        if settings.get("gemini_key"):
+            try:
+                GA.prefetch(names, settings["gemini_key"], log)
+            except Exception as e:
+                log(f"NOTE: new drawings skipped ({str(e)[:100]})")
+        pr.set(2)
+        audio, words, spans = make_audio(data, flat, settings, log, progress=lambda f: pr.set(2, f, f"{int(f * 100)}%"))
+        total = len(audio) / V.SR
+        pr.set(3, 0, f"{total / 60:.1f} min")
+        flat = timeline(flat, words, total)
+        res_ = str(settings.get("resolution") or data.get("resolution") or "1080").lower()
+        OW, OH = (3840, 2160) if res_ in ("4k", "2160", "2160p", "uhd") else (1920, 1080)
+        work = os.path.join(folder, "_work")
+        os.makedirs(work, exist_ok=True)
+        tasks = []
+        for i, f in enumerate(flat):
+            sh = f["shot"]
+            n = f["f1"] - f["f0"]
+            t0 = f["f0"] / FPS
+            env = None
+            if sh.get("speaker", "narrator") != "narrator":
+                env = R.mouth_envelope(audio, t0, n)
+                env = [float(x) for x in env]
+            rel = [(R._norm_word(w["w"]), round(w["s"] - t0, 3)) for w in f.get("words", [])]
+            key = hashlib.sha1((json.dumps(sh, sort_keys=True) + json.dumps(rel) + f"st1{n}{OW}" +
+                                json.dumps(data["cast"], sort_keys=True)).encode()).hexdigest()[:12]
+            tasks.append(dict(idx=i, shot=sh, frames=n, W=OW, H=OH, out=os.path.join(work, f"s_{i:04d}_{key}.mp4"), reuse=True,
+                              words=rel, cast=data["cast"], env=env, seed=i * 7 + 1, set_seed=(f["chapter"] * 31 + 7),
+                              t0=t0, stopfile=pr.stop, gemini_key=settings.get("gemini_key")))
+        pr.set(4, 0, f"{len(tasks)} shots")
+        res = run_pool(tasks, progress=lambda fr: pr.set(4, fr, f"{int(fr * len(tasks))}/{len(tasks)} shots"))
+        segs = [res[i] for i in range(len(tasks))]
+        pr.set(5)
+        evs = []
+        for i, f in enumerate(flat):
+            sh = f["shot"]
+            t0 = f["f0"] / FPS
+            for k, kind in enumerate(A.norm_sfx(sh.get("sfx"))):
+                evs.append((t0 + .05 + k * .3, kind))
+            if sh.get("type") == "card" or (i and flat[i - 1]["chapter"] != f["chapter"]):
+                evs.append((max(0.0, t0 - .1), "whoosh"))
+            for (te, kind) in R.segment_events(tasks[i]["out"]):
+                evs.append((t0 + te, kind))
+        moods = []
+        for f in flat:
+            sh = f["shot"]
+            m = sh.get("music") or {"danger": "danger", "fire": "danger", "night": "tension", "dark": "tension", "flashback": "sad",
+                                    "sad": "sad"}.get(str(sh.get("mood") or ""), None)
+            moods.append((f["f0"] / FPS, f["f1"] / FPS, A.norm_music(m or data.get("music", "calm"))))
+        amb = [(f["f0"] / FPS, f["f1"] / FPS, str(f["shot"]["ambience"])) for f in flat if f["shot"].get("ambience")]
+        mixd = A.mix(audio, sorted(evs), music_db=-25.0, seed=3, moods=moods, ambience=amb)
+        wav = os.path.join(work, "audio.wav")
+        A.write_wav(wav, mixd)
+        pr.set(6)
+        mp4 = os.path.join(folder, "video.mp4")
+        R.concat(segs, wav, mp4, work)
+        pr.set(7)
+        CAP.write_srt([dict(w=w["w"], s=w["s"], e=w["e"], chunk=w["shot"], sent=w["shot"]) for w in words],
+                      os.path.join(folder, "captions.srt"))
+        try:
+            storyboard(segs, folder)
+        except Exception as e:
+            log(f"NOTE: storyboard skipped ({e})")
+        try:
+            thumbnail(data, flat, folder, settings)
+        except Exception as e:
+            traceback.print_exc()
+            log(f"NOTE: thumbnail skipped ({e})")
+        write_seo(data, flat, folder, total)
+        shutil.rmtree(work, ignore_errors=True)
+        meta = dict(title=data.get("title"), duration=round(total, 1), shots=len(flat), style="studio", preview=preview)
+        safe_write_json(os.path.join(folder, "meta.json"), meta)
+        pr.finish(dict(folder=folder, **meta))
+        log(f"DONE: {folder}")
+        return folder
+    except KeyboardInterrupt:
+        pr.finish(error="Stopped.")
+        raise
+    except Exception as e:
+        pr.finish(error=str(e))
+        traceback.print_exc()
+        raise
+
+
+def storyboard(segs, folder):
+    """One frame from the middle of every shot -> contact sheets (check the whole video in a minute)."""
+    from PIL import Image, ImageDraw
+    d = os.path.join(folder, "storyboard")
+    os.makedirs(d, exist_ok=True)
+    thumbs = []
+    for i, s in enumerate(segs):
+        tmp = os.path.join(d, f"_{i}.jpg")
+        try:
+            dur = float(os.popen(f'"{R.ffmpeg_bin()}" -i "{s}" 2>&1').read().split("Duration:")[1].split(",")[0].split(":")[-1])
+        except Exception:
+            dur = 1.0
+        os.popen(f'"{R.ffmpeg_bin()}" -v error -y -ss {max(0.0, dur * .6):.2f} -i "{s}" -frames:v 1 -vf scale=384:216 "{tmp}"').read()
+        if os.path.exists(tmp):
+            thumbs.append(tmp)
+    per = 30
+    for p in range(0, len(thumbs), per):
+        im = Image.new("RGB", (6 * 384, 5 * 216), (0, 0, 0))
+        dr = ImageDraw.Draw(im)
+        for k, f in enumerate(thumbs[p:p + per]):
+            x, y = 384 * (k % 6), 216 * (k // 6)
+            im.paste(Image.open(f), (x, y))
+            dr.rectangle([x, y, x + 46, y + 20], fill=(0, 0, 0))
+            dr.text((x + 4, y + 4), str(p + k + 1), fill=(255, 230, 80))
+        im.save(os.path.join(d, f"sheet_{p // per + 1:02d}.jpg"), quality=82)
+    for f in thumbs:
+        os.remove(f)
+
+
+def thumbnail(data, flat, folder, settings):
+    """Thumbnail: the main character big and close (strong face), one key object/number, huge readable text."""
+    from PIL import Image, ImageDraw
+    from . import svg as Vs
+    from . import props as P
+    th = data.get("thumbnail") or {}
+    hero = th.get("who") or next(iter(data["cast"].keys()), None)
+    k = th.get("shot")
+    f = flat[k] if isinstance(k, int) and 0 <= k < len(flat) else None
+    if f is None or not f["shot"].get("cast"):
+        cands = [g for g in flat if any(isinstance(c, dict) and c.get("who") == hero for c in (g["shot"].get("cast") or []))]
+        f = cands[0] if cands else next((g for g in flat if g["shot"].get("cast")), None)
+    if f is None:
+        return
+    sh = dict(f["shot"])
+    cast = []
+    for c in sh.get("cast") or []:
+        if isinstance(c, dict) and c.get("who") == hero:
+            c = dict(c, face=th.get("face") or "shocked", react=None, do=None, x=.68)
+            for k_ in ("react", "in", "behind", "depth", "react_pose"):
+                c.pop(k_, None)
+            cast.append(c)
+    sh["cast"] = cast or (sh.get("cast") or [])[:1]
+    sh["camera"] = "close:" + str(hero)
+    sh["items"] = []
+    sh.pop("full", None)
+    tmp = os.path.join(folder, "_thumb.mp4")
+    SG.render_shot(dict(idx=0, shot=sh, frames=2, W=1280, H=720, out=tmp, words=[], cast=data["cast"], env=None, seed=3,
+                        set_seed=7, gemini_key=settings.get("gemini_key")))
+    png = os.path.join(folder, "_thumb.png")
+    os.system(f'"{R.ffmpeg_bin()}" -v error -y -i "{tmp}" -frames:v 1 "{png}"')
+    base = Image.open(png).convert("RGBA")
+    text = (th.get("text") or (data.get("title") or "")[:22]).upper()
+    words_ = text.split()
+    lines = [" ".join(words_[:max(1, len(words_) // 2)]), " ".join(words_[max(1, len(words_) // 2):])] if len(words_) > 2 else [text]
+    y = 60
+    for li, l in enumerate([x for x in lines if x]):
+        sv, w, h = P.element_svg("big", {"text": l, "color": "#ffe135" if li == len(lines) - 1 else "#ffffff"}, 1.0)
+        tim = Vs.render(sv, int(min(640, 120 + 70 * len(l))))
+        base.alpha_composite(tim, (20, y))
+        y += int(tim.size[1] * .82)
+    base.convert("RGB").save(os.path.join(folder, "thumbnail.jpg"), quality=92)
+    for p in (tmp, png, tmp + ".ev.json"):
+        try:
+            os.remove(p)
+        except Exception:
+            pass
+
+
+def write_seo(data, flat, folder, total):
+    seo = data.get("seo") or {}
+    title = seo.get("title") or data.get("title") or ""
+    chs, last = [], None
+    for f in flat:
+        ci = f["chapter"]
+        if ci != last:
+            t = int(f["f0"] / FPS)
+            name = data["chapters"][ci].get("title") or f"Part {ci + 1}"
+            chs.append(f"{t // 60}:{t % 60:02d} {name}")
+            last = ci
+    if chs:
+        chs[0] = "0:00 " + chs[0].split(" ", 1)[1]
+    desc = (seo.get("description") or title) + ("\n\nChapters:\n" + "\n".join(chs) if len(chs) >= 3 else "")
+    if seo.get("sources"):
+        desc += "\n\nSources:\n" + "\n".join(f"- {s}" for s in seo["sources"])
+    with open(os.path.join(folder, "title.txt"), "w", encoding="utf-8") as fh:
+        fh.write(title + "\n\nOther options:\n" + "\n".join(seo.get("titles") or []) + "\n")
+    with open(os.path.join(folder, "description.txt"), "w", encoding="utf-8") as fh:
+        fh.write(desc + "\n")
+    with open(os.path.join(folder, "tags.txt"), "w", encoding="utf-8") as fh:
+        fh.write(", ".join(seo.get("tags") or []))

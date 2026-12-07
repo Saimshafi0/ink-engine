@@ -9,6 +9,7 @@ from . import shots as S
 from . import thumb as T
 from . import seo as SEO
 from . import captions as CAP
+from . import fx as FX_
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "output")
@@ -117,6 +118,11 @@ def framing(shot, run_len, part):
         return "wide"
     if shot.get("frame") in ("wide", "medium", "close"):
         return shot["frame"]
+    sz = SIZE_ALIAS.get(str(shot.get("size") or shot.get("shot") or "").lower().strip())
+    if sz:
+        if sz != "wide" and (shot.get("text") or shot.get("label") or shot.get("think")):
+            return "wide"
+        return sz
     n = len(shot.get("people") or [])
     k = (run_len + part) % 3
     words_on_top = bool(shot.get("text") or shot.get("label") or shot.get("think"))
@@ -155,6 +161,14 @@ def sfx_events(flat):
         if f.get("part"):
             continue
         t = f["f0"] / R.FPS
+        for k, kind in enumerate(A.norm_sfx(f["shot"].get("sfx"))):
+            ev.append((t + .05 + k * .35, kind))
+        if f["shot"].get("rehook"):                 # mid-point re-hook: rising sound, then a hit on the cut
+            ev.append((max(0.0, t - 1.1), "riser"))
+            ev.append((t, "hit"))
+        if FX_.norm_fx(f["shot"].get("fx")) and "lightning" in FX_.norm_fx(f["shot"].get("fx")):
+            for tt in FX_.lightning_times(t, f.get("sf1", f["f1"]) / R.FPS, f.get("_seed", 1)):
+                ev.append((tt + .25, "thunder"))
         typ = S.norm_type(f["shot"].get("type"))
         if f["scene"] != prev_scene and f["scene"] > 0:
             ev.append((max(0, t - 0.15), "whoosh"))
@@ -166,7 +180,31 @@ def sfx_events(flat):
     return ev
 
 
+CAM_ALIAS = {"push": "push", "push_in": "push", "slow_push_in": "push", "slow_push": "push", "zoom_in": "push",
+             "pull": "pull", "pull_back": "pull", "pull_out": "pull", "reveal": "pull", "zoom_out": "pull",
+             "pan_left": "pan_left", "pan_right": "pan_right", "pan": "pan_right", "track": "pan_right",
+             "static": "static", "still": "static", "hold": "static", "crash": "crash", "crash_zoom": "crash",
+             "snap_zoom": "crash", "tilt_up": "tilt_up", "tilt_down": "tilt_down", "tilt": "tilt_up"}
+SIZE_ALIAS = {"establishing": "wide", "establishing_wide": "wide", "wide": "wide", "full": "wide", "medium": "medium",
+              "two_shot": "medium", "over_shoulder": "medium", "close": "close", "close_up": "close", "closeup": "close",
+              "close_up_face": "close", "extreme_close_up": "close", "face": "close"}
+
+
 def camera_style(i, f):
+    cam = CAM_ALIAS.get(str(f["shot"].get("camera") or "").lower().strip())
+    if f["shot"].get("rehook") and not f.get("part"):
+        return "crash", False
+    if cam and not f.get("part"):
+        return cam, False
+    try:
+        ten = float(f["shot"].get("tension"))
+    except Exception:
+        ten = None
+    if ten is not None and not f.get("part") and S.norm_type(f["shot"].get("type")) == "draw":
+        if ten >= 8:
+            return ("push", "crash")[i % 2] if ten >= 9 else "push", False
+        if ten <= 3:
+            return ("pan_right", "pull", "pan_left")[i % 3], False
     typ = S.norm_type(f["shot"].get("type"))
     if typ == "big":
         return "in", True
@@ -177,6 +215,58 @@ def camera_style(i, f):
     if typ == "me":
         return ("in" if i % 3 else "out"), (i % 2 == 0)
     return ("in", "out", "pan")[i % 3], (i % 4 == 0)
+
+
+def hud_states(flat, data):
+    """Clock + survival odds carried forward from shot to shot. None for shots without a HUD."""
+    out = []
+    clock, odds, prev, t_change = None, None, None, 0.0
+    use = any((f["shot"].get("clock") or f["shot"].get("odds") is not None) for f in flat) and data.get("hud", True) is not False
+    for f in flat:
+        sh = f["shot"]
+        t = f["f0"] / R.FPS
+        if not f.get("part"):
+            if "clock" in sh and sh["clock"] in ("", "-", None, False):
+                clock = None                              # hide the clock when the time isn't known
+            elif sh.get("clock") and str(sh["clock"]) != str(clock):
+                clock, t_change = str(sh["clock"]), t
+            if sh.get("odds") is not None:
+                try:
+                    o = max(0, min(100, int(round(float(str(sh["odds"]).strip("% "))))))
+                except Exception:
+                    o = odds
+                if o != odds:
+                    prev, odds, t_change = (odds if odds is not None else o), o, t
+        typ = S.norm_type(sh.get("type"))
+        if not use or sh.get("hud") is False or typ not in ("draw", "crowd") or (clock is None and odds is None):
+            out.append(None)
+            continue
+        out.append(dict(clock=clock, odds=odds, prev_odds=prev, t_in0=round(t - t_change, 3)))
+    return out
+
+
+def sound_plan(flat, data):
+    """Music mood per stretch of time + ambience beds, from shot fields (music / mood / tension / ambience)."""
+    moods, amb = [], []
+    default = data.get("music", "calm")
+    for f in flat:
+        if f.get("part"):
+            continue
+        sh = f["shot"]
+        t0, t1 = f["f0"] / R.FPS, f.get("sf1", f["f1"]) / R.FPS
+        m = sh.get("music")
+        if not m:
+            ten = sh.get("tension")
+            if isinstance(ten, (int, float)):
+                m = "calm" if ten <= 3 else ("tension" if ten <= 7 else "danger")
+            else:
+                m = {"fire": "danger", "danger": "danger", "dark": "tension", "night": "tension", "smoke": "tension",
+                     "flashback": "sad", "cold": "sad"}.get(str(sh.get("mood") or ""), None)
+        moods.append((t0, t1, A.norm_music(m or default)))
+        a = sh.get("ambience") or sh.get("ambient")
+        if a:
+            amb.append((t0, t1, str(a)))
+    return moods, amb
 
 
 def ai_paths(flat, data, mode, settings, log):
@@ -260,6 +350,8 @@ def make_video(script_path, preview=False, mode="A", settings=None, out_name=Non
         prev_scene = -1
         prev_sig = None
         run_len = 0
+        huds = hud_states(flat, data)
+        RW, RH = (3840, 2160) if str(settings.get("resolution") or data.get("resolution") or "").lower() in ("4k", "2160", "2160p", "uhd") else (1920, 1080)
         for i, f in enumerate(flat):
             n = f["f1"] - f["f0"]
             cam, pop = camera_style(i, f)
@@ -273,11 +365,11 @@ def make_video(script_path, preview=False, mode="A", settings=None, out_name=Non
             trans = (not f.get("part")) and f["scene"] != prev_scene and i > 0
             prev_scene = f["scene"]
             key = hashlib.sha1((json.dumps(f["shot"], sort_keys=True) + json.dumps(timing) +
-                                f"v3{n}{cam}{pop}{trans}{f['f0']}").encode()).hexdigest()[:10]
-            tasks.append(dict(idx=i, shot=f["shot"], frames=n, W=1920, H=1080, seed=i * 7 + 1, cam=cam, pop=pop,
+                                f"v5{RW}{n}{cam}{pop}{trans}{f['f0']}" + json.dumps(huds[i], sort_keys=True)).encode()).hexdigest()[:10]
+            tasks.append(dict(idx=i, shot=f["shot"], frames=n, W=RW, H=RH, seed=i * 7 + 1, cam=cam, pop=pop,
                               env=R.mouth_envelope(audio, f["f0"] / R.FPS, n), out=os.path.join(work, f"seg_{i:04d}_{key}.mp4"),
                               reuse=True, stopfile=pr.stop, ai_path=aimap.get(id(f["shot"])), timing=timing,
-                              transition=trans))
+                              transition=trans, t0=f["f0"] / R.FPS, hud=huds[i]))
         pr.set(4, 0, f"{len(tasks)} shots")
         res = R.run_pool(tasks, progress=lambda fr: pr.set(4, fr, f"{int(fr * len(tasks))}/{len(tasks)} shots"))
         segs = [res[i] for i in range(len(tasks))]
@@ -290,7 +382,8 @@ def make_video(script_path, preview=False, mode="A", settings=None, out_name=Non
                 if ta - last_pop > .35:
                     evs.append((ta, "soft"))
                     last_pop = ta
-        mixd = A.mix(audio, sorted(evs), seed=abs(hash(data.get("title", ""))) % 3)
+        moods, amb = sound_plan(flat, data)
+        mixd = A.mix(audio, sorted(evs), seed=abs(hash(data.get("title", ""))) % 3, moods=moods, ambience=amb)
         wav = os.path.join(work, "audio.wav")
         A.write_wav(wav, mixd)
         pr.set(6, 0)
@@ -359,9 +452,18 @@ def make_thumbs(data, folder, aimap=None, flat=None):
     seo = data.get("seo") or {}
     titles = [t for t in (seo.get("titles") or []) if t]
     lines = []
+    wshots = None
+    if data.get("style") == "witness":
+        try:
+            wshots = T.witness_shots(data)
+        except Exception:
+            wshots = None
     for k, (letter, sp) in enumerate(zip("ABC", specs)):
         try:
-            img = T.make_pro(sp, k)
+            if wshots:
+                img = T.make_witness(wshots[k], sp.get("text") or data.get("thumbnail_text", ""), k)
+            else:
+                img = T.make_pro(sp, k)
         except Exception as e:
             print(f"NOTE: thumbnail {letter} simple style mein bana ({e})")
             img = T.make_pro(T.auto_specs(data)[k], k)

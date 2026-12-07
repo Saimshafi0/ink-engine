@@ -1,0 +1,553 @@
+{
+ "format": "story_short",
+ "title": "He Saw the Second Plane Coming. A Stranger Heard Him Scream.",
+ "voice": "g:Puck",
+ "speed": 1.16,
+ "music": "tension",
+ "voice_style": "Tense, low, documentary storyteller. Short pauses before the big lines.",
+ "cast": {
+  "stanley": {
+   "wear": "cream",
+   "hat": "short_hair"
+  },
+  "brian": {
+   "wear": "grey",
+   "hat": "short_hair"
+  },
+  "woman": {
+   "wear": "red",
+   "hat": "long_hair"
+  },
+  "guard": {
+   "wear": "uniform",
+   "hat": "officer_cap"
+  },
+  "coworker": {
+   "wear": "navy",
+   "hat": "short_hair"
+  }
+ },
+ "cover": {
+  "text": "HE SAW IT COMING",
+  "sub": "9:02 AM - 81st floor",
+  "shot": 1
+ },
+ "seo": {
+  "title": "He Saw the Second Plane Coming... and Lived #shorts",
+  "description": "9:02 AM, September 11, 2001. Stanley Praimnath looked up from his desk on the 81st floor of the South Tower and saw United Flight 175 coming at him. This is how a stranger, Brian Clark, got him out.\n\nTrue story. Told minute by minute.\n\n#shorts #911 #truestory",
+  "tags": [
+   "9/11",
+   "september 11",
+   "south tower",
+   "stanley praimnath",
+   "brian clark",
+   "stairwell a",
+   "true story",
+   "survival story",
+   "history shorts",
+   "world trade center",
+   "witness"
+  ]
+ },
+ "scenes": [
+  {
+   "chapter": "1",
+   "shots": [
+    {
+     "say": "Nine oh two AM. Stanley Praimnath looks up from his desk...",
+     "type": "draw",
+     "bg": "office_tower_smoke",
+     "people": [
+      {
+       "who": "stanley",
+       "pose": "stand",
+       "face": "neutral",
+       "react": "worried",
+       "at": "looks"
+      }
+     ],
+     "props": [
+      "desk"
+     ],
+     "camera": "push",
+     "size": "medium",
+     "clock": "9:02 AM",
+     "odds": 92,
+     "music": "tension",
+     "sfx": [
+      "heartbeat"
+     ],
+     "tension": 8,
+     "light": "window"
+    },
+    {
+     "say": "and sees a plane flying straight at his window.",
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "who": "stanley",
+       "pose": "stand",
+       "face": "worried",
+       "react": "shocked",
+       "react_pose": "scared",
+       "at": "plane"
+      }
+     ],
+     "props": [
+      {
+       "name": "airplane",
+       "x": 0.68,
+       "y": 0.3,
+       "size": 1.8,
+       "anim": "approach"
+      }
+     ],
+     "camera": "push",
+     "size": "medium",
+     "sfx": [
+      "rumble"
+     ],
+     "music": "danger",
+     "tension": 10,
+     "loop": "plant:L1",
+     "punch": "plane"
+    },
+    {
+     "say": "Sixteen minutes earlier, the North Tower was hit.",
+     "type": "draw",
+     "bg": "manhattan_smoke",
+     "camera": "tilt_up",
+     "clock": "8:46 AM",
+     "mood": "flashback",
+     "transition": "whip",
+     "music": "tension",
+     "hud": false,
+     "tension": 4
+    },
+    {
+     "say": "His building said: you're safe. Go back to your desk.",
+     "type": "draw",
+     "bg": "office_tower_smoke",
+     "people": [
+      {
+       "who": "guard",
+       "pose": "point",
+       "face": "neutral"
+      },
+      {
+       "who": "stanley",
+       "pose": "stand",
+       "face": "worried",
+       "react": "neutral",
+       "at": "safe"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "flashback",
+     "clock": "8:50 AM",
+     "odds": 92,
+     "tension": 3,
+     "loop": "plant:L2"
+    },
+    {
+     "say": "So he did. Eighty-first floor.",
+     "type": "card",
+     "text": "81ST FLOOR",
+     "sub": "South Tower",
+     "tension": 5
+    },
+    {
+     "say": "Nine oh three. He dives under his desk.",
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "who": "stanley",
+       "pose": "scared",
+       "face": "scared",
+       "move": "duck",
+       "at": "dives"
+      }
+     ],
+     "props": [
+      {
+       "name": "desk_front",
+       "at": "front",
+       "size": 1.5,
+       "x": 0.4
+      }
+     ],
+     "camera": "crash",
+     "size": "medium",
+     "clock": "9:03 AM",
+     "odds": 12,
+     "fx": [
+      "shake",
+      "fire_glow"
+     ],
+     "sfx": [
+      "explosion"
+     ],
+     "transition": "flash",
+     "mood": "danger",
+     "music": "danger",
+     "shake": "strong",
+     "shake_at": "dives",
+     "tension": 10,
+     "loop": "pay:L2"
+    },
+    {
+     "say": "The wing stops twenty feet from him.",
+     "type": "draw",
+     "bg": "office_tower",
+     "props": [
+      {
+       "name": "rubble_wall",
+       "at": "center",
+       "size": 1.5
+      },
+      "fire"
+     ],
+     "camera": "pull",
+     "mood": "fire",
+     "fx": [
+      "smoke",
+      "fire_glow"
+     ],
+     "sfx": [
+      "rumble"
+     ],
+     "punch": "twenty",
+     "tension": 9
+    },
+    {
+     "say": "He's alive. But trapped behind a wall, and the floor is burning.",
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "who": "stanley",
+       "pose": "scared",
+       "face": "sweating",
+       "tremble": true
+      }
+     ],
+     "props": [
+      {
+       "name": "rubble_wall",
+       "at": "front",
+       "size": 1.3
+      }
+     ],
+     "camera": "push",
+     "size": "medium",
+     "mood": "smoke",
+     "fx": [
+      "smoke",
+      "ash"
+     ],
+     "light": "fire_left",
+     "darkness": 0.45,
+     "odds": 6,
+     "sfx": [
+      "heartbeat"
+     ],
+     "tension": 9,
+     "dutch": "left"
+    },
+    {
+     "say": "Three floors up, Brian Clark is heading down the stairs.",
+     "type": "draw",
+     "bg": "stairwell",
+     "clock": "",
+     "people": [
+      {
+       "who": "brian",
+       "pose": "walk",
+       "face": "neutral",
+       "hold": "flashlight",
+       "move": "enter_right"
+      },
+      {
+       "who": "coworker",
+       "pose": "walk",
+       "face": "worried"
+      }
+     ],
+     "camera": "pan_left",
+     "mood": "dark",
+     "fx": [
+      "fog"
+     ],
+     "light": "lamp_right",
+     "transition": "whip",
+     "sfx": [
+      "footsteps"
+     ],
+     "tension": 6
+    },
+    {
+     "say": "Then a woman stops them. Fire below, she says. Go up.",
+     "type": "draw",
+     "bg": "stairwell",
+     "people": [
+      {
+       "who": "woman",
+       "pose": "point_up",
+       "face": "scared"
+      },
+      {
+       "who": "brian",
+       "pose": "stand",
+       "face": "neutral",
+       "react": "shocked",
+       "at": "fire"
+      }
+     ],
+     "camera": "crash",
+     "size": "medium",
+     "mood": "dark",
+     "fx": [
+      "fog",
+      "alarm_light"
+     ],
+     "rehook": true,
+     "tension": 9
+    },
+    {
+     "say": "His coworkers climb. Brian hears someone screaming...",
+     "type": "draw",
+     "bg": "stairwell",
+     "people": [
+      {
+       "who": "brian",
+       "pose": "stand",
+       "face": "worried",
+       "react": "scared",
+       "at": "screaming",
+       "hold": "flashlight"
+      }
+     ],
+     "camera": "push",
+     "size": "close_up",
+     "mood": "dark",
+     "fx": [
+      "fog",
+      "flicker"
+     ],
+     "sfx": [
+      "heartbeat"
+     ],
+     "music": "tension",
+     "tension": 8
+    },
+    {
+     "say": "and walks toward the voice.",
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "who": "brian",
+       "pose": "walk",
+       "face": "worried",
+       "hold": "flashlight",
+       "move": "enter_left"
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "smoke",
+     "fx": [
+      "smoke",
+      "blackout"
+     ],
+     "light": "torch",
+     "tension": 8
+    },
+    {
+     "say": "Stanley tries to climb the wall. Again. And again.",
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "who": "stanley",
+       "pose": "carry",
+       "face": "sweating",
+       "move": "jump",
+       "at": "again"
+      }
+     ],
+     "props": [
+      {
+       "name": "rubble_wall",
+       "at": "front",
+       "size": 1.3
+      }
+     ],
+     "camera": "push",
+     "size": "medium",
+     "mood": "smoke",
+     "fx": [
+      "smoke",
+      "ash"
+     ],
+     "light": "fire_left",
+     "darkness": 0.4,
+     "odds": 9,
+     "tension": 9
+    },
+    {
+     "say": "Brian grabs him, and pulls him over.",
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "who": "brian",
+       "pose": "give",
+       "face": "worried"
+      },
+      {
+       "who": "stanley",
+       "pose": "lean",
+       "face": "sad",
+       "react": "happy",
+       "at": "pulls"
+      }
+     ],
+     "camera": "push",
+     "size": "medium",
+     "mood": "smoke",
+     "fx": [
+      "smoke"
+     ],
+     "light": "fire_left",
+     "darkness": 0.35,
+     "odds": 35,
+     "music": "hope",
+     "sfx": [
+      "hit"
+     ],
+     "tension": 8
+    },
+    {
+     "say": "Then eighty-one floors down, through smoke and darkness.",
+     "type": "draw",
+     "bg": "stairwell",
+     "people": [
+      {
+       "who": "brian",
+       "pose": "run",
+       "face": "worried",
+       "hold": "flashlight"
+      },
+      {
+       "who": "stanley",
+       "pose": "run",
+       "face": "scared"
+      }
+     ],
+     "camera": "tilt_down",
+     "mood": "dark",
+     "fx": [
+      "fog",
+      "blackout"
+     ],
+     "light": "torch",
+     "odds": 45,
+     "sfx": [
+      "footsteps"
+     ],
+     "tension": 8
+    },
+    {
+     "say": "Nine fifty-six. They run out of the building.",
+     "type": "draw",
+     "bg": "manhattan_smoke",
+     "people": [
+      {
+       "who": "brian",
+       "pose": "run",
+       "face": "scared"
+      },
+      {
+       "who": "stanley",
+       "pose": "run",
+       "face": "scared"
+      }
+     ],
+     "camera": "pan_right",
+     "clock": "9:56 AM",
+     "odds": 70,
+     "transition": "whip",
+     "sfx": [
+      "crowd"
+     ],
+     "tension": 8,
+     "handheld": true
+    },
+    {
+     "say": "Nine fifty-nine. The South Tower falls.",
+     "type": "draw",
+     "bg": "manhattan_collapse",
+     "props": [
+      {
+       "name": "dust_cloud",
+       "at": "center",
+       "size": 1.6,
+       "anim": "rise"
+      }
+     ],
+     "camera": "pull",
+     "clock": "9:59 AM",
+     "fx": [
+      "shake",
+      "dust"
+     ],
+     "sfx": [
+      "rumble"
+     ],
+     "mood": "smoke",
+     "music": "sad",
+     "hud": false,
+     "tension": 10,
+     "loop": "pay:L1"
+    },
+    {
+     "say": "Most of those who climbed never came back. The roof doors were locked.",
+     "type": "card",
+     "text": "THE ROOF DOORS WERE LOCKED",
+     "sub": "",
+     "music": "sad",
+     "tension": 7
+    },
+    {
+     "say": "Two strangers. One choice. Today, they call each other brothers.",
+     "type": "draw",
+     "bg": "manhattan",
+     "people": [
+      {
+       "who": "stanley",
+       "pose": "stand",
+       "face": "sad",
+       "react": "happy",
+       "at": "brothers"
+      },
+      {
+       "who": "brian",
+       "pose": "stand",
+       "face": "sad",
+       "react": "happy",
+       "at": "brothers"
+      }
+     ],
+     "camera": "pull",
+     "mood": "dawn",
+     "light": "dawn",
+     "music": "sad",
+     "hud": false,
+     "tension": 4
+    }
+   ]
+  }
+ ]
+}

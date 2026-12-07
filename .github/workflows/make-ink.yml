@@ -3,7 +3,7 @@ run-name: ink ${{ inputs.tag }}
 on:
   workflow_dispatch:
     inputs:
-      kind:    { description: "video or qshorts", required: true, default: "video" }
+      kind:    { description: "video, qshorts, story or studio", required: true, default: "video" }
       script:  { description: "script path in repo", required: true }
       preview: { description: "yes = 60 sec test", required: false, default: "no" }
       mode:    { description: "A = drawn, B = AI scenes", required: false, default: "A" }
@@ -73,7 +73,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           INK_OPTS: ${{ inputs.opts }}
         run: |
-          case "$KIND" in video|qshorts) ;; *) echo "bad kind"; exit 1;; esac
+          case "$KIND" in video|qshorts|story|studio) ;; *) echo "bad kind"; exit 1;; esac
           case "$MODE" in A|B) ;; *) MODE=A;; esac
           ARGS=""
           if [ "$PREVIEW" = "yes" ]; then ARGS="--preview"; fi

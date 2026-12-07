@@ -1,6 +1,8 @@
 """Titles, description, tags, upload settings, shorts info."""
 import re
 
+STORY_TAGS = ["true story", "history documentary", "animated history", "history explained", "what it was like",
+              "minute by minute", "historical disaster", "survival story", "history stories", "real events"]
 BROAD_TAGS = ["ancient humans", "history documentary", "human evolution", "ancient history", "history explained",
               "stone age", "prehistoric life", "animated history", "history facts", "how people lived"]
 
@@ -63,7 +65,9 @@ def build_description(data, chs, total):
         for s in sources[:8]:
             parts.append(f"- {s}")
         parts.append("")
-    parts.append(seo.get("subscribe_line") or "New weird-history question every week. Subscribe so you don't miss the next one.")
+    parts.append(seo.get("subscribe_line") or ("Real events, through the eyes of someone who was there. Subscribe for the next one."
+                                               if data.get("style") == "witness" else
+                                               "New weird-history question every week. Subscribe so you don't miss the next one."))
     parts.append("")
     parts.append(" ".join(hashtags))
     desc = "\n".join(parts)
@@ -76,7 +80,7 @@ def build_description(data, chs, total):
 def build_tags(data):
     seo = data.get("seo") or {}
     tags = list(seo.get("tags") or [])
-    for t in BROAD_TAGS:
+    for t in (STORY_TAGS if data.get("style") == "witness" else BROAD_TAGS):
         if len(tags) >= 20:
             break
         if t not in tags:

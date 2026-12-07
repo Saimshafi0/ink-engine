@@ -1,0 +1,435 @@
+{
+ "format": "studio",
+ "title": "Warren Buffett: The Billionaire Who Still Eats a $3 Breakfast",
+ "music": "calm",
+ "narrator": {
+  "voice": "g:Charon",
+  "kokoro": "bm_george",
+  "style": "warm, curious documentary storyteller with dry humour"
+ },
+ "cast": {
+  "warren": {
+   "name": "Warren Buffett",
+   "look": {
+    "age": "old",
+    "hair": "thin_combed",
+    "hair_color": "white",
+    "glasses": "thick",
+    "outfit": "suit",
+    "color": "charcoal",
+    "tie": "red"
+   },
+   "ages": {
+    "kid": {
+     "hair": "side_part",
+     "hair_color": "brown",
+     "glasses": "none",
+     "outfit": "sweater",
+     "color": "red",
+     "color2": "navy"
+    }
+   },
+   "voice": "g:Algenib",
+   "kokoro": "am_adam",
+   "kid_voice": "g:Puck",
+   "kid_kokoro": "am_puck",
+   "style": "dry, folksy, plain-spoken Nebraska humour"
+  },
+  "doris": {
+   "name": "Doris Buffett",
+   "look": {
+    "female": true,
+    "age": "kid",
+    "hair": "long",
+    "hair_color": "brown",
+    "outfit": "dress",
+    "color": "pink"
+   },
+   "voice": "g:Leda",
+   "kokoro": "af_bella",
+   "style": "bossy older sister"
+  },
+  "clerk": {
+   "name": "Clerk",
+   "look": {
+    "female": true,
+    "hair": "bun",
+    "hair_color": "black",
+    "outfit": "polo",
+    "color": "red",
+    "hat": "cap",
+    "hat_color": "red",
+    "skin": "tan"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "title": "Breakfast",
+   "shots": [
+    {
+     "say": "Every morning, one of the richest men alive drives himself to McDonald's.",
+     "set": "drive_thru",
+     "sign": "McDONALD'S",
+     "cast": [
+      {
+       "who": "warren",
+       "x": 0.42,
+       "in": "car",
+       "face": "happy"
+      },
+      {
+       "who": "clerk",
+       "x": 0.82,
+       "face": "happy"
+      }
+     ],
+     "items": [
+      {
+       "kind": "tag",
+       "text": "$140 BILLION",
+       "on": {
+        "x": 0.42,
+        "y": 0.18
+       },
+       "at": "richest"
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "He is in his nineties, worth a fortune, and he still counts his change.",
+     "set": "drive_thru",
+     "sign": "McDONALD'S",
+     "cast": [
+      {
+       "who": "warren",
+       "x": 0.45,
+       "face": "thinking",
+       "pose": "hold"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "coin",
+       "on": "warren",
+       "x": 0.62,
+       "y": 0.5,
+       "size": 0.09,
+       "at": "change"
+      }
+     ],
+     "camera": "close:warren"
+    },
+    {
+     "say": "If the market is down this morning, I'm getting the cheap one.",
+     "speaker": "warren",
+     "set": "drive_thru",
+     "sign": "McDONALD'S",
+     "cast": [
+      {
+       "who": "warren",
+       "x": 0.4,
+       "face": "smug"
+      },
+      {
+       "who": "clerk",
+       "x": 0.72,
+       "face": "neutral",
+       "react": "happy",
+       "at": "cheap"
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "Three breakfasts. Three prices. And the stock market chooses.",
+     "full": {
+      "kind": "list",
+      "title": "Warren's breakfast menu",
+      "items": [
+       "$2.61  Two sausage patties",
+       "$2.95  Sausage, egg and cheese",
+       "$3.17  Bacon, egg and cheese"
+      ],
+      "highlight": "1"
+     },
+     "camera": "push",
+     "sfx": [
+      "ding"
+     ]
+    },
+    {
+     "say": "He still lives in the house he bought in 1958, for thirty-one thousand five hundred dollars.",
+     "set": "suburb",
+     "cast": [
+      {
+       "who": "warren",
+       "x": 0.3,
+       "face": "happy",
+       "do": "enter_left"
+      }
+     ],
+     "items": [
+      {
+       "kind": "calendar",
+       "text": "1958",
+       "month": "Omaha",
+       "x": 0.72,
+       "y": 0.28,
+       "at": "1958"
+      },
+      {
+       "kind": "price",
+       "text": "$31,500",
+       "x": 0.72,
+       "y": 0.62,
+       "at": "thirty"
+      }
+     ],
+     "camera": "pan_right"
+    }
+   ]
+  },
+  {
+   "title": "The Paperboy",
+   "shots": [
+    {
+     "type": "card",
+     "card": "The Kid From Omaha",
+     "sub": "Nebraska, 1930s",
+     "say": ""
+    },
+    {
+     "say": "It started in Omaha, with a six-year-old and a pack of Coca-Cola.",
+     "set": "grocery",
+     "sign": "BUFFETT & SON GROCERY",
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.4,
+       "face": "excited",
+       "hold": "coke"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "AGE 6",
+       "on": "warren",
+       "at": "six"
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "He bought six bottles for a quarter, and sold every one for a nickel.",
+     "set": "suburb",
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.35,
+       "pose": "give",
+       "face": "happy"
+      },
+      {
+       "who": "neighbor",
+       "x": 0.68,
+       "face": "neutral",
+       "react": "happy",
+       "at": "nickel",
+       "look": {
+        "hair": "balding",
+        "hair_color": "grey",
+        "outfit": "shirt",
+        "color": "green",
+        "facial": "mustache"
+       }
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "25\u00a2",
+       "x": 0.2,
+       "y": 0.25,
+       "at": "quarter"
+      },
+      {
+       "kind": "price",
+       "text": "5\u00a2",
+       "x": 0.8,
+       "y": 0.25,
+       "at": "nickel",
+       "up": true
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "That's five cents profit on every pack!",
+     "speaker": "warren",
+     "set": "suburb",
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.5,
+       "pose": "celebrate",
+       "face": "excited"
+      }
+     ],
+     "camera": "close:warren"
+    },
+    {
+     "say": "At eleven, he bought his first stock. Three shares of Cities Service, at thirty-eight dollars.",
+     "set": "stock_exchange",
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.35,
+       "face": "happy",
+       "hold": "stock"
+      },
+      {
+       "who": "doris",
+       "x": 0.65,
+       "face": "thinking"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "AGE 11",
+       "on": "warren",
+       "at": "eleven"
+      },
+      {
+       "kind": "price",
+       "text": "$38",
+       "x": 0.82,
+       "y": 0.42,
+       "at": "thirty"
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "Then it dropped. To twenty-seven.",
+     "set": "stock_exchange",
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.4,
+       "face": "neutral",
+       "react": "worried",
+       "at": "dropped"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$27",
+       "up": false,
+       "x": 0.7,
+       "y": 0.35,
+       "at": "twenty"
+      }
+     ],
+     "camera": "crash",
+     "sfx": [
+      "hit"
+     ]
+    },
+    {
+     "say": "Warren! You lost our money!",
+     "speaker": "doris",
+     "set": "stock_exchange",
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.33,
+       "face": "sweating"
+      },
+      {
+       "who": "doris",
+       "x": 0.66,
+       "pose": "point_left",
+       "face": "angry"
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "He sold at forty, for a tiny profit. Then it shot up to two hundred and two.",
+     "full": {
+      "kind": "chart",
+      "title": "Cities Service share price",
+      "series": [
+       {
+        "name": "Cities Service",
+        "values": [
+         38,
+         27,
+         40,
+         70,
+         120,
+         202
+        ],
+        "end_label": "$202"
+       }
+      ],
+      "labels": [
+       "1941",
+       "later"
+      ]
+     },
+     "camera": "push"
+    },
+    {
+     "say": "Lesson one. Don't panic. And don't sell too early.",
+     "speaker": "warren",
+     "set": "office",
+     "cast": [
+      {
+       "who": "warren",
+       "x": 0.5,
+       "pose": "point_up",
+       "face": "smug"
+      }
+     ],
+     "items": [
+      {
+       "kind": "note",
+       "text": "Lesson 1: don't panic",
+       "x": 0.78,
+       "y": 0.35,
+       "at": "panic"
+      }
+     ],
+     "camera": "close:warren"
+    }
+   ]
+  }
+ ],
+ "seo": {
+  "title": "Warren Buffett: The Billionaire Who Still Eats a $3 Breakfast",
+  "description": "The full life of Warren Buffett, told the fun way.",
+  "tags": [
+   "warren buffett",
+   "berkshire hathaway",
+   "investing",
+   "biography"
+  ]
+ },
+ "thumbnail": {
+  "text": "$3 BREAKFAST",
+  "shot": 0
+ }
+}

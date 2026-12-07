@@ -1,0 +1,236 @@
+"""Studio writer: topic -> research -> plan (chapters, cast with looks + voices, retention) -> every chapter as
+a shot list where EVERY spoken line has its own picture (a new shot every 2-3 seconds) -> automatic checks + fixes."""
+import json, os, re, time
+from .. import gemini as G
+from .. import script as SC
+from .. import draw as D
+from .. import story as STY
+from ..pipeline import safe_write_json, slug
+from . import sets as ST
+from . import props as P
+from . import build as B
+
+WPM = 150
+
+
+def schema_doc():
+    sets = ", ".join(sorted(ST.PRESETS))
+    poses = ", ".join(sorted(D.POSES))
+    faces = ", ".join(D.FACES)
+    props = ", ".join(sorted(set(P.PROPS)))[:1600]
+    return f"""SHOT JSON (one shot = one picture for ONE short spoken line, 5-12 words, about 2-3 seconds):
+{{"say": "the spoken line", "speaker": "narrator" or a cast key (then that character SAYS the line in their own voice),
+ "set": SET or {{"kind":"interior","wall":"wood|plain|stripes|panel|brick|tiles|wallpaper|curtain","wall_color":"#hex","floor":"wood|checker|tile|carpet|concrete",
+          "window":"day|night|dusk|none","decor":["clock","frame","sign:TEXT","chalkboard:LINE1|LINE2","shelves:candy|jars|books","poster:TEXT","bookshelf","calendar:1956","ticker:TEXT","menu","flag","chart"],
+          "furniture":"desk|counter|glass_counter|table|couch|bench|podium|chairs|bed|none"}}
+        or {{"kind":"exterior","sky":"day|dusk|night|overcast|snow","far":"city|hills|trees|sea|none","buildings":["house","shop:TEXT","store:TEXT","tower","factory:TEXT","bank:TEXT","school:TEXT","fastfood:TEXT","warehouse","barn","church"],
+          "ground":"road|grass|snow|sand|plaza|dirt|rails","near":["lamp","tree","bush","fence","car","hydrant"]}},
+ "sign": "TEXT on the main sign of the set (shop name, bank name...)", "time": "day|night|dusk",
+ "cast": [{{"who": cast key, "age": "kid|teen|adult|old", "x": 0.1-0.9, "pose": POSE, "face": FACE, "hold": "object",
+           "do": "enter_left|enter_right|exit_left|exit_right|walk_to:0.7|jump|sit|turn|tremble|duck|fall", "at": "word from say",
+           "react": FACE, "react_pose": POSE, "behind": true (stands behind the counter/desk), "depth": "back", "in": "car|taxi|truck|bus"}}],
+ "items": [{{"kind": "prop", "name": "object noun", "x": 0-1, "y": 0-1, "size": 0.08-0.3, "at": "word", "anim": "pop|fall|slide_left|slide_right|grow"}},
+           {{"kind": "tag|label|price|big|stamp|note|speech|thought|calendar|ticker", "text": "SHORT TEXT", "on": cast key (sits above/next to them) or {{"x":0.7,"y":0.3}}, "at": "word", "up": true|false (price arrows)}},
+           {{"kind": "newspaper", "title": "THE DAILY NEWS", "headline": "..."}}, {{"kind": "document", "title": "...", "lines": ["...", "..."], "signature": "..."}},
+           {{"kind": "check", "to": "...", "amount": "$..."}}, {{"kind": "chart", "title": "...", "series": [{{"name": "...", "values": [numbers], "end_label": "$..."}}], "labels": ["1965", "2024"]}},
+           {{"kind": "list", "title": "...", "items": ["...", "..."], "highlight": "1"}}],
+ "full": {{one of the paper/chart/list/newspaper/document/check items above, shown full screen on a desk}},
+ "type": "card", "card": "Chapter title", "sub": "Place, year"   (black card, handwritten title; say "" for a silent card),
+ "camera": "auto|wide|two_shot|push|pull|pan_left|pan_right|crash|tilt_up|tilt_down|static|close:<who>",
+ "mood": "normal|night|dawn|danger|flashback|dark|fire|cold", "fx": ["rain","snow","fog","smoke","shake","dust","embers","flicker","lightning"],
+ "light": "window|lamp|candle|spot|fire_left|moon|emergency", "sfx": ["ding","pop","whoosh","hit","boom","crowd","door","footsteps","tick","alarm","bell","riser"],
+ "music": "calm|tension|danger|sad|hope|silence", "transition": "fade|whip|flash"}}
+SETS (presets): {sets}
+POSES: {poses}
+FACES: {faces}
+DRAWN OBJECTS (best quality; any other simple noun also works, it gets drawn automatically): {props}
+CAST LOOK: {{"female": bool, "age": "kid|teen|adult|old", "skin": "light|fair|tan|olive|brown|dark", "hair": "short|side_part|thin_combed|bald|balding|buzz|curly|afro|long|bob|ponytail|bun|spiky|slick",
+  "hair_color": "brown|dark_brown|black|blonde|red|grey|white|silver|auburn", "glasses": "none|round|square|thick", "facial": "none|mustache|beard|goatee|stubble",
+  "build": "slim|normal|heavy", "outfit": "suit|shirt|polo|uniform|sweater|tshirt|dress|coat|apron|overalls|robe|hoodie|vest", "color": "navy|grey|charcoal|black|brown|tan|beige|cream|white|red|maroon|green|dark_green|olive|yellow|mustard|orange|pink|purple|teal|khaki|denim|blue|light_blue",
+  "color2": second colour (trousers / tie), "tie": colour, "hat": "none|cap|fedora|hardhat|police|chef|crown|beanie|cowboy|top_hat|turban|helmet|headscarf|beret", "hat_color": colour, "badge": bool}}"""
+
+
+VISUAL_RULES = """VISUAL RULES (this is what makes the video feel premium):
+- EVERY line gets its own shot. A new shot every 5-12 spoken words (2-3 seconds). Never a long line on one picture.
+- The picture shows EXACTLY what the line says: the place, the person, the object, the number. If the line says
+  "$3.17", a price shows $3.17. If it says "he bought three shares", he holds a stock certificate and a label says "3 SHARES".
+- Numbers, ages, years, prices and names appear as tags / labels / prices / calendars on screen, popping in on their word ("at").
+- Explanations use full-screen charts, lists, documents, newspapers, checks - like a smart friend drawing on paper.
+- Characters ACT: react on words (react/at), enter and exit, walk, hold things, point, celebrate, sit. Listeners react.
+- When a real person said something memorable (or would naturally say it), let HIM say it: "speaker": his key, a short line,
+  and he is on screen (close:<him> or two_shot). Use 1 dialogue line every ~4-6 shots. Keep real quotes accurate; otherwise
+  write natural, in-character lines that state only true facts.
+- The same place for 2-5 shots in a row with different cameras (auto, close:x, two_shot, push, pull), then a new place.
+- Recurring characters keep their look; show their age with "age" (kid / adult / old).
+- Each chapter starts with a "card" shot (title + place/year).
+- Cold open: start at the most surprising true moment of the story, then go back to the beginning.
+- Bookend: the last chapter returns to the opening scene.
+- No gore. Respectful. Facts only from the research."""
+
+
+def _json(key, prompt, temp=0.8, search=False, tries=2):
+    last = None
+    for _ in range(tries):
+        txt = G.generate(key, prompt, temperature=temp, json_mode=not search, search=search)
+        try:
+            return SC.parse_json_text(txt)
+        except Exception as e:
+            last = e
+            prompt += "\n\nIMPORTANT: reply with ONLY valid JSON."
+    raise G.GeminiError(f"Gemini JSON error: {last}")
+
+
+def plan(key, topic, minutes, res):
+    words = int(minutes * WPM)
+    n_ch = max(4, min(10, int(minutes / 1.6)))
+    p = f"""You are the head writer + director of a premium animated YouTube channel (2D cartoon, documentary storytelling,
+witty and clear like the best biography/history explainer channels). TOPIC: "{topic}". LENGTH: {minutes} min = ~{words} spoken words.
+RESEARCH (use only these facts): {json.dumps(res, ensure_ascii=False)[:24000]}
+
+{STY.RETENTION}
+
+{VISUAL_RULES}
+
+Plan the video. Choose the CAST: the real people (max 6) with a look that makes them recognisable as cartoon characters
+(e.g. an old billionaire: white thin combed hair, thick square glasses, grey suit, red tie), give each a distinct voice
+and a speaking style, and their younger looks if we see them young. Add 1-2 recurring "explainer" characters only if
+they help (e.g. a curious friend who asks the questions viewers have).
+Return ONLY JSON:
+{{"title": "under 60 chars, curiosity + specific", "titles": ["4 more"],
+ "narrator": {{"voice": "g:Charon", "kokoro": "bm_george", "style": "how the narrator sounds"}},
+ "cast": {{"key": {{"name": "", "look": {{...}}, "ages": {{"kid": {{...overrides}}, "young": {{...}}}}, "gender": "male|female",
+          "voice": "g:Algenib|g:Iapetus|g:Achird|g:Orus|g:Sadaltager|g:Zubenelgenubi|g:Puck|g:Kore|g:Aoede|g:Sulafat|g:Leda",
+          "kid_voice": "g:Puck|g:Leda", "style": "how they talk"}}}},
+ "cold_open": "the first 20 seconds, concretely",
+ "loops": [{{"id": "L1", "question": "", "payoff_chapter": 0}}],
+ "chapters": [{{"title": "short chapter title", "sub": "place, year", "words": 0, "beats": ["what happens, with real numbers"], "tension": 1-10}}],
+ "ending": "how it comes back to the opening scene + last line",
+ "thumbnail": {{"text": "2-4 WORDS", "who": "cast key", "face": "shocked|happy|smug"}},
+ "seo": {{"description": "3 short paragraphs", "tags": ["15 tags"], "sources": ["real sources"]}}}}
+Make {n_ch} chapters whose "words" add up to ~{words}."""
+    return _json(key, p, temp=0.85)
+
+
+def write_chapter(key, topic, pl, ch, ci, res, prev):
+    want = int(ch.get("words") or 250)
+    n = max(10, int(want / 8.5))
+    first, last = ci == 0, ci == len(pl.get("chapters", [])) - 1
+    p = f"""Write chapter {ci + 1} of the animated video "{pl.get('title', topic)}" as a SHOT LIST.
+CAST (use these keys in "who" and "speaker"; looks are fixed): {json.dumps({k: {"name": v.get("name"), "ages": list((v.get("ages") or {}).keys())} for k, v in (pl.get("cast") or {}).items()}, ensure_ascii=False)}
+CHAPTER: {json.dumps(ch, ensure_ascii=False)}
+{"COLD OPEN (put these shots BEFORE the chapter card): " + str(pl.get("cold_open")) if first else ""}
+{"ENDING (finish with this): " + str(pl.get("ending")) if last else ""}
+OPEN LOOPS: {json.dumps(pl.get("loops"), ensure_ascii=False)}
+FACTS: {json.dumps({k: res.get(k) for k in ("timeline", "numbers", "quotes")}, ensure_ascii=False)[:10000]}
+{"PREVIOUS LINES: " + " / ".join(prev) if prev else ""}
+
+NARRATION: conversational, witty, concrete, present the facts like a story. Short sentences. No "in this video", no greetings.
+
+{VISUAL_RULES}
+
+{schema_doc()}
+
+Write about {want} spoken words in {n}-{n + 10} shots (5-12 words per shot!). Start with the chapter "card" shot.
+Return ONLY JSON: {{"title": "{ch.get('title', '')}", "sub": "{ch.get('sub', '')}", "shots": [SHOT, ...]}}"""
+    js = _json(key, p, temp=0.85)
+    if isinstance(js, dict) and isinstance(js.get("shots"), list):
+        return js
+    raise G.GeminiError("Gemini ne chapter ke shots nahi diye.")
+
+
+# ------------------------------------------------------------------ checks + automatic fixes
+def check_and_fix(data):
+    """Fix what code can fix (long lines, missing speakers on screen, unknown keys, bad 'at' words). Returns notes."""
+    notes = []
+    cast = data.get("cast") or {}
+    for ch in data.get("chapters", []):
+        out = []
+        for sh in ch.get("shots", []):
+            if not isinstance(sh, dict):
+                continue
+            say = str(sh.get("say") or "").strip()
+            sh["say"] = say
+            sp = str(sh.get("speaker") or "narrator").lower()
+            if sp != "narrator" and sp not in cast:
+                sp = "narrator"
+            sh["speaker"] = sp
+            ccast = [c for c in (sh.get("cast") or []) if isinstance(c, dict)]
+            for c in ccast:
+                if c.get("who") and c["who"] not in cast and not c.get("look"):
+                    c.setdefault("look", {})
+            if sp != "narrator" and not any(c.get("who") == sp for c in ccast):
+                ccast.append({"who": sp, "x": .5, "face": "neutral"})
+                notes.append(f"added speaker {sp} on screen")
+            sh["cast"] = ccast
+            low = say.lower()
+            for c in ccast:
+                if c.get("at") and str(c["at"]).lower().split()[0] not in low:
+                    c.pop("at", None)
+            for it in sh.get("items") or []:
+                if isinstance(it, dict) and it.get("at") and str(it["at"]).lower().split()[0] not in low:
+                    it.pop("at", None)
+            # very long line -> two shots (same place, a different camera for the second half)
+            w = say.split()
+            if len(w) > 18 and sh.get("type") != "card":
+                cut = _cut(w)
+                a = dict(sh, say=" ".join(w[:cut]))
+                b = dict(sh, say=" ".join(w[cut:]), items=[], camera=_other_cam(sh.get("camera")), transition=None)
+                out += [a, b]
+                notes.append("split a long line")
+                continue
+            out.append(sh)
+        ch["shots"] = out
+    return notes
+
+
+def _cut(w):
+    n = len(w)
+    best = n // 2
+    for k in range(n // 3, 2 * n // 3):
+        if w[k - 1][-1:] in ",.;:!?":
+            best = k
+    return best
+
+
+def _other_cam(c):
+    c = str(c or "auto")
+    if c.startswith("close"):
+        return "two_shot"
+    return "pull" if c == "push" else "push"
+
+
+def write(key, topic, minutes=12, out_dir=None, progress=None):
+    def step(p, m):
+        if progress:
+            progress(p, m)
+    minutes = max(3.0, min(25.0, float(minutes)))
+    step(3, "Research (Gemini + Google)...")
+    res = STY.research(key, topic)
+    step(15, "Plan: chapters, cast, looks, voices...")
+    pl = plan(key, topic, minutes, res)
+    chs = [c for c in (pl.get("chapters") or []) if isinstance(c, dict)]
+    if len(chs) < 3:
+        raise G.GeminiError("Gemini ne poora plan nahi diya. Dobara koshish karein.")
+    pl["chapters"] = chs
+    out, prev = [], []
+    for ci, ch in enumerate(chs):
+        step(20 + int(65 * ci / len(chs)), f"Chapter {ci + 1}/{len(chs)}: {ch.get('title', '')}")
+        js = write_chapter(key, topic, pl, ch, ci, res, prev)
+        shots = js.get("shots") or []
+        out.append({"title": js.get("title") or ch.get("title", ""), "sub": js.get("sub") or ch.get("sub", ""), "shots": shots})
+        prev = [s.get("say", "") for s in shots if isinstance(s, dict)][-3:]
+        time.sleep(1.0)
+    data = {"format": "studio", "title": pl.get("title") or topic, "topic": topic, "music": "calm",
+            "narrator": pl.get("narrator") or {"voice": "g:Charon", "kokoro": "bm_george"},
+            "cast": pl.get("cast") or {}, "chapters": out, "thumbnail": pl.get("thumbnail") or {},
+            "seo": dict(pl.get("seo") or {}, title=pl.get("title"), titles=pl.get("titles") or []), "made_by": "studio-writer"}
+    step(88, "Checks: every line has its picture, speakers on screen...")
+    notes = check_and_fix(data)
+    data = B.normalize(data)
+    out_dir = out_dir or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "studio-" + slug(data["title"], 46) + ".json")
+    safe_write_json(path, data)
+    nshots = sum(len(c["shots"]) for c in data["chapters"])
+    step(100, f"Done: {nshots} shots, {len(data['cast'])} characters. {len(notes)} auto-fixes.")
+    return path

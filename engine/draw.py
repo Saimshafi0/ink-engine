@@ -386,6 +386,58 @@ def draw_face(pen, cx, cy, r, face, blink=False, mouth=0.0, flip=False, lw=5):
         pen.text(cx + s * 1.5 * r, cy - 1.35 * r, "Z", int(.6 * r), "hand")
 
 
+STYLE = "full"            # "full" = clothed cartoon people, "stick" = old stick figures
+DEFAULT_SHIRT = (112, 146, 190)
+
+
+def _pants_for(shirt, outfit):
+    if outfit is not None and sum(outfit) > 600:
+        return (70, 76, 96)
+    if outfit is not None and sum(outfit) < 200:
+        return tuple(max(0, c - 14) for c in outfit)
+    return (62, 68, 88)
+
+
+def _stick_body(pen, P, pose_n, face, blink, mouth, flip, lw, holding, skin, outfit, hat, beard,
+                r, s, x, feet_y, hip, sho, sh_x, sh_y, hip_x, hip_y, head_cx, head_cy, sit, pt):
+    for key in ("LL", "RL"):
+        e, f = P[key]
+        pts = [hip, pt(hip, e), pt(hip, f)]
+        pen.line(pts, lw)
+        fx, fy = pts[-1]
+        pen.line([(fx, fy), (fx + (.18 * r if (f[0] * s) >= 0 else -.18 * r), fy)], lw * .95, wob=.2)
+    if sit:
+        pen.rrect(x - r * .9, hip_y + r * .05, x + r * 1.0, feet_y, 6, fill=C["stone"], w=lw * .8)
+    if outfit:
+        pts = [(sh_x - r * .38, sh_y + r * .15), (sh_x + r * .38, sh_y + r * .15), (hip_x + r * .5, hip_y + r * .25), (hip_x - r * .5, hip_y + r * .25)]
+        pen.poly(pts, fill=outfit, w=lw * .9)
+    pen.line([(head_cx, head_cy + r * .95), (sh_x, sh_y), hip], lw)
+
+    def arm(key):
+        e, f = P[key]
+        pts = [sho, pt(sho, e), pt(sho, f)]
+        pen.line(pts, lw)
+        hx, hy = pts[-1]
+        pen.circle(hx, hy, r * .13, fill=skin, w=lw * .8)
+        return (hx, hy)
+    hands = {}
+    if not P.get("front"):
+        hands["L"], hands["R"] = arm("L"), arm("R")
+    pen.circle(head_cx, head_cy, r, fill=skin, w=lw)
+    if beard:
+        draw_beard(pen, head_cx, head_cy, r, lw, beard)
+    draw_face(pen, head_cx, head_cy, r, face, blink, mouth, flip, lw)
+    if hat:
+        draw_hat(pen, head_cx, head_cy, r, lw, hat)
+    if P.get("front"):
+        hands["L"], hands["R"] = arm("L"), arm("R")
+    if holding:
+        hk = P.get("holds", "R")
+        hx, hy = hands.get(hk, hands.get("R", (x, hip_y)))
+        draw_prop(pen, holding, hx, hy - r * .15, r * 1.35)
+    return dict(head=(head_cx, head_cy, r), hands=hands)
+
+
 def draw_person(pen, x, feet_y, H, pose="stand", face="neutral", blink=False, mouth=0.0,
                 flip=False, lw=None, holding=None, bob=0.0, skin=CREAM, outfit=None, shadow=False,
                 hat=None, beard=None, sway=0.0, step=None):
@@ -409,12 +461,26 @@ def draw_person(pen, x, feet_y, H, pose="stand", face="neutral", blink=False, mo
         # a mat / bed under the body so lying down reads clearly on any background
         pen.rrect(hx - r * 1.25, cy + r * .45, x + H * .62, cy + r * 1.05, r * .3, fill=(214, 196, 160), w=lw * .8)
         pen.rrect(hx - r * 1.1, cy - r * .1, hx + r * .2, cy + r * .6, r * .3, fill=(246, 244, 236), w=lw * .7)
-        pen.rrect(hx + r * .9, cy + r * .05, x + H * .5, cy + r * .5, r * .2, fill=(120, 150, 200), w=lw * .7)
-        pen.line([(hx + r, cy + r * .2), (x + H * .25, cy + r * .2)], lw)
-        pen.line([(x + H * .25, cy + r * .2), (x + H * .55, cy + r * .1)], lw)
-        pen.line([(x + H * .25, cy + r * .2), (x + H * .55, cy + r * .4)], lw)
+        if STYLE == "stick":
+            pen.rrect(hx + r * .9, cy + r * .05, x + H * .5, cy + r * .5, r * .2, fill=(120, 150, 200), w=lw * .7)
+            pen.line([(hx + r, cy + r * .2), (x + H * .25, cy + r * .2)], lw)
+            pen.line([(x + H * .25, cy + r * .2), (x + H * .55, cy + r * .1)], lw)
+            pen.line([(x + H * .25, cy + r * .2), (x + H * .55, cy + r * .4)], lw)
+        else:
+            shirt = outfit or DEFAULT_SHIRT
+            pants = _pants_for(shirt, outfit)
+            for dy in (.05, .38):
+                pen.line([(x + H * .2, cy + r * dy), (x + H * .55, cy + r * dy)], r * .36 + 2 * lw * .9, INK, wob=0)
+                pen.line([(x + H * .2, cy + r * dy), (x + H * .55, cy + r * dy)], r * .36, pants, wob=0)
+                pen.ellipse(x + H * .6, cy + r * dy, r * .13, r * .2, fill=(44, 40, 38), w=lw * .8)
+            pen.rrect(hx + r * .75, cy - r * .2, x + H * .25, cy + r * .62, r * .25, fill=shirt, w=lw * .9)
+            pen.line([(hx + r * 1.1, cy + r * .5), (x + H * .1, cy + r * .55)], r * .27 + 2 * lw * .9, INK, wob=0)
+            pen.line([(hx + r * 1.1, cy + r * .5), (x + H * .1, cy + r * .55)], r * .27, shirt, wob=0)
+            pen.circle(x + H * .12, cy + r * .55, r * .16, fill=skin, w=lw * .8)
         pen.circle(hx, cy, r, fill=skin, w=lw)
         draw_face(pen, hx, cy, r, face, blink=True if face == "sleepy" else blink, mouth=mouth, lw=lw)
+        if hat and STYLE != "stick" and "long" not in str(hat) and "bob" not in str(hat):
+            draw_hat(pen, hx, cy, r, lw, hat)
         return dict(head=(hx, cy, r))
 
     if shadow:
@@ -434,44 +500,68 @@ def draw_person(pen, x, feet_y, H, pose="stand", face="neutral", blink=False, mo
 
     hip = (hip_x, hip_y)
     sho = (sh_x, sh_y + r * .12)
-    # legs
-    for key in ("LL", "RL"):
+    if STYLE == "stick":
+        return _stick_body(pen, P, pose_n, face, blink, mouth, flip, lw, holding, skin, outfit, hat, beard,
+                           r, s, x, feet_y, hip, sho, sh_x, sh_y, hip_x, hip_y, head_cx, head_cy, sit, pt)
+    shirt = outfit or DEFAULT_SHIRT
+    pants = _pants_for(shirt, outfit)
+    shoe = (44, 40, 38)
+    olw = lw * .9
+
+    def tube(pts, T, fill):
+        pen.line(pts, T + 2 * olw, INK, wob=0)
+        pen.line(pts, T, fill, wob=0)
+
+    # legs (trousers) + shoes
+    for key, side in (("LL", -1), ("RL", 1)):
         e, f = P[key]
-        pts = [hip, pt(hip, e), pt(hip, f)]
-        pen.line(pts, lw)
-        fx, fy = pts[-1]
-        pen.line([(fx, fy), (fx + (.18 * r if (f[0] * s) >= 0 else -.18 * r), fy)], lw * .95, wob=.2)
+        h0 = (hip[0] + side * r * .17 * s, hip[1] + r * .1)
+        knee, foot = pt(hip, e), pt(hip, f)
+        tube([h0, knee, foot], r * .36, pants)
+        d = 1 if (f[0] * s) >= 0 else -1
+        pen.ellipse(foot[0] + d * r * .14, foot[1] + r * .02, r * .27, r * .14, fill=shoe, w=olw)
     if sit:
         pen.rrect(x - r * .9, hip_y + r * .05, x + r * 1.0, feet_y, 6, fill=C["stone"], w=lw * .8)
-    # body
-    if outfit:
-        pts = [(sh_x - r * .38, sh_y + r * .15), (sh_x + r * .38, sh_y + r * .15), (hip_x + r * .5, hip_y + r * .25), (hip_x - r * .5, hip_y + r * .25)]
-        pen.poly(pts, fill=outfit, w=lw * .9)
-    pen.line([(head_cx, head_cy + r * .95), (sh_x, sh_y), hip], lw)
+    # neck + torso (shirt) with a soft shade on one side
+    pen.rrect(head_cx - r * .16, head_cy + r * .7, head_cx + r * .16, sh_y + r * .35, r * .08, fill=skin, w=olw)
+    tl, tr = (sh_x - r * .5, sh_y + r * .1), (sh_x + r * .5, sh_y + r * .1)
+    br, bl = (hip_x + r * .42, hip_y + r * .28), (hip_x - r * .42, hip_y + r * .28)
+    torso = [(sh_x - r * .3, sh_y - r * .02), (sh_x + r * .3, sh_y - r * .02), tr, br, bl, tl]
+    pen.poly(torso, fill=shirt, w=0)
+    dk = tuple(max(0, int(c * .8)) for c in shirt)
+    pen.poly([(sh_x + r * .18 * s, sh_y + r * .02), (tr[0] if s > 0 else tl[0], tr[1]), (br[0] if s > 0 else bl[0], br[1]),
+              (hip_x + r * .2 * s, hip_y + r * .28)], fill=dk, w=0)
+    pen.poly(torso, fill=None, w=olw, wob=.4)
+    # collar
+    pen.line([(sh_x - r * .2, sh_y + r * .0), (sh_x, sh_y + r * .22), (sh_x + r * .2, sh_y + r * .0)], olw * .8, wob=0)
+    pen.line([(hip_x - r * .4, hip_y + r * .18), (hip_x + r * .4, hip_y + r * .18)], olw * .8, color=dk, wob=0)
 
     def arm(key, front=False):
         e, f = P[key]
-        pts = [sho, pt(sho, e), pt(sho, f)]
-        pen.line(pts, lw)
-        hx, hy = pts[-1]
+        side = -1 if key == "L" else 1
+        sp = (sho[0] + side * r * .36 * s, sho[1] + r * .05)
+        el, hd = pt(sho, e), pt(sho, f)
+        tube([sp, el, hd], r * .27, shirt)
+        hx, hy = hd
         fing = P.get("finger", "")
-        side = key
-        if fing.startswith(side + "_"):
-            pen.dot(hx, hy, r * .13)
+        pen.circle(hx, hy, r * .17, fill=skin, w=olw)
+        if fing.startswith(key + "_"):
             if fing.endswith("up"):
-                pen.line([(hx, hy), (hx + s * r * .05, hy - r * .32)], lw * .9, wob=.1)
+                tube([(hx, hy - r * .1), (hx + s * r * .04, hy - r * .42)], r * .09, skin)
             else:
-                d = 1 if side == "R" else -1
-                pen.line([(hx, hy), (hx + s * d * r * .32, hy - r * .02)], lw * .9, wob=.1)
-        else:
-            pen.circle(hx, hy, r * .13, fill=skin, w=lw * .8)
+                dd = 1 if key == "R" else -1
+                tube([(hx + s * dd * r * .1, hy), (hx + s * dd * r * .42, hy - r * .02)], r * .09, skin)
         return (hx, hy)
 
     hands = {}
     if not P.get("front"):
         hands["L"] = arm("L")
         hands["R"] = arm("R")
+    # ears, head, nose
+    for side in (-1, 1):
+        pen.ellipse(head_cx + side * r * .97, head_cy + r * .08, r * .16, r * .22, fill=skin, w=olw)
     pen.circle(head_cx, head_cy, r, fill=skin, w=lw)
+    pen.line(pen.bez((head_cx + s * r * .02, head_cy + r * .02), (head_cx + s * r * .14, head_cy + r * .2), (head_cx - s * r * .03, head_cy + r * .24)), olw * .7, wob=0)
     if beard:
         draw_beard(pen, head_cx, head_cy, r, lw, beard)
     draw_face(pen, head_cx, head_cy, r, face, blink, mouth, flip, lw)
@@ -1503,6 +1593,17 @@ def draw_hat(pen, cx, cy, r, lw, kind="turban"):
             pen.line(pen.bez((cx - r * .85, y + r * .25), (cx, y - r * .1), (cx + r * .88, y + r * .2)), max(1, lw * .45), sc, wob=.2)
         # hanging tail
         pen.poly([(cx + r * .85, top + r * .05), (cx + r * 1.2, top + r * .4), (cx + r * 1.15, top + r * 1.1), (cx + r * .98, top + r * .35)], fill=col, w=lw * .8)
+    elif kind in ("flat_cap", "newsboy", "worker_cap"):
+        col = (110, 108, 104)
+        pen.poly([(cx - r * .95, cy - r * .45), (cx - r * .8, cy - r * .95), (cx + r * .2, cy - r * 1.05), (cx + r * .95, cy - r * .7),
+                  (cx + r * 1.35, cy - r * .42), (cx + r * .95, cy - r * .38)], fill=col, w=lw)
+        pen.line([(cx - r * .5, cy - r * .9), (cx + r * .5, cy - r * .75)], max(1, lw * .4), (80, 78, 76), wob=0)
+    elif kind in ("officer_cap", "sailor_cap", "captain_cap", "police_cap"):
+        pen.rect(cx - r * .85, cy - r * .62, cx + r * .85, cy - r * .4, fill=(30, 34, 60), w=lw)
+        pen.poly([(cx - r * 1.0, cy - r * .62), (cx - r * .8, cy - r * 1.02), (cx + r * .8, cy - r * 1.02), (cx + r * 1.0, cy - r * .62)],
+                 fill=(245, 245, 240) if kind == "sailor_cap" else (30, 34, 60), w=lw)
+        pen.poly([(cx + r * .2, cy - r * .42), (cx + r * 1.2, cy - r * .3), (cx + r * .9, cy - r * .42)], fill=(20, 20, 24), w=lw * .8)
+        pen.dot(cx, cy - r * .55, r * .1, (230, 190, 70))
     elif kind in ("cap", "topi", "prayer_cap", "kufi"):
         col = (244, 242, 236)
         pen.poly([(cx - r * .9, cy - r * .42)] + [(cx + r * .9 * math.cos(math.radians(a)), cy - r * .42 - r * .55 * math.sin(math.radians(a))) for a in range(180, -1, -15)] + [(cx + r * .9, cy - r * .42)],
@@ -1656,14 +1757,18 @@ def draw_prop(pen, name, x, y, s, lw=None):
 # =====================================================================
 #  BACKGROUNDS  (w x h logical)
 # =====================================================================
-BGS = ["white", "jungle", "desert", "snow", "cave", "night", "village", "sea", "city", "grass", "market", "lab", "river", "mountains", "ancient"]
+BGS = ["white", "jungle", "desert", "snow", "cave", "night", "village", "sea", "city", "grass", "market", "lab", "river", "mountains", "ancient", "deck", "cabin", "night_sea", "corridor", "control_room", "room", "street_night", "lifeboat_night", "burning_city", "office_tower", "stairwell", "manhattan"]
 BG_ALIAS = {"forest": "jungle", "savanna": "grass", "plains": "grass", "field": "grass", "farm": "grass",
             "egypt": "desert", "beach": "sea", "ocean": "sea", "campfire": "night", "town": "village",
-            "ice": "snow", "ice_age": "snow", "indoor": "cave", "temple": "ancient", "greece": "ancient", "greek": "ancient", "athens": "ancient", "rome": "ancient", "roman": "ancient", "forum": "ancient", "agora": "ancient", "street": "city", "home": "village"}
+            "ice": "snow", "ice_age": "snow", "indoor": "cave", "temple": "ancient", "greece": "ancient", "greek": "ancient", "athens": "ancient", "rome": "ancient", "roman": "ancient", "forum": "ancient", "agora": "ancient", "street": "city", "home": "village", "ship": "deck", "ship_deck": "deck", "night_deck": "deck", "titanic": "deck", "ship_cabin": "cabin", "cabin_room": "cabin", "hallway": "corridor", "ship_corridor": "corridor", "passage": "corridor",
+            "control": "control_room", "reactor": "control_room", "bridge": "control_room", "office": "room", "house": "room",
+            "interior": "room", "living_room": "room", "bedroom": "room", "kitchen": "room", "night_street": "street_night",
+            "old_town": "street_night", "alley": "street_night", "lifeboat": "lifeboat_night", "boat": "lifeboat_night",
+            "fire": "burning_city", "city_fire": "burning_city", "high_rise_office": "office_tower", "tower_office": "office_tower", "skyscraper_office": "office_tower", "office_window": "office_tower", "stairs": "stairwell", "staircase": "stairwell", "stairway": "stairwell", "fire_stairs": "stairwell", "new_york": "manhattan", "nyc": "manhattan", "skyline": "manhattan", "twin_towers": "manhattan", "world_trade_center": "manhattan", "great_fire": "burning_city", "ship_deck_night": "deck"}
 
 
 def norm_bg(b):
-    b = (b or "white").lower().strip()
+    b = (b or "white").lower().strip().replace("_moonless", "").replace("moonless_", "").replace("_dawn", "").replace("_smoke", "").replace("_collapse", "").replace("_dust", "")
     b = BG_ALIAS.get(b, b)
     return b if b in BGS else "white"
 
@@ -1692,10 +1797,15 @@ def _flask(p, x, y, s, lw, col):
 
 
 def ground_y(bg, h):
-    return h * {"white": .86, "cave": .84, "sea": .8, "lab": .84}.get(bg, .8)
+    bg = norm_bg(bg) if bg not in ("white", "cave", "sea", "lab") else bg
+    return h * {"white": .86, "cave": .84, "sea": .8, "lab": .84, "deck": .84, "cabin": .86, "night_sea": .82, "corridor": .86, "control_room": .86, "room": .86, "street_night": .84, "lifeboat_night": .9, "burning_city": .84, "office_tower": .86, "stairwell": .88, "manhattan": .86}.get(bg, .8)
 
 
 def draw_bg(pen, bg, w, h, seed=0):
+    dawn = "_dawn" in str(bg or "").lower()
+    smoke = "_smoke" in str(bg or "").lower()
+    collapse = "_collapse" in str(bg or "").lower() or "_dust" in str(bg or "").lower()
+    moon = "moonless" not in str(bg or "").lower() and not dawn
     bg = norm_bg(bg)
     rnd = random.Random(seed)
     lw = h * .0045
@@ -1716,6 +1826,19 @@ def draw_bg(pen, bg, w, h, seed=0):
             pts.append((xx, base - amp * (0.5 + 0.5 * math.sin(i / 8 * math.pi * 2 / 1.0 + seed))))
         pts += [(w + 20, base), (w + 20, h + 20)]
         pen.poly(pts, fill=c, w=lw)
+
+    def night_sky(col):
+        if not dawn:
+            fill(col)
+            return
+        top, low = (110, 132, 186), (252, 196, 150)
+        n = 24
+        for q in range(n):
+            f = q / (n - 1)
+            c = tuple(int(top[m] + (low[m] - top[m]) * f) for m in range(3))
+            pen.d.rectangle([0, int(h * .56 * q / n * k), int(w * k), int(h * .56 * (q + 1) / n * k) + 2], fill=c)
+        pen.d.rectangle([0, int(h * .56 * k), int(w * k), int(h * k)], fill=low)
+        pen.circle(w * .2, h * .52, h * .07, fill=(255, 220, 150), w=0)
 
     if bg == "white":
         fill(WHITE)
@@ -1755,7 +1878,8 @@ def draw_bg(pen, bg, w, h, seed=0):
         _deer(pen, w * .8, h * .38, h * .16, lw * .6)
     elif bg == "night":
         fill(C["night"])
-        _moon(pen, w * .82, h * .17, h * .2, lw)
+        if moon:
+            _moon(pen, w * .82, h * .17, h * .2, lw)
         for i in range(30):
             pen.dot(rnd.uniform(0, w), rnd.uniform(0, h * .55), rnd.uniform(2, 4), (250, 240, 200))
         hills(C["night2"], gy - h * .06, h * .05, 2)
@@ -1787,6 +1911,265 @@ def draw_bg(pen, bg, w, h, seed=0):
                 for c_ in range(2):
                     pen.rect(x0 + 25 + c_ * bw * .4, gy - bh + 25 + r_ * 70, x0 + 25 + c_ * bw * .4 + bw * .2, gy - bh + 55 + r_ * 70, fill=C["sky2"], w=lw * .5)
         ground((150, 150, 148))
+    elif bg == "deck":
+        # night, ship deck: stars, dark sea, white railing, wooden planks, a funnel at the side
+        night_sky((22, 30, 58))
+        if moon:
+            _moon(pen, w * .84, h * .16, h * .18, lw)
+        for i in range(0 if dawn else 34):
+            pen.dot(rnd.uniform(0, w), rnd.uniform(0, h * .45), rnd.uniform(2, 4), (250, 240, 200))
+        pen.poly([(-20, h * .52), (w + 20, h * .52), (w + 20, h + 20), (-20, h + 20)], fill=(30, 46, 78), w=lw)
+        for i in range(10):
+            pen.arc(rnd.uniform(0, w), rnd.uniform(h * .55, h * .64), 26, 8, 200, 340, lw * .6, (60, 84, 120))
+        # funnel (buff with black top) on the left edge
+        pen.rect(w * .015, h * .08, w * .11, gy - h * .2, fill=(214, 160, 72), w=lw)
+        pen.rect(w * .015, h * .08, w * .11, h * .17, fill=(30, 30, 30), w=lw)
+        # railing
+        ry = gy - h * .2
+        pen.rect(-20, ry - h * .012, w + 20, ry + h * .012, fill=(246, 246, 240), w=lw)
+        pen.line([(-20, ry + h * .09), (w + 20, ry + h * .09)], lw * 1.1, (246, 246, 240), wob=0)
+        for i in range(14):
+            xx = w * (i + .5) / 14
+            pen.line([(xx, ry), (xx, gy - h * .02)], lw * 1.2, (246, 246, 240), wob=0)
+        # deck planks
+        pen.poly([(-20, gy - h * .02), (w + 20, gy - h * .02), (w + 20, h + 20), (-20, h + 20)], fill=(176, 132, 84), w=lw)
+        for i in range(1, 4):
+            yy = gy - h * .02 + i * h * .045
+            pen.line([(-20, yy), (w + 20, yy)], lw * .5, (140, 100, 60), wob=0)
+    elif bg == "night_sea":
+        night_sky((22, 30, 58))
+        if moon:
+            _moon(pen, w * .84, h * .16, h * .18, lw)
+        for i in range(0 if dawn else 40):
+            pen.dot(rnd.uniform(0, w), rnd.uniform(0, h * .5), rnd.uniform(2, 4), (250, 240, 200))
+        pen.poly([(-20, h * .58), (w + 20, h * .58), (w + 20, h + 20), (-20, h + 20)], fill=(30, 46, 78), w=lw)
+        for i in range(16):
+            pen.arc(rnd.uniform(0, w), rnd.uniform(h * .62, h * .95), 30, 9, 200, 340, lw * .6, (60, 84, 120))
+    elif bg == "corridor":
+        # long ship / building corridor in perspective, rivets, pipes, doors, wall lamps
+        fill((214, 210, 198))
+        vx, vy = w * .5, h * .46
+        pen.poly([(0, 0), (w, 0), (vx + w * .09, vy - h * .12), (vx - w * .09, vy - h * .12)], fill=(190, 186, 176), w=lw)
+        pen.poly([(0, gy), (w, gy), (vx + w * .09, vy + h * .1), (vx - w * .09, vy + h * .1)], fill=(150, 120, 90), w=lw)
+        pen.rect(vx - w * .09, vy - h * .12, vx + w * .09, vy + h * .1, fill=(120, 118, 112), w=lw)
+        for k in range(1, 5):
+            f = k / 5
+            for side in (-1, 1):
+                x0 = side * (w * .5 - (w * .5 - w * .09) * f) + vx
+                pen.line([(x0, f * (vy - h * .12)), (x0, gy + f * (vy + h * .1 - gy))], lw * .8, (160, 156, 146), wob=0)
+        for side in (-1, 1):
+            dx = vx + side * w * .3
+            pen.rect(dx - w * .04, h * .3, dx + w * .04, gy - h * .02, fill=(150, 108, 70), w=lw)
+            pen.dot(dx + side * -w * .025, h * .58, h * .008, (230, 200, 120))
+        for i in range(6):
+            xx = w * (i + .5) / 6
+            pen.circle(xx, h * .06, h * .022, fill=(255, 236, 170), w=lw * .7)
+        pen.line([(0, h * .14), (w, h * .14)], lw * 2.2, (140, 140, 140), wob=0)
+    elif bg == "control_room":
+        # panels, dials, lamps (power plant / ship bridge / mission control)
+        fill((60, 72, 78))
+        pen.rect(-20, h * .08, w + 20, h * .62, fill=(150, 162, 160), w=lw)
+        for c in range(8):
+            x0 = w * (c + .5) / 8
+            for r_ in range(3):
+                y0 = h * (.16 + r_ * .14)
+                if (c + r_) % 3 == 0:
+                    pen.circle(x0, y0, h * .035, fill=(240, 240, 230), w=lw * .8)
+                    ang = rnd.uniform(-2.4, -.7)
+                    pen.line([(x0, y0), (x0 + math.cos(ang) * h * .03, y0 + math.sin(ang) * h * .03)], lw * .7, RED, wob=0)
+                else:
+                    for q in range(4):
+                        col = (220, 60, 50) if rnd.random() < .25 else ((80, 200, 110) if rnd.random() < .5 else (240, 210, 90))
+                        pen.dot(x0 - h * .045 + q * h * .03, y0, h * .009, col)
+        pen.rect(-20, h * .62, w + 20, h * .72, fill=(110, 120, 120), w=lw)
+        pen.poly([(-20, h * .72), (w + 20, h * .72), (w + 20, gy), (-20, gy)], fill=(80, 92, 96), w=lw)
+        pen.poly([(-20, gy), (w + 20, gy), (w + 20, h + 20), (-20, h + 20)], fill=(70, 70, 74), w=lw)
+    elif bg == "room":
+        # simple house interior: wallpaper, window, picture, table
+        fill((232, 220, 196))
+        for i in range(14):
+            pen.line([(w * i / 14, 0), (w * i / 14, gy)], lw * .4, (220, 204, 176), wob=0)
+        pen.rect(w * .62, h * .16, w * .86, h * .48, fill=(170, 206, 230), w=lw)
+        pen.line([(w * .74, h * .16), (w * .74, h * .48)], lw, wob=0)
+        pen.line([(w * .62, h * .32), (w * .86, h * .32)], lw, wob=0)
+        pen.rect(w * .14, h * .2, w * .26, h * .36, fill=(200, 170, 120), w=lw)
+        pen.rect(w * .16, h * .22, w * .24, h * .34, fill=(160, 190, 150), w=lw * .6)
+        pen.rect(-20, gy - h * .05, w + 20, gy, fill=(190, 160, 120), w=lw)
+        pen.poly([(-20, gy), (w + 20, gy), (w + 20, h + 20), (-20, h + 20)], fill=(150, 112, 76), w=lw)
+    elif bg == "street_night":
+        # old town street at night: houses with lit windows, street lamps, cobbles
+        fill((24, 30, 56))
+        if moon:
+            _moon(pen, w * .86, h * .14, h * .15, lw)
+        for i in range(30):
+            pen.dot(rnd.uniform(0, w), rnd.uniform(0, h * .35), rnd.uniform(2, 3.5), (250, 240, 200))
+        x = -20
+        while x < w + 20:
+            bw = rnd.uniform(w * .1, w * .17)
+            bh = h * rnd.uniform(.3, .48)
+            pen.rect(x, gy - bh, x + bw, gy, fill=rnd.choice([(70, 62, 70), (84, 70, 64), (62, 66, 80)]), w=lw)
+            pen.poly([(x - 6, gy - bh), (x + bw / 2, gy - bh - h * .08), (x + bw + 6, gy - bh)], fill=(50, 40, 44), w=lw)
+            for r_ in range(int(bh / (h * .12))):
+                for c_ in range(2):
+                    lit = rnd.random() < .55
+                    wx = x + bw * (.22 + c_ * .4)
+                    wy = gy - bh + h * .05 + r_ * h * .12
+                    pen.rect(wx, wy, wx + bw * .18, wy + h * .06, fill=(250, 210, 120) if lit else (40, 44, 60), w=lw * .5)
+            x += bw
+        for xx in (w * .2, w * .78):
+            pen.line([(xx, gy), (xx, gy - h * .32)], lw * 1.2, (30, 30, 30), wob=0)
+            pen.circle(xx, gy - h * .34, h * .025, fill=(255, 226, 140), w=lw * .7)
+        pen.poly([(-20, gy), (w + 20, gy), (w + 20, h + 20), (-20, h + 20)], fill=(70, 70, 76), w=lw)
+        for i in range(18):
+            pen.arc(rnd.uniform(0, w), rnd.uniform(gy + h * .03, h * .98), 20, 7, 180, 360, lw * .5, (96, 96, 104))
+    elif bg == "lifeboat_night":
+        # view from inside a small lifeboat: dark sea, the boat's white edge in front
+        night_sky((18, 24, 48))
+        if moon:
+            _moon(pen, w * .84, h * .15, h * .15, lw)
+        for i in range(0 if dawn else 40):
+            pen.dot(rnd.uniform(0, w), rnd.uniform(0, h * .45), rnd.uniform(2, 3.5), (250, 240, 200))
+        pen.poly([(-20, h * .5), (w + 20, h * .5), (w + 20, h + 20), (-20, h + 20)], fill=(28, 42, 72), w=lw)
+        for i in range(12):
+            pen.arc(rnd.uniform(0, w), rnd.uniform(h * .54, h * .7), 30, 9, 200, 340, lw * .6, (60, 84, 120))
+        pen.poly([(-20, h * .8), (w * .5, h * .76), (w + 20, h * .8), (w + 20, h + 20), (-20, h + 20)], fill=(240, 240, 234), w=lw)
+        pen.line([(-20, h * .84), (w * .5, h * .8), (w + 20, h * .84)], lw * 1.4, (176, 40, 34), wob=0)
+    elif bg == "office_tower":
+        # high-rise office: floor-to-ceiling windows over the city, optional smoke from the tower next door
+        fill((226, 224, 218))
+        wy0, wy1 = h * .06, gy - h * .07
+        pen.rect(-20, wy0, w + 20, wy1, fill=(150, 196, 236), w=lw)
+        for q in range(12):
+            f = q / 11
+            c = tuple(int(a + (b - a) * f) for a, b in zip((118, 172, 226), (196, 222, 242)))
+            pen.d.rectangle([0, int((wy0 + (wy1 - wy0) * q / 12) * k), int(w * k), int((wy0 + (wy1 - wy0) * (q + 1) / 12) * k) + 2], fill=c)
+        x = -10
+        while x < w:
+            bw = rnd.uniform(w * .05, w * .1)
+            bh = (wy1 - wy0) * rnd.uniform(.08, .22)
+            pen.rect(x, wy1 - bh, x + bw, wy1, fill=rnd.choice([(150, 164, 180), (130, 146, 166), (166, 176, 188)]), w=lw * .4)
+            x += bw
+        if smoke:
+            tx = w * .12
+            pen.rect(tx - w * .07, wy0 + (wy1 - wy0) * .02, tx + w * .07, wy1, fill=(170, 178, 186), w=lw * .6)
+            for q in range(9):
+                pen.line([(tx - w * .07 + w * .14 * q / 8, wy0 + (wy1 - wy0) * .05), (tx - w * .07 + w * .14 * q / 8, wy1)], lw * .3, (150, 156, 164), wob=0)
+            fy = wy0 + (wy1 - wy0) * .3
+            pen.rect(tx - w * .07, fy - h * .01, tx + w * .07, fy + h * .02, fill=(240, 120, 40), w=0)
+            for q in range(9):
+                rr = h * (.035 + q * .012)
+                pen.circle(tx + q * w * .06, fy - h * .03 - q * h * .025, rr, fill=(84 + q * 6, 82 + q * 6, 84 + q * 6), w=0)
+        n = 4
+        for q in range(n + 1):
+            xx = w * q / n
+            pen.rect(xx - w * .012, wy0, xx + w * .012, wy1, fill=(92, 96, 104), w=lw * .6)
+        pen.rect(-20, wy0 - h * .012, w + 20, wy0, fill=(92, 96, 104), w=lw * .6)
+        pen.rect(-20, wy1, w + 20, wy1 + h * .015, fill=(92, 96, 104), w=lw * .6)
+        pen.poly([(-20, gy), (w + 20, gy), (w + 20, h + 20), (-20, h + 20)], fill=(118, 124, 134), w=lw)
+        for i in range(10):
+            pen.line([(w * i / 10, gy + h * .01), (w * i / 10 - w * .05, h)], lw * .3, (104, 110, 120), wob=0)
+    elif bg == "stairwell":
+        # emergency stairwell: painted block wall, a flight of concrete stairs going up to the right, a landing,
+        # yellow handrail, green EXIT sign, caged wall lamp
+        fill((150, 152, 146))
+        bh_ = h * .035
+        for r_ in range(int(gy / bh_) + 1):
+            yy = r_ * bh_
+            pen.line([(0, yy), (w, yy)], lw * .3, (138, 140, 134), wob=0)
+            off = (r_ % 2) * w * .09
+            for c_ in range(12):
+                xx = off + c_ * w * .18
+                pen.line([(xx, yy), (xx, yy + bh_)], lw * .25, (138, 140, 134), wob=0)
+        n = 8
+        sx0, sy0 = w * .08, gy
+        sx1, sy1 = w * 1.05, gy - h * .36
+        tw_, rh_ = (sx1 - sx0) / n, (sy0 - sy1) / n
+        prof = [(sx0, sy0)]
+        for q in range(n):
+            x_, y_ = sx0 + q * tw_, sy0 - (q + 1) * rh_
+            prof += [(x_, y_), (x_ + tw_, y_)]
+        stair = prof + [(sx1, sy0)]
+        pen.poly(stair, fill=(176, 174, 166), w=lw)
+        for q in range(n):
+            x_, y_ = sx0 + q * tw_, sy0 - (q + 1) * rh_
+            pen.rect(x_, y_, x_ + tw_, y_ + rh_ * .16, fill=(206, 196, 120), w=lw * .4)
+        pen.poly([(sx0, sy0), (sx1, sy1 + rh_ * .2), (sx1, sy1 + rh_ * 1.3), (sx0 + tw_ * .3, sy0)], fill=(150, 148, 140), w=lw * .6)
+        rail = h * .16
+        pen.line([(sx0 - w * .02, sy0 - rail), (sx1, sy1 - rail)], lw * 2.4, (232, 190, 30), wob=0)
+        for q in range(0, n + 1, 2):
+            px_ = sx0 + q * tw_
+            py_ = sy0 - q * rh_
+            pen.line([(px_, py_ - rh_ * .1), (px_, py_ - rail)], lw * 1.1, (90, 90, 86), wob=0)
+        pen.rrect(w * .08, h * .07, w * .36, h * .12, 6, fill=(30, 150, 80), w=lw * .6)
+        pen.text(w * .22, h * .095, "EXIT", int(h * .035), "oswald", color=WHITE)
+        pen.circle(w * .8, h * .1, h * .03, fill=(255, 238, 190), w=lw * .7)
+        for q in range(3):
+            pen.line([(w * .8 - h * .03, h * .1 - h * .02 + q * h * .02), (w * .8 + h * .03, h * .1 - h * .02 + q * h * .02)], lw * .5, (90, 90, 86), wob=0)
+        pen.poly([(-20, gy), (w + 20, gy), (w + 20, h + 20), (-20, h + 20)], fill=(120, 120, 114), w=lw)
+    elif bg == "manhattan":
+        # lower Manhattan skyline on a clear morning, the two towers in the middle
+        fill((150, 198, 238))
+        for q in range(14):
+            f = q / 13
+            c = tuple(int(a + (b - a) * f) for a, b in zip((112, 170, 228), (206, 228, 244)))
+            pen.d.rectangle([0, int(gy * q / 14 * k), int(w * k), int(gy * (q + 1) / 14 * k) + 2], fill=c)
+        x = -10
+        while x < w:
+            bw = rnd.uniform(w * .05, w * .1)
+            bh = h * rnd.uniform(.08, .26)
+            pen.rect(x, gy - bh, x + bw, gy, fill=rnd.choice([(124, 136, 152), (140, 150, 164), (110, 122, 140)]), w=lw * .6)
+            x += bw
+        tw = w * .1
+        for i, cx in enumerate((w * .42, w * .6)):
+            top = gy - h * (.62 if i == 0 else .6)
+            if collapse and i == 1:
+                continue
+            pen.rect(cx - tw / 2, top, cx + tw / 2, gy, fill=(176, 184, 194), w=lw)
+            for q in range(7):
+                pen.line([(cx - tw / 2 + tw * q / 6, top + h * .01), (cx - tw / 2 + tw * q / 6, gy)], lw * .3, (150, 158, 170), wob=0)
+            if i == 0:
+                pen.line([(cx, top), (cx, top - h * .07)], lw * 1.1, (90, 94, 100), wob=0)
+            if smoke or collapse:
+                fy = top + h * (.1 if i == 0 else .14)
+                pen.rect(cx - tw / 2, fy, cx + tw / 2, fy + h * .025, fill=(240, 120, 40), w=0)
+                for q in range(10):
+                    rr = h * (.025 + q * .01)
+                    pen.circle(cx + q * w * .05, fy - h * .01 - q * h * .02, rr, fill=(80 + q * 7, 78 + q * 7, 80 + q * 7), w=0)
+        if collapse:
+            cx = w * .6
+            for q in range(26):
+                rr = h * rnd.uniform(.06, .14)
+                pen.circle(cx + rnd.uniform(-w * .4, w * .4), gy - rnd.uniform(0, h * .42), rr,
+                           fill=rnd.choice([(196, 188, 172), (176, 168, 152), (214, 206, 190)]), w=0)
+        pen.poly([(-20, gy), (w + 20, gy), (w + 20, h + 20), (-20, h + 20)], fill=(96, 100, 108), w=lw)
+    elif bg == "burning_city":
+        fill((70, 30, 22))
+        for i in range(9):
+            bw = w / 9
+            bh = h * rnd.uniform(.22, .45)
+            x0 = i * bw
+            pen.rect(x0 + 4, gy - bh, x0 + bw - 4, gy, fill=(40, 30, 30), w=lw)
+            fx_, fy_ = x0 + bw / 2, gy - bh
+            for k in range(3):
+                r = h * rnd.uniform(.04, .08)
+                pen.poly([(fx_ - r, fy_ + 4), (fx_ + rnd.uniform(-r, r) * .4, fy_ - r * 2.2), (fx_ + r, fy_ + 4)],
+                         fill=rnd.choice([(250, 140, 40), (240, 90, 30), (255, 200, 80)]), w=lw * .6)
+        pen.poly([(-20, gy), (w + 20, gy), (w + 20, h + 20), (-20, h + 20)], fill=(128, 104, 84), w=lw)
+    elif bg == "cabin":
+        # small third-class cabin: wooden walls, a round porthole, a lamp
+        fill((206, 176, 132))
+        for i in range(1, 10):
+            pen.line([(w * i / 10, 0), (w * i / 10, gy)], lw * .5, (180, 148, 104), wob=0)
+        cx, cy, r = w * .72, h * .3, h * .1
+        pen.circle(cx, cy, r * 1.25, fill=(150, 150, 156), w=lw)
+        pen.circle(cx, cy, r, fill=(26, 34, 62), w=lw)
+        for i in range(5):
+            pen.dot(cx + rnd.uniform(-r * .6, r * .6), cy + rnd.uniform(-r * .6, r * .1), 2.5, (250, 240, 200))
+        pen.arc(cx, cy + r * .2, r * .9, r * .35, 200, 340, lw * .6, (70, 96, 140))
+        lx = w * .3
+        pen.line([(lx, 0), (lx, h * .1)], lw * .8, INK, wob=0)
+        pen.circle(lx, h * .13, h * .035, fill=(255, 226, 140), w=lw)
+        pen.poly([(-20, gy), (w + 20, gy), (w + 20, h + 20), (-20, h + 20)], fill=(120, 88, 58), w=lw)
     elif bg == "ancient":
         fill(C["sky"])
         _cloud(pen, w * .62, h * .14, h * .12, lw)
@@ -1864,7 +2247,7 @@ REGIONS = {
     "world": (20, 20, 1.0), "mesopotamia": (44, 33, 2.4), "sumer": (46, 31, 2.6), "babylon": (44, 32.5, 2.6),
     "iraq": (44, 33, 2.4), "egypt": (31, 27, 2.4), "nile": (31, 26, 2.4), "africa": (20, 5, 1.5),
     "east africa": (37, 0, 2.0), "kenya": (37, 0, 2.2), "ethiopia": (39, 9, 2.2), "south africa": (25, -29, 2.2),
-    "europe": (15, 50, 2.0), "greece": (22, 39, 2.8), "athens": (23.7, 38, 3.0), "sparta": (22.4, 37.1, 3.0), "venice": (12.3, 45.4, 3.0), "viterbo": (12.1, 42.4, 3.0), "kentucky": (-85.3, 37.5, 2.6), "victoria": (145, -37, 2.6), "new zealand": (172.5, -41.5, 2.4), "iceland": (-19, 65, 2.6), "virginia": (-78.5, 37.5, 2.6), "tamil nadu": (79.5, 11, 2.6), "uttaramerur": (79.75, 12.6, 2.8), "philadelphia": (-75.2, 40, 2.6), "massachusetts": (-71.8, 42.3, 2.6), "plymouth": (-70.7, 41.95, 2.8), "rome": (12, 42, 2.8), "italy": (12, 42, 2.6),
+    "europe": (15, 50, 2.0), "greece": (22, 39, 2.8), "athens": (23.7, 38, 3.0), "sparta": (22.4, 37.1, 3.0), "venice": (12.3, 45.4, 3.0), "viterbo": (12.1, 42.4, 3.0), "kentucky": (-85.3, 37.5, 2.6), "victoria": (145, -37, 2.6), "new zealand": (172.5, -41.5, 2.4), "iceland": (-19, 65, 2.6), "virginia": (-78.5, 37.5, 2.6), "tamil nadu": (79.5, 11, 2.6), "uttaramerur": (79.75, 12.6, 2.8), "philadelphia": (-75.2, 40, 2.6), "massachusetts": (-71.8, 42.3, 2.6), "plymouth": (-70.7, 41.95, 2.8), "rome": (12, 42, 2.8), "ireland": (-8, 53, 3.0), "queenstown": (-8.3, 51.85, 3.0), "cobh": (-8.3, 51.85, 3.0), "atlantic": (-40, 45, 2.2), "north_atlantic": (-45, 45, 2.4), "ukraine": (31, 49, 2.8), "chernobyl": (30.1, 51.3, 3.0), "pacific": (-160, 20, 1.8), "pompeii": (14.5, 40.8, 2.8), "naples": (14.3, 40.9, 2.8), "libya": (20, 31, 2.4), "cyrene": (21.9, 32.8, 2.6), "romania": (26, 45, 2.6), "tomis": (28.6, 44.2, 2.6), "italy": (12, 42, 2.6),
     "britain": (-2, 54, 2.8), "england": (-1, 52, 2.8), "france": (2, 46, 2.6), "spain": (-4, 40, 2.6),
     "germany": (10, 51, 2.6), "scandinavia": (15, 63, 2.2), "levant": (35, 32, 2.8), "israel": (35, 31.5, 2.8),
     "turkey": (33, 39, 2.6), "anatolia": (33, 39, 2.6), "persia": (53, 32, 2.4), "iran": (53, 32, 2.4), "afghanistan": (66, 34, 2.6), "kandahar": (65.7, 31.6, 2.8), "kabul": (69.2, 34.5, 2.8), "bamiyan": (67.8, 34.8, 2.8), "soviet union": (60, 55, 1.6), "ussr": (60, 55, 1.6), "new york": (-74, 40.7, 2.6), "morocco": (-7, 32, 2.6), "denisova": (85, 51, 2.4), "altai": (85, 51, 2.4), "alps": (11, 46.8, 2.8), "oregon": (-121, 43.5, 2.6), "kenya": (37, 0, 2.2), "indonesia": (120, -2, 2.0),
@@ -2292,3 +2675,227 @@ for _n, _ch in (("deer", "\U0001F98C"), ("cow", "\U0001F404"), ("horse", "\U0001
                 ("goat", "\U0001F410"), ("camel", "\U0001F42A"), ("ox", "\U0001F402"), ("oxen", "\U0001F402"),
                 ("donkey", "\U0001FACF")):
     PROPS[_n] = _emoji_prop(_ch)
+
+def _titanic(p, x, y, s, lw):
+    """Ocean liner with four funnels (s = height of the drawing)."""
+    L = 1.9 * s
+    x0, x1 = x - L / 2, x + L / 2
+    hull_top, hull_bot = y + .05 * s, y + .38 * s
+    p.poly([(x0, hull_top), (x1 + .08 * s, hull_top - .04 * s), (x1 - .06 * s, hull_bot), (x0 + .08 * s, hull_bot)], fill=(32, 32, 36), w=lw)
+    p.line([(x0 + .1 * s, hull_bot - .06 * s), (x1 - .08 * s, hull_bot - .06 * s)], lw * .8, (176, 40, 34), wob=0)
+    p.rect(x0 + .12 * s, hull_top - .14 * s, x1 - .18 * s, hull_top, fill=(246, 246, 240), w=lw)
+    for i in range(12):
+        wx = x0 + .2 * s + i * (L - .45 * s) / 11
+        p.dot(wx, hull_top + .1 * s, .018 * s, (250, 220, 120))
+    for i in range(4):
+        fx = x0 + .45 * s + i * .33 * s
+        p.poly([(fx - .07 * s, hull_top - .14 * s), (fx + .07 * s, hull_top - .14 * s), (fx + .1 * s, y - .45 * s), (fx - .04 * s, y - .45 * s)],
+               fill=(214, 160, 72), w=lw)
+        p.poly([(fx - .04 * s, y - .45 * s), (fx + .1 * s, y - .45 * s), (fx + .092 * s, y - .34 * s), (fx - .046 * s, y - .34 * s)], fill=(30, 30, 30), w=lw * .8)
+    p.line([(x0 + .2 * s, hull_top - .14 * s), (x0 + .26 * s, y - .62 * s)], lw * .7, wob=0)
+    p.line([(x1 - .3 * s, hull_top - .14 * s), (x1 - .36 * s, y - .62 * s)], lw * .7, wob=0)
+
+
+def _iceberg(p, x, y, s, lw):
+    pts = [(x - .55 * s, y + .3 * s), (x - .35 * s, y - .05 * s), (x - .2 * s, y - .02 * s), (x - .05 * s, y - .45 * s),
+           (x + .12 * s, y - .2 * s), (x + .25 * s, y - .28 * s), (x + .55 * s, y + .3 * s)]
+    p.poly(pts, fill=(236, 246, 252), w=lw)
+    p.poly([(x - .05 * s, y - .45 * s), (x + .05 * s, y + .3 * s), (x + .55 * s, y + .3 * s), (x + .25 * s, y - .28 * s), (x + .12 * s, y - .2 * s)],
+           fill=(196, 222, 238), w=0)
+    p.poly(pts, fill=None, w=lw)
+    p.line([(x - .7 * s, y + .3 * s), (x + .7 * s, y + .3 * s)], lw * 1.2, (60, 110, 170), wob=.3)
+
+
+def _lifeboat(p, x, y, s, lw):
+    p.poly([(x - .55 * s, y - .05 * s), (x + .55 * s, y - .05 * s), (x + .4 * s, y + .22 * s), (x - .4 * s, y + .22 * s)], fill=(246, 246, 240), w=lw)
+    p.line([(x - .5 * s, y + .03 * s), (x + .5 * s, y + .03 * s)], lw * .6, (176, 40, 34), wob=0)
+    p.line([(x - .35 * s, y - .05 * s), (x - .35 * s, y - .55 * s)], lw * .7, wob=0)
+    p.line([(x + .35 * s, y - .05 * s), (x + .35 * s, y - .55 * s)], lw * .7, wob=0)
+
+
+PROPS.update({"titanic": _titanic, "ocean_liner": _titanic, "liner": _titanic, "steamship": _titanic,
+              "iceberg": _iceberg, "lifeboat": _lifeboat, "life_boat": _lifeboat})
+
+def _lantern(p, x, y, s, lw):
+    """Old oil / hurricane lantern with a warm glow."""
+    p.circle(x, y + .05 * s, .42 * s, fill=(255, 236, 170), w=0)
+    p.circle(x, y + .05 * s, .3 * s, fill=(255, 220, 130), w=0)
+    p.arc(x, y - .32 * s, .14 * s, .12 * s, 180, 360, lw)
+    p.rect(x - .2 * s, y - .28 * s, x + .2 * s, y - .2 * s, fill=(60, 60, 64), w=lw)
+    p.poly([(x - .17 * s, y - .2 * s), (x + .17 * s, y - .2 * s), (x + .2 * s, y + .22 * s), (x - .2 * s, y + .22 * s)], fill=(255, 240, 190), w=lw)
+    p.poly([(x - .05 * s, y + .08 * s), (x, y - .1 * s), (x + .05 * s, y + .08 * s)], fill=(250, 150, 40), w=0)
+    p.rect(x - .23 * s, y + .22 * s, x + .23 * s, y + .32 * s, fill=(60, 60, 64), w=lw)
+
+
+def _life_jacket(p, x, y, s, lw):
+    col = (240, 240, 232)
+    p.poly([(x - .35 * s, y - .35 * s), (x - .1 * s, y - .35 * s), (x - .05 * s, y + .38 * s), (x - .38 * s, y + .38 * s)], fill=col, w=lw)
+    p.poly([(x + .35 * s, y - .35 * s), (x + .1 * s, y - .35 * s), (x + .05 * s, y + .38 * s), (x + .38 * s, y + .38 * s)], fill=col, w=lw)
+    for k in range(3):
+        yy = y - .2 * s + k * .22 * s
+        p.line([(x - .36 * s, yy), (x - .07 * s, yy)], lw * .6, (150, 150, 140), wob=0)
+        p.line([(x + .07 * s, yy), (x + .36 * s, yy)], lw * .6, (150, 150, 140), wob=0)
+    p.line([(x - .08 * s, y), (x + .08 * s, y)], lw * 1.2, (120, 80, 50), wob=0)
+
+
+def _pocket_watch(p, x, y, s, lw):
+    p.arc(x, y - .42 * s, .08 * s, .08 * s, 0, 360, lw * .8)
+    p.circle(x, y, .36 * s, fill=(222, 182, 80), w=lw)
+    p.circle(x, y, .28 * s, fill=(252, 250, 240), w=lw * .7)
+    for k in range(12):
+        a = k / 12 * 2 * math.pi
+        p.dot(x + math.cos(a) * .22 * s, y + math.sin(a) * .22 * s, .015 * s, INK)
+    p.line([(x, y), (x, y - .17 * s)], lw * .8, wob=0)
+    p.line([(x, y), (x + .12 * s, y + .05 * s)], lw * .8, wob=0)
+
+
+def _ticket(p, x, y, s, lw):
+    p.rect(x - .45 * s, y - .22 * s, x + .45 * s, y + .22 * s, fill=(240, 226, 190), w=lw)
+    p.line([(x + .2 * s, y - .22 * s), (x + .2 * s, y + .22 * s)], lw * .5, (150, 120, 80), wob=0)
+    for k in range(3):
+        p.line([(x - .38 * s, y - .1 * s + k * .1 * s), (x + .1 * s, y - .1 * s + k * .1 * s)], lw * .5, (150, 120, 80), wob=.2)
+    p.text(x + .32 * s, y, "III", int(.16 * s), "oswald", RED, weight="Bold")
+
+
+PROPS.update({"lantern": _lantern, "oil_lamp": _lantern, "hurricane_lamp": _lantern, "life_jacket": _life_jacket,
+              "lifejacket": _life_jacket, "life_vest": _life_jacket, "pocket_watch": _pocket_watch, "watch": _pocket_watch,
+              "ticket": _ticket, "boarding_ticket": _ticket})
+
+def _steamer(p, x, y, s, lw):
+    """Ordinary steamship with one funnel (Carpathia, Californian...)."""
+    L = 1.5 * s
+    x0, x1 = x - L / 2, x + L / 2
+    top, bot = y + .05 * s, y + .32 * s
+    p.poly([(x0, top), (x1 + .06 * s, top - .03 * s), (x1 - .05 * s, bot), (x0 + .07 * s, bot)], fill=(40, 40, 44), w=lw)
+    p.rect(x0 + .25 * s, top - .13 * s, x1 - .3 * s, top, fill=(244, 244, 238), w=lw)
+    for i in range(7):
+        p.dot(x0 + .3 * s + i * (L - .65 * s) / 6, top + .1 * s, .016 * s, (250, 220, 120))
+    fx = x + .02 * s
+    p.poly([(fx - .07 * s, top - .13 * s), (fx + .07 * s, top - .13 * s), (fx + .09 * s, y - .38 * s), (fx - .05 * s, y - .38 * s)], fill=(200, 60, 40), w=lw)
+    p.poly([(fx - .05 * s, y - .38 * s), (fx + .09 * s, y - .38 * s), (fx + .085 * s, y - .3 * s), (fx - .055 * s, y - .3 * s)], fill=(30, 30, 30), w=lw * .8)
+    p.line([(x0 + .2 * s, top - .13 * s), (x0 + .24 * s, y - .5 * s)], lw * .7, wob=0)
+    p.line([(x1 - .25 * s, top - .13 * s), (x1 - .29 * s, y - .5 * s)], lw * .7, wob=0)
+
+
+def _titanic_sinking(p, x, y, s, lw):
+    """The liner tilted bow-down with the front under water."""
+    k = p.k
+    W_, H_ = int(2.6 * s * k), int(1.8 * s * k)
+    sub = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    sp = Pen(sub, k, seed=3)
+    _titanic(sp, W_ / k / 2, H_ / k / 2, s, lw)
+    sub = sub.rotate(-13, resample=Image.BICUBIC, expand=False)
+    px, py = int(x * k - W_ / 2), int(y * k - H_ / 2)
+    p.img.paste(sub, (px, py), sub)
+    sea = (30, 46, 78)
+    p.poly([(x - 1.4 * s, y + .1 * s), (x - .3 * s, y + .28 * s), (x + 1.4 * s, y + .28 * s), (x + 1.4 * s, y + .8 * s), (x - 1.4 * s, y + .8 * s)],
+           fill=sea, w=0)
+    for q in range(5):
+        xx = x - 1.0 * s + q * .45 * s
+        p.arc(xx, y + .3 * s, .16 * s, .05 * s, 200, 340, lw * .6, (70, 96, 140))
+
+
+PROPS.update({"steamer": _steamer, "steamship_small": _steamer, "carpathia": _steamer, "californian": _steamer,
+              "cargo_ship": _steamer, "titanic_sinking": _titanic_sinking, "sinking_ship": _titanic_sinking, "sinking": _titanic_sinking})
+
+def _flare(p, x, y, s, lw):
+    """Distress rocket bursting into white stars."""
+    p.line([(x - .05 * s, y + .9 * s), (x, y)], lw * .5, (230, 220, 200), wob=.3)
+    for q in range(14):
+        a = q / 14 * 2 * math.pi
+        r1, r2 = .08 * s, .42 * s
+        p.line([(x + math.cos(a) * r1, y + math.sin(a) * r1), (x + math.cos(a) * r2, y + math.sin(a) * r2)], lw * .55, (255, 250, 230), wob=0)
+        p.dot(x + math.cos(a) * r2 * 1.12, y + math.sin(a) * r2 * 1.12 + .04 * s, .025 * s, (255, 245, 210))
+    p.circle(x, y, .08 * s, fill=(255, 255, 240), w=0)
+
+
+PROPS.update({"flare": _flare, "distress_rocket": _flare, "rocket_flare": _flare, "signal_rocket": _flare})
+
+
+
+# ---------------------------------------------------------------- 9/11 + modern disaster props
+def _airplane(p, x, y, s, lw):
+    """Airliner seen from the front-left, coming at the viewer."""
+    body = (226, 230, 236)
+    p.poly([(x - s * .95, y + s * .02), (x - s * .1, y - s * .06), (x + s * .1, y - s * .06), (x + s * .95, y + s * .02),
+            (x + s * .95, y + s * .07), (x + s * .1, y + s * .05), (x - s * .1, y + s * .05), (x - s * .95, y + s * .07)], fill=body, w=lw)
+    p.poly([(x - s * .06, y - s * .05), (x, y - s * .42), (x + s * .06, y - s * .05)], fill=body, w=lw)
+    p.circle(x, y, s * .17, fill=body, w=lw)
+    p.ellipse(x, y - s * .03, s * .1, s * .045, fill=(40, 48, 66), w=lw * .6)
+    for side in (-1, 1):
+        p.circle(x + side * s * .4, y + s * .12, s * .075, fill=(190, 196, 206), w=lw)
+        p.circle(x + side * s * .4, y + s * .12, s * .04, fill=(60, 64, 72), w=0)
+
+
+def _desk(p, x, y, s, lw):
+    """Office desk with a computer monitor and papers."""
+    p.rect(x - s * .6, y - s * .05, x + s * .6, y + s * .02, fill=(150, 110, 74), w=lw)
+    p.rect(x - s * .55, y + s * .02, x - s * .45, y + s * .45, fill=(120, 86, 58), w=lw)
+    p.rect(x + s * .45, y + s * .02, x + s * .55, y + s * .45, fill=(120, 86, 58), w=lw)
+    p.rect(x + s * .15, y + s * .02, x + s * .45, y + s * .3, fill=(134, 98, 66), w=lw)
+    p.rect(x - s * .35, y - s * .5, x + s * .05, y - s * .2, fill=(60, 64, 72), w=lw)
+    p.rect(x - s * .32, y - s * .47, x + s * .02, y - s * .23, fill=(120, 170, 210), w=0)
+    p.rect(x - s * .19, y - s * .2, x - s * .11, y - s * .05, fill=(80, 84, 92), w=lw * .6)
+    p.rect(x + s * .15, y - s * .1, x + s * .45, y - s * .05, fill=(250, 250, 246), w=lw * .6)
+
+
+def _rubble_wall(p, x, y, s, lw):
+    """A collapsed wall: broken drywall slabs, bent studs, dust."""
+    rnd = random.Random(int(x + y))
+    for q in range(7):
+        cx = x + rnd.uniform(-s * .55, s * .55)
+        cy = y + rnd.uniform(-s * .1, s * .35)
+        a = rnd.uniform(0, 6.28)
+        r1, r2 = s * rnd.uniform(.18, .3), s * rnd.uniform(.08, .14)
+        pts = [(cx + math.cos(a + t) * (r1 if t % 3.14 < 1.57 else r2), cy + math.sin(a + t) * (r2 if t % 3.14 < 1.57 else r1) * .6)
+               for t in (0, 1.2, 2.3, 3.4, 4.6, 5.6)]
+        p.poly(pts, fill=rnd.choice([(232, 228, 220), (214, 208, 198), (190, 184, 176)]), w=lw)
+    for q in range(3):
+        bx = x + rnd.uniform(-s * .5, s * .5)
+        p.line([(bx, y + s * .3), (bx + rnd.uniform(-s * .2, s * .2), y - s * .45)], lw * 1.4, (150, 150, 156), wob=.2)
+    p.poly([(x - s * .7, y + s * .45), (x - s * .6, y - s * .2), (x - s * .1, y - s * .45), (x + s * .4, y - s * .3),
+            (x + s * .7, y + s * .45)], fill=None, w=lw * .6, color=(120, 116, 110))
+
+
+def _flashlight(p, x, y, s, lw):
+    p.poly([(x + s * .15, y - s * .06), (x + s * .9, y - s * .35), (x + s * .9, y + s * .35), (x + s * .15, y + s * .06)], fill=(255, 246, 190), w=0)
+    p.rrect(x - s * .4, y - s * .07, x + s * .1, y + s * .07, s * .03, fill=(60, 60, 66), w=lw)
+    p.rrect(x + s * .05, y - s * .11, x + s * .18, y + s * .11, s * .03, fill=(90, 90, 96), w=lw)
+
+
+def _dust_cloud(p, x, y, s, lw):
+    rnd = random.Random(int(x * 3 + y))
+    for q in range(16):
+        r = s * rnd.uniform(.14, .3)
+        p.circle(x + rnd.uniform(-s * .55, s * .55), y + rnd.uniform(-s * .4, s * .3), r,
+                 fill=rnd.choice([(200, 192, 176), (182, 174, 158), (220, 212, 198)]), w=0)
+
+
+def _business_card(p, x, y, s, lw):
+    p.rrect(x - s * .45, y - s * .26, x + s * .45, y + s * .26, s * .03, fill=(252, 250, 244), w=lw)
+    p.line([(x - s * .35, y - s * .1), (x + s * .1, y - s * .1)], lw * 1.3, wob=0)
+    for q in range(3):
+        p.line([(x - s * .35, y + s * .02 + q * s * .07), (x + s * .3 - q * s * .1, y + s * .02 + q * s * .07)], lw * .6, (140, 140, 140), wob=0)
+
+
+def _twin_towers(p, x, y, s, lw):
+    for cx, top in ((x - s * .14, y - s * .5), (x + s * .14, y - s * .46)):
+        p.rect(cx - s * .1, top, cx + s * .1, y + s * .5, fill=(176, 184, 194), w=lw)
+        for q in range(5):
+            p.line([(cx - s * .1 + s * .2 * q / 4, top + s * .02), (cx - s * .1 + s * .2 * q / 4, y + s * .5)], lw * .3, (150, 158, 170), wob=0)
+    p.line([(x - s * .14, y - s * .5), (x - s * .14, y - s * .64)], lw, wob=0)
+
+
+def _desk_front(p, x, y, s, lw):
+    """Desk seen from the front (no monitor): a big top and a front panel to hide behind."""
+    p.rect(x - s * .75, y - s * .2, x + s * .75, y - s * .1, fill=(160, 118, 80), w=lw)
+    p.rect(x - s * .7, y - s * .1, x + s * .7, y + s * .45, fill=(134, 98, 66), w=lw)
+    p.line([(x - s * .6, y + s * .05), (x + s * .6, y + s * .05)], lw * .6, (110, 80, 54), wob=0)
+    p.rect(x + s * .2, y - s * .27, x + s * .55, y - s * .2, fill=(250, 250, 246), w=lw * .6)
+
+
+PROPS.update({"desk_front": _desk_front, "airplane": _airplane, "plane": _airplane, "jet": _airplane, "airliner": _airplane, "aircraft": _airplane,
+              "desk": _desk, "office_desk": _desk, "computer": _desk, "rubble_wall": _rubble_wall, "rubble": _rubble_wall,
+              "debris": _rubble_wall, "collapsed_wall": _rubble_wall, "flashlight": _flashlight, "torch_light": _flashlight,
+              "dust_cloud": _dust_cloud, "dust": _dust_cloud, "business_card": _business_card, "card": _business_card,
+              "twin_towers": _twin_towers, "world_trade_center": _twin_towers, "wtc": _twin_towers})

@@ -1,0 +1,654 @@
+"""Renders one Studio shot to an mp4 segment.
+
+Stage = 1920 x 1080 logical units. Layers: back (set far + mid), actors + items, near (foreground, parallax).
+The camera is computed from the boxes of everything important (characters, text, props) so nothing is ever cut:
+it may push / pull / pan / close in, but the protected box always stays inside the frame.
+"""
+import os, math, json, random, subprocess
+import numpy as np
+from PIL import Image, ImageFilter, ImageDraw
+from . import svg as V
+from . import chars as CH
+from . import sets as ST
+from . import props as P
+from . import genart as GA
+from .. import render as R
+from .. import fx as FX
+from .. import draw as D
+
+FPS = 30
+SW, SH = 1920.0, 1080.0
+VB = ST.VB                       # layer view box (with margins)
+CHAR_H = 520.0                   # adult height on stage (feet to top of head), stage units
+LOCAL_H = 365.0                  # adult height in chars.py local units
+
+
+def ease(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def _word_t(kw, words, default=None):
+    if not kw:
+        return default
+    t = R.match_time(R.prop_words(str(kw)), words)
+    return default if t is None else t
+
+
+# ------------------------------------------------------------------ helpers
+class Actor:
+    def __init__(self, spec, look, scale, x, gy, speaker, words, dur, idx):
+        self.spec, self.look, self.idx = spec, look, idx
+        self.s = scale                               # stage units per local unit
+        self.x, self.gy = x, gy
+        self.speaker = speaker
+        self.pose = D.norm_pose(spec.get("pose", "stand"))
+        self.face = D.norm_face(spec.get("face", "neutral"))
+        self.flip = bool(spec.get("flip", False))
+        self.hold = spec.get("hold")
+        act = str(spec.get("do") or spec.get("move") or spec.get("action") or "").lower()
+        self.act = act
+        self.t_act = _word_t(spec.get("at"), words, None)
+        if self.t_act is None:
+            self.t_act = .1 if act.startswith(("enter", "walk_to", "walk")) else dur * .45
+        self.t_react = _word_t(spec.get("at"), words, dur * .45) if (spec.get("react") or spec.get("react_pose")) else None
+        self.react = spec.get("react")
+        self.react_pose = spec.get("react_pose")
+        self.ph = random.Random(idx * 13 + 5).uniform(0, 6.28)
+        self.target_x = None
+        if act.startswith("walk_to"):
+            try:
+                self.target_x = float(act.split(":", 1)[1]) * SW
+            except Exception:
+                self.target_x = SW * .5
+        self.cache = {}
+        a = CH.anchors(look, self.pose, self.flip)
+        self.top_local, self.head_local, self.r_local = a["top"], a["head"], a["r"]
+
+    def box(self):
+        """Stage box (x0, y0, x1, y1) of the whole character (where it ends up)."""
+        x = self.target_x if self.target_x is not None else self.x
+        if getattr(self, "car_w", None):
+            cw = self.car_w
+            return (x - cw / 2, self.gy - cw * 420 / 800 + 30 * self.s, x + cw / 2, self.gy + 30 * self.s)
+        h = (420 - self.top_local) * self.s
+        w = 260 * self.s
+        return (x - w / 2, self.gy - h - 10, x + w / 2, self.gy + 15)
+
+    def head_box(self):
+        x = self.target_x if self.target_x is not None else self.x
+        hx = x + (self.head_local[0] - 150) * self.s
+        hy = self.gy - (420 - self.head_local[1]) * self.s
+        r = self.r_local * self.s
+        b = [hx - r * 1.5, hy - r * 1.6, hx + r * 1.5, hy + r * 3.3]
+        poses = [self.pose] + ([D.norm_pose(self.react_pose)] if self.react_pose else [])
+        for pz in poses:
+            for k_, (lx_, ly_) in CH.anchors(self.look, pz, self.flip)["hands"].items():
+                sx_, sy_ = x + (lx_ - 150) * self.s, self.gy - (420 - ly_) * self.s
+                if sy_ < hy + r * 2.5:                       # a raised / gesturing hand: keep it in the frame
+                    b = [min(b[0], sx_ - r * .5), min(b[1], sy_ - r * .5), max(b[2], sx_ + r * .5), max(b[3], b[3])]
+        return tuple(b)
+
+    def state(self, t, mouth):
+        pose, face = self.pose, self.face
+        if self.t_react is not None and t >= self.t_react:
+            pose = D.norm_pose(self.react_pose) if self.react_pose else pose
+            face = D.norm_face(self.react) if self.react else face
+        if self.act == "sit" and t >= self.t_act:
+            pose = "sit"
+        x = self.x
+        step = 0
+        walking = False
+        a = self.act
+        if a in ("enter_left", "enter_right"):
+            k = ease(t / .7)
+            x = self.x + (1 - k) * SW * .65 * (-1 if a == "enter_left" else 1)
+            walking = k < 1
+        elif a in ("exit_left", "exit_right") and t >= self.t_act:
+            k = min(1.0, (t - self.t_act) / .9)
+            x = self.x + k * k * SW * .75 * (-1 if a == "exit_left" else 1)
+            walking = True
+        elif self.target_x is not None:
+            k = ease((t - self.t_act) / 1.2) if t >= self.t_act else 0
+            x = self.x + (self.target_x - self.x) * k
+            walking = 0 < k < 1
+        flip = self.flip
+        if walking:
+            pose = "walk" if pose not in ("run",) else pose
+            step = int(t * 6) % 2
+            going_left = (a in ("enter_right", "exit_left")) or (self.target_x is not None and self.target_x < self.x)
+            flip = going_left
+        if a == "turn" and t >= self.t_act:
+            flip = not self.flip
+        sway = 0
+        if mouth > .05 and pose in ("stand", "explain", "present", "point", "hold"):
+            if pose == "stand":
+                pose = "explain" if int((t + self.ph) / 1.3) % 2 else "stand"
+            sway = round(math.sin(t * 5 + self.ph) * 2) * 4
+        blink = (int((t + self.ph) * 10) % 41) in (0, 1)
+        return dict(pose=pose, face=face, flip=flip, step=step, sway=sway, blink=blink), x, walking
+
+    def sprite(self, st, mouth, look_dir, px_per_unit):
+        px_per_unit = self.peak
+        mq = 0 if mouth < .12 else (1 if mouth < .45 else 2)
+        key = (st["pose"], st["face"], st["flip"], st["step"], st["sway"], st["blink"], mq, look_dir)
+        im = self.cache.get(key)
+        if im is None:
+            if len(self.cache) > 60:
+                self.cache.pop(next(iter(self.cache)))
+            state = dict(st, mouth=(0, .35, .85)[mq], look=look_dir)
+            svg = CH.character_svg(self.look, state, uid=f"a{self.idx}", pad=40)
+            w = int(380 * self.s * px_per_unit)
+            im = V.render(svg, max(8, w))
+            self.cache[key] = im
+        return im
+
+
+class Item:
+    def __init__(self, spec, words, dur, order, actors, idx):
+        self.spec = spec
+        self.kind = str(spec.get("kind") or ("prop" if spec.get("name") else "label")).lower()
+        self.order = order
+        t = _word_t(spec.get("at") or (spec.get("name") if self.kind == "prop" else None) or spec.get("text"), words, None)
+        if t is None:
+            t = min(.35 + .45 * order, max(.3, dur * .55))
+        self.t0 = max(0.0, t - .1)
+        self.anim = str(spec.get("anim") or ("pop" if self.kind not in ("chart", "document", "doc", "list") else "draw")).lower()
+        self.idx = idx
+        # placement (stage units, centre)
+        self.w = self.h = 0.0
+        def num(v, d):
+            try:
+                return float(v)
+            except Exception:
+                return d
+        self.cx, self.cy = SW * num(spec.get("x"), .7), SH * num(spec.get("y"), .45)
+        on = spec.get("on")
+        self.on = on
+        self.size = float(spec.get("size", 0) or 0)
+        self.reveal = self.kind in ("chart", "document", "doc", "list", "letter")
+        self.cache = {}
+
+    def place(self, actors, sizes):
+        """Decide size/position; tags & labels sit next to the character they belong to."""
+        k = self.kind
+        if k == "prop":
+            s = (self.size or .16) * SH
+            self.w = self.h = s
+        else:
+            bw, bh = sizes
+            target_w = {"tag": .2, "label": .16, "note": .24, "stamp": .22, "speech": .28, "thought": .28, "newspaper": .42,
+                        "document": .42, "doc": .42, "check": .42, "chart": .6, "list": .46, "calendar": .13, "ticker": .5,
+                        "price": .17, "number": .17, "big": .36}.get(k, .22) * SW
+            if self.size:
+                target_w = self.size * SW
+            sc = target_w / max(1.0, bw)
+            self.w, self.h = bw * sc, bh * sc
+        a = actors.get(self.on) if isinstance(self.on, str) else None
+        if a is not None:
+            hb = a.head_box()
+            hx = (hb[0] + hb[2]) / 2
+            if k in ("speech", "thought"):
+                self.cx = (hb[2] + self.w * .45) if a.x < SW * .6 else (hb[0] - self.w * .45)
+                self.cy = hb[1] - self.h * .1
+            elif k in ("tag", "label", "price", "number", "big", "stamp"):
+                self.cx, self.cy = hx, hb[1] - self.h * .55          # right above the head: never covers anyone
+                if self.cy - self.h / 2 < 20:
+                    self.cx = (hb[2] + self.w * .55) if a.x < SW * .55 else (hb[0] - self.w * .55)
+                    self.cy = (hb[1] + hb[3]) / 2
+            else:
+                self.cx = (hb[2] + self.w * .55) if a.x < SW * .55 else (hb[0] - self.w * .55)
+                self.cy = (hb[1] + hb[3]) / 2
+        elif isinstance(self.on, dict):
+            self.cx, self.cy = SW * float(self.on.get("x", .5)), SH * float(self.on.get("y", .4))
+        # keep inside the stage
+        self.cx = min(SW - self.w / 2 - 30, max(self.w / 2 + 30, self.cx))
+        self.cy = min(SH - self.h / 2 - 20, max(self.h / 2 + 20, self.cy))
+
+    def box(self):
+        return (self.cx - self.w / 2, self.cy - self.h / 2, self.cx + self.w / 2, self.cy + self.h / 2)
+
+    def image(self, px_per_unit, p=1.0, key=None):
+        px_per_unit = self.peak
+        q = 1.0 if not self.reveal else round(min(1.0, p) * 16) / 16
+        ck = q
+        im = self.cache.get(ck)
+        if im is None:
+            W = max(8, int(self.w * px_per_unit))
+            if self.kind == "prop":
+                im = GA.picture(self.spec.get("name", "box"), W, key)
+                if im is None:
+                    im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
+            else:
+                sv, bw, bh = P.element_svg(self.kind, self.spec, q)
+                im = V.render(sv, W)
+            if len(self.cache) > 20:
+                self.cache.pop(next(iter(self.cache)))
+            self.cache[ck] = im
+        return im
+
+
+# ------------------------------------------------------------------ camera
+def union(boxes):
+    boxes = [b for b in boxes if b]
+    if not boxes:
+        return (0, 0, SW, SH)
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
+def fit_zoom(box, margin=.1, zmax=2.2):
+    """Largest zoom (>=1) at which `box` (+margin) fits in a 16:9 frame."""
+    bw = (box[2] - box[0]) * (1 + 2 * margin)
+    bh = (box[3] - box[1]) * (1 + 2 * margin)
+    z = min(SW / max(1.0, bw), SH / max(1.0, bh))
+    return max(1.0, min(zmax, z))
+
+
+def clamp_center(cx, cy, z, protect):
+    """Keep the view inside the stage (+ layer margins) AND keep the protected box inside the view."""
+    vw, vh = SW / z, SH / z
+    mx, my = 120.0, 70.0
+    cx = min(SW + mx - vw / 2, max(-mx + vw / 2, cx))
+    cy = min(SH + my - vh / 2, max(-my + vh / 2, cy))
+    if protect:
+        x0, y0, x1, y1 = protect
+        if x1 - x0 <= vw:
+            cx = min(x0 + vw / 2, max(x1 - vw / 2, cx))
+        else:
+            cx = (x0 + x1) / 2
+        if y1 - y0 <= vh:
+            cy = min(y0 + vh / 2, max(y1 - vh / 2, cy))
+        else:
+            cy = (y0 + y1) / 2
+    return cx, cy
+
+
+def camera_path(cam, actors, items, dur, speaker, extra=()):
+    """Returns f(t) -> (cx, cy, zoom) in stage units, never cutting the protected box."""
+    cam = str(cam or "auto").lower()
+    who = None
+    if ":" in cam:
+        cam, who = cam.split(":", 1)
+    boxes_all = [a.box() for a in actors.values()] + [it.box() for it in items] + list(extra)
+    base = union(boxes_all) if boxes_all else (0, 0, SW, SH)
+    if cam in ("close", "closeup", "close_up", "face"):
+        a = actors.get(who) or actors.get(speaker) or (next(iter(actors.values())) if actors else None)
+        if a:
+            hb = a.head_box()
+            mine = [it.box() for it in items if it.on == a.spec.get("who")]
+            base = union([hb] + mine)
+    elif cam in ("two_shot", "medium", "auto", "follow", "push", "pull", "pan_left", "pan_right", "static", "whip", "crash", "tilt_up", "tilt_down"):
+        pass
+    elif cam in ("wide", "establishing", "full"):
+        base = (0, 0, SW, SH)
+    protect = base
+    z_fit = fit_zoom(base, .08 if cam in ("close", "closeup", "close_up", "face") else .1)
+    if cam in ("wide", "establishing", "full"):
+        z_fit = 1.0
+    z_fit = min(z_fit, 2.0 if cam in ("close", "closeup", "close_up", "face") else 1.45)
+    cx0, cy0 = (base[0] + base[2]) / 2, (base[1] + base[3]) / 2
+
+    def at(t):
+        k = ease(t / max(.5, dur))
+        z = z_fit
+        cx, cy = cx0, cy0
+        if cam in ("push", "auto", "follow", "two_shot", "medium", "close", "closeup", "close_up", "face"):
+            z = max(1.0, z_fit * (.94 + .08 * k))
+        elif cam == "pull":
+            z = max(1.0, z_fit * (1.06 - .1 * k))
+        elif cam in ("pan_left", "pan_right"):
+            z = max(1.08, z_fit)
+            d = 1 if cam == "pan_right" else -1
+            cx = cx0 + d * (k - .5) * (SW / z) * .12
+        elif cam == "crash":
+            z = max(1.0, z_fit * (.85 + .2 * ease(t / .2)))
+        elif cam in ("tilt_up", "tilt_down"):
+            z = max(1.1, z_fit)
+            d = -1 if cam == "tilt_up" else 1
+            cy = cy0 + d * (k - .5) * (SH / z) * .14
+        elif cam == "static":
+            z = z_fit
+        # zoom never so far that the protected box would not fit
+        z = min(z, fit_zoom(protect, .02, 3.0))
+        cx, cy = clamp_center(cx, cy, z, protect)
+        return cx, cy, z
+    return at
+
+
+# ------------------------------------------------------------------ the shot
+def render_shot(task):
+    out = task["out"]
+    if os.path.exists(out) and os.path.getsize(out) > 1000 and task.get("reuse"):
+        return task["idx"], out
+    OW, OH = task["W"], task["H"]
+    n = task["frames"]
+    shot = task["shot"]
+    words = task.get("words") or []          # [(norm_word, t_rel)]
+    dur = n / FPS
+    key = task.get("gemini_key")
+    pxu = OW / SW                            # output px per stage unit at zoom 1
+    zmax = 2.1
+    kind = str(shot.get("type") or ("card" if shot.get("card") else ("full" if shot.get("full") else "scene"))).lower()
+    cmd = [R.ffmpeg_bin(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(FPS),
+           "-i", "-", "-c:v", "libx264", "-preset", task.get("preset", "veryfast"), "-crf", str(task.get("crf", 19)),
+           "-pix_fmt", "yuv420p", "-threads", "2", "-g", "60", out + ".tmp.mp4"]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    events = []
+    try:
+        if kind == "card":
+            _render_card(proc, shot, task, n, OW, OH)
+        else:
+            events = _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
+        proc.stdin.close()
+        err = proc.stderr.read()
+        proc.wait()
+        if proc.returncode != 0:
+            raise RuntimeError("ffmpeg: " + err.decode(errors="ignore")[-300:])
+        os.replace(out + ".tmp.mp4", out)
+        with open(out + ".ev.json", "w") as f:
+            json.dump(events, f)
+    except BaseException:
+        try:
+            proc.stdin.close()
+        except Exception:
+            pass
+        proc.kill()
+        proc.wait()
+        raise
+    return task["idx"], out
+
+
+def _render_card(proc, shot, task, n, OW, OH):
+    text = shot.get("card") or shot.get("text") or ""
+    sub = shot.get("sub", "")
+    words = task.get("words") or []
+    dur = n / FPS
+    t_end = (words[-1][1] + .25) if words else dur * .45
+    t_end = min(max(.6, t_end), dur)
+    cache = {}
+    for i in range(n):
+        t = i / FPS
+        p = 1.0 if shot.get("instant") else min(1.0, t / t_end)
+        q = round(p * 40) / 40
+        im = cache.get(q)
+        if im is None:
+            im = V.render(P.card_svg(text, sub, q), OW, OH, cache=True).convert("RGB")
+            cache[q] = im
+        fr = im
+        if i < 6:
+            fr = Image.blend(Image.new("RGB", fr.size, (0, 0, 0)), fr, (i + 1) / 6)
+        proc.stdin.write(fr.tobytes())
+
+
+def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind):
+    rnd = random.Random(task.get("seed", 1))
+    cast = task.get("cast") or {}
+    speaker = shot.get("speaker") or "narrator"
+    env = task.get("env")                       # mouth envelope per frame (for the speaker)
+    full = shot.get("full")
+    set_spec = shot.get("set") or ("table_top" if full else "white")
+    layers = ST.build(set_spec, sign=shot.get("sign"), time=shot.get("time"), seed=task.get("set_seed", 1))
+    gy = layers["ground"]
+    # actors
+    actors = {}
+    specs = [c for c in (shot.get("cast") or []) if isinstance(c, dict)][:5]
+    nact = len(specs)
+    slots = {1: [.5], 2: [.33, .67], 3: [.24, .5, .76], 4: [.18, .4, .62, .84], 5: [.14, .32, .5, .68, .86]}.get(nact, [.5])
+    for i, c in enumerate(specs):
+        who = c.get("who") or f"extra{i}"
+        info = cast.get(who) or {}
+        look = dict(info.get("look") or {})
+        age = c.get("age") or info.get("age")
+        if age:
+            look["age"] = age
+            ages = info.get("ages") or {}
+            look.update(ages.get(age, {}) if isinstance(ages, dict) else {})
+        for k_ in ("outfit", "color", "color2", "hat", "glasses", "hair", "hair_color"):
+            if c.get(k_):
+                look[k_] = c[k_]
+        if not info and not c.get("look"):
+            look.update({"color": rnd.choice(["blue", "red", "green", "grey", "brown", "teal"]),
+                         "hair": rnd.choice(["short", "side_part", "curly", "bob"]), "female": rnd.random() < .4})
+        look.update(c.get("look") or {})
+        depth = str(c.get("depth", "front")).lower()
+        sc = CHAR_H / LOCAL_H * (.78 if depth in ("back", "far") else 1.0)
+        x = SW * float(c.get("x", slots[i % len(slots)]))
+        g = gy - (60 if depth in ("back", "far") else 0) + (40 if depth == "close" else 0)
+        if depth == "close":
+            sc *= 1.25
+        behind = (bool(c.get("behind")) or depth == "behind") and ST.norm(set_spec).get("kind") == "interior"
+        if behind:
+            g -= 30
+        a = Actor(dict(c, who=who), look, sc, x, g, who == speaker, words, dur, i)
+        a.behind = behind
+        a.vehicle = str(c.get("in") or "").lower() or None
+        actors[who] = a
+    # look direction: listeners look at the speaker
+    looks = {}
+    for w_, a in actors.items():
+        if speaker in actors and speaker != w_:
+            looks[w_] = 1 if actors[speaker].x > a.x else -1
+        else:
+            others = [b.x for k, b in actors.items() if k != w_]
+            looks[w_] = (1 if others and sum(others) / len(others) > a.x else (-1 if others else 0))
+    # items
+    items = []
+    for j, it in enumerate([x for x in (shot.get("items") or []) if isinstance(x, dict)][:6]):
+        obj = Item(it, words, dur, j, actors, j)
+        if obj.kind == "prop":
+            obj.place(actors, (1, 1))
+        else:
+            sv, bw, bh = P.element_svg(obj.kind, it, 1.0)
+            obj.place(actors, (bw, bh))
+        items.append(obj)
+    if full:
+        f = dict(full)
+        f.setdefault("x", .5)
+        f.setdefault("y", .5)
+        f.setdefault("size", .62 if f.get("kind") not in ("chart",) else .78)
+        obj = Item(f, words, dur, 0, actors, 99)
+        sv, bw, bh = P.element_svg(obj.kind, f, 1.0)
+        obj.place(actors, (bw, bh))
+        obj.t0 = 0.0
+        obj.anim = "draw" if obj.reveal else "none"
+        items.append(obj)
+    # people in a car: the car is drawn over them (see-through windows), sized to the person
+    for a in actors.values():
+        if a.vehicle in ("car", "taxi", "truck", "bus"):
+            col = {"taxi": "#e8c33c", "truck": "#c4453a", "bus": "#e8c33c"}.get(a.vehicle, "#9fb7c9")
+            a.car_svg = ST.car(0, 0, col, 1.0, flip=bool(a.spec.get("flip")), see_through=True)
+            a.car_w = 800 * a.s * 1.3
+    extra = []
+    sp_ = ST.norm(set_spec)
+    if sp_.get("kind") == "interior":
+        dec = [str(d).split(":")[0].strip().lower() for d in (sp_.get("decor") or [])]
+        if shot.get("sign") or sp_.get("sign") or "sign" in dec:
+            extra.append((SW * .3, 60, SW * .7, 190))
+        if "ticker" in dec:
+            extra.append((140, 85, 1780, 205))
+        if "board" in dec:
+            extra.append((360, 230, 1560, 560))
+        if "chalkboard" in dec:
+            extra.append((440, 130, 1360, 510))
+        if "menu" in dec:
+            extra.append((140, 110, 660, 470))
+    cam = camera_path(shot.get("camera"), actors, items, dur, speaker, extra)
+    # back / near layers rendered once at the max needed resolution
+    zpeak = max(cam(t)[2] for t in (0, dur * .25, dur * .5, dur * .75, dur))
+    lay_px = min(4.0, pxu * min(zmax, zpeak) * 1.02)
+    peak = OW / SW * zpeak
+    for a in actors.values():
+        a.peak = peak
+    for it in items:
+        it.peak = peak
+    vbx, vby, vbw, vbh = VB
+    back_svg = V.doc(int(vbw), int(vbh), layers["far"], vb=f"{vbx} {vby} {vbw} {vbh}")
+    back = V.render(back_svg, int(vbw * lay_px)).convert("RGB")
+    midl = None
+    if layers.get("mid"):
+        midl = V.render(V.doc(int(vbw), int(vbh), layers["mid"], vb=f"{vbx} {vby} {vbw} {vbh}"), int(vbw * lay_px))
+    near = None
+    if layers.get("near"):
+        near = V.render(V.doc(int(vbw), int(vbh), layers["near"], vb=f"{vbx} {vby} {vbw} {vbh}"), int(vbw * lay_px))
+    close = str(shot.get("camera") or "").lower().startswith(("close", "face"))
+    back_blur = back.filter(ImageFilter.GaussianBlur(max(1, int(4 * lay_px)))) if close else None
+    film = bool(shot.get("mood") or shot.get("fx") or shot.get("light"))
+    events = []
+    for it in items:
+        if it.t0 > .25:
+            events.append((it.t0, "pop" if it.kind in ("prop", "tag", "label", "price", "big") else "soft"))
+    for a in actors.values():
+        if a.t_react is not None and a.t_react > .2 and a.react in ("shocked", "scared", "angry"):
+            events.append((a.t_react, "hit"))
+    tkind = str(shot.get("transition") or "").lower()
+    seed = task.get("seed", 1)
+    for i in range(n):
+        if i % 30 == 0 and task.get("stopfile") and os.path.exists(task["stopfile"]):
+            raise KeyboardInterrupt("stopped")
+        t = i / FPS
+        cx, cy, z = cam(t)
+        if "shake" in FX.norm_fx(shot.get("fx")):
+            dx, dy = FX.shake_offset(task.get("t0", 0) + t, 1.0, seed)
+            cx, cy = cx + dx * SW, cy + dy * SH
+        fr = _view(back_blur if (back_blur is not None) else back, cx, cy, z, OW, OH, lay_px, factor=.9)
+        ppu = OW / SW * z                    # output px per stage unit now
+        # actors (sorted: back first); "behind" actors stand behind the furniture (mid layer)
+        order = sorted(actors.values(), key=lambda a: (0 if a.behind else 1, a.gy))
+        frame_rgba = fr.convert("RGBA")
+        mid_done = midl is None
+        for a in order:
+            if not mid_done and not a.behind:
+                frame_rgba.alpha_composite(_view(midl, cx, cy, z, OW, OH, lay_px, factor=1.0, rgba=True))
+                mid_done = True
+            mouth = 0.0
+            if a.speaker and env is not None and i < len(env):
+                mouth = float(env[i])
+            st, x, walking = a.state(t, mouth)
+            ld = looks.get(a.spec.get("who"), 0)
+            im = a.sprite(st, mouth, ld, ppu)
+            f_ = ppu / a.peak
+            if abs(f_ - 1) > .004:
+                im = im.resize((max(2, int(im.size[0] * f_)), max(2, int(im.size[1] * f_))), Image.BILINEAR)
+            bob = 0.0
+            if walking:
+                bob = -abs(math.sin(t * 12)) * 8
+            elif a.act == "jump" and 0 <= t - a.t_act < .5:
+                bob = -math.sin((t - a.t_act) / .5 * math.pi) * 90
+            jx = 0.0
+            if a.act in ("tremble", "shake") or (st["face"] in ("scared",) and not walking):
+                jx = math.sin(t * 55 + a.ph) * 2.5
+            # sprite local box is (-40..340) x (-40..480) of a 300x440 char box; feet at local y=420
+            lx = (x - 150 * a.s - 40 * a.s + jx)
+            ly = (a.gy - 420 * a.s - 40 * a.s + bob)
+            if a.act == "duck" and t >= a.t_act:
+                ly += ease((t - a.t_act) / .35) * 150 * a.s
+            if a.act == "fall" and t >= a.t_act:
+                ang = -80 * ease((t - a.t_act) / .4) * (-1 if st["flip"] else 1)
+                im = im.rotate(ang, resample=Image.BILINEAR, expand=False, center=(im.size[0] / 2, im.size[1] * .95))
+            ox, oy = _to_out(lx, ly, cx, cy, z, OW, OH)
+            if getattr(a, "car_svg", None):
+                k_ = a.car_w / 800.0
+                fl = -1 if a.spec.get("flip") else 1
+                cxs = x - a.car_w / 2                      # car centred on the person's x
+                cys = a.gy - 420 * k_ + 30 * a.s
+                head_x = x + fl * 105 * k_               # driver's window
+                head_y = cys + 142 * k_
+                hl = CH.anchors(a.look, st["pose"], st["flip"])["head"]
+                lx = head_x - (hl[0] + 40) * a.s
+                ly = head_y - (hl[1] + 40) * a.s
+                ox, oy = _to_out(lx, ly, cx, cy, z, OW, OH)
+                cut = int((cys + 330 * k_ - ly) * ppu)           # nothing of the person below the car body
+                if 0 < cut < im.size[1]:
+                    im = im.crop((0, 0, im.size[0], cut))
+                _paste(frame_rgba, im, ox, oy)
+                if not hasattr(a, "car_im"):
+                    a.car_im = V.render(V.doc(800, 420, a.car_svg, vb="-400 -380 800 420"), max(8, int(a.car_w * a.peak)))
+                ci = a.car_im
+                f_ = ppu / a.peak
+                if abs(f_ - 1) > .004:
+                    ci = ci.resize((max(2, int(ci.size[0] * f_)), max(2, int(ci.size[1] * f_))), Image.BILINEAR)
+                ox2, oy2 = _to_out(cxs, cys, cx, cy, z, OW, OH)
+                _paste(frame_rgba, ci, ox2, oy2)
+            else:
+                _paste(frame_rgba, im, ox, oy)
+            # prop in hand
+            if a.hold:
+                hands = CH.anchors(a.look, st["pose"], st["flip"])["hands"]
+                hx, hy = hands.get(D.POSES[D.norm_pose(st["pose"])].get("holds", "R"), hands["R"])
+                sx_, sy_ = x + (hx - 150) * a.s, a.gy - (420 - hy) * a.s
+                if not hasattr(a, "hold_im"):
+                    a.hold_im = GA.picture(a.hold, max(8, int(110 * a.s * a.peak)), task.get("gemini_key"))
+                hp = a.hold_im
+                if hp is not None and abs(ppu / a.peak - 1) > .004:
+                    hp = hp.resize((max(2, int(hp.size[0] * ppu / a.peak)), max(2, int(hp.size[1] * ppu / a.peak))), Image.BILINEAR)
+                if hp is not None:
+                    hox, hoy = _to_out(sx_ - 55 * a.s, sy_ - 75 * a.s, cx, cy, z, OW, OH)
+                    _paste(frame_rgba, hp, hox, hoy)
+        if not mid_done:
+            frame_rgba.alpha_composite(_view(midl, cx, cy, z, OW, OH, lay_px, factor=1.0, rgba=True))
+        # items
+        for it in items:
+            k = (t - it.t0) * FPS
+            if k < 0 and it.anim != "none":
+                continue
+            p = 1.0
+            if it.reveal:
+                p = min(1.0, max(.05, (t - it.t0) / max(.8, (dur - it.t0) * .8)))
+            im = it.image(ppu, p, task.get("gemini_key"))
+            sc = ppu / it.peak
+            dx = dy = 0.0
+            if it.anim == "pop" and k < len(R.POP):
+                sc *= R.POP[int(k)]
+            elif it.anim == "fall" and k < 10:
+                dy = -(1 - k / 10) ** 2 * 500
+            elif it.anim in ("slide_left", "slide_right") and k < 12:
+                dx = (1 - ease(k / 12)) * 900 * (1 if it.anim == "slide_left" else -1)
+            elif it.anim == "stamp" and k < len(R.STAMP):
+                sc *= R.STAMP[int(k)]
+            elif it.anim == "grow" and k < 14:
+                sc *= .2 + .8 * ease(k / 14)
+            if it.kind == "prop" and it.anim in ("pop", "float"):
+                dy += math.sin(t * 2 + it.idx) * 4
+            if abs(sc - 1.0) > .004:
+                im = im.resize((max(2, int(im.size[0] * sc)), max(2, int(im.size[1] * sc))), Image.BILINEAR)
+            lx = it.cx - im.size[0] / ppu / 2 + dx
+            ly = it.cy - im.size[1] / ppu / 2 + dy
+            ox, oy = _to_out(lx, ly, cx, cy, z, OW, OH)
+            _paste(frame_rgba, im, ox, oy)
+        if near is not None:
+            nv = _view(near, cx, cy, z, OW, OH, lay_px, factor=1.12, rgba=True)
+            frame_rgba.alpha_composite(nv)
+        fr = frame_rgba.convert("RGB")
+        if film:
+            fr = FX.finish_frame(fr, shot, task.get("t0", 0) + t, i, n, None, seed)
+        if tkind in ("fade", "flash", "whip") and i < 10:
+            fr = FX.transition(fr, tkind, i)
+        proc.stdin.write(fr.tobytes())
+    return events
+
+
+def _to_out(lx, ly, cx, cy, z, OW, OH):
+    """Stage point -> output pixel (top-left of a sprite)."""
+    ppu = OW / SW * z
+    return (lx - (cx - SW / z / 2)) * ppu, (ly - (cy - SH / z / 2)) * ppu
+
+
+def _paste(base, im, ox, oy):
+    x, y = int(round(ox)), int(round(oy))
+    W, H = base.size
+    if x >= W or y >= H or x + im.size[0] <= 0 or y + im.size[1] <= 0:
+        return
+    base.alpha_composite(im, (max(0, x), max(0, y)), (max(0, -x), max(0, -y)))
+
+
+def _view(img, cx, cy, z, OW, OH, lay_px, factor=1.0, rgba=False):
+    """Crop a layer image for camera (cx, cy, z) with parallax factor, resized to the output."""
+    vbx, vby = VB[0], VB[1]
+    zz = 1 + (z - 1) * factor
+    ccx = SW / 2 + (cx - SW / 2) * factor
+    ccy = SH / 2 + (cy - SH / 2) * factor
+    vw, vh = SW / zz, SH / zz
+    x0 = (ccx - vw / 2 - vbx) * lay_px
+    y0 = (ccy - vh / 2 - vby) * lay_px
+    box = (x0, y0, x0 + vw * lay_px, y0 + vh * lay_px)
+    return img.resize((OW, OH), Image.BILINEAR, box=box)

@@ -2,6 +2,8 @@
 
 python make.py video scripts/x.json [--preview] [--mode A|B] [--no-shorts]
 python make.py qshorts scripts/shorts/x.json [--mode A|B]
+python make.py story scripts/short-x.json        (1-minute story short, 9:16)
+python make.py studio scripts/studio-x.json [--preview]   (detailed long video, every line its own picture)
 """
 import os, sys, json, argparse
 
@@ -28,7 +30,7 @@ def load_settings():
     # cloud: non-secret options from the app (voice, AI thumbnails...)
     try:
         opts = json.loads(os.environ.get("INK_OPTS") or "{}")
-        for k in ("voice", "voice_override", "ai_thumbs", "shorts"):
+        for k in ("voice", "voice_override", "ai_thumbs", "shorts", "resolution"):
             if k in opts and opts[k] not in ("", None):
                 s[k] = opts[k]
     except Exception:
@@ -38,7 +40,7 @@ def load_settings():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["video", "qshorts"])
+    ap.add_argument("kind", choices=["video", "qshorts", "story", "studio"])
     ap.add_argument("script")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--mode", default=None)
@@ -52,7 +54,13 @@ def main():
         mode = "A"
     from engine import pipeline, quickshorts
     try:
-        if a.kind == "video":
+        if a.kind == "studio":
+            from engine.studio import build as studio
+            studio.make_video(a.script, settings=settings, out_name=a.out, preview=a.preview)
+        elif a.kind == "story":
+            from engine import storyshort
+            storyshort.make_short(a.script, settings=settings, out_name=a.out)
+        elif a.kind == "video":
             want_shorts = (not a.no_shorts) and settings.get("shorts", True) is not False
             pipeline.make_video(a.script, preview=a.preview, mode=mode, settings=settings, out_name=a.out,
                                 shorts=want_shorts)

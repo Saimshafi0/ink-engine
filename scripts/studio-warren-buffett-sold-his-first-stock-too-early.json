@@ -1,0 +1,3533 @@
+{
+  "format": "studio",
+  "title": "Warren Buffett Sold His First Stock Too Early. It Changed Everything.",
+  "topic": "Warren Buffett's first stock at 11 and the lessons that built Berkshire Hathaway",
+  "music": "calm",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "style": "calm, thoughtful documentary narrator, slightly older, unhurried and understated, with weight; short pauses before key lines; never hype, never cheerful"
+  },
+  "cast": {
+    "warren": {
+      "name": "Warren Buffett",
+      "look": {
+        "age": "old",
+        "hair": "thin_combed",
+        "hair_color": "white",
+        "glasses": "thick",
+        "outfit": "suit",
+        "color": "charcoal",
+        "tie": "red"
+      },
+      "ages": {
+        "kid": {
+          "hair": "side_part",
+          "hair_color": "brown",
+          "glasses": "none",
+          "outfit": "sweater",
+          "color": "red",
+          "color2": "navy"
+        },
+        "young": {
+          "hair": "side_part",
+          "hair_color": "dark_brown",
+          "glasses": "none",
+          "outfit": "suit",
+          "color": "navy",
+          "tie": "maroon"
+        },
+        "adult": {
+          "hair": "side_part",
+          "hair_color": "grey",
+          "glasses": "thick",
+          "outfit": "suit",
+          "color": "grey",
+          "tie": "red"
+        }
+      },
+      "voice": "g:Algenib",
+      "kokoro": "am_adam",
+      "kid_voice": "g:Puck",
+      "kid_kokoro": "am_puck",
+      "style": "dry, plain-spoken, folksy Nebraska voice, unhurried, a quiet smile"
+    },
+    "doris": {
+      "name": "Doris Buffett",
+      "look": {
+        "female": true,
+        "age": "kid",
+        "hair": "long",
+        "hair_color": "brown",
+        "outfit": "dress",
+        "color": "pink"
+      },
+      "voice": "g:Leda",
+      "kokoro": "af_bella",
+      "style": "annoyed older sister, flat and tired"
+    },
+    "howard": {
+      "name": "Howard Buffett",
+      "look": {
+        "hair": "side_part",
+        "hair_color": "dark_brown",
+        "glasses": "round",
+        "outfit": "suit",
+        "color": "navy",
+        "tie": "navy"
+      },
+      "voice": "g:Orus",
+      "kokoro": "am_onyx"
+    },
+    "graham": {
+      "name": "Benjamin Graham",
+      "look": {
+        "age": "old",
+        "hair": "balding",
+        "hair_color": "grey",
+        "outfit": "suit",
+        "color": "brown",
+        "tie": "navy"
+      },
+      "voice": "g:Iapetus",
+      "kokoro": "bm_lewis",
+      "style": "precise, professorial, calm"
+    },
+    "davidson": {
+      "name": "Lorimer Davidson",
+      "look": {
+        "hair": "slick",
+        "hair_color": "black",
+        "outfit": "suit",
+        "color": "grey",
+        "tie": "blue",
+        "facial": "mustache"
+      },
+      "voice": "g:Achird",
+      "kokoro": "am_eric",
+      "style": "friendly, patient, explaining"
+    },
+    "stanton": {
+      "name": "Seabury Stanton",
+      "look": {
+        "age": "old",
+        "hair": "balding",
+        "hair_color": "white",
+        "outfit": "suit",
+        "color": "black",
+        "facial": "mustache",
+        "glasses": "round"
+      },
+      "voice": "g:Sadaltager",
+      "kokoro": "bm_fable"
+    },
+    "munger": {
+      "name": "Charlie Munger",
+      "look": {
+        "age": "old",
+        "hair": "balding",
+        "hair_color": "white",
+        "glasses": "thick",
+        "outfit": "suit",
+        "color": "navy",
+        "tie": "navy"
+      },
+      "voice": "g:Zubenelgenubi",
+      "kokoro": "am_fenrir"
+    },
+    "abel": {
+      "name": "Greg Abel",
+      "look": {
+        "hair": "short",
+        "hair_color": "grey",
+        "outfit": "suit",
+        "color": "navy",
+        "tie": "blue"
+      },
+      "voice": "g:Iapetus",
+      "kokoro": "am_liam"
+    },
+    "susie": {
+      "name": "Susie Buffett",
+      "look": {
+        "female": true,
+        "age": "old",
+        "hair": "bob",
+        "hair_color": "grey",
+        "outfit": "suit",
+        "color": "teal",
+        "color2": "teal"
+      },
+      "voice": "g:Sulafat",
+      "kokoro": "af_nicole"
+    },
+    "howardjr": {
+      "name": "Howard G. Buffett",
+      "look": {
+        "age": "old",
+        "hair": "balding",
+        "hair_color": "grey",
+        "facial": "beard",
+        "outfit": "shirt",
+        "color": "khaki"
+      },
+      "voice": "g:Orus",
+      "kokoro": "am_onyx"
+    },
+    "peter": {
+      "name": "Peter Buffett",
+      "look": {
+        "age": "old",
+        "hair": "short",
+        "hair_color": "grey",
+        "glasses": "round",
+        "outfit": "sweater",
+        "color": "charcoal"
+      },
+      "voice": "g:Achird",
+      "kokoro": "am_eric"
+    }
+  },
+  "chapters": [
+    {
+      "title": "Cold open",
+      "shots": [
+        {
+          "say": "He was eleven.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "stock_exchange",
+            "decor": [
+              "ticker:CITIES SERVICE  38 1/4   ▼"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.5,
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "AGE 11",
+              "on": "warren"
+            }
+          ],
+          "camera": "close:warren",
+          "music": "calm",
+          "transition": "fade"
+        },
+        {
+          "say": "He bought three shares of Cities Service, at thirty-eight dollars.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "stock_exchange",
+            "decor": [
+              "ticker:CITIES SERVICE  38 1/4   ▼"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.4,
+              "face": "happy",
+              "hold": "stock"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$38",
+              "x": 0.74,
+              "y": 0.38,
+              "at": "thirty"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "And three more for his older sister, Doris.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "stock_exchange",
+            "decor": [
+              "ticker:CITIES SERVICE  38 1/4   ▼"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.35,
+              "face": "happy"
+            },
+            {
+              "who": "doris",
+              "x": 0.68,
+              "face": "thinking",
+              "do": "enter_right"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "DORIS",
+              "on": "doris",
+              "at": "doris"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "Then the price fell. To twenty-seven.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "stock_exchange",
+            "decor": [
+              "ticker:CITIES SERVICE  27   ▼▼"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.45,
+              "face": "neutral",
+              "react": "worried",
+              "at": "fell"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$27",
+              "x": 0.74,
+              "y": 0.32,
+              "at": "twenty",
+              "up": false
+            }
+          ],
+          "camera": "crash",
+          "sfx": [
+            "hit"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "Every day on the way to school, she reminded him.",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.38,
+              "pose": "walk",
+              "face": "sweating"
+            },
+            {
+              "who": "doris",
+              "x": 0.62,
+              "pose": "point_left",
+              "face": "angry"
+            }
+          ],
+          "items": [],
+          "camera": "pan_right"
+        },
+        {
+          "say": "It's down again, Warren.",
+          "speaker": "doris",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.35,
+              "face": "sweating"
+            },
+            {
+              "who": "doris",
+              "x": 0.65,
+              "pose": "crossed",
+              "face": "unimpressed"
+            }
+          ],
+          "items": [],
+          "camera": "close:doris"
+        },
+        {
+          "say": "So the moment it touched forty, he sold.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "stock_exchange",
+            "decor": [
+              "ticker:CITIES SERVICE  40   ▲"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.4,
+              "face": "happy",
+              "pose": "give"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$40",
+              "x": 0.74,
+              "y": 0.32,
+              "at": "forty",
+              "up": true
+            },
+            {
+              "kind": "stamp",
+              "text": "SOLD",
+              "at": "sold",
+              "x": 0.5,
+              "y": 0.25
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "He made five dollars.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "stock_exchange",
+            "decor": [
+              "ticker:CITIES SERVICE  40   ▲"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.5,
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "$5",
+              "on": "warren",
+              "at": "five"
+            }
+          ],
+          "camera": "close:warren"
+        },
+        {
+          "say": "Then he watched the same stock climb past two hundred.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "chart",
+            "title": "Cities Service",
+            "series": [
+              {
+                "name": "Cities Service",
+                "values": [
+                  38,
+                  27,
+                  40,
+                  70,
+                  120,
+                  202
+                ],
+                "end_label": "$202"
+              }
+            ],
+            "labels": [
+              "1942",
+              "later"
+            ]
+          },
+          "music": "sad"
+        },
+        {
+          "say": "Three shares would have been worth six hundred dollars.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "stock_exchange",
+            "decor": [
+              "ticker:CITIES SERVICE  38 1/4   ▼"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.4,
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$606",
+              "x": 0.72,
+              "y": 0.34,
+              "at": "six"
+            },
+            {
+              "kind": "note",
+              "text": "HE GOT $120",
+              "at": "dollars",
+              "x": 0.72,
+              "y": 0.7
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "He never forgot it.",
+          "speaker": "narrator",
+          "set": "bedroom",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.4,
+              "face": "sad",
+              "pose": "sit"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren",
+          "time": "night",
+          "light": "lamp"
+        },
+        {
+          "say": "Eighty-four years later, the world would call him the greatest investor who ever lived.",
+          "speaker": "narrator",
+          "set": "stage",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "happy",
+              "pose": "wave"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "WARREN BUFFETT",
+              "on": "warren"
+            }
+          ],
+          "camera": "pull",
+          "music": "hope"
+        },
+        {
+          "say": "And that one mistake would sit behind almost every big decision he made.",
+          "speaker": "narrator",
+          "set": "stage",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "thinking"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren"
+        }
+      ]
+    },
+    {
+      "title": "The Kid From Omaha",
+      "sub": "Nebraska, 1930",
+      "shots": [
+        {
+          "type": "card",
+          "card": "The Kid From Omaha",
+          "sub": "Nebraska, 1930",
+          "say": "",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "Warren Edward Buffett was born in Omaha, in 1930.",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.4,
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "1930",
+              "month": "Omaha",
+              "x": 0.74,
+              "y": 0.3,
+              "at": "1930"
+            }
+          ],
+          "camera": "push",
+          "mood": "flashback"
+        },
+        {
+          "say": "America was sliding into the Great Depression.",
+          "speaker": "narrator",
+          "set": "bank_exterior",
+          "cast": [
+            {
+              "who": "worker1",
+              "x": 0.3,
+              "face": "sad",
+              "look": {
+                "outfit": "coat",
+                "color": "brown",
+                "hat": "fedora"
+              }
+            },
+            {
+              "who": "worker2",
+              "x": 0.7,
+              "face": "worried",
+              "look": {
+                "outfit": "coat",
+                "color": "grey",
+                "hat": "fedora",
+                "female": true
+              }
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "CLOSED",
+              "at": "depression",
+              "x": 0.5,
+              "y": 0.45
+            }
+          ],
+          "camera": "pan_right",
+          "mood": "flashback",
+          "sign": "FIRST BANK"
+        },
+        {
+          "say": "His father, Howard, sold stocks. Nobody was buying.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "howard",
+              "x": 0.45,
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "chart_down",
+              "x": 0.74,
+              "y": 0.45,
+              "size": 0.16,
+              "anim": "pop",
+              "at": "buying"
+            }
+          ],
+          "camera": "auto",
+          "mood": "flashback"
+        },
+        {
+          "say": "At six, Warren found his first business.",
+          "speaker": "narrator",
+          "set": "grocery",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.45,
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "AGE 6",
+              "on": "warren"
+            }
+          ],
+          "camera": "push",
+          "sign": "BUFFETT & SON GROCERY"
+        },
+        {
+          "say": "He bought six-packs of Coca-Cola from his grandfather's store.",
+          "speaker": "narrator",
+          "set": "grocery",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.4,
+              "face": "happy",
+              "hold": "coke"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "coke",
+              "x": 0.68,
+              "y": 0.58,
+              "size": 0.12,
+              "anim": "pop",
+              "at": "coca"
+            }
+          ],
+          "camera": "auto",
+          "sign": "BUFFETT & SON GROCERY"
+        },
+        {
+          "say": "Twenty-five cents a pack.",
+          "speaker": "narrator",
+          "set": "grocery",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.4,
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "25¢",
+              "x": 0.72,
+              "y": 0.34,
+              "at": "twenty"
+            }
+          ],
+          "camera": "close:warren",
+          "sign": "BUFFETT & SON GROCERY"
+        },
+        {
+          "say": "Then he sold every bottle for a nickel.",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.36,
+              "pose": "give",
+              "face": "happy",
+              "hold": "coke"
+            },
+            {
+              "who": "neighbor",
+              "x": 0.68,
+              "face": "happy",
+              "look": {
+                "hair": "balding",
+                "hair_color": "grey",
+                "outfit": "shirt",
+                "color": "green",
+                "facial": "mustache"
+              }
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "5¢",
+              "x": 0.5,
+              "y": 0.25,
+              "at": "nickel",
+              "up": true
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "Six nickels. Thirty cents. Five cents of profit.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "list",
+            "title": "Warren's first business",
+            "items": [
+              "Paid: 25¢ a six-pack",
+              "Sold: 6 × 5¢ = 30¢",
+              "Profit: 5¢"
+            ],
+            "highlight": "3"
+          }
+        },
+        {
+          "say": "Five cents, every single pack!",
+          "speaker": "warren",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.5,
+              "pose": "celebrate",
+              "face": "excited"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren"
+        },
+        {
+          "say": "In 1942, his father was elected to Congress.",
+          "speaker": "narrator",
+          "set": "bank_exterior",
+          "cast": [
+            {
+              "who": "howard",
+              "x": 0.5,
+              "face": "happy",
+              "pose": "wave"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "CONGRESS",
+              "on": "howard"
+            }
+          ],
+          "camera": "pull",
+          "sign": "U.S. CAPITOL"
+        },
+        {
+          "say": "The family moved to Washington.",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "howard",
+              "x": 0.3,
+              "pose": "walk",
+              "do": "enter_left"
+            },
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.55,
+              "pose": "walk",
+              "do": "enter_left"
+            }
+          ],
+          "items": [],
+          "camera": "pan_right",
+          "time": "dusk"
+        },
+        {
+          "say": "At thirteen, Warren was delivering the Washington Post.",
+          "speaker": "narrator",
+          "set": "main_street",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.45,
+              "pose": "carry",
+              "face": "happy",
+              "do": "walk_to:0.6"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "AGE 13",
+              "on": "warren"
+            },
+            {
+              "kind": "prop",
+              "name": "newspaper",
+              "x": 0.25,
+              "y": 0.62,
+              "size": 0.1,
+              "anim": "pop",
+              "at": "post"
+            }
+          ],
+          "camera": "pan_right"
+        },
+        {
+          "say": "Hundreds of papers, every morning.",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.5,
+              "pose": "throw",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "newspaper",
+              "x": 0.72,
+              "y": 0.5,
+              "size": 0.1,
+              "anim": "slide_left",
+              "at": "papers"
+            }
+          ],
+          "camera": "auto",
+          "time": "dawn"
+        },
+        {
+          "say": "That year he filed his first tax return.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "document",
+            "title": "Income Tax Return, 1944",
+            "lines": [
+              "Name: Warren E. Buffett",
+              "Occupation: newspaper carrier",
+              "Deductions: bicycle and watch, $35"
+            ],
+            "signature": "W. Buffett"
+          }
+        },
+        {
+          "say": "He deducted his bicycle and his watch. Thirty-five dollars.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.4,
+              "face": "smug",
+              "hold": "bicycle"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$35",
+              "x": 0.72,
+              "y": 0.34,
+              "at": "thirty"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "Later, he and a friend bought a used pinball machine. Twenty-five dollars.",
+          "speaker": "narrator",
+          "set": "shop",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.35,
+              "face": "excited"
+            },
+            {
+              "who": "friend",
+              "x": 0.66,
+              "face": "happy",
+              "look": {
+                "age": "kid",
+                "hair": "curly",
+                "hair_color": "red",
+                "outfit": "tshirt",
+                "color": "green"
+              }
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "pinball machine",
+              "x": 0.5,
+              "y": 0.55,
+              "size": 0.22,
+              "anim": "pop",
+              "at": "pinball"
+            },
+            {
+              "kind": "price",
+              "text": "$25",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "twenty"
+            }
+          ],
+          "camera": "two_shot",
+          "sign": "BARBER SHOP"
+        },
+        {
+          "say": "They put it in a barbershop. Then another. Then a third.",
+          "speaker": "narrator",
+          "set": "shop",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.3,
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "pinball machine",
+              "x": 0.5,
+              "y": 0.56,
+              "size": 0.18,
+              "anim": "pop",
+              "at": "barbershop"
+            },
+            {
+              "kind": "prop",
+              "name": "pinball machine",
+              "x": 0.66,
+              "y": 0.56,
+              "size": 0.18,
+              "anim": "pop",
+              "at": "another"
+            },
+            {
+              "kind": "prop",
+              "name": "pinball machine",
+              "x": 0.82,
+              "y": 0.56,
+              "size": 0.18,
+              "anim": "pop",
+              "at": "third"
+            }
+          ],
+          "camera": "pan_right",
+          "sign": "BARBER SHOP"
+        },
+        {
+          "say": "At fourteen, he spent twelve hundred dollars of his savings on a farm.",
+          "speaker": "narrator",
+          "set": "farm",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.38,
+              "face": "happy",
+              "hold": "document"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "AGE 14",
+              "on": "warren"
+            },
+            {
+              "kind": "price",
+              "text": "$1,200",
+              "x": 0.74,
+              "y": 0.3,
+              "at": "twelve"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "Forty acres in Nebraska. He rented it to a farmer.",
+          "speaker": "narrator",
+          "set": "farm",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.35,
+              "pose": "give"
+            },
+            {
+              "who": "farmer",
+              "x": 0.68,
+              "face": "happy",
+              "look": {
+                "outfit": "overalls",
+                "color": "denim",
+                "shirt": "red",
+                "hat": "cowboy",
+                "facial": "beard"
+              }
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "40 ACRES",
+              "at": "forty",
+              "x": 0.5,
+              "y": 0.2
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "He wasn't playing at business. He was collecting businesses.",
+          "speaker": "narrator",
+          "set": "farm",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.5,
+              "face": "smug",
+              "pose": "crossed"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren"
+        }
+      ]
+    },
+    {
+      "title": "The Book",
+      "sub": "1949",
+      "shots": [
+        {
+          "type": "card",
+          "card": "The Book",
+          "sub": "Lincoln and New York, 1949",
+          "say": "",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "At nineteen, he read a book that changed everything.",
+          "speaker": "narrator",
+          "set": "bedroom",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.42,
+              "face": "thinking",
+              "hold": "book"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "AGE 19",
+              "on": "warren"
+            }
+          ],
+          "camera": "push",
+          "time": "night",
+          "light": "lamp"
+        },
+        {
+          "say": "The Intelligent Investor, by Benjamin Graham.",
+          "speaker": "narrator",
+          "set": "bedroom",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.42,
+              "face": "excited",
+              "hold": "book"
+            }
+          ],
+          "items": [
+            {
+              "kind": "note",
+              "text": "The Intelligent Investor",
+              "at": "intelligent",
+              "x": 0.72,
+              "y": 0.35
+            }
+          ],
+          "camera": "close:warren",
+          "time": "night",
+          "light": "lamp"
+        },
+        {
+          "say": "Graham said a stock is not a ticket. It's a piece of a business.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "list",
+            "title": "Benjamin Graham's idea",
+            "items": [
+              "A stock is part of a real business",
+              "Know what the business is worth",
+              "Pay much less than that"
+            ],
+            "highlight": "1"
+          }
+        },
+        {
+          "say": "Buy it for less than it's worth. Leave room for mistakes.",
+          "speaker": "narrator",
+          "set": "lecture_hall",
+          "cast": [],
+          "items": [
+            {
+              "kind": "big",
+              "text": "MARGIN OF SAFETY",
+              "at": "room",
+              "x": 0.5,
+              "y": 0.45
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "Harvard Business School turned him down.",
+          "speaker": "narrator",
+          "set": "campus",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.4,
+              "face": "neutral",
+              "react": "sad",
+              "at": "down"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "REJECTED",
+              "at": "down",
+              "x": 0.68,
+              "y": 0.35
+            }
+          ],
+          "camera": "auto",
+          "sign": "HARVARD"
+        },
+        {
+          "say": "So he applied to Columbia, because Graham taught there.",
+          "speaker": "narrator",
+          "set": "campus",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.38,
+              "face": "happy",
+              "do": "enter_left"
+            }
+          ],
+          "items": [],
+          "camera": "pan_right",
+          "sign": "COLUMBIA"
+        },
+        {
+          "say": "Price is what you pay. Value is what you get.",
+          "speaker": "graham",
+          "set": {
+            "preset": "lecture_hall",
+            "decor": [
+              "chalkboard:PRICE  vs  VALUE"
+            ]
+          },
+          "cast": [
+            {
+              "who": "graham",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [],
+          "camera": "close:graham"
+        },
+        {
+          "say": "Warren sat in the front row. He got an A-plus.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "classroom",
+            "decor": [
+              "chalkboard:PRICE | VALUE"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.4,
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "A+",
+              "on": "warren",
+              "at": "plus"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "Then he learned Graham was chairman of a small insurer. GEICO.",
+          "speaker": "narrator",
+          "set": "classroom",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.45,
+              "face": "thinking",
+              "react": "excited",
+              "at": "geico"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "GEICO",
+              "at": "geico",
+              "x": 0.75,
+              "y": 0.3
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "One Saturday in January 1951, he took a train to Washington.",
+          "speaker": "narrator",
+          "set": "snowy_street",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.4,
+              "pose": "walk",
+              "do": "enter_left"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "1951",
+              "month": "January",
+              "x": 0.76,
+              "y": 0.28,
+              "at": "1951"
+            }
+          ],
+          "camera": "pan_right",
+          "fx": [
+            "snow"
+          ],
+          "time": "day",
+          "sign": "GEICO"
+        },
+        {
+          "say": "The office was closed. He knocked until a janitor opened the door.",
+          "speaker": "narrator",
+          "set": "snowy_street",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.36,
+              "face": "worried"
+            },
+            {
+              "who": "janitor",
+              "x": 0.66,
+              "face": "unimpressed",
+              "look": {
+                "outfit": "uniform",
+                "color": "grey",
+                "hat": "cap",
+                "hat_color": "grey"
+              }
+            }
+          ],
+          "items": [],
+          "camera": "two_shot",
+          "fx": [
+            "snow"
+          ],
+          "sign": "GEICO",
+          "sfx": [
+            "door"
+          ]
+        },
+        {
+          "say": "Upstairs, one man was still working.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "davidson",
+              "x": 0.6,
+              "face": "neutral",
+              "behind": true
+            },
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.3,
+              "do": "enter_left"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "LORIMER DAVIDSON",
+              "on": "davidson",
+              "at": "man"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "Lorimer Davidson talked to him for four hours.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.32,
+              "face": "thinking"
+            },
+            {
+              "who": "davidson",
+              "x": 0.66,
+              "pose": "explain",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "4 HOURS",
+              "month": "Saturday",
+              "x": 0.5,
+              "y": 0.22,
+              "at": "four"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "We collect the money now. We pay the claims later.",
+          "speaker": "davidson",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.32,
+              "face": "excited"
+            },
+            {
+              "who": "davidson",
+              "x": 0.66,
+              "pose": "present",
+              "face": "smug"
+            }
+          ],
+          "items": [],
+          "camera": "close:davidson"
+        },
+        {
+          "say": "Warren went home and put most of his savings into GEICO.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.4,
+              "face": "happy",
+              "hold": "stock"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "GEICO",
+              "on": "warren"
+            },
+            {
+              "kind": "prop",
+              "name": "money",
+              "x": 0.72,
+              "y": 0.58,
+              "size": 0.14,
+              "anim": "pop",
+              "at": "savings"
+            }
+          ],
+          "camera": "push"
+        }
+      ]
+    },
+    {
+      "title": "Other People's Money",
+      "sub": "Omaha, 1956",
+      "shots": [
+        {
+          "type": "card",
+          "card": "Other People's Money",
+          "sub": "Omaha, 1956",
+          "say": "",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "In 1956, he went home to Omaha and started a partnership.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.45,
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "1956",
+              "month": "Omaha",
+              "x": 0.76,
+              "y": 0.28,
+              "at": "1956"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "Seven family members and friends gave him one hundred and five thousand dollars.",
+          "speaker": "narrator",
+          "set": "living_room",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.3,
+              "face": "happy"
+            },
+            {
+              "who": "aunt",
+              "x": 0.55,
+              "face": "happy",
+              "look": {
+                "female": true,
+                "age": "old",
+                "hair": "bun",
+                "hair_color": "grey",
+                "outfit": "dress",
+                "color": "purple"
+              }
+            },
+            {
+              "who": "uncle",
+              "x": 0.78,
+              "face": "neutral",
+              "look": {
+                "age": "old",
+                "hair": "balding",
+                "outfit": "suit",
+                "color": "brown"
+              }
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$105,000",
+              "x": 0.55,
+              "y": 0.2,
+              "at": "hundred"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "Warren put in one hundred.",
+          "speaker": "narrator",
+          "set": "living_room",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.5,
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "$100",
+              "on": "warren",
+              "at": "hundred"
+            }
+          ],
+          "camera": "close:warren"
+        },
+        {
+          "say": "He remembered a sister on the way to school.",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.4,
+              "face": "sweating"
+            },
+            {
+              "who": "doris",
+              "x": 0.64,
+              "pose": "point_left",
+              "face": "angry"
+            }
+          ],
+          "items": [],
+          "camera": "auto",
+          "mood": "flashback"
+        },
+        {
+          "say": "So he told his partners: judge me over years, not months.",
+          "speaker": "narrator",
+          "set": "living_room",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.45,
+              "pose": "point_up",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "note",
+              "text": "JUDGE ME OVER 3-5 YEARS",
+              "at": "years",
+              "x": 0.76,
+              "y": 0.34
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "He ran it from a small room in his house.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "coke",
+              "x": 0.66,
+              "y": 0.56,
+              "size": 0.07,
+              "anim": "pop"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "In 1958, he bought that house for thirty-one thousand five hundred dollars.",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.3,
+              "face": "happy",
+              "do": "enter_left"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$31,500",
+              "x": 0.72,
+              "y": 0.3,
+              "at": "thirty"
+            },
+            {
+              "kind": "calendar",
+              "text": "1958",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "1958"
+            }
+          ],
+          "camera": "pan_right"
+        },
+        {
+          "say": "He lived there for the rest of his life.",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.4,
+              "face": "happy"
+            }
+          ],
+          "items": [],
+          "camera": "pull",
+          "time": "dusk"
+        },
+        {
+          "say": "Year after year, the partnership beat the market.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "chart",
+            "title": "Buffett Partnership 1957 - 1969",
+            "series": [
+              {
+                "name": "Partnership",
+                "values": [
+                  1,
+                  1.4,
+                  1.9,
+                  2.6,
+                  3.4,
+                  4.6,
+                  6,
+                  8,
+                  10.5,
+                  14,
+                  18,
+                  23,
+                  30
+                ],
+                "end_label": "29.5% A YEAR"
+              },
+              {
+                "name": "Dow",
+                "values": [
+                  1,
+                  1.08,
+                  1.17,
+                  1.25,
+                  1.35,
+                  1.45,
+                  1.55,
+                  1.66,
+                  1.78,
+                  1.9,
+                  2.0,
+                  2.1,
+                  2.2
+                ]
+              }
+            ],
+            "labels": [
+              "1957",
+              "1969"
+            ]
+          }
+        },
+        {
+          "say": "Almost thirty percent a year, for thirteen years.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.4,
+              "face": "smug",
+              "pose": "crossed"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "29.5%",
+              "x": 0.74,
+              "y": 0.32,
+              "at": "thirty",
+              "up": true
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "The hundred and five thousand grew past a hundred million.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.4,
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$100 MILLION+",
+              "x": 0.7,
+              "y": 0.32,
+              "at": "million",
+              "up": true
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "Then, in 1969, he shut it down.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.45,
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "CLOSED",
+              "at": "shut",
+              "x": 0.7,
+              "y": 0.35
+            }
+          ],
+          "camera": "crash",
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "The market had gone wild. He couldn't find enough bargains.",
+          "speaker": "narrator",
+          "set": "stock_exchange",
+          "cast": [
+            {
+              "who": "trader1",
+              "x": 0.3,
+              "face": "excited",
+              "pose": "celebrate",
+              "look": {
+                "outfit": "shirt",
+                "color": "white",
+                "tie": "red"
+              }
+            },
+            {
+              "who": "trader2",
+              "x": 0.7,
+              "face": "laugh",
+              "pose": "celebrate",
+              "look": {
+                "outfit": "suit",
+                "color": "navy",
+                "female": true
+              }
+            }
+          ],
+          "items": [],
+          "camera": "auto"
+        },
+        {
+          "say": "And he would not gamble with money that wasn't his.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.5,
+              "face": "neutral",
+              "pose": "crossed"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren"
+        },
+        {
+          "say": "It was the third lesson from Cities Service. Other people's money is heavy.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.4,
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "note",
+              "text": "Other people's money is heavy",
+              "at": "heavy",
+              "x": 0.74,
+              "y": 0.36
+            }
+          ],
+          "camera": "push",
+          "music": "calm"
+        }
+      ]
+    },
+    {
+      "title": "An Eighth of a Dollar",
+      "sub": "1964",
+      "shots": [
+        {
+          "type": "card",
+          "card": "An Eighth of a Dollar",
+          "sub": "New Bedford, Massachusetts, 1964",
+          "say": "",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "One of his stocks was a dying textile mill.",
+          "speaker": "narrator",
+          "set": "factory_exterior",
+          "cast": [],
+          "items": [],
+          "camera": "pull",
+          "sign": "BERKSHIRE",
+          "time": "day",
+          "mood": "cold"
+        },
+        {
+          "say": "Berkshire Hathaway. Shares around seven dollars and fifty cents.",
+          "speaker": "narrator",
+          "set": "factory_exterior",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.3,
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$7.50",
+              "x": 0.72,
+              "y": 0.3,
+              "at": "seven"
+            }
+          ],
+          "camera": "auto",
+          "sign": "BERKSHIRE"
+        },
+        {
+          "say": "In 1964, the boss, Seabury Stanton, asked his price for selling back his shares.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "boss_office",
+            "sign": "BERKSHIRE HATHAWAY"
+          },
+          "cast": [
+            {
+              "who": "stanton",
+              "x": 0.62,
+              "face": "smug",
+              "behind": true
+            },
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.3
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "SEABURY STANTON",
+              "on": "stanton",
+              "at": "stanton"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "Eleven fifty.",
+          "speaker": "warren",
+          "set": {
+            "preset": "boss_office",
+            "sign": "BERKSHIRE HATHAWAY"
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.35,
+              "face": "neutral"
+            },
+            {
+              "who": "stanton",
+              "x": 0.65,
+              "face": "happy",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$11.50",
+              "x": 0.5,
+              "y": 0.2
+            }
+          ],
+          "camera": "close:warren"
+        },
+        {
+          "say": "Then the letter came.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "document",
+            "title": "Berkshire Hathaway Inc.",
+            "lines": [
+              "We offer to purchase your shares",
+              "at $11 3/8 per share."
+            ],
+            "signature": "S. Stanton"
+          },
+          "sfx": [
+            "door"
+          ]
+        },
+        {
+          "say": "Eleven and three eighths. One eighth of a dollar less.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "-1/8",
+              "at": "eighth",
+              "x": 0.62,
+              "y": 0.42
+            }
+          ],
+          "camera": "crash",
+          "full": {
+            "kind": "document",
+            "title": "Berkshire Hathaway Inc.",
+            "lines": [
+              "We offer to purchase your shares",
+              "at $11 3/8 per share."
+            ],
+            "signature": "S. Stanton"
+          }
+        },
+        {
+          "say": "Warren was furious.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "boss_office",
+            "sign": "BERKSHIRE HATHAWAY"
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.5,
+              "face": "angry"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren",
+          "music": "tension"
+        },
+        {
+          "say": "He didn't sell. He bought. Share after share.",
+          "speaker": "narrator",
+          "set": "factory_exterior",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.35,
+              "face": "angry",
+              "pose": "point"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "stock",
+              "x": 0.6,
+              "y": 0.45,
+              "size": 0.1,
+              "anim": "pop",
+              "at": "bought"
+            },
+            {
+              "kind": "prop",
+              "name": "stock",
+              "x": 0.7,
+              "y": 0.5,
+              "size": 0.1,
+              "anim": "pop",
+              "at": "share"
+            },
+            {
+              "kind": "prop",
+              "name": "stock",
+              "x": 0.8,
+              "y": 0.45,
+              "size": 0.1,
+              "anim": "pop",
+              "at": "after"
+            }
+          ],
+          "camera": "push",
+          "sign": "BERKSHIRE"
+        },
+        {
+          "say": "In 1965, he took control. Stanton was out.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "boss_office",
+            "sign": "BERKSHIRE HATHAWAY"
+          },
+          "cast": [
+            {
+              "who": "stanton",
+              "x": 0.5,
+              "face": "sad",
+              "do": "exit_right",
+              "at": "out",
+              "hold": "briefcase"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "1965",
+              "x": 0.22,
+              "y": 0.28
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "The dumbest stock I ever bought was Berkshire Hathaway.",
+          "speaker": "warren",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "smug",
+              "pose": "shrug"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren"
+        },
+        {
+          "say": "He later guessed that revenge cost him two hundred billion dollars.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.4,
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "thought",
+              "text": "$200 BILLION?",
+              "on": "warren",
+              "at": "two"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "But the mill gave him a home for something better.",
+          "speaker": "narrator",
+          "set": "factory_exterior",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "sign": "BERKSHIRE",
+          "time": "dusk",
+          "music": "hope"
+        },
+        {
+          "say": "In 1967 he bought an insurance company, National Indemnity.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "office",
+            "sign": "NATIONAL INDEMNITY"
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.4,
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$8.6 MILLION",
+              "x": 0.72,
+              "y": 0.3,
+              "at": "bought"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "Customers pay first. Claims come years later.",
+          "speaker": "narrator",
+          "set": "waiting_room",
+          "cast": [
+            {
+              "who": "cust1",
+              "x": 0.25,
+              "face": "neutral",
+              "hold": "cash",
+              "look": {
+                "female": true,
+                "hair": "bob",
+                "outfit": "dress",
+                "color": "yellow"
+              }
+            },
+            {
+              "who": "cust2",
+              "x": 0.5,
+              "face": "neutral",
+              "hold": "cash",
+              "look": {
+                "hat": "hardhat",
+                "outfit": "overalls",
+                "color": "denim"
+              }
+            },
+            {
+              "who": "cust3",
+              "x": 0.75,
+              "face": "neutral",
+              "hold": "cash",
+              "look": {
+                "age": "old",
+                "female": true,
+                "hair": "bun",
+                "hair_color": "white",
+                "outfit": "coat",
+                "color": "purple"
+              }
+            }
+          ],
+          "items": [],
+          "camera": "pan_right"
+        },
+        {
+          "say": "In between, the money just sits there. He called it float.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "young",
+              "x": 0.35,
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "money",
+              "x": 0.68,
+              "y": 0.55,
+              "size": 0.2,
+              "anim": "pop",
+              "at": "money"
+            },
+            {
+              "kind": "big",
+              "text": "FLOAT",
+              "at": "float",
+              "x": 0.68,
+              "y": 0.25
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "And he invested the float.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "chart",
+            "title": "Berkshire's float",
+            "series": [
+              {
+                "name": "Float",
+                "values": [
+                  1,
+                  2,
+                  4,
+                  7,
+                  12,
+                  20,
+                  33
+                ],
+                "end_label": "WORKING"
+              }
+            ],
+            "labels": [
+              "1967",
+              "later"
+            ]
+          }
+        },
+        {
+          "say": "In 1972, he paid twenty-five million dollars for See's Candies.",
+          "speaker": "narrator",
+          "set": "candy_shop",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.35,
+              "face": "happy"
+            },
+            {
+              "who": "clerk2",
+              "x": 0.75,
+              "behind": true,
+              "face": "happy",
+              "look": {
+                "female": true,
+                "hair": "bun",
+                "outfit": "apron",
+                "shirt": "white",
+                "color": "pink"
+              }
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "$25 MILLION",
+              "on": "warren",
+              "at": "twenty"
+            }
+          ],
+          "camera": "two_shot",
+          "sign": "SEE'S CANDIES"
+        },
+        {
+          "say": "About three times what the books said it was worth.",
+          "speaker": "narrator",
+          "set": "candy_shop",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.4,
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "note",
+              "text": "3× BOOK VALUE",
+              "at": "three",
+              "x": 0.74,
+              "y": 0.36
+            }
+          ],
+          "camera": "close:warren",
+          "sign": "SEE'S CANDIES"
+        },
+        {
+          "say": "Graham would have hated the price. Warren loved the business.",
+          "speaker": "narrator",
+          "set": "candy_shop",
+          "cast": [
+            {
+              "who": "graham",
+              "x": 0.3,
+              "face": "disgusted"
+            },
+            {
+              "who": "warren",
+              "x": 0.68,
+              "face": "happy",
+              "hold": "candy"
+            }
+          ],
+          "items": [],
+          "camera": "two_shot",
+          "sign": "SEE'S CANDIES"
+        },
+        {
+          "say": "It's far better to buy a wonderful company at a",
+          "speaker": "warren",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "note",
+              "text": "WONDERFUL COMPANY, FAIR PRICE",
+              "at": "wonderful",
+              "x": 0.78,
+              "y": 0.32
+            }
+          ],
+          "camera": "close:warren"
+        },
+        {
+          "say": "fair price than a fair company at a wonderful price.",
+          "speaker": "warren",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "items": [],
+          "camera": "two_shot",
+          "transition": null
+        }
+      ]
+    },
+    {
+      "title": "Never Sell",
+      "sub": "1988",
+      "shots": [
+        {
+          "type": "card",
+          "card": "Never Sell",
+          "sub": "Atlanta, 1988",
+          "say": "",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "In 1988, Berkshire started buying Coca-Cola.",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.45,
+              "face": "happy",
+              "hold": "coke"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "1988",
+              "x": 0.2,
+              "y": 0.28
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "More than a billion dollars of it.",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.4,
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$1 BILLION+",
+              "x": 0.72,
+              "y": 0.3,
+              "at": "billion",
+              "up": true
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "Remember the six-year-old with the six-packs?",
+          "speaker": "narrator",
+          "set": "grocery",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.5,
+              "face": "excited",
+              "hold": "coke"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren",
+          "mood": "flashback",
+          "sign": "BUFFETT & SON GROCERY"
+        },
+        {
+          "say": "This time, he didn't sell at forty.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "stock_exchange",
+            "decor": [
+              "ticker:CITIES SERVICE  40   ▲"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.45,
+              "face": "smug",
+              "pose": "crossed"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "NOT SELLING",
+              "at": "sell",
+              "x": 0.72,
+              "y": 0.4
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "He never sold a single share.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "happy",
+              "hold": "coke"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren"
+        },
+        {
+          "say": "He drank about five Cokes a day, and liked to say so.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.4,
+              "face": "laugh"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "coke",
+              "x": 0.62,
+              "y": 0.62,
+              "size": 0.08,
+              "anim": "pop",
+              "at": "five"
+            },
+            {
+              "kind": "prop",
+              "name": "coke",
+              "x": 0.68,
+              "y": 0.62,
+              "size": 0.08,
+              "anim": "pop"
+            },
+            {
+              "kind": "prop",
+              "name": "coke",
+              "x": 0.74,
+              "y": 0.62,
+              "size": 0.08,
+              "anim": "pop"
+            },
+            {
+              "kind": "prop",
+              "name": "coke",
+              "x": 0.8,
+              "y": 0.62,
+              "size": 0.08,
+              "anim": "pop"
+            },
+            {
+              "kind": "prop",
+              "name": "coke",
+              "x": 0.86,
+              "y": 0.62,
+              "size": 0.08,
+              "anim": "pop"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "In 1999, the internet boom arrived.",
+          "speaker": "narrator",
+          "set": "downtown",
+          "cast": [],
+          "items": [
+            {
+              "kind": "ticker",
+              "text": "DOT COM ▲▲▲",
+              "x": 0.5,
+              "y": 0.25,
+              "at": "internet"
+            }
+          ],
+          "camera": "pan_right",
+          "music": "tension"
+        },
+        {
+          "say": "Everyone was getting rich on websites. Warren bought none of them.",
+          "speaker": "narrator",
+          "set": "stock_exchange",
+          "cast": [
+            {
+              "who": "trader1",
+              "x": 0.25,
+              "face": "laugh",
+              "pose": "celebrate",
+              "look": {
+                "outfit": "shirt",
+                "color": "white",
+                "tie": "red"
+              }
+            },
+            {
+              "who": "warren",
+              "x": 0.55,
+              "face": "unimpressed",
+              "pose": "crossed"
+            },
+            {
+              "who": "trader2",
+              "x": 0.82,
+              "face": "excited",
+              "pose": "celebrate",
+              "look": {
+                "outfit": "hoodie",
+                "color": "grey"
+              }
+            }
+          ],
+          "items": [],
+          "camera": "auto"
+        },
+        {
+          "say": "Barron's put him on the cover. What's wrong, Warren?",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "newspaper",
+            "title": "BARRON'S",
+            "headline": "What's Wrong, Warren?"
+          }
+        },
+        {
+          "say": "He said he didn't understand those companies. So he stayed out.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "neutral",
+              "pose": "shrug"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren"
+        },
+        {
+          "say": "In 2000, the bubble burst.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "crash",
+          "full": {
+            "kind": "chart",
+            "title": "Dot-com stocks",
+            "series": [
+              {
+                "name": "Dot-coms",
+                "values": [
+                  10,
+                  20,
+                  45,
+                  100,
+                  60,
+                  25,
+                  12
+                ],
+                "end_label": "CRASH"
+              },
+              {
+                "name": "Berkshire",
+                "values": [
+                  10,
+                  12,
+                  13,
+                  12,
+                  14,
+                  16,
+                  18
+                ]
+              }
+            ],
+            "labels": [
+              "1995",
+              "2002"
+            ]
+          },
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "Trillions of dollars disappeared. Berkshire was fine.",
+          "speaker": "narrator",
+          "set": "downtown",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "smug",
+              "do": "enter_left"
+            }
+          ],
+          "items": [],
+          "camera": "pull",
+          "music": "calm"
+        }
+      ]
+    },
+    {
+      "title": "Fearful When Others Are Greedy",
+      "sub": "1991 - 2008",
+      "shots": [
+        {
+          "type": "card",
+          "card": "Fearful When Others Are Greedy",
+          "sub": "1991 - 2008",
+          "say": "",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "In 1991, a scandal hit Salomon Brothers, a bank Berkshire had invested in.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "newsroom",
+            "sign": "SALOMON BROTHERS"
+          },
+          "cast": [],
+          "items": [
+            {
+              "kind": "newspaper",
+              "title": "THE DAILY NEWS",
+              "headline": "Salomon Scandal",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.34,
+              "at": "scandal"
+            }
+          ],
+          "camera": "push",
+          "music": "tension"
+        },
+        {
+          "say": "Warren stepped in as chairman to save it.",
+          "speaker": "narrator",
+          "set": "hearing",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "MR. BUFFETT",
+              "on": "warren"
+            }
+          ],
+          "camera": "auto",
+          "sign": "CONGRESSIONAL HEARING"
+        },
+        {
+          "say": "He told every employee the same thing.",
+          "speaker": "narrator",
+          "set": "hearing",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [],
+          "camera": "push",
+          "sign": "CONGRESSIONAL HEARING"
+        },
+        {
+          "say": "Lose money for the firm, and I will be understanding.",
+          "speaker": "warren",
+          "set": "hearing",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [],
+          "camera": "close:warren",
+          "sign": "CONGRESSIONAL HEARING"
+        },
+        {
+          "say": "Lose a shred of reputation for the firm, and I will be ruthless.",
+          "speaker": "warren",
+          "set": "hearing",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "angry",
+              "behind": true
+            }
+          ],
+          "items": [],
+          "camera": "close:warren",
+          "sign": "CONGRESSIONAL HEARING"
+        },
+        {
+          "say": "In 2008, the world's biggest banks began to fall.",
+          "speaker": "narrator",
+          "set": "city_night",
+          "cast": [],
+          "items": [
+            {
+              "kind": "ticker",
+              "text": "DOW ▼ 777",
+              "x": 0.5,
+              "y": 0.25,
+              "up": false,
+              "at": "fall"
+            }
+          ],
+          "camera": "pan_right",
+          "music": "danger",
+          "mood": "danger"
+        },
+        {
+          "say": "Everyone was selling. Everyone was afraid.",
+          "speaker": "narrator",
+          "set": "stock_exchange",
+          "cast": [
+            {
+              "who": "trader1",
+              "x": 0.25,
+              "face": "scared",
+              "pose": "scared",
+              "look": {
+                "outfit": "shirt",
+                "color": "white",
+                "tie": "red"
+              }
+            },
+            {
+              "who": "trader2",
+              "x": 0.5,
+              "face": "sweating",
+              "look": {
+                "outfit": "suit",
+                "color": "navy",
+                "female": true
+              }
+            },
+            {
+              "who": "trader3",
+              "x": 0.75,
+              "face": "shocked",
+              "pose": "facepalm",
+              "look": {
+                "outfit": "suit",
+                "color": "grey"
+              }
+            }
+          ],
+          "items": [],
+          "camera": "auto",
+          "mood": "danger"
+        },
+        {
+          "say": "Warren wrote an article in the New York Times.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.45,
+              "face": "thinking",
+              "pose": "sit"
+            }
+          ],
+          "items": [],
+          "camera": "push",
+          "time": "night",
+          "light": "lamp"
+        },
+        {
+          "say": "Buy American. I am.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "newspaper",
+            "title": "The New York Times",
+            "headline": "Buy American. I Am."
+          },
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "He put five billion dollars into Goldman Sachs.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "check",
+            "to": "Goldman Sachs",
+            "amount": "$5 BILLION"
+          }
+        },
+        {
+          "say": "Be fearful when others are greedy, and greedy when others are fearful.",
+          "speaker": "warren",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "neutral"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren"
+        },
+        {
+          "say": "The boy had sold in fear. The old man bought in it.",
+          "speaker": "narrator",
+          "set": "stock_exchange",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.3,
+              "face": "sweating"
+            },
+            {
+              "who": "warren2",
+              "x": 0.68,
+              "face": "smug",
+              "look": {
+                "age": "old",
+                "hair": "thin_combed",
+                "hair_color": "white",
+                "glasses": "thick",
+                "outfit": "suit",
+                "color": "charcoal",
+                "tie": "red"
+              }
+            }
+          ],
+          "items": [],
+          "camera": "two_shot",
+          "music": "hope"
+        },
+        {
+          "say": "That year, Forbes named him the richest person in the world.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "list",
+            "title": "Richest people in the world, 2008",
+            "items": [
+              "Warren Buffett",
+              "Carlos Slim",
+              "Bill Gates"
+            ],
+            "highlight": "1"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Going Quiet",
+      "sub": "2023 - 2026",
+      "shots": [
+        {
+          "type": "card",
+          "card": "Going Quiet",
+          "sub": "Omaha, 2023 - 2026",
+          "say": "",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "In 2023, his partner Charlie Munger died. He was ninety-nine.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "munger",
+              "x": 0.6,
+              "face": "happy",
+              "depth": "back"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "CHARLIE MUNGER, 1924-2023",
+              "at": "munger",
+              "x": 0.6,
+              "y": 0.2
+            }
+          ],
+          "camera": "push",
+          "mood": "dawn",
+          "music": "sad"
+        },
+        {
+          "say": "They had been friends for more than sixty years.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.4,
+              "face": "sad"
+            },
+            {
+              "who": "munger",
+              "x": 0.66,
+              "face": "happy"
+            }
+          ],
+          "items": [],
+          "camera": "two_shot",
+          "mood": "flashback"
+        },
+        {
+          "say": "At the end of 2025, Warren handed Berkshire to Greg Abel.",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.35,
+              "pose": "give",
+              "face": "happy"
+            },
+            {
+              "who": "abel",
+              "x": 0.66,
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "GREG ABEL",
+              "on": "abel",
+              "at": "abel"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "He wrote his shareholders a last letter.",
+          "speaker": "narrator",
+          "cast": [],
+          "items": [],
+          "camera": "push",
+          "full": {
+            "kind": "document",
+            "title": "To my fellow shareholders",
+            "lines": [
+              "I will no longer be writing",
+              "Berkshire's annual report.",
+              "I'm going quiet."
+            ],
+            "signature": "Warren E. Buffett"
+          }
+        },
+        {
+          "say": "As the British would say, I'm going quiet.",
+          "speaker": "warren",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "happy",
+              "pose": "sit"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren",
+          "time": "dusk",
+          "light": "lamp"
+        },
+        {
+          "say": "Warren Buffett died at ninety-six.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "coke",
+              "x": 0.52,
+              "y": 0.58,
+              "size": 0.08,
+              "anim": "pop"
+            }
+          ],
+          "camera": "push",
+          "mood": "dawn",
+          "music": "sad",
+          "transition": "fade"
+        },
+        {
+          "say": "His son Howard said his guidance, humor and steady presence shaped their lives.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [],
+          "items": [
+            {
+              "kind": "note",
+              "text": "guidance, humor, and steady presence",
+              "at": "guidance",
+              "x": 0.5,
+              "y": 0.38
+            }
+          ],
+          "camera": "push",
+          "mood": "dawn"
+        },
+        {
+          "say": "He left one of the largest fortunes in history.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$157 BILLION",
+              "x": 0.5,
+              "y": 0.35,
+              "at": "fortunes"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "Almost none of it goes to his children.",
+          "speaker": "narrator",
+          "set": "living_room",
+          "cast": [
+            {
+              "who": "susie",
+              "x": 0.3,
+              "face": "neutral"
+            },
+            {
+              "who": "howardjr",
+              "x": 0.5,
+              "face": "neutral"
+            },
+            {
+              "who": "peter",
+              "x": 0.7,
+              "face": "neutral"
+            }
+          ],
+          "items": [],
+          "camera": "auto"
+        },
+        {
+          "say": "Years ago, he explained why.",
+          "speaker": "narrator",
+          "set": "living_room",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "adult",
+              "x": 0.5,
+              "face": "thinking"
+            }
+          ],
+          "items": [],
+          "camera": "push",
+          "mood": "flashback"
+        },
+        {
+          "say": "Enough money that they would feel they could do anything,",
+          "speaker": "warren",
+          "set": "living_room",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren",
+          "mood": "flashback"
+        },
+        {
+          "say": "but not so much that they could do nothing.",
+          "speaker": "warren",
+          "set": "living_room",
+          "cast": [
+            {
+              "who": "warren",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "items": [],
+          "camera": "two_shot",
+          "mood": "flashback",
+          "transition": null
+        },
+        {
+          "say": "Nearly all of it goes to a charitable trust, run by his three children.",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "susie",
+              "x": 0.28,
+              "face": "neutral",
+              "behind": true
+            },
+            {
+              "who": "howardjr",
+              "x": 0.5,
+              "face": "neutral",
+              "behind": true
+            },
+            {
+              "who": "peter",
+              "x": 0.72,
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "SUSIE",
+              "on": "susie"
+            },
+            {
+              "kind": "label",
+              "text": "HOWARD",
+              "on": "howardjr"
+            },
+            {
+              "kind": "label",
+              "text": "PETER",
+              "on": "peter"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "Every gift needs all three of them to agree.",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "susie",
+              "x": 0.28,
+              "pose": "hold",
+              "behind": true
+            },
+            {
+              "who": "howardjr",
+              "x": 0.5,
+              "pose": "hold",
+              "behind": true
+            },
+            {
+              "who": "peter",
+              "x": 0.72,
+              "pose": "hold",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "UNANIMOUS",
+              "at": "agree",
+              "x": 0.5,
+              "y": 0.24
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "And it must all be given away by the end of 2034.",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "howardjr",
+              "x": 0.5,
+              "face": "thinking",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "2034",
+              "month": "Deadline",
+              "x": 0.76,
+              "y": 0.3,
+              "at": "2034"
+            }
+          ],
+          "camera": "close:howardjr"
+        },
+        {
+          "say": "Better, he wrote, three live and well-directed brains than a dead hand.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.5,
+              "face": "smug",
+              "pose": "point_up"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren"
+        },
+        {
+          "say": "Somewhere in that fortune are the five dollars he made at eleven.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "stock_exchange",
+            "decor": [
+              "ticker:CITIES SERVICE  40   ▲"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.45,
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "$5",
+              "on": "warren",
+              "at": "five"
+            }
+          ],
+          "camera": "push",
+          "mood": "flashback",
+          "music": "hope"
+        },
+        {
+          "say": "He sold too early, once.",
+          "speaker": "narrator",
+          "set": {
+            "preset": "stock_exchange",
+            "decor": [
+              "ticker:CITIES SERVICE  40   ▲"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warren",
+              "age": "kid",
+              "x": 0.5,
+              "face": "sad"
+            }
+          ],
+          "items": [],
+          "camera": "close:warren",
+          "mood": "flashback"
+        },
+        {
+          "say": "Then he spent eighty-four years holding on.",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "warren",
+              "x": 0.45,
+              "face": "happy",
+              "pose": "wave"
+            }
+          ],
+          "items": [],
+          "camera": "pull",
+          "time": "dusk"
+        },
+        {
+          "type": "card",
+          "card": "Warren Buffett",
+          "sub": "1930 - 2026",
+          "say": "",
+          "speaker": "narrator",
+          "cast": []
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "text": "SOLD TOO EARLY",
+    "who": "warren",
+    "face": "shocked",
+    "shot": 7
+  },
+  "seo": {
+    "title": "Warren Buffett Sold His First Stock Too Early. It Changed Everything.",
+    "titles": [
+      "The $5 Mistake That Made Warren Buffett a Billionaire",
+      "He Was 11. He Panicked. He Never Made That Mistake Again.",
+      "Warren Buffett's Whole Life in One Lesson"
+    ],
+    "description": "At eleven, Warren Buffett bought three shares of Cities Service at $38. It fell to $27. He sold at $40 for a $5 profit, then watched it climb past $200. That one mistake shaped every big decision of his life: the partnership, Berkshire Hathaway, See's Candies, Coca-Cola, 2008, and even what happens to his fortune now.\n\nThe life of Warren Buffett (1930-2026), told as one story.",
+    "tags": [
+      "warren buffett",
+      "warren buffett death",
+      "warren buffett life story",
+      "berkshire hathaway",
+      "warren buffett first stock",
+      "cities service",
+      "value investing",
+      "investing lessons",
+      "charlie munger",
+      "buffett will",
+      "buffett children trust",
+      "see's candies",
+      "coca cola buffett",
+      "biography",
+      "animated documentary"
+    ],
+    "sources": [
+      "Alice Schroeder, The Snowball: Warren Buffett and the Business of Life (2008)",
+      "Berkshire Hathaway shareholder letters",
+      "Warren Buffett, 'Buy American. I Am.', The New York Times, Oct 16 2008",
+      "Fox Business, Where Warren Buffett's fortune goes next (2026)"
+    ]
+  }
+}

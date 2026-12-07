@@ -1,0 +1,273 @@
+{
+ "title": "Surviving the Titanic (Sam, Part 1)",
+ "voice": "bm_george",
+ "speed": 1.0,
+ "more_visuals": true,
+ "thumbnails": [
+  {
+   "text": "CAN SAM SURVIVE?",
+   "title": "Surviving the Titanic"
+  }
+ ],
+ "seo": {
+  "titles": [
+   "Surviving the Titanic"
+  ],
+  "tags": [
+   "titanic",
+   "survival story"
+  ],
+  "hashtags": [
+   "#titanic"
+  ]
+ },
+ "scenes": [
+  {
+   "chapter": "The Titanic",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "pose": "lie",
+       "face": "neutral",
+       "wear": "red",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "dog"
+     ],
+     "say": "April 14th, 1912. Sam and his dog Biscuit are fast asleep in the cheapest cabin on the Titanic.",
+     "text": "APRIL 14, 1912"
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "shocked",
+       "wear": "red",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "dog"
+     ],
+     "say": "At 11:40 at night, the whole room shudders.",
+     "text": "11:40 PM"
+    },
+    {
+     "type": "draw",
+     "bg": "night_sea",
+     "people": [],
+     "props": [
+      "titanic",
+      "iceberg"
+     ],
+     "say": "Out in the dark, the Titanic has just scraped along an iceberg.",
+     "frame": "wide"
+    },
+    {
+     "type": "draw",
+     "bg": "deck",
+     "people": [
+      {
+       "pose": "throw",
+       "face": "laugh",
+       "wear": "rich",
+       "hat": "short_hair"
+      },
+      {
+       "pose": "clap",
+       "face": "laugh",
+       "wear": "purple",
+       "hat": "long_hair"
+      }
+     ],
+     "props": [
+      "ice",
+      "soccer"
+     ],
+     "say": "Up on deck, rich passengers are kicking chunks of ice around like footballs."
+    },
+    {
+     "type": "big",
+     "text": "UNSINKABLE.",
+     "say": "Nobody is worried. Everyone knows this ship is unsinkable."
+    },
+    {
+     "type": "draw",
+     "bg": "deck",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "scared",
+       "wear": "blue",
+       "hat": "short_hair",
+       "beard": true
+      },
+      {
+       "pose": "look",
+       "face": "worried",
+       "wear": "red",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "iceberg"
+     ],
+     "say": "But Sam sees one sailor's face. It's as white as paper."
+    },
+    {
+     "type": "diagram",
+     "title": "WHAT HAPPENED",
+     "say": "The iceberg has ripped open the front of the ship, and the sea is pouring in.",
+     "steps": [
+      [
+       "iceberg",
+       "Iceberg"
+      ],
+      [
+       "titanic",
+       "Hull torn"
+      ],
+      [
+       "droplet",
+       "Sea pours in"
+      ]
+     ]
+    },
+    {
+     "type": "compare",
+     "say": "There are 2,200 people on board. And lifeboats for only about half of them.",
+     "left": {
+      "title": "2,200 PEOPLE",
+      "prop": "titanic"
+     },
+     "right": {
+      "title": "1,178 SEATS",
+      "prop": "lifeboat"
+     }
+    },
+    {
+     "type": "draw",
+     "bg": "deck",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "red",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "lifeboat"
+     ],
+     "say": "The first lifeboat leaves with just 28 people in it. It had room for 65.",
+     "text": "28 OUT OF 65"
+    },
+    {
+     "type": "draw",
+     "bg": "deck",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "neutral",
+       "hold": "violin",
+       "wear": "rich",
+       "hat": "curly_hair"
+      }
+     ],
+     "props": [
+      "musical_note"
+     ],
+     "say": "On deck, the band keeps playing, to keep everyone calm."
+    },
+    {
+     "type": "draw",
+     "bg": "deck",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "scared",
+       "hold": "dog",
+       "wear": "red",
+       "hat": "messy_hair"
+      },
+      {
+       "pose": "crossed",
+       "face": "angry",
+       "wear": "blue",
+       "hat": "short_hair",
+       "beard": true
+      }
+     ],
+     "props": [
+      "lifeboat"
+     ],
+     "say": "Sam runs for a boat with Biscuit in his arms. A crewman blocks him. Women and children first."
+    },
+    {
+     "type": "draw",
+     "bg": "deck",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "scared",
+       "wear": "red",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "thermometer",
+      "ice"
+     ],
+     "say": "The sea below is minus two degrees. In that water, you'd last maybe fifteen minutes.",
+     "text": "-2\u00b0C"
+    },
+    {
+     "type": "draw",
+     "bg": "deck",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "shocked",
+       "wear": "red",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "clock"
+     ],
+     "say": "Just after 2:15 in the morning, every light on the ship goes out.",
+     "text": "2:18 AM"
+    },
+    {
+     "type": "draw",
+     "bg": "deck",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "thinking",
+       "hold": "dog",
+       "wear": "red",
+       "hat": "messy_hair"
+      }
+     ],
+     "props": [
+      "ring_buoy"
+     ],
+     "say": "Sam is standing at the rail, holding Biscuit, with one crazy idea."
+    },
+    {
+     "type": "big",
+     "text": "PART 2...",
+     "say": "Will Sam make it? Find out in part two."
+    }
+   ]
+  }
+ ]
+}

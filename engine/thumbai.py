@@ -18,7 +18,20 @@ STYLE = ("YouTube thumbnail illustration, 16:9 landscape. Style: bold flat 2D ca
          "Absolutely NO text, NO letters, NO numbers, NO logos, NO watermark. Scene: ")
 
 
+STYLE_WITNESS = ("YouTube thumbnail illustration, 16:9 landscape. Style: cinematic flat 2D animation still, like a "
+                 "premium animated true-story documentary: clean bold outlines, simple stylised characters with round heads "
+                 "and strong readable emotions, dramatic lighting (night blues, fire orange, cold light), deep shadows, "
+                 "high contrast, one clear focal moment of danger, instantly readable on a phone. "
+                 "Put the main character and the danger on the LEFT 60% and keep the RIGHT 40% dark and simple (night sky, "
+                 "smoke, sea) because a big title will be added there later. "
+                 "Absolutely NO text, NO letters, NO numbers, NO logos, NO watermark. Scene: ")
+
+
 def _prompt(spec, data):
+    if data.get("style") == "witness":
+        scene = (spec.get("ai_prompt") or spec.get("image") or "").strip() or \
+            f"an ordinary person in terrible danger during '{data.get('topic') or data.get('title', '')}'"
+        return STYLE_WITNESS + scene
     scene = (spec.get("ai_prompt") or spec.get("image") or "").strip()
     if not scene:
         scene = (f"a funny, shocking moment that shows '{spec.get('text') or data.get('title')}' "

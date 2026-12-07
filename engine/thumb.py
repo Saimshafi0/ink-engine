@@ -334,6 +334,15 @@ def auto_specs(data):
     text = data.get("thumbnail_text") or "WAIT, WHAT?"
     seo = data.get("seo") or {}
     titles = (seo.get("titles") or []) + [title] * 3
+    if data.get("style") == "witness":
+        cast = data.get("cast") or {}
+        look = next(iter(cast.values()), {}) if isinstance(cast, dict) and cast else {}
+        hero = dict(hero="person", wear=look.get("wear", "red"), hat=look.get("hat", "long_hair"), beard=look.get("beard", False))
+        return [
+            dict(hero, text=text, title=titles[0], color="dark", pose="scared", face="scared", props=[p1], arrow=True),
+            dict(hero, text=text, title=titles[1], color="red", pose="run", face="scared", props=[p1, p2], marks=["x"]),
+            dict(hero, text=text, title=titles[2], color="blue", pose="look", face="shocked", bg_prop=p1),
+        ]
     return [
         dict(text=text, title=titles[0], color="green", hero="person", pose="scared", face="shocked",
              props=[p1], marks=["x"], arrow=True),
@@ -352,3 +361,65 @@ def phone_preview(img):
 def make_thumbnail(text, bg="desert", face="shocked", pose="scared", props=("coin",), mark=None,
                    side_text="right", seed=1, ai_image=None):
     return make_pro(dict(text=text, bg=bg, face=face, pose=pose, props=list(props or []), mark=mark), seed % 3, ai_image)
+
+
+# ------------------------------------------------------------------ true-story (Witness) thumbnails
+def witness_shots(data):
+    """Three strong frames from the video itself: the protagonist in danger, the event, a close emotional moment."""
+    from . import shots as S
+    draws = [sh for sc in data.get("scenes", []) for sh in sc.get("shots", []) if S.norm_type(sh.get("type")) == "draw"]
+    hero_keys = list((data.get("cast") or {}).keys())[:1]
+
+    def has_hero(sh):
+        return any(isinstance(p, dict) and p.get("who") in hero_keys for p in (sh.get("people") or []))
+
+    def drama(sh):
+        sc_ = 0
+        sc_ += 3 if set(sh.get("fx") or []) & {"shake", "water_rise", "embers", "smoke", "flicker"} else 0
+        sc_ += 2 if set(sh.get("sfx") or []) & {"boom", "explosion", "impact", "crowd"} else 0
+        sc_ += 2 if str(sh.get("mood")) in ("danger", "fire", "dark", "night") else 0
+        sc_ += 1 if sh.get("props") else 0
+        return sc_
+    a = max([s for s in draws if has_hero(s)] or draws or [{}], key=drama)
+    b = max([s for s in draws if not s.get("people") and s.get("props")] or draws or [{}], key=drama)
+    def emo(s):
+        faces = [p.get("face") for p in (s.get("people") or []) if isinstance(p, dict)]
+        return (3 if s.get("bg") != a.get("bg") else 0) + (2 if set(faces) & {"sad", "scared", "shocked"} else 0) + \
+            (2 if str(s.get("mood")) in ("cold", "dark", "fire", "danger") else 0) + (1 if s.get("fx") else 0) + \
+            (1 if any(isinstance(p, dict) and p.get("hold") for p in (s.get("people") or [])) else 0)
+    c = max([s for s in draws if has_hero(s) and s is not a] or [a], key=emo)
+    return [a, b, c]
+
+
+def make_witness(shot, text, k=0):
+    """Cinematic thumbnail from one shot of the video: punch in, grade it, add a huge title."""
+    from . import qa
+    from . import fx as FX
+    sh = dict(shot)
+    sh.pop("text", None)
+    sh.pop("label", None)
+    from . import render as R
+    if len(sh.get("people") or []) > 1:
+        sh["people"] = sh["people"][:1]           # one clear face on a thumbnail
+    src = R.ShotSource(sh, 1920, 1080, seed=3, timing=None)
+    st = R.frame_states(sh, 2, None, 3)
+    img = src.compose(src.get(*st[0]), 60).convert("RGB").resize((1920, 1080), Image.LANCZOS)
+    fx_, fy_ = src.focus
+    W0, H0 = img.size
+    z = 1.5 if sh.get("people") else 1.12
+    cw, ch = W0 / z, H0 / z
+    x0 = max(0, min(W0 - cw, fx_ * W0 - cw * (.3 if sh.get("people") else .45)))
+    y0 = max(0, min(H0 - ch, fy_ * H0 - ch * .5))
+    img = img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((1920, 1080), Image.LANCZOS)
+    img = FX.grade(img, sh.get("mood") or "night", 1.0)
+    img = FX.grade(img, "danger", 0.3)
+    img = ImageEnhance.Contrast(img).enhance(1.12)
+    img = ImageEnhance.Color(img).enhance(1.15)
+    base = img.resize((W * K, H * K), Image.LANCZOS).convert("RGBA")
+    shade = Image.new("L", base.size, 0)
+    ImageDraw.Draw(shade).rectangle([int(W * K * .5), 0, W * K, int(H * K * .7)], fill=130)
+    shade = shade.filter(ImageFilter.GaussianBlur(90))
+    base = Image.composite(Image.new("RGBA", base.size, (0, 0, 0, 255)), base, shade)
+    _text(base, text, (W * .975, H * .05, W * .46, H * .62))
+    return base.convert("RGB").resize((W, H), Image.LANCZOS)
+
