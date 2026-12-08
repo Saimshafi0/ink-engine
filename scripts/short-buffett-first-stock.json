@@ -1,0 +1,570 @@
+{
+ "format": "studio",
+ "title": "He Sold His First Stock Too Early",
+ "topic": "Warren Buffett's first stock at 11 and the lessons that built Berkshire Hathaway",
+ "music": "calm",
+ "narrator": {
+  "voice": "g:Charon",
+  "kokoro": "bm_george",
+  "style": "calm, thoughtful documentary narrator, slightly older, unhurried and understated, with weight; short pauses before key lines; never hype, never cheerful"
+ },
+ "cast": {
+  "warren": {
+   "name": "Warren Buffett",
+   "look": {
+    "age": "old",
+    "hair": "thin_combed",
+    "hair_color": "white",
+    "glasses": "thick",
+    "outfit": "suit",
+    "color": "charcoal",
+    "tie": "red"
+   },
+   "ages": {
+    "kid": {
+     "hair": "side_part",
+     "hair_color": "brown",
+     "glasses": "none",
+     "outfit": "sweater",
+     "color": "red",
+     "color2": "navy"
+    },
+    "young": {
+     "hair": "side_part",
+     "hair_color": "dark_brown",
+     "glasses": "none",
+     "outfit": "suit",
+     "color": "navy",
+     "tie": "maroon"
+    },
+    "adult": {
+     "hair": "side_part",
+     "hair_color": "grey",
+     "glasses": "thick",
+     "outfit": "suit",
+     "color": "grey",
+     "tie": "red"
+    }
+   },
+   "voice": "g:Algenib",
+   "kokoro": "am_adam",
+   "kid_voice": "g:Puck",
+   "kid_kokoro": "am_puck",
+   "style": "dry, plain-spoken, folksy Nebraska voice, unhurried, a quiet smile"
+  },
+  "doris": {
+   "name": "Doris Buffett",
+   "look": {
+    "female": true,
+    "age": "kid",
+    "hair": "long",
+    "hair_color": "brown",
+    "outfit": "dress",
+    "color": "pink"
+   },
+   "voice": "g:Leda",
+   "kokoro": "af_bella",
+   "style": "annoyed older sister, flat and tired"
+  },
+  "howard": {
+   "name": "Howard Buffett",
+   "look": {
+    "hair": "side_part",
+    "hair_color": "dark_brown",
+    "glasses": "round",
+    "outfit": "suit",
+    "color": "navy",
+    "tie": "navy"
+   },
+   "voice": "g:Orus",
+   "kokoro": "am_onyx"
+  },
+  "graham": {
+   "name": "Benjamin Graham",
+   "look": {
+    "age": "old",
+    "hair": "balding",
+    "hair_color": "grey",
+    "outfit": "suit",
+    "color": "brown",
+    "tie": "navy"
+   },
+   "voice": "g:Iapetus",
+   "kokoro": "bm_lewis",
+   "style": "precise, professorial, calm"
+  },
+  "davidson": {
+   "name": "Lorimer Davidson",
+   "look": {
+    "hair": "slick",
+    "hair_color": "black",
+    "outfit": "suit",
+    "color": "grey",
+    "tie": "blue",
+    "facial": "mustache"
+   },
+   "voice": "g:Achird",
+   "kokoro": "am_eric",
+   "style": "friendly, patient, explaining"
+  },
+  "stanton": {
+   "name": "Seabury Stanton",
+   "look": {
+    "age": "old",
+    "hair": "balding",
+    "hair_color": "white",
+    "outfit": "suit",
+    "color": "black",
+    "facial": "mustache",
+    "glasses": "round"
+   },
+   "voice": "g:Sadaltager",
+   "kokoro": "bm_fable"
+  },
+  "munger": {
+   "name": "Charlie Munger",
+   "look": {
+    "age": "old",
+    "hair": "balding",
+    "hair_color": "white",
+    "glasses": "thick",
+    "outfit": "suit",
+    "color": "navy",
+    "tie": "navy"
+   },
+   "voice": "g:Zubenelgenubi",
+   "kokoro": "am_fenrir"
+  },
+  "abel": {
+   "name": "Greg Abel",
+   "look": {
+    "hair": "short",
+    "hair_color": "grey",
+    "outfit": "suit",
+    "color": "navy",
+    "tie": "blue"
+   },
+   "voice": "g:Iapetus",
+   "kokoro": "am_liam"
+  },
+  "susie": {
+   "name": "Susie Buffett",
+   "look": {
+    "female": true,
+    "age": "old",
+    "hair": "bob",
+    "hair_color": "grey",
+    "outfit": "suit",
+    "color": "teal",
+    "color2": "teal"
+   },
+   "voice": "g:Sulafat",
+   "kokoro": "af_nicole"
+  },
+  "howardjr": {
+   "name": "Howard G. Buffett",
+   "look": {
+    "age": "old",
+    "hair": "balding",
+    "hair_color": "grey",
+    "facial": "beard",
+    "outfit": "shirt",
+    "color": "khaki"
+   },
+   "voice": "g:Orus",
+   "kokoro": "am_onyx"
+  },
+  "peter": {
+   "name": "Peter Buffett",
+   "look": {
+    "age": "old",
+    "hair": "short",
+    "hair_color": "grey",
+    "glasses": "round",
+    "outfit": "sweater",
+    "color": "charcoal"
+   },
+   "voice": "g:Achird",
+   "kokoro": "am_eric"
+  }
+ },
+ "chapters": [
+  {
+   "title": "",
+   "shots": [
+    {
+     "say": "He was eleven.",
+     "speaker": "narrator",
+     "set": {
+      "preset": "stock_exchange",
+      "decor": [
+       "ticker:CITIES SERVICE  38 1/4   ▼"
+      ]
+     },
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.5,
+       "face": "neutral"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "AGE 11",
+       "on": "warren"
+      }
+     ],
+     "camera": "close:warren",
+     "music": "calm",
+     "transition": "fade"
+    },
+    {
+     "say": "He bought three shares of Cities Service, at thirty-eight dollars.",
+     "speaker": "narrator",
+     "set": {
+      "preset": "stock_exchange",
+      "decor": [
+       "ticker:CITIES SERVICE  38 1/4   ▼"
+      ]
+     },
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.4,
+       "face": "happy",
+       "hold": "stock"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$38",
+       "x": 0.74,
+       "y": 0.38,
+       "at": "thirty"
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "And three more for his older sister, Doris.",
+     "speaker": "narrator",
+     "set": {
+      "preset": "stock_exchange",
+      "decor": [
+       "ticker:CITIES SERVICE  38 1/4   ▼"
+      ]
+     },
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.35,
+       "face": "happy"
+      },
+      {
+       "who": "doris",
+       "x": 0.68,
+       "face": "thinking",
+       "do": "enter_right"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "DORIS",
+       "on": "doris",
+       "at": "doris"
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "Then the price fell. To twenty-seven.",
+     "speaker": "narrator",
+     "set": {
+      "preset": "stock_exchange",
+      "decor": [
+       "ticker:CITIES SERVICE  27   ▼▼"
+      ]
+     },
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.45,
+       "face": "neutral",
+       "react": "worried",
+       "at": "fell"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$27",
+       "x": 0.74,
+       "y": 0.32,
+       "at": "twenty",
+       "up": false
+      }
+     ],
+     "camera": "crash",
+     "sfx": [
+      "hit"
+     ],
+     "music": "tension"
+    },
+    {
+     "say": "Every day on the way to school, she reminded him.",
+     "speaker": "narrator",
+     "set": "suburb",
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.38,
+       "pose": "walk",
+       "face": "sweating"
+      },
+      {
+       "who": "doris",
+       "x": 0.62,
+       "pose": "point_left",
+       "face": "angry"
+      }
+     ],
+     "items": [],
+     "camera": "pan_right"
+    },
+    {
+     "say": "It's down again, Warren.",
+     "speaker": "doris",
+     "set": "suburb",
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.35,
+       "face": "sweating"
+      },
+      {
+       "who": "doris",
+       "x": 0.65,
+       "pose": "crossed",
+       "face": "unimpressed"
+      }
+     ],
+     "items": [],
+     "camera": "close:doris"
+    },
+    {
+     "say": "So the moment it touched forty, he sold.",
+     "speaker": "narrator",
+     "set": {
+      "preset": "stock_exchange",
+      "decor": [
+       "ticker:CITIES SERVICE  40   ▲"
+      ]
+     },
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.4,
+       "face": "happy",
+       "pose": "give"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$40",
+       "x": 0.74,
+       "y": 0.32,
+       "at": "forty",
+       "up": true
+      },
+      {
+       "kind": "stamp",
+       "text": "SOLD",
+       "at": "sold",
+       "x": 0.5,
+       "y": 0.25
+      }
+     ],
+     "camera": "push",
+     "sfx": [
+      "ding"
+     ]
+    },
+    {
+     "say": "He made five dollars.",
+     "speaker": "narrator",
+     "set": {
+      "preset": "stock_exchange",
+      "decor": [
+       "ticker:CITIES SERVICE  40   ▲"
+      ]
+     },
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.5,
+       "face": "happy"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "$5",
+       "on": "warren",
+       "at": "five"
+      }
+     ],
+     "camera": "close:warren"
+    },
+    {
+     "say": "Then he watched the same stock climb past two hundred.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "chart",
+      "title": "Cities Service",
+      "series": [
+       {
+        "name": "Cities Service",
+        "values": [
+         38,
+         27,
+         40,
+         70,
+         120,
+         202
+        ],
+        "end_label": "$202"
+       }
+      ],
+      "labels": [
+       "1942",
+       "later"
+      ]
+     },
+     "music": "sad"
+    },
+    {
+     "say": "Three shares would have been worth six hundred dollars.",
+     "speaker": "narrator",
+     "set": {
+      "preset": "stock_exchange",
+      "decor": [
+       "ticker:CITIES SERVICE  38 1/4   ▼"
+      ]
+     },
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.4,
+       "face": "sad"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$606",
+       "x": 0.72,
+       "y": 0.34,
+       "at": "six"
+      },
+      {
+       "kind": "note",
+       "text": "HE GOT $120",
+       "at": "dollars",
+       "x": 0.72,
+       "y": 0.7
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "He never forgot it.",
+     "speaker": "narrator",
+     "set": "bedroom",
+     "cast": [
+      {
+       "who": "warren",
+       "age": "kid",
+       "x": 0.4,
+       "face": "sad",
+       "pose": "sit"
+      }
+     ],
+     "items": [],
+     "camera": "close:warren",
+     "time": "night",
+     "light": "lamp"
+    },
+    {
+     "say": "Eighty-four years later, the world would call him the greatest investor who ever lived.",
+     "speaker": "narrator",
+     "set": "stage",
+     "cast": [
+      {
+       "who": "warren",
+       "x": 0.5,
+       "face": "happy",
+       "pose": "wave"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "WARREN BUFFETT",
+       "on": "warren"
+      }
+     ],
+     "camera": "pull",
+     "music": "hope"
+    },
+    {
+     "say": "And that one mistake would sit behind almost every big decision he made.",
+     "speaker": "narrator",
+     "set": "stage",
+     "cast": [
+      {
+       "who": "warren",
+       "x": 0.5,
+       "face": "thinking"
+      }
+     ],
+     "items": [],
+     "camera": "close:warren"
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "text": "SOLD TOO EARLY",
+  "who": "warren",
+  "face": "shocked",
+  "shot": 6
+ },
+ "seo": {
+  "title": "Warren Buffett Sold His First Stock Too Early #shorts",
+  "description": "At 11, Warren Buffett bought 3 shares at $38. It fell to $27. He sold at $40. Then it went past $200.\n\n#shorts #warrenbuffett #investing",
+  "tags": [
+   "warren buffett",
+   "first stock",
+   "investing",
+   "berkshire hathaway",
+   "shorts"
+  ]
+ },
+ "vertical": true
+}

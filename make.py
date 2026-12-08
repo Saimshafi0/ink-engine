@@ -58,8 +58,15 @@ def main():
             from engine.studio import build as studio
             studio.make_video(a.script, settings=settings, out_name=a.out, preview=a.preview)
         elif a.kind == "story":
-            from engine import storyshort
-            storyshort.make_short(a.script, settings=settings, out_name=a.out)
+            import json as _j
+            with open(a.script, encoding="utf-8") as _f:
+                _fmt = _j.load(_f).get("format")
+            if _fmt == "studio":
+                from engine.studio import build as studio
+                studio.make_video(a.script, settings=settings, out_name=a.out)
+            else:
+                from engine import storyshort
+                storyshort.make_short(a.script, settings=settings, out_name=a.out)
         elif a.kind == "video":
             want_shorts = (not a.no_shorts) and settings.get("shorts", True) is not False
             pipeline.make_video(a.script, preview=a.preview, mode=mode, settings=settings, out_name=a.out,

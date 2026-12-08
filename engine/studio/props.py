@@ -529,10 +529,38 @@ def card_svg(text, sub="", p=1.0, w=1920, h=1080):
     t = str(text or "")
     n = int(round(len(t) * max(0.0, min(1.0, p))))
     shown = t[:n]
-    lines = _wrap(shown, 30)[:3] if shown else [""]
+    lines = _wrap(shown, max(12, int(w / 64)))[:4] if shown else [""]
     body = [f'<rect x="0" y="0" width="{w}" height="{h}" fill="#0b0b0d"/>']
     for i, l in enumerate(lines):
         body.append(_t(w / 2, h / 2 - (len(lines) - 1) * 62 + i * 124, l, 116, "#f6f3ea", "Patrick Hand", "400"))
     if sub and p >= .99:
         body.append(_t(w / 2, h / 2 + 70 + len(lines) * 62, str(sub).upper(), 46, "#9a968c", "Oswald", "500"))
+    return doc(w, h, "".join(body))
+
+
+def cta_svg(shot, aspect=9 / 16, p=1.0):
+    """End screen for shorts: WANT THE FULL VIDEO? / COMMENT BELOW (arrow) / red SUBSCRIBE button."""
+    w, h = (1080, 1920) if aspect < 1 else (1920, 1080)
+    top = str(shot.get("text") or "WANT THE FULL VIDEO?").upper()
+    sub = str(shot.get("sub") or "COMMENT BELOW").upper()
+    k = min(1.0, max(0.0, p * 1.6))
+    lines = _wrap(top, 13 if aspect < 1 else 24)
+    body = [f'<rect width="{w}" height="{h}" fill="#101014"/>',
+            f'<circle cx="{w / 2}" cy="{h * .42}" r="{w * .62}" fill="#1d1d26"/>']
+    y = h * .22
+    for l in lines:
+        body.append(_t(w / 2, y, l, 118 if aspect < 1 else 104, "#ffe135", "Bangers", "400",
+                       extra=f'stroke="{INK}" stroke-width="10" paint-order="stroke"'))
+        y += 130
+    body.append(_t(w / 2, y + 60, sub, 74, "#f4f1ea", "Oswald", "700"))
+    ay = y + 120
+    body.append(f'<path d="M{w / 2 - 40},{ay} L{w / 2 + 40},{ay} L{w / 2 + 40},{ay + 60} L{w / 2 + 90},{ay + 60} L{w / 2},{ay + 150} '
+                f'L{w / 2 - 90},{ay + 60} L{w / 2 - 40},{ay + 60} Z" fill="#ffe135" stroke="{INK}" stroke-width="6"/>')
+    by = h * (.74 if aspect < 1 else .78)
+    bw, bh = 640 * (.9 + .1 * k), 150 * (.9 + .1 * k)
+    body.append(f'<rect x="{w / 2 - bw / 2}" y="{by - bh / 2}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="#e0262b" stroke="{INK}" stroke-width="6"/>')
+    body.append(_t(w / 2 + 30, by + 4, "SUBSCRIBE", 76, "#ffffff", "Oswald", "700"))
+    bx = w / 2 - bw / 2 + 95
+    body.append(f'<path d="M{bx - 26},{by + 24} L{bx - 20},{by - 12} Q{bx},{by - 42} {bx + 20},{by - 12} L{bx + 26},{by + 24} Z" fill="#fff"/>'
+                f'<circle cx="{bx}" cy="{by + 34}" r="8" fill="#fff"/>')
     return doc(w, h, "".join(body))

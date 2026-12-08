@@ -234,3 +234,58 @@ def write(key, topic, minutes=12, out_dir=None, progress=None):
     nshots = sum(len(c["shots"]) for c in data["chapters"])
     step(100, f"Done: {nshots} shots, {len(data['cast'])} characters. {len(notes)} auto-fixes.")
     return path
+
+
+SHORT_RULES = """1-MINUTE STORY SHORT (9:16, YouTube Shorts). Same characters and drawing style as the long videos.
+- 125-150 spoken words in total (about 55 seconds), 16-22 shots, 4-10 words per shot.
+- Second 0-2: the most surprising true moment. No intro.
+- Plant one question in the first 5 seconds that the short answers at the end.
+- Around the middle: one twist line that changes what we thought.
+- End on a quiet, strong line that makes people replay or comment. (A "Want the full video? Comment below" end card is
+  added automatically - do not write it.)
+- Tone: third person, calm documentary narrator, short clear sentences, understated. Facts inside the action.
+- 1-2 short lines spoken by the real person (speaker = their key) if it fits.
+- The picture follows the words exactly: numbers / years / ages / prices on screen, popping on their word.
+- Characters stand near the centre (x 0.35-0.65): the frame is tall and narrow. Use close:<who> and two_shot often.
+- No shaking unless something really crashes. No gore."""
+
+
+def write_short(key, topic, out_dir=None, progress=None, voice="g:Charon"):
+    """Topic -> research -> one studio script in 9:16 (vertical: true) with checks."""
+    def step(p, m):
+        if progress:
+            progress(p, m)
+    step(5, "Research...")
+    res = STY.research(key, topic)
+    step(35, "Writing the 1-minute story...")
+    p = f"""You write and direct premium animated 1-minute true-story shorts. TOPIC: "{topic}"
+RESEARCH (use only these facts): {json.dumps(res, ensure_ascii=False)[:16000]}
+
+{SHORT_RULES}
+
+{VISUAL_RULES}
+
+{schema_doc()}
+
+Return ONLY JSON:
+{{"title": "under 60 chars", "vertical": true,
+ "narrator": {{"voice": "{voice}", "kokoro": "bm_george", "style": "calm, thoughtful documentary narrator, understated"}},
+ "cast": {{"key": {{"name": "", "look": {{...}}, "ages": {{}}, "gender": "male|female", "voice": "g:...", "style": ""}}}},
+ "chapters": [{{"title": "", "shots": [SHOT, ...]}}],
+ "thumbnail": {{"text": "2-4 WORDS", "who": "cast key", "face": "shocked"}},
+ "seo": {{"title": "", "description": "2 lines + #shorts and 2 hashtags", "tags": ["10 tags"]}}}}"""
+    data = _json(key, p, temp=0.85)
+    if not isinstance(data, dict) or not data.get("chapters"):
+        raise G.GeminiError("Gemini ne short ki script nahi di. Dobara koshish karein.")
+    data["format"] = "studio"
+    data["vertical"] = True
+    data.setdefault("music", "calm")
+    step(85, "Checks...")
+    check_and_fix(data)
+    data = B.normalize(data)
+    out_dir = out_dir or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "short-" + slug(data.get("title") or topic, 46) + ".json")
+    safe_write_json(path, data)
+    step(100, "Done")
+    return path, data

@@ -20,6 +20,7 @@ FPS = 30
 SW, SH = 1920.0, 1080.0
 VB = ST.VB                       # layer view box (with margins)
 CHAR_H = 520.0                   # adult height on stage (feet to top of head), stage units
+VWF = 1.0                        # view width factor: 1 for 16:9, ~0.316 for a 9:16 short (set per shot)
 LOCAL_H = 365.0                  # adult height in chars.py local units
 
 
@@ -182,6 +183,9 @@ class Item:
                         "price": .17, "number": .17, "big": .36}.get(k, .22) * SW
             if self.size:
                 target_w = self.size * SW
+            if self.spec.get("_vert"):
+                small = k in ("tag", "label", "price", "number", "stamp", "calendar", "ticker", "note", "speech", "thought", "big")
+                target_w = min(target_w * .75, SW * VWF * .55) if small else min(target_w * 1.25, SW * VWF * .9)
             sc = target_w / max(1.0, bw)
             self.w, self.h = bw * sc, bh * sc
         a = actors.get(self.on) if isinstance(self.on, str) else None
@@ -201,7 +205,13 @@ class Item:
                 self.cy = (hb[1] + hb[3]) / 2
         elif isinstance(self.on, dict):
             self.cx, self.cy = SW * float(self.on.get("x", .5)), SH * float(self.on.get("y", .4))
-        # keep inside the stage
+        # keep inside the stage (for a 9:16 short: inside the tall centre window, stacked above the people)
+        if self.spec.get("_vert") and a is None and k not in ("speech", "thought"):
+            self.cx = SW / 2 + (self.cx - SW / 2) * .25
+        if self.spec.get("_vert"):
+            half = SW * VWF / 2
+            lo, hi = SW / 2 - half + self.w / 2 + 12, SW / 2 + half - self.w / 2 - 12
+            self.cx = min(max(lo, self.cx), hi) if lo <= hi else SW / 2
         self.cx = min(SW - self.w / 2 - 30, max(self.w / 2 + 30, self.cx))
         self.cy = min(SH - self.h / 2 - 20, max(self.h / 2 + 20, self.cy))
 
@@ -240,13 +250,13 @@ def fit_zoom(box, margin=.1, zmax=2.2):
     """Largest zoom (>=1) at which `box` (+margin) fits in a 16:9 frame."""
     bw = (box[2] - box[0]) * (1 + 2 * margin)
     bh = (box[3] - box[1]) * (1 + 2 * margin)
-    z = min(SW / max(1.0, bw), SH / max(1.0, bh))
+    z = min(SW * VWF / max(1.0, bw), SH / max(1.0, bh))
     return max(1.0, min(zmax, z))
 
 
 def clamp_center(cx, cy, z, protect):
     """Keep the view inside the stage (+ layer margins) AND keep the protected box inside the view."""
-    vw, vh = SW / z, SH / z
+    vw, vh = SW * VWF / z, SH / z
     mx, my = 120.0, 70.0
     cx = min(SW + mx - vw / 2, max(-mx + vw / 2, cx))
     cy = min(SH + my - vh / 2, max(-my + vh / 2, cy))
@@ -282,10 +292,13 @@ def camera_path(cam, actors, items, dur, speaker, extra=()):
     elif cam in ("wide", "establishing", "full"):
         base = (0, 0, SW, SH)
     protect = base
-    z_fit = fit_zoom(base, .08 if cam in ("close", "closeup", "close_up", "face") else .1)
+    z_fit = fit_zoom(base, (.08 if cam in ("close", "closeup", "close_up", "face") else .1) * (.45 if VWF < .8 else 1))
     if cam in ("wide", "establishing", "full"):
         z_fit = 1.0
-    z_fit = min(z_fit, 2.0 if cam in ("close", "closeup", "close_up", "face") else 1.45)
+    if VWF < .8:      # tall frame: fill it with the people, not the empty floor and ceiling
+        z_fit = min(z_fit, 2.7 if cam in ("close", "closeup", "close_up", "face") else 2.0)
+    else:
+        z_fit = min(z_fit, 2.0 if cam in ("close", "closeup", "close_up", "face") else 1.45)
     cx0, cy0 = (base[0] + base[2]) / 2, (base[1] + base[3]) / 2
 
     def at(t):
@@ -299,7 +312,7 @@ def camera_path(cam, actors, items, dur, speaker, extra=()):
         elif cam in ("pan_left", "pan_right"):
             z = max(1.08, z_fit)
             d = 1 if cam == "pan_right" else -1
-            cx = cx0 + d * (k - .5) * (SW / z) * .12
+            cx = cx0 + d * (k - .5) * (SW * VWF / z) * .12
         elif cam == "crash":
             z = max(1.0, z_fit * (.85 + .2 * ease(t / .2)))
         elif cam in ("tilt_up", "tilt_down"):
@@ -326,7 +339,9 @@ def render_shot(task):
     words = task.get("words") or []          # [(norm_word, t_rel)]
     dur = n / FPS
     key = task.get("gemini_key")
-    pxu = OW / SW                            # output px per stage unit at zoom 1
+    global VWF
+    VWF = (OW / OH) / (SW / SH)
+    pxu = OH / SH                            # output px per stage unit at zoom 1
     zmax = 2.1
     kind = str(shot.get("type") or ("card" if shot.get("card") else ("full" if shot.get("full") else "scene"))).lower()
     cmd = [R.ffmpeg_bin(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(FPS),
@@ -335,7 +350,7 @@ def render_shot(task):
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     events = []
     try:
-        if kind == "card":
+        if kind in ("card", "cta"):
             _render_card(proc, shot, task, n, OW, OH)
         else:
             events = _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
@@ -372,7 +387,11 @@ def _render_card(proc, shot, task, n, OW, OH):
         q = round(p * 40) / 40
         im = cache.get(q)
         if im is None:
-            im = V.render(P.card_svg(text, sub, q), OW, OH, cache=True).convert("RGB")
+            if str(shot.get("type")) == "cta":
+                im = V.render(P.cta_svg(shot, OW / OH, q), OW, OH, cache=True).convert("RGB")
+            else:
+                cw, ch = (1920, 1080) if OW >= OH else (1080, 1920)
+                im = V.render(P.card_svg(text, sub, q, cw, ch), OW, OH, cache=True).convert("RGB")
             cache[q] = im
         fr = im
         if i < 6:
@@ -394,6 +413,10 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
     specs = [c for c in (shot.get("cast") or []) if isinstance(c, dict)][:5]
     nact = len(specs)
     slots = {1: [.5], 2: [.33, .67], 3: [.24, .5, .76], 4: [.18, .4, .62, .84], 5: [.14, .32, .5, .68, .86]}.get(nact, [.5])
+    vert = VWF < .8
+
+    def vx(v):                               # 9:16: everything moves towards the centre so it fits the tall frame
+        return .5 + (float(v) - .5) * .38 if vert else float(v)
     for i, c in enumerate(specs):
         who = c.get("who") or f"extra{i}"
         info = cast.get(who) or {}
@@ -411,8 +434,8 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
                          "hair": rnd.choice(["short", "side_part", "curly", "bob"]), "female": rnd.random() < .4})
         look.update(c.get("look") or {})
         depth = str(c.get("depth", "front")).lower()
-        sc = CHAR_H / LOCAL_H * (.78 if depth in ("back", "far") else 1.0)
-        x = SW * float(c.get("x", slots[i % len(slots)]))
+        sc = CHAR_H / LOCAL_H * (.78 if depth in ("back", "far") else 1.0) * (.86 if vert else 1.0)
+        x = SW * vx(c.get("x", slots[i % len(slots)]))
         g = gy - (60 if depth in ("back", "far") else 0) + (40 if depth == "close" else 0)
         if depth == "close":
             sc *= 1.25
@@ -434,6 +457,13 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
     # items
     items = []
     for j, it in enumerate([x for x in (shot.get("items") or []) if isinstance(x, dict)][:6]):
+        if vert:
+            it = dict(it)
+            if isinstance(it.get("x"), (int, float)):
+                it["x"] = vx(it["x"])
+            if isinstance(it.get("on"), dict):
+                it["on"] = dict(it["on"], x=vx(it["on"].get("x", .5)))
+            it["_vert"] = True
         obj = Item(it, words, dur, j, actors, j)
         if obj.kind == "prop":
             obj.place(actors, (1, 1))
@@ -446,6 +476,8 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
         f.setdefault("x", .5)
         f.setdefault("y", .5)
         f.setdefault("size", .62 if f.get("kind") not in ("chart",) else .78)
+        if vert:
+            f["_vert"] = True
         obj = Item(f, words, dur, 0, actors, 99)
         sv, bw, bh = P.element_svg(obj.kind, f, 1.0)
         obj.place(actors, (bw, bh))
@@ -460,7 +492,7 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
             a.car_w = 800 * a.s * 1.3
     extra = []
     sp_ = ST.norm(set_spec)
-    if sp_.get("kind") == "interior":
+    if sp_.get("kind") == "interior" and not vert:
         dec = [str(d).split(":")[0].strip().lower() for d in (sp_.get("decor") or [])]
         if shot.get("sign") or sp_.get("sign") or "sign" in dec:
             extra.append((SW * .3, 60, SW * .7, 190))
@@ -476,7 +508,7 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
     # back / near layers rendered once at the max needed resolution
     zpeak = max(cam(t)[2] for t in (0, dur * .25, dur * .5, dur * .75, dur))
     lay_px = min(4.0, pxu * min(zmax, zpeak) * 1.02)
-    peak = OW / SW * zpeak
+    peak = OH / SH * zpeak
     for a in actors.values():
         a.peak = peak
     for it in items:
@@ -502,6 +534,8 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
             events.append((a.t_react, "hit"))
     tkind = str(shot.get("transition") or "").lower()
     seed = task.get("seed", 1)
+    capg = task.get("groups") or []
+    capcache = {}
     for i in range(n):
         if i % 30 == 0 and task.get("stopfile") and os.path.exists(task["stopfile"]):
             raise KeyboardInterrupt("stopped")
@@ -511,7 +545,7 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
             dx, dy = FX.shake_offset(task.get("t0", 0) + t, 1.0, seed)
             cx, cy = cx + dx * SW, cy + dy * SH
         fr = _view(back_blur if (back_blur is not None) else back, cx, cy, z, OW, OH, lay_px, factor=.9)
-        ppu = OW / SW * z                    # output px per stage unit now
+        ppu = OH / SH * z                    # output px per stage unit now
         # actors (sorted: back first); "behind" actors stand behind the furniture (mid layer)
         order = sorted(actors.values(), key=lambda a: (0 if a.behind else 1, a.gy))
         frame_rgba = fr.convert("RGBA")
@@ -623,14 +657,16 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
             fr = FX.finish_frame(fr, shot, task.get("t0", 0) + t, i, n, None, seed)
         if tkind in ("fade", "flash", "whip") and i < 10:
             fr = FX.transition(fr, tkind, i)
+        if capg:
+            fr = R._caption_on(fr, capg, task.get("t0", 0) + t, capcache, task.get("cap_y", .74))
         proc.stdin.write(fr.tobytes())
     return events
 
 
 def _to_out(lx, ly, cx, cy, z, OW, OH):
     """Stage point -> output pixel (top-left of a sprite)."""
-    ppu = OW / SW * z
-    return (lx - (cx - SW / z / 2)) * ppu, (ly - (cy - SH / z / 2)) * ppu
+    ppu = OH / SH * z
+    return (lx - (cx - SW * VWF / z / 2)) * ppu, (ly - (cy - SH / z / 2)) * ppu
 
 
 def _paste(base, im, ox, oy):
@@ -647,8 +683,14 @@ def _view(img, cx, cy, z, OW, OH, lay_px, factor=1.0, rgba=False):
     zz = 1 + (z - 1) * factor
     ccx = SW / 2 + (cx - SW / 2) * factor
     ccy = SH / 2 + (cy - SH / 2) * factor
-    vw, vh = SW / zz, SH / zz
+    vw, vh = SW * VWF / zz, SH / zz
+    bw, bh = vw * lay_px, vh * lay_px
     x0 = (ccx - vw / 2 - vbx) * lay_px
     y0 = (ccy - vh / 2 - vby) * lay_px
-    box = (x0, y0, x0 + vw * lay_px, y0 + vh * lay_px)
+    # never read outside the layer (parallax / shake can push the window past the margin)
+    W_, H_ = img.size
+    bw, bh = min(bw, W_), min(bh, H_)
+    x0 = min(max(0.0, x0), W_ - bw)
+    y0 = min(max(0.0, y0), H_ - bh)
+    box = (x0, y0, x0 + bw, y0 + bh)
     return img.resize((OW, OH), Image.BILINEAR, box=box)

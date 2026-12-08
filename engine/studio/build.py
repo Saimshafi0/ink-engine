@@ -33,6 +33,8 @@ from ..pipeline import OUT, Progress, safe_write_json, slug
 from . import stage as SG
 from . import genart as GA
 
+SC_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 FPS = 30
 KOKORO_MEN = ["am_michael", "am_adam", "am_eric", "am_liam", "am_onyx", "am_fenrir", "bm_lewis", "bm_fable"]
 KOKORO_WOMEN = ["af_heart", "af_bella", "af_nicole", "bf_emma"]
@@ -70,6 +72,11 @@ def normalize(data):
         if shots:
             out.append(dict(ch, shots=shots))
     data["chapters"] = out
+    if data.get("vertical") and data.get("cta", True) is not False and out:
+        last = out[-1]["shots"]
+        if str(last[-1].get("type")) != "cta":
+            last.append({"type": "cta", "say": data.get("cta_say") or "Want the full video? Comment below. And subscribe.",
+                         "speaker": "narrator", "text": "WANT THE FULL VIDEO?", "sub": "COMMENT BELOW", "sfx": ["ding"]})
     # auto voices for anyone without one (different voice per character)
     used = set()
     nar = data.setdefault("narrator", {})
@@ -271,9 +278,16 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
         pr.set(3, 0, f"{total / 60:.1f} min")
         flat = timeline(flat, words, total)
         res_ = str(settings.get("resolution") or data.get("resolution") or "1080").lower()
-        OW, OH = (3840, 2160) if res_ in ("4k", "2160", "2160p", "uhd") else (1920, 1080)
-        work = os.path.join(folder, "_work")
+        big = res_ in ("4k", "2160", "2160p", "uhd")
+        vert = bool(data.get("vertical"))
+        if vert:
+            OW, OH = (2160, 3840) if big else (1080, 1920)
+        else:
+            OW, OH = (3840, 2160) if big else (1920, 1080)
+        # finished shots are kept in cache/ (also on the cloud), so a re-run after any error only draws what is missing
+        work = os.path.join(SC_ROOT, "cache", "studio", slug(name, 60))
         os.makedirs(work, exist_ok=True)
+        groups = R.caption_groups([dict(w=w["w"], s=w["s"], e=w["e"]) for w in words], max_words=3, max_chars=16) if vert else []
         tasks = []
         for i, f in enumerate(flat):
             sh = f["shot"]
@@ -284,11 +298,14 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
                 env = R.mouth_envelope(audio, t0, n)
                 env = [float(x) for x in env]
             rel = [(R._norm_word(w["w"]), round(w["s"] - t0, 3)) for w in f.get("words", [])]
-            key = hashlib.sha1((json.dumps(sh, sort_keys=True) + json.dumps(rel) + f"st1{n}{OW}" +
+            key = hashlib.sha1((json.dumps(sh, sort_keys=True) + json.dumps(rel) + f"st2{n}{OW}x{OH}" +
                                 json.dumps(data["cast"], sort_keys=True)).encode()).hexdigest()[:12]
             tasks.append(dict(idx=i, shot=sh, frames=n, W=OW, H=OH, out=os.path.join(work, f"s_{i:04d}_{key}.mp4"), reuse=True,
                               words=rel, cast=data["cast"], env=env, seed=i * 7 + 1, set_seed=(f["chapter"] * 31 + 7),
-                              t0=t0, stopfile=pr.stop, gemini_key=settings.get("gemini_key")))
+                              t0=t0, stopfile=pr.stop, gemini_key=settings.get("gemini_key"),
+                              groups=([g for g in groups if g[-1]["e"] + .7 >= t0 and g[0]["s"] - .1 <= f["f1"] / FPS]
+                                      if vert and sh.get("type") not in ("card", "cta") and not sh.get("full") else []),
+                              cap_y=.74))
         pr.set(4, 0, f"{len(tasks)} shots")
         res = run_pool(tasks, progress=lambda fr: pr.set(4, fr, f"{int(fr * len(tasks))}/{len(tasks)} shots"))
         segs = [res[i] for i in range(len(tasks))]
@@ -301,8 +318,11 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
                 evs.append((t0 + .05 + k * .3, kind))
             if sh.get("type") == "card" or (i and flat[i - 1]["chapter"] != f["chapter"]):
                 evs.append((max(0.0, t0 - .1), "whoosh"))
+            last_pop = -9.0
             for (te, kind) in R.segment_events(tasks[i]["out"]):
-                evs.append((t0 + te, kind))
+                if t0 + te - last_pop > .6:          # a few soft pops, never a wall of sound
+                    evs.append((t0 + te, "soft" if kind == "pop" else kind))
+                    last_pop = t0 + te
         moods = []
         for f in flat:
             sh = f["shot"]
@@ -310,11 +330,11 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
                                     "sad": "sad"}.get(str(sh.get("mood") or ""), None)
             moods.append((f["f0"] / FPS, f["f1"] / FPS, A.norm_music(m or data.get("music", "calm"))))
         amb = [(f["f0"] / FPS, f["f1"] / FPS, str(f["shot"]["ambience"])) for f in flat if f["shot"].get("ambience")]
-        mixd = A.mix(audio, sorted(evs), music_db=-25.0, seed=3, moods=moods, ambience=amb)
+        mixd = A.mix(audio, sorted(evs), music_db=(-26.0 if vert else -25.0), seed=3, moods=moods, ambience=amb if not vert else [])
         wav = os.path.join(work, "audio.wav")
         A.write_wav(wav, mixd)
         pr.set(6)
-        mp4 = os.path.join(folder, "video.mp4")
+        mp4 = os.path.join(folder, "short.mp4" if vert else "video.mp4")
         R.concat(segs, wav, mp4, work)
         pr.set(7)
         CAP.write_srt([dict(w=w["w"], s=w["s"], e=w["e"], chunk=w["shot"], sent=w["shot"]) for w in words],
@@ -325,10 +345,15 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
             log(f"NOTE: storyboard skipped ({e})")
         try:
             thumbnail(data, flat, folder, settings)
+            if vert:
+                thumbnail(data, flat, folder, settings, vertical=True)
         except Exception as e:
             traceback.print_exc()
             log(f"NOTE: thumbnail skipped ({e})")
-        write_seo(data, flat, folder, total)
+        try:
+            write_seo(data, flat, folder, total)
+        except Exception as e:
+            log(f"NOTE: SEO text skipped ({e})")
         shutil.rmtree(work, ignore_errors=True)
         meta = dict(title=data.get("title"), duration=round(total, 1), shots=len(flat), style="studio", preview=preview)
         safe_write_json(os.path.join(folder, "meta.json"), meta)
@@ -373,7 +398,7 @@ def storyboard(segs, folder):
         os.remove(f)
 
 
-def thumbnail(data, flat, folder, settings):
+def thumbnail(data, flat, folder, settings, vertical=False):
     """Thumbnail: the main character big and close (strong face), one key object/number, huge readable text."""
     from PIL import Image, ImageDraw
     from . import svg as Vs
@@ -400,7 +425,8 @@ def thumbnail(data, flat, folder, settings):
     sh["items"] = []
     sh.pop("full", None)
     tmp = os.path.join(folder, "_thumb.mp4")
-    SG.render_shot(dict(idx=0, shot=sh, frames=2, W=1280, H=720, out=tmp, words=[], cast=data["cast"], env=None, seed=3,
+    TW, TH = (1080, 1920) if vertical else (1280, 720)
+    SG.render_shot(dict(idx=0, shot=sh, frames=2, W=TW, H=TH, out=tmp, words=[], cast=data["cast"], env=None, seed=3,
                         set_seed=7, gemini_key=settings.get("gemini_key")))
     png = os.path.join(folder, "_thumb.png")
     os.system(f'"{R.ffmpeg_bin()}" -v error -y -i "{tmp}" -frames:v 1 "{png}"')
@@ -411,10 +437,12 @@ def thumbnail(data, flat, folder, settings):
     y = 60
     for li, l in enumerate([x for x in lines if x]):
         sv, w, h = P.element_svg("big", {"text": l, "color": "#ffe135" if li == len(lines) - 1 else "#ffffff"}, 1.0)
-        tim = Vs.render(sv, int(min(640, 120 + 70 * len(l))))
-        base.alpha_composite(tim, (20, y))
+        tim = Vs.render(sv, int(min(TW * (.5 if not vertical else .9), 120 + 70 * len(l) * (1.4 if vertical else 1))))
+        x_ = 20 if not vertical else int((TW - tim.size[0]) / 2)
+        base.alpha_composite(tim, (x_, y + (int(TH * .06) if vertical else 0)))
         y += int(tim.size[1] * .82)
-    base.convert("RGB").save(os.path.join(folder, "thumbnail.jpg"), quality=92)
+    name = "cover_vertical.jpg" if vertical else ("thumbnail_16x9.jpg" if data.get("vertical") else "thumbnail.jpg")
+    base.convert("RGB").save(os.path.join(folder, name), quality=92)
     for p in (tmp, png, tmp + ".ev.json"):
         try:
             os.remove(p)
@@ -444,3 +472,10 @@ def write_seo(data, flat, folder, total):
         fh.write(desc + "\n")
     with open(os.path.join(folder, "tags.txt"), "w", encoding="utf-8") as fh:
         fh.write(", ".join(seo.get("tags") or []))
+    if data.get("vertical"):
+        d2 = seo.get("description") or title
+        if "#shorts" not in d2.lower():
+            d2 += "\n\n#shorts"
+        with open(os.path.join(folder, "info.txt"), "w", encoding="utf-8") as fh:
+            fh.write(f"TITLE:\n{title}\n\nDESCRIPTION:\n{d2}\n\nTAGS:\n{', '.join(seo.get('tags') or [])}\n\n"
+                     f"COVER: cover_vertical.jpg\nLength: {total:.1f} s\n")
