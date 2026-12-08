@@ -1,0 +1,588 @@
+{
+  "title": "The Balham Underground Disaster",
+  "vertical": true,
+  "narrator": {
+    "voice": "g:Achird",
+    "kokoro": "bm_george",
+    "style": "calm, thoughtful documentary narrator, understated"
+  },
+  "cast": {
+    "warden": {
+      "name": "ARP Warden",
+      "gender": "male",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "short",
+        "hair_color": "brown",
+        "facial": "mustache",
+        "outfit": "suit",
+        "color": "charcoal",
+        "hat": "helmet",
+        "hat_color": "white",
+        "badge": true
+      },
+      "voice": "g:Charon",
+      "kokoro": "am_michael"
+    },
+    "driver": {
+      "name": "Clifford Cooper",
+      "gender": "male",
+      "voice": "g:en_001",
+      "style": "shocked, breathless",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "light",
+        "hair": "short",
+        "hair_color": "black",
+        "outfit": "uniform",
+        "color": "navy",
+        "hat": "cap",
+        "hat_color": "navy"
+      },
+      "kokoro": "am_adam"
+    },
+    "survivor": {
+      "name": "Shelterer",
+      "gender": "female",
+      "voice": "g:en_003",
+      "style": "hushed, trembling",
+      "look": {
+        "female": true,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "bun",
+        "hair_color": "brown",
+        "outfit": "coat",
+        "color": "brown"
+      },
+      "kokoro": "af_heart"
+    }
+  },
+  "chapters": [
+    {
+      "title": "The Crater",
+      "shots": [
+        {
+          "say": "A double-decker bus plunges thirty feet into a London street.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "exterior",
+            "sky": "night",
+            "ground": "road",
+            "near": [
+              "car",
+              "lamp"
+            ],
+            "buildings": [
+              "shop:BALHAM"
+            ]
+          },
+          "cast": [
+            {
+              "who": "driver",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "shocked",
+              "in": "bus",
+              "do": "fall"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ROUTE 88",
+              "on": "driver",
+              "at": "bus"
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "fx": [
+            "smoke",
+            "shake"
+          ],
+          "sfx": [
+            "boom",
+            "hit"
+          ]
+        },
+        {
+          "say": "Why did this surface crash drown sixty-four people deep underground?",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "tiles",
+            "wall_color": "#ffffff",
+            "floor": "concrete",
+            "decor": [
+              "sign:NORTHBOUND"
+            ]
+          },
+          "cast": [
+            {
+              "who": "survivor",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "look",
+              "face": "worried",
+              "hold": "blanket"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "32 FEET DOWN",
+              "at": "underground",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              }
+            }
+          ],
+          "camera": "push",
+          "mood": "dark",
+          "music": "tension"
+        }
+      ]
+    },
+    {
+      "title": "The Shelter",
+      "shots": [
+        {
+          "say": "",
+          "type": "card",
+          "card": "October 14, 1940",
+          "sub": "Balham Station, London",
+          "camera": "static",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "By sunset, six hundred people are huddled on the platforms.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "tiles",
+            "floor": "concrete",
+            "furniture": "bench"
+          },
+          "cast": [
+            {
+              "who": "survivor",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "sit",
+              "face": "neutral",
+              "hold": "mug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "600 SHELTERERS",
+              "at": "hundred",
+              "on": "survivor"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "normal"
+        },
+        {
+          "say": "At 8:02 PM, a fourteen-hundred kilogram bomb strikes the road.",
+          "speaker": "narrator",
+          "set": "downtown",
+          "time": "night",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "bomb",
+              "x": 0.5,
+              "y": 0.1,
+              "anim": "fall",
+              "at": "bomb"
+            },
+            {
+              "kind": "label",
+              "text": "1,400 KG",
+              "at": "kilogram",
+              "on": {
+                "x": 0.6,
+                "y": 0.4
+              }
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "fx": [
+            "flicker"
+          ],
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "The road just opened in front of me and down we went.",
+          "speaker": "driver",
+          "set": "downtown",
+          "time": "night",
+          "cast": [
+            {
+              "who": "driver",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "shocked",
+              "in": "bus"
+            }
+          ],
+          "camera": "close:driver",
+          "mood": "danger",
+          "fx": [
+            "smoke"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Flood",
+      "shots": [
+        {
+          "say": "The explosion fractures a massive water main and a sewer line.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "brick",
+            "floor": "dirt"
+          },
+          "items": [
+            {
+              "kind": "label",
+              "text": "7-INCH MAIN",
+              "at": "water",
+              "on": {
+                "x": 0.3,
+                "y": 0.5
+              }
+            },
+            {
+              "kind": "label",
+              "text": "TRUNK SEWER",
+              "at": "sewer",
+              "on": {
+                "x": 0.7,
+                "y": 0.5
+              }
+            }
+          ],
+          "camera": "push",
+          "mood": "dark",
+          "sfx": [
+            "whoosh"
+          ],
+          "cast": []
+        },
+        {
+          "say": "Suddenly, it isn't the blast that kills, but the city's own water.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "tiles",
+            "floor": "concrete"
+          },
+          "cast": [
+            {
+              "who": "survivor",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "tremble",
+              "face": "scared",
+              "do": "duck"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "dark",
+          "fx": [
+            "dust",
+            "flicker"
+          ],
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "The lights went out and the place filled with blinding white dust.",
+          "speaker": "survivor",
+          "set": "black",
+          "cast": [
+            {
+              "who": "survivor",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "hold",
+              "face": "scared",
+              "hold": "blanket"
+            }
+          ],
+          "camera": "close:survivor",
+          "mood": "dark",
+          "fx": [
+            "dust"
+          ],
+          "sfx": [
+            "riser"
+          ]
+        },
+        {
+          "say": "Icy, foul-smelling sludge rushes down the platform in absolute darkness.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "tiles",
+            "floor": "concrete"
+          },
+          "items": [
+            {
+              "kind": "big",
+              "text": "BLACK SLUDGE",
+              "at": "sludge",
+              "on": {
+                "x": 0.5,
+                "y": 0.8
+              }
+            }
+          ],
+          "camera": "tilt_down",
+          "mood": "dark",
+          "fx": [
+            "fog"
+          ],
+          "sfx": [
+            "whoosh"
+          ],
+          "cast": []
+        }
+      ]
+    },
+    {
+      "title": "The Rescue",
+      "shots": [
+        {
+          "say": "Rescuers find the escalators submerged under three feet of sewage.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "tiles",
+            "floor": "concrete",
+            "decor": [
+              "sign:ESCALATORS"
+            ]
+          },
+          "cast": [
+            {
+              "who": "warden",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "look",
+              "face": "worried",
+              "hold": "lamp"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "3 FEET DEEP",
+              "at": "three",
+              "on": "warden"
+            }
+          ],
+          "camera": "push",
+          "mood": "dark",
+          "light": "spot"
+        },
+        {
+          "say": "The liquid mud was pouring down like lava, thick and foul.",
+          "speaker": "warden",
+          "cast": [
+            {
+              "who": "warden",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "disgusted"
+            }
+          ],
+          "camera": "close:warden",
+          "mood": "dark"
+        },
+        {
+          "say": "Survivors walk single file through tunnels toward the next station.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "brick",
+            "floor": "rails"
+          },
+          "cast": [
+            {
+              "who": "survivor",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "walk",
+              "face": "scared",
+              "do": "walk_to:0.8"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "TOOTING BEC",
+              "at": "station",
+              "on": "survivor"
+            }
+          ],
+          "camera": "pan_right",
+          "mood": "dark",
+          "light": "spot"
+        },
+        {
+          "say": "Sixty-six people perish, mostly by drowning in the viscous slurry.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "tiles",
+            "floor": "concrete"
+          },
+          "items": [
+            {
+              "kind": "big",
+              "text": "66 DEAD",
+              "at": "Sixty-six",
+              "on": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "camera": "static",
+          "mood": "sad",
+          "music": "sad",
+          "cast": []
+        }
+      ]
+    },
+    {
+      "title": "The All Clear",
+      "shots": [
+        {
+          "say": "At 5:35 AM, the sirens signal the end of the raid.",
+          "speaker": "narrator",
+          "set": "downtown",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "OCT 15",
+              "at": "AM"
+            }
+          ],
+          "camera": "wide",
+          "mood": "dawn",
+          "sfx": [
+            "alarm"
+          ],
+          "cast": []
+        },
+        {
+          "say": "Daylight reveals the bus still wedged in its muddy grave.",
+          "speaker": "narrator",
+          "set": "downtown",
+          "time": "day",
+          "cast": [
+            {
+              "who": "driver",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "look",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "bus",
+              "x": 0.6,
+              "y": 0.5,
+              "size": 0.3
+            }
+          ],
+          "camera": "wide",
+          "mood": "normal"
+        },
+        {
+          "say": "The station reopened weeks later, but the tunnels never felt safe again.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "exterior",
+            "sky": "day",
+            "buildings": [
+              "shop:BALHAM STATION"
+            ]
+          },
+          "items": [
+            {
+              "kind": "label",
+              "text": "12 WEEKS LATER",
+              "at": "weeks",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              }
+            }
+          ],
+          "camera": "pull",
+          "mood": "normal",
+          "music": "silence",
+          "cast": []
+        },
+        {
+          "type": "cta",
+          "say": "Want the full video? Comment below. And subscribe.",
+          "speaker": "narrator",
+          "text": "WANT THE FULL VIDEO?",
+          "sub": "COMMENT BELOW",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "text": "FLOODED UNDERGROUND",
+    "who": "survivor",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "The Balham Underground Station Bombing",
+    "description": "The tragic true story of the Balham station disaster during the Blitz. When a bomb hit a bus, the shelter below became a trap. #theblitz #history",
+    "tags": [
+      "the blitz",
+      "balham",
+      "london",
+      "ww2",
+      "true story",
+      "underground",
+      "bombing",
+      "1940",
+      "disaster",
+      "history"
+    ]
+  },
+  "format": "studio",
+  "music": "calm"
+}
