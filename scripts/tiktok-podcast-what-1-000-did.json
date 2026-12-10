@@ -1,0 +1,965 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "podcast",
+  "title": "What $1,000 in Nvidia in 2015 Became",
+  "topic": "$1,000 in Nvidia in 2015",
+  "part": 1,
+  "parts": 1,
+  "series": "What $1,000 Did",
+  "music": "calm",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.15,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "cast": {
+    "jensen_huang": {
+      "name": "Jensen Huang",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "light",
+        "hair": "short",
+        "hair_color": "dark_gray",
+        "glasses": true,
+        "facial": "clean",
+        "build": "medium",
+        "outfit": "jacket",
+        "color": "black",
+        "color2": "charcoal",
+        "tie": false,
+        "hat": false
+      },
+      "ages": {
+        "2015": "adult",
+        "2024": "old"
+      },
+      "gender": "male",
+      "voice": "g:Orus",
+      "style": "confident tech founder speaking on a keynote stage",
+      "kokoro": "am_michael"
+    },
+    "gamer_investor": {
+      "name": "2015 PC Gamer",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "medium",
+        "hair": "messy",
+        "hair_color": "brown",
+        "glasses": false,
+        "facial": "stubble",
+        "build": "average",
+        "outfit": "hoodie",
+        "color": "navy",
+        "color2": "green",
+        "tie": false,
+        "hat": false
+      },
+      "ages": {
+        "2015": "adult",
+        "2024": "adult"
+      },
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "everyday suburban gamer clicking buy on a desktop browser",
+      "kokoro": "am_adam"
+    },
+    "colette_kress": {
+      "name": "Colette Kress",
+      "look": {
+        "female": true,
+        "age": "adult",
+        "skin": "light",
+        "hair": "shoulder",
+        "hair_color": "blonde",
+        "glasses": false,
+        "facial": "clean",
+        "build": "medium",
+        "outfit": "blazer",
+        "color": "slate",
+        "color2": "white",
+        "tie": false,
+        "hat": false
+      },
+      "ages": {
+        "2015": "adult",
+        "2024": "adult"
+      },
+      "gender": "female",
+      "voice": "g:Aoede",
+      "style": "sharp corporate CFO presenting quarterly numbers",
+      "kokoro": "af_heart"
+    },
+    "maya": {
+      "name": "Maya",
+      "gender": "female",
+      "voice": "g:Kore",
+      "kokoro": "af_heart",
+      "speed": 1.12,
+      "style": "sharp, curious, a little sarcastic; asks what the viewer is thinking",
+      "look": {
+        "female": true,
+        "skin": "tan",
+        "hair": "ponytail",
+        "hair_color": "dark_brown",
+        "outfit": "hoodie",
+        "color": "teal",
+        "hat": "headphones",
+        "hat_color": "#2d2d33"
+      }
+    },
+    "leo": {
+      "name": "Leo",
+      "gender": "male",
+      "voice": "g:Puck",
+      "kokoro": "am_puck",
+      "speed": 1.12,
+      "style": "upbeat money nerd who tells the story with energy and real numbers",
+      "look": {
+        "skin": "light",
+        "hair": "curly",
+        "hair_color": "brown",
+        "glasses": "round",
+        "facial": "beard",
+        "outfit": "shirt",
+        "color": "orange",
+        "hat": "headphones",
+        "hat_color": "#2d2d33"
+      }
+    }
+  },
+  "chapters": [
+    {
+      "title": "What $1,000 Did: Nvidia 2015",
+      "shots": [
+        {
+          "say": "A thousand bucks in Nvidia hit $275,889.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "sit",
+              "face": "neutral",
+              "react": "shocked",
+              "react_pose": "facepalm",
+              "at": "hit"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "explain",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "$1,000 TO $275,889",
+              "on": {
+                "x": 0.5,
+                "y": 0.22
+              }
+            }
+          ],
+          "camera": "close:leo",
+          "sfx": [
+            "boom"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "Wait, how many buyers actually held to win?",
+          "speaker": "maya",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "shrug",
+              "face": "shocked"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "think",
+              "face": "smug",
+              "react": "smug",
+              "at": "held"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "HOW MANY HELD?",
+              "on": "maya",
+              "at": "held"
+            }
+          ],
+          "camera": "close:maya"
+        },
+        {
+          "say": "Picture a 2015 gamer buying a GTX 970.",
+          "speaker": "leo",
+          "vo": true,
+          "set": "bedroom",
+          "time": "night",
+          "cast": [
+            {
+              "who": "gamer_investor",
+              "age": "adult",
+              "x": 0.48,
+              "pose": "sit",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "computer",
+              "x": 0.62,
+              "y": 0.55,
+              "size": 0.18
+            },
+            {
+              "kind": "calendar",
+              "text": "2015",
+              "on": {
+                "x": 0.3,
+                "y": 0.25
+              },
+              "at": "2015"
+            },
+            {
+              "kind": "tag",
+              "text": "GEFORCE GTX 970",
+              "on": {
+                "x": 0.6,
+                "y": 0.35
+              },
+              "at": "GTX"
+            }
+          ],
+          "camera": "auto",
+          "sfx": [
+            "pop"
+          ],
+          "music": "calm",
+          "transition": "whip"
+        },
+        {
+          "say": "He logs into Scottrade, pays a ten-dollar fee.",
+          "speaker": "leo",
+          "vo": true,
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "gamer_investor",
+              "age": "adult",
+              "x": 0.45,
+              "pose": "lean",
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "laptop",
+              "x": 0.6,
+              "y": 0.58,
+              "size": 0.16
+            },
+            {
+              "kind": "label",
+              "text": "SCOTTRADE",
+              "on": {
+                "x": 0.55,
+                "y": 0.28
+              },
+              "at": "Scottrade"
+            },
+            {
+              "kind": "price",
+              "text": "$7-$10 FEE",
+              "on": {
+                "x": 0.62,
+                "y": 0.4
+              },
+              "at": "ten-dollar",
+              "up": false
+            }
+          ],
+          "camera": "close:gamer_investor",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "He buys 49 whole shares at $20.13 each.",
+          "speaker": "leo",
+          "vo": true,
+          "set": "table_top",
+          "full": {
+            "kind": "document",
+            "title": "SCOTTRADE ORDER CONFIRMATION",
+            "lines": [
+              "DATE: JAN 2, 2015",
+              "TICKER: NVDA",
+              "49 WHOLE SHARES @ $20.13",
+              "NO FRACTIONAL SHARES"
+            ],
+            "signature": "EXECUTED"
+          },
+          "camera": "static",
+          "sfx": [
+            "whoosh"
+          ],
+          "cast": []
+        },
+        {
+          "say": "Wait, didn't Nvidia only make gaming chips then?",
+          "speaker": "maya",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "point_left",
+              "face": "confused"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "crossed",
+              "face": "smug",
+              "react": "smug",
+              "react_pose": "explain",
+              "at": "gaming"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ONLY GAMING?",
+              "on": "maya",
+              "at": "gaming"
+            }
+          ],
+          "camera": "two_shot",
+          "transition": "whip"
+        },
+        {
+          "say": "Everyone thought that, including Wall Street.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "sit",
+              "face": "thinking",
+              "react": "confused",
+              "at": "Wall"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "point_up",
+              "face": "smug"
+            }
+          ],
+          "camera": "close:leo"
+        },
+        {
+          "say": "We are all-in on deep learning.",
+          "speaker": "jensen_huang",
+          "set": "stage",
+          "sign": "GTC 2015",
+          "cast": [
+            {
+              "who": "jensen_huang",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "present",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "MARCH 2015",
+              "on": {
+                "x": 0.3,
+                "y": 0.25
+              }
+            },
+            {
+              "kind": "tag",
+              "text": "ALL-IN ON AI",
+              "on": "jensen_huang",
+              "at": "all-in"
+            }
+          ],
+          "camera": "close:jensen_huang",
+          "sfx": [
+            "crowd"
+          ],
+          "music": "hope",
+          "transition": "flash"
+        },
+        {
+          "say": "In May, Nvidia kills cell modems for AI tech.",
+          "speaker": "leo",
+          "vo": true,
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "jensen_huang",
+              "age": "adult",
+              "x": 0.45,
+              "pose": "explain",
+              "face": "smug"
+            },
+            {
+              "who": "colette_kress",
+              "age": "adult",
+              "x": 0.63,
+              "pose": "sit",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "MAY 2015",
+              "on": {
+                "x": 0.3,
+                "y": 0.25
+              }
+            },
+            {
+              "kind": "stamp",
+              "text": "MODEMS SHUT DOWN",
+              "on": {
+                "x": 0.52,
+                "y": 0.42
+              },
+              "at": "kills"
+            },
+            {
+              "kind": "tag",
+              "text": "AI + CARS",
+              "on": {
+                "x": 0.62,
+                "y": 0.3
+              },
+              "at": "AI"
+            }
+          ],
+          "camera": "auto",
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "For seven months, the stock goes totally nowhere.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "lean",
+              "face": "neutral",
+              "react": "unimpressed",
+              "at": "totally"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "shrug",
+              "face": "unimpressed"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "7 MONTHS FLAT",
+              "on": "leo",
+              "at": "seven"
+            }
+          ],
+          "camera": "close:leo",
+          "music": "tension"
+        },
+        {
+          "say": "Then Black Monday hits, and Nvidia crashes hard.",
+          "speaker": "leo",
+          "vo": true,
+          "set": "explainer",
+          "full": {
+            "kind": "chart",
+            "title": "BLACK MONDAY - AUG 24, 2015",
+            "series": [
+              {
+                "name": "NVDA",
+                "values": [
+                  22.95,
+                  22.1,
+                  21.2,
+                  20.27
+                ],
+                "end_label": "$20.27"
+              }
+            ],
+            "labels": [
+              "AUG 7",
+              "AUG 24"
+            ]
+          },
+          "camera": "static",
+          "mood": "danger",
+          "sfx": [
+            "hit"
+          ],
+          "cast": []
+        },
+        {
+          "say": "His thousand bucks shrinks down to $993.",
+          "speaker": "leo",
+          "vo": true,
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "gamer_investor",
+              "age": "adult",
+              "x": 0.48,
+              "pose": "facepalm",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$993",
+              "on": "gamer_investor",
+              "at": "$993",
+              "up": false
+            },
+            {
+              "kind": "tag",
+              "text": "IN THE RED",
+              "on": {
+                "x": 0.55,
+                "y": 0.35
+              },
+              "at": "shrinks"
+            }
+          ],
+          "camera": "close:gamer_investor",
+          "mood": "danger",
+          "music": "danger"
+        },
+        {
+          "say": "Seven months for zero profit? Did he panic?",
+          "speaker": "maya",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "point",
+              "face": "worried"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "sit",
+              "face": "neutral",
+              "react": "smug",
+              "react_pose": "point_up",
+              "at": "zero"
+            }
+          ],
+          "camera": "close:maya"
+        },
+        {
+          "say": "He held, and November earnings hit $1.3 billion.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "sit",
+              "face": "thinking",
+              "react": "shocked",
+              "at": "$1.3"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "present",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "NOV 2015",
+              "on": {
+                "x": 0.3,
+                "y": 0.25
+              },
+              "at": "November"
+            },
+            {
+              "kind": "price",
+              "text": "Q3 RECORD: $1.305B",
+              "on": "leo",
+              "at": "$1.3",
+              "up": true
+            }
+          ],
+          "camera": "close:leo",
+          "sfx": [
+            "ding"
+          ],
+          "music": "hope"
+        },
+        {
+          "say": "Days later, Google launches TensorFlow built for Nvidia.",
+          "speaker": "leo",
+          "vo": true,
+          "set": "explainer",
+          "full": {
+            "kind": "newspaper",
+            "title": "THE TECH CHRONICLE",
+            "headline": "GOOGLE OPENS TENSORFLOW WITH NVIDIA CUDA"
+          },
+          "camera": "static",
+          "sfx": [
+            "whoosh"
+          ],
+          "cast": []
+        },
+        {
+          "say": "By December 31, those shares reach $1,615.",
+          "speaker": "leo",
+          "vo": true,
+          "set": "stock_exchange",
+          "cast": [
+            {
+              "who": "gamer_investor",
+              "age": "adult",
+              "x": 0.48,
+              "pose": "celebrate",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "DEC 31, 2015",
+              "on": {
+                "x": 0.3,
+                "y": 0.25
+              },
+              "at": "December"
+            },
+            {
+              "kind": "price",
+              "text": "$32.96/SHARE",
+              "on": {
+                "x": 0.62,
+                "y": 0.32
+              },
+              "at": "those",
+              "up": true
+            },
+            {
+              "kind": "price",
+              "text": "$1,615.04 + $18.50 DIV",
+              "on": "gamer_investor",
+              "at": "reach",
+              "up": true
+            }
+          ],
+          "camera": "auto",
+          "sfx": [
+            "bell"
+          ]
+        },
+        {
+          "say": "Okay, nice gain, but where is $275,000?",
+          "speaker": "maya",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "hips",
+              "face": "smug"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "sit",
+              "face": "excited",
+              "react": "excited",
+              "react_pose": "explain",
+              "at": "where"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "Two huge stock splits turned 49 into 1,960.",
+          "speaker": "leo",
+          "vo": true,
+          "set": "explainer",
+          "full": {
+            "kind": "list",
+            "title": "THE SPLIT MULTIPLIER",
+            "items": [
+              "2015: 49 SHARES",
+              "2021 (4-FOR-1): 196 SHARES",
+              "2024 (10-FOR-1): 1,960 SHARES"
+            ],
+            "highlight": "3"
+          },
+          "camera": "static",
+          "sfx": [
+            "pop"
+          ],
+          "cast": []
+        },
+        {
+          "say": "By June 2024, that hit $275,889.60.",
+          "speaker": "leo",
+          "vo": true,
+          "set": "explainer",
+          "full": {
+            "kind": "chart",
+            "title": "$1,000 IN NVDA (2015 - JUNE 2024)",
+            "series": [
+              {
+                "name": "PORTFOLIO",
+                "values": [
+                  1000,
+                  1615,
+                  14000,
+                  275889
+                ],
+                "end_label": "$275,889.60"
+              }
+            ],
+            "labels": [
+              "2015",
+              "2024"
+            ]
+          },
+          "camera": "static",
+          "sfx": [
+            "ding"
+          ],
+          "cast": []
+        },
+        {
+          "say": "Here's the catch: under 5% actually survived.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "sit",
+              "face": "happy",
+              "react": "shocked",
+              "at": "5%"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "point_up",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "UNDER 2% - 5% HELD",
+              "on": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "at": "5%"
+            }
+          ],
+          "camera": "close:leo",
+          "sfx": [
+            "hit"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "Most panicked during the 2018, 2020, and 2022 crashes.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "facepalm",
+              "face": "worried",
+              "react": "scared",
+              "at": "2022"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "explain",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "2018 / 2020 / 2022 CRASHES",
+              "on": {
+                "x": 0.5,
+                "y": 0.26
+              },
+              "at": "panicked"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "Wait, it dropped 66% in 2022.",
+          "speaker": "maya",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "scared",
+              "face": "shocked"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "sit",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "-66% IN 2022",
+              "on": "maya",
+              "at": "66%",
+              "up": false
+            }
+          ],
+          "camera": "close:maya",
+          "sfx": [
+            "riser"
+          ]
+        },
+        {
+          "say": "Would you have held, or hit sell?",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.33,
+              "pose": "think",
+              "face": "thinking"
+            },
+            {
+              "who": "leo",
+              "x": 0.67,
+              "pose": "point",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "HOLD OR SELL?",
+              "on": {
+                "x": 0.5,
+                "y": 0.24
+              },
+              "at": "sell"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "What would you have done? Tell me in the comments.",
+          "text": "WHAT WOULD YOU DO?",
+          "sub": "COMMENT BELOW",
+          "type": "cta",
+          "speaker": "leo",
+          "button": false,
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "Everyone thinks they would have held Nvidia from 2015 to $275,889—until they see what happened in 2022.",
+    "hashtags": [
+      "#investing",
+      "#nvidia",
+      "#stockmarket",
+      "#money"
+    ],
+    "hook_text": "$1,000 TO $275,889",
+    "yt_title": "What $1,000 in Nvidia in 2015 Actually Became",
+    "next": "Complete story"
+  },
+  "thumbnail": {
+    "text": "$1,000 TO $275,889",
+    "who": "maya",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "What $1,000 Invested in Nvidia in 2015 Became by 2024",
+    "tags": [
+      "nvidia stock",
+      "investing",
+      "what 1000 did",
+      "stock market history",
+      "nvda stock",
+      "jensen huang",
+      "stock splits",
+      "money talk",
+      "compound interest",
+      "finance stories"
+    ]
+  },
+  "made_by": "tiktok-writer"
+}
