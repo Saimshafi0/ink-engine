@@ -419,18 +419,20 @@ def element_svg(kind, a, p=1.0):
         title = str(a.get("title") or text or "")
         items = [str(x) for x in (a.get("items") or [])][:6]
         hi = a.get("highlight")
-        w, h = 820, 160 + 92 * max(1, len(items))
+        vt = bool(a.get("_vert"))
+        fs, step = (54, 110) if vt else (40, 92)
+        w, h = (760 if vt else 820), 160 + step * max(1, len(items))
         body = [f'<rect x="15" y="15" width="{w - 30}" height="{h - 30}" rx="10" {_s("#fbf8f0", 5)}/>',
-                f'<rect x="15" y="15" width="{w - 30}" height="100" rx="10" {_s(C["red"], 5)}/>', _t(w / 2, 68, title.upper(), 44, "#fff")]
+                f'<rect x="15" y="15" width="{w - 30}" height="100" rx="10" {_s(C["red"], 5)}/>', _t(w / 2, 68, title.upper(), _fitsz(title.upper(), w - 60, 56 if vt else 44), "#fff")]
         shown = p * max(1, len(items))
         for i, it in enumerate(items):
             if i >= shown + .01:
                 break
-            y = 160 + i * 92
+            y = 160 + i * step + (12 if vt else 0)
             if hi is not None and (str(hi).lower() == it.lower() or str(hi) == str(i + 1)):
-                body.append(f'<rect x="40" y="{y - 36}" width="{w - 80}" height="72" rx="8" fill="#fff3a8"/>')
-            body.append(_t(70, y, f"{i + 1}.", 40, INK, "Patrick Hand", "400", "start"))
-            body.append(_t(130, y, it.upper(), 40, INK, "Patrick Hand", "400", "start"))
+                body.append(f'<rect x="40" y="{y - step * .4}" width="{w - 80}" height="{step * .8}" rx="8" fill="#fff3a8"/>')
+            body.append(_t(70, y, f"{i + 1}.", fs, INK, "Patrick Hand", "400", "start"))
+            body.append(_t(130, y, it.upper(), _fitsz(it.upper(), w - 170, fs), INK, "Patrick Hand", "400", "start"))
         return doc(w, h, "".join(body)), w, h
     if kind == "calendar":
         w, h = 260, 280
@@ -473,7 +475,8 @@ def _fitsz(t, w, base):
 
 def _chart(a, p):
     """Line chart that draws itself: {"title", "series": [{"name", "values": [...], "color"}], "x": ["1965", "2024"], "money": true}"""
-    w, h = 1300, 760
+    w, h = (900, 1000) if a.get("_vert") else (1300, 760)     # 9:16: a taller chart, so the text is big
+    fk = 1.45 if a.get("_vert") else 1.0
     title = str(a.get("title") or "")
     series = a.get("series") or [{"name": a.get("name", ""), "values": a.get("values") or [1, 2, 3, 5, 8, 13]}]
     allv = [float(v) for s in series for v in (s.get("values") or []) if isinstance(v, (int, float))]
@@ -489,11 +492,11 @@ def _chart(a, p):
         body.append(f'<line x1="{x0}" y1="{yy:.1f}" x2="{x1}" y2="{yy:.1f}" stroke="#e3dccb" stroke-width="3"/>')
     body.append(f'<path d="M{x0},{y0 - 20} L{x0},{y1} L{x1 + 20},{y1}" stroke="{INK}" stroke-width="6" fill="none"/>')
     if title:
-        body.append(_t(w / 2, 62, title.upper(), 42, "#2b3f8a", "Patrick Hand", "400"))
+        body.append(_t(w / 2, 62, title.upper(), int(42 * fk), "#2b3f8a", "Patrick Hand", "400"))
     xs = a.get("labels") or (a.get("x") if isinstance(a.get("x"), list) else [])
     if xs:
-        body.append(_t(x0, y1 + 46, str(xs[0]), 32, INK, "Patrick Hand", "400"))
-        body.append(_t(x1, y1 + 46, str(xs[-1]), 32, INK, "Patrick Hand", "400"))
+        body.append(_t(x0, y1 + 46 * fk, str(xs[0]), int(32 * fk), INK, "Patrick Hand", "400"))
+        body.append(_t(x1, y1 + 46 * fk, str(xs[-1]), int(32 * fk), INK, "Patrick Hand", "400"))
     cols = ["#c4302a", "#2f5fa8", "#3f8a5a", "#e08a3a"]
     for si, s in enumerate(series):
         vals = [float(v) for v in (s.get("values") or []) if isinstance(v, (int, float))]
@@ -515,12 +518,13 @@ def _chart(a, p):
         ex, ey = dd[-1]
         body.append(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="12" fill="{colr}" stroke="{INK}" stroke-width="4"/>')
         if s.get("name"):
-            body.append(_t(ex - 10, ey - 34, str(s["name"]).upper(), 30, colr, "Patrick Hand", "400", "end"))
+            body.append(_t(ex - 10, ey - 34 * fk, str(s["name"]).upper(), int(30 * fk), colr, "Patrick Hand", "400", "end"))
         if p >= .98 and s.get("end_label"):
             el = str(s["end_label"])
-            ly = ey - 100 if ey - 100 > y0 + 10 else ey + 40
-            body.append(f'<rect x="{ex - 30 - len(el) * 22}" y="{ly}" width="{len(el) * 22 + 40}" height="56" rx="6" {_s(C["yellow"], 4)}/>')
-            body.append(_t(ex - 10 - len(el) * 11, ly + 30, el, 34, INK, "Patrick Hand", "400"))
+            bw_, bh_ = len(el) * 22 * fk + 40, 56 * fk
+            ly = ey - 50 - bh_ if ey - 50 - bh_ > y0 + 10 else ey + 40
+            body.append(f'<rect x="{ex - 10 - bw_}" y="{ly}" width="{bw_}" height="{bh_}" rx="6" {_s(C["yellow"], 4)}/>')
+            body.append(_t(ex - 10 - bw_ / 2, ly + bh_ / 2 + 2, el, int(34 * fk), INK, "Patrick Hand", "400"))
     return doc(w, h, "".join(body)), w, h
 
 
@@ -557,6 +561,17 @@ def cta_svg(shot, aspect=9 / 16, p=1.0):
     body.append(f'<path d="M{w / 2 - 40},{ay} L{w / 2 + 40},{ay} L{w / 2 + 40},{ay + 60} L{w / 2 + 90},{ay + 60} L{w / 2},{ay + 150} '
                 f'L{w / 2 - 90},{ay + 60} L{w / 2 - 40},{ay + 60} Z" fill="#ffe135" stroke="{INK}" stroke-width="6"/>')
     by = h * (.74 if aspect < 1 else .78)
+    if shot.get("button") is False:          # neutral end card: a comment bubble, no platform button
+        s_ = .9 + .1 * k
+        bw, bh = 520 * s_, 300 * s_
+        bx0, by0 = w / 2 - bw / 2, by - bh / 2 - 40
+        body.append(f'<path d="M{bx0 + 40},{by0} L{bx0 + bw - 40},{by0} Q{bx0 + bw},{by0} {bx0 + bw},{by0 + 40} L{bx0 + bw},{by0 + bh - 40} '
+                    f'Q{bx0 + bw},{by0 + bh} {bx0 + bw - 40},{by0 + bh} L{w / 2 - 20},{by0 + bh} L{w / 2 - 110},{by0 + bh + 90} L{w / 2 - 90},{by0 + bh} '
+                    f'L{bx0 + 40},{by0 + bh} Q{bx0},{by0 + bh} {bx0},{by0 + bh - 40} L{bx0},{by0 + 40} Q{bx0},{by0} {bx0 + 40},{by0} Z" '
+                    f'fill="#f4f1ea" stroke="{INK}" stroke-width="8"/>')
+        for q in range(3):
+            body.append(f'<circle cx="{w / 2 - 120 + q * 120}" cy="{by0 + bh / 2}" r="{30 * s_}" fill="#e0262b" stroke="{INK}" stroke-width="5"/>')
+        return doc(w, h, "".join(body))
     bw, bh = 640 * (.9 + .1 * k), 150 * (.9 + .1 * k)
     body.append(f'<rect x="{w / 2 - bw / 2}" y="{by - bh / 2}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="#e0262b" stroke="{INK}" stroke-width="6"/>')
     body.append(_t(w / 2 + 30, by + 4, "SUBSCRIBE", 76, "#ffffff", "Oswald", "700"))

@@ -1,0 +1,1188 @@
+{
+ "title": "What Was the Biggest Bank Heist in American History?",
+ "thumbnail_text": "THE DISHWASHER HEIST",
+ "voice": "g:Puck",
+ "speed": 1.2,
+ "more_visuals": true,
+ "topic": "The Biggest Bank Heist in American History",
+ "thumbnails": [
+  {
+   "text": "THE DISHWASHER HEIST",
+   "title": "How a Dishwasher Ruined America's Biggest Bank Heist",
+   "image": "Split screen thumbnail: on the left, stick-figure FBI agent looking through magnifying glass at glowing yellow fingerprints inside an open kitchen dishwasher; on the right, stick-figure burglar looking into a massive cracked bank vault floor filled with glowing cash stacks.",
+   "ai_prompt": "Split screen thumbnail: on the left, stick-figure FBI agent looking through magnifying glass at glowing yellow fingerprints inside an open kitchen dishwasher; on the right, stick-figure burglar looking into a massive cracked bank vault floor filled with glowing cash stacks."
+  },
+  {
+   "text": "$30,000,000 IN A ROOF?!",
+   "title": "The $30M Rooftop Bank Heist Nobody Talks About",
+   "image": "Stick-figure safecracker kneeling on a flat bank rooftop next to 16 sticks of red dynamite under pea gravel sacks, pointing a big red arrow down through a blown hole into a vault loaded with gold bars.",
+   "ai_prompt": "Stick-figure safecracker kneeling on a flat bank rooftop next to 16 sticks of red dynamite under pea gravel sacks, pointing a big red arrow down through a blown hole into a vault loaded with gold bars."
+  },
+  {
+   "text": "NIXON'S SECRET CASH?",
+   "title": "America's Largest Bank Burglary: The 1972 Vault Raid",
+   "image": "Stick-figure burglar holding a giant bag with a dollar sign while dropping down an aluminum rope ladder into a dark vault; a framed cartoon portrait of Richard Nixon looks nervous in the background with a giant red question mark.",
+   "ai_prompt": "Stick-figure burglar holding a giant bag with a dollar sign while dropping down an aluminum rope ladder into a dark vault; a framed cartoon portrait of Richard Nixon looks nervous in the background with a giant red question mark."
+  }
+ ],
+ "seo": {
+  "titles": [
+   "What Was the Biggest Bank Heist in American History?",
+   "How One Dishwasher Solved America's Biggest Bank Heist",
+   "The $30 Million Bank Vault Heist: United California Bank 1972",
+   "How Safe Blowers Stole $30 Million from Nixon's Secret Stash",
+   "The Crazy True Story of the Laguna Niguel Bank Heist"
+  ],
+  "best_title": "What Was the Biggest Bank Heist in American History?",
+  "description_hook": "Over Easter weekend in 1972, seven men pulled off the biggest bank heist in American history by blasting through the roof with dynamite. Then they forgot to start the dishwasher.",
+  "paragraphs": [
+   "In March 1972, master vault cracker Amil Dinsio led an elite Youngstown, Ohio crew to the United California Bank in Laguna Niguel. Acting on rumors that President Richard Nixon had hidden a secret $30 million slush fund inside, the team detonated 16 sticks of dynamite on the roof, bypassed acoustic sensors with industrial spray foam, and spent three full nights looting 458 safe deposit boxes.",
+   "Despite looting the modern equivalent of over $100 million in untraceable cash, bullion, and jewelry, the entire crew was brought down by a single unwashed dishwasher in their rented San Clemente beach house. Discover how forensic science, pea gravel dust, and breakroom butter solved America's most audacious burglary."
+  ],
+  "sources": [
+   "Rick Porrello - Superthief: A Master Burglar, the Mafia, and the Biggest Bank Heist in U.S. History (2005)",
+   "Amil Dinsio - Inside the Vault: The True Story of the United California Bank Heist (2014)",
+   "Federal Bureau of Investigation - FBI Case File 91-22441 (1972)",
+   "The Los Angeles Times Archives - Laguna Niguel Vault Burglary Coverage (March 1972)",
+   "Federal Bureau of Investigation - FBI Law Enforcement Bulletin (1973)"
+  ],
+  "tags": [
+   "biggest bank heist",
+   "american history",
+   "united california bank",
+   "laguna niguel heist",
+   "amil dinsio",
+   "heist documentary",
+   "history explainer",
+   "true crime",
+   "bank burglary",
+   "richard nixon",
+   "watergate connection",
+   "fbi famous cases",
+   "1972 bank heist",
+   "vault cracker",
+   "forensic files history",
+   "back then explained",
+   "history cartoon"
+  ],
+  "hashtags": [
+   "#history",
+   "#truecrime",
+   "#heist",
+   "#animation"
+  ],
+  "pinned_comment": "Would you have risked 20 years in prison to hunt down Nixon's secret millions, or was walking away with breakroom butter the real prize? Let me know below!"
+ },
+ "scenes": [
+  {
+   "chapter": "The Vault Craftsman",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "kneel",
+       "face": "sweating",
+       "hold": "butter",
+       "wear": "blue"
+      },
+      {
+       "pose": "lie",
+       "face": "scared",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "debris",
+      "flashlight"
+     ],
+     "say": "At two in the morning in 1972, deep inside a California vault, Amil Dinsio was frantically rubbing breakroom butter onto his brother's sizzling flesh."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "frame": "close",
+     "people": [
+      {
+       "pose": "give",
+       "face": "sweating",
+       "hold": "butter",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "fire"
+     ],
+     "text": "$30,000,000",
+     "say": "Beside them lay thirty million dollars in untraceable cash—virtually all of it Richard Nixon's illegal campaign slush fund."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "shocked",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "money_bag",
+      "rubble",
+      "ladder"
+     ],
+     "say": "This is the story of how an obsessive Ohio family man pulled off the largest heist in American history, and utterly humiliated the FBI."
+    },
+    {
+     "type": "draw",
+     "bg": "village",
+     "people": [
+      {
+       "pose": "stand",
+       "face": "smug",
+       "wear": "white"
+      }
+     ],
+     "label": "AMIL DINSIO",
+     "say": "Amil Dinsio despises being called a thief."
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "CROOK",
+      "prop": "gun",
+      "mark": "x"
+     },
+     "right": {
+      "title": "CRAFTSMAN",
+      "prop": "tool",
+      "mark": "tick"
+     },
+     "say": "With over thirty cracked vaults to his name, he considered himself an artisan—a freelance structural remodeler who simply kept whatever fell out."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "crossed",
+       "face": "unimpressed",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "gun"
+     ],
+     "cross": true,
+     "say": "He strictly banned firearms on his jobs, considering guns tacky crutches for sloppy men without real work ethic."
+    },
+    {
+     "type": "diagram",
+     "title": "VAULT DEMOLITION",
+     "steps": [
+      [
+       "dynamite",
+       "Blow Roof"
+      ],
+      [
+       "torch",
+       "Cut Rebar"
+      ],
+      [
+       "sack",
+       "Loot Boxes"
+      ]
+     ],
+     "say": "Instead, he approached bank burglaries like precision architectural renovations."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "neutral",
+       "wear": "white"
+      },
+      {
+       "pose": "walk",
+       "face": "neutral",
+       "wear": "blue"
+      },
+      {
+       "pose": "walk",
+       "face": "smug",
+       "wear": "dark"
+      }
+     ],
+     "label": "THE CREW",
+     "say": "His crew consisted of his brother, his nephew, and two mob-connected explosives masters."
+    },
+    {
+     "type": "map",
+     "region": "Americas",
+     "label": "2,300 MILES",
+     "prop": "car",
+     "say": "So why did an Ohio crew pack twenty-four hundred pounds of gear and drive across the country just to hit one suburban branch?"
+    }
+   ],
+   "say": "At two in the morning in 1972, deep inside a California vault, Amil Dinsio was frantically rubbing breakroom butter onto his brother's sizzling flesh. Beside them lay thirty million dollars in untraceable cash—virtually all of it Richard Nixon's illegal campaign slush fund. This is the story of how an obsessive Ohio family man pulled off the largest heist in American history, and utterly humiliated the FBI. Amil Dinsio despises being called a thief. With over thirty cracked vaults to his name, he considered himself an artisan—a freelance structural remodeler who simply kept whatever fell out. He strictly banned firearms on his jobs, considering guns tacky crutches for sloppy men without real work ethic. Instead, he approached bank burglaries like precision architectural renovations. His crew consisted of his brother, his nephew, and two mob-connected explosives masters. So why did an Ohio crew pack twenty-four hundred pounds of gear and drive across the country just to hit one suburban branch?"
+  },
+  {
+   "chapter": "Nixon's Secret Stash",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "pose": "think",
+       "face": "thinking",
+       "wear": "suit"
+      },
+      {
+       "pose": "give",
+       "face": "smug",
+       "wear": "dark"
+      }
+     ],
+     "props": [
+      "speech"
+     ],
+     "say": "In early 1972, associates linked to Teamsters boss Jimmy Hoffa whispered an explosive secret to the mob."
+    },
+    {
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "pose": "present",
+       "face": "smug",
+       "wear": "rich"
+      }
+     ],
+     "props": [
+      "money_bag"
+     ],
+     "label": "RICHARD NIXON",
+     "text": "$30 MILLION",
+     "say": "President Richard Nixon allegedly hid a dirty thirty-million-dollar slush fund in one quiet coastal bank branch."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "point",
+       "face": "neutral",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "bank"
+     ],
+     "label": "UNITED CALIFORNIA BANK",
+     "say": "The target was the United California Bank in sunny Laguna Niguel."
+    },
+    {
+     "type": "list",
+     "title": "THE DIRTY MONEY",
+     "items": [
+      [
+       "airplane",
+       "Howard Hughes"
+      ],
+      [
+       "money",
+       "Hoffa Kickbacks"
+      ],
+      [
+       "ballot_box",
+       "Campaign Stash"
+      ]
+     ],
+     "say": "This fortune was reportedly funded by eccentric billionaire Howard Hughes and off-the-books political kickbacks."
+    },
+    {
+     "type": "me",
+     "pose": "smug",
+     "face": "laugh",
+     "text": "CIVIC DUTY",
+     "say": "And honestly? Robbing the President's illegal cash pile felt less like burglary and more like criminal civic duty."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "excited",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "contract"
+     ],
+     "say": "Best of all, since the slush fund didn't officially exist, nobody could ever report it stolen."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "look",
+       "face": "confused",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "house",
+      "flag"
+     ],
+     "say": "Now, the real question was: how could an Ohio demolition crew operate right under the President's nose?"
+    }
+   ],
+   "say": "In early 1972, associates linked to Teamsters boss Jimmy Hoffa whispered an explosive secret to the mob. President Richard Nixon allegedly hid a dirty thirty-million-dollar slush fund in one quiet coastal bank branch. The target was the United California Bank in sunny Laguna Niguel. This fortune was reportedly funded by eccentric billionaire Howard Hughes and off-the-books political kickbacks. And honestly? Robbing the President's illegal cash pile felt less like burglary and more like criminal civic duty. Best of all, since the slush fund didn't officially exist, nobody could ever report it stolen. Now, the real question was: how could an Ohio demolition crew operate right under the President's nose?"
+  },
+  {
+   "chapter": "The Presidential Neighbors",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "smug",
+       "hold": "bag",
+       "wear": "rich"
+      }
+     ],
+     "props": [
+      "house"
+     ],
+     "label": "SAN CLEMENTE COTTAGE",
+     "say": "The crew flew west and casually leased an upscale vacation townhouse in San Clemente, California."
+    },
+    {
+     "type": "draw",
+     "bg": "sea",
+     "people": [
+      {
+       "pose": "point",
+       "face": "neutral",
+       "wear": "suit"
+      }
+     ],
+     "props": [
+      "house",
+      "fence"
+     ],
+     "label": "WESTERN WHITE HOUSE",
+     "text": "3.8 MILES",
+     "say": "Their rental was less than four miles from Nixon's famous oceanfront Western White House."
+    },
+    {
+     "type": "draw",
+     "bg": "street_night",
+     "people": [
+      {
+       "pose": "stand",
+       "face": "neutral",
+       "wear": "black"
+      },
+      {
+       "pose": "walk",
+       "face": "neutral",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "car"
+     ],
+     "text": "SECRET SERVICE",
+     "say": "Moving into the President's cul-de-sac was an aggressive flex, but the massive security detail provided perfect camouflage."
+    },
+    {
+     "type": "crowd",
+     "bg": "city",
+     "count": 8,
+     "poses": [
+      "walk",
+      "look",
+      "walk",
+      "stand",
+      "walk",
+      "look",
+      "walk",
+      "stand"
+     ],
+     "faces": [
+      "happy",
+      "neutral",
+      "happy",
+      "neutral",
+      "happy",
+      "neutral",
+      "happy",
+      "neutral"
+     ],
+     "hold": "camera",
+     "say": "With thousands of wealthy tourists pouring through town, seven out-of-state strangers raised zero suspicion."
+    },
+    {
+     "type": "draw",
+     "bg": "street_night",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "thinking",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "car",
+      "radio"
+     ],
+     "label": "EX-COP MULLIGAN",
+     "say": "For outside reconnaissance, they brought Charles Mulligan, an experienced retired Cleveland police officer."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "listen",
+       "face": "smug",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "phone",
+      "notebook"
+     ],
+     "say": "Mulligan tracked local police chatter from a rental car, using authentic municipal radio codes."
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "think",
+       "face": "worried",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "bank",
+      "dynamite"
+     ],
+     "say": "They were ready, but how do you crack a twenty-two-inch steel-reinforced vault roof without shaking the entire town?"
+    }
+   ],
+   "say": "The crew flew west and casually leased an upscale vacation townhouse in San Clemente, California. Their rental was less than four miles from Nixon's famous oceanfront Western White House. Moving into the President's cul-de-sac was an aggressive flex, but the massive security detail provided perfect camouflage. With thousands of wealthy tourists pouring through town, seven out-of-state strangers raised zero suspicion. For outside reconnaissance, they brought Charles Mulligan, an experienced retired Cleveland police officer. Mulligan tracked local police chatter from a rental car, using authentic municipal radio codes. They were ready, but how do you crack a twenty-two-inch steel-reinforced vault roof without shaking the entire town?"
+  },
+  {
+   "chapter": "Dynamite on the Roof",
+   "shots": [
+    {
+     "type": "big",
+     "text": "GOOD FRIDAY, 1972.",
+     "say": "So picture this: on Good Friday evening after closing, the crew climbed onto the bank's flat gravel roof."
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "look",
+       "face": "worried",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "concrete",
+      "rebar"
+     ],
+     "text": "22 INCHES",
+     "say": "Beneath them sat a 22-inch ceiling of reinforced concrete woven with thick steel rebar."
+    },
+    {
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "thinking",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "dynamite",
+      "vault"
+     ],
+     "label": "AMIL DINSIO",
+     "say": "Amil Dinsio carefully laid 16 sticks of dynamite directly over the vault,"
+    },
+    {
+     "type": "me",
+     "pose": "shrug",
+     "face": "unimpressed",
+     "prop": "dynamite",
+     "say": "which sounds insane, until you see how they muffled the blast."
+    },
+    {
+     "type": "crowd",
+     "bg": "night",
+     "count": 5,
+     "poses": [
+      "carry",
+      "walk",
+      "carry",
+      "dig",
+      "carry"
+     ],
+     "faces": [
+      "sweating",
+      "neutral",
+      "sweating",
+      "thinking",
+      "neutral"
+     ],
+     "hold": "bag",
+     "say": "To deaden the explosion, they stacked dozens of 50-pound bags of dirt and pea gravel."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "frame": "close",
+     "people": [
+      {
+       "pose": "facepalm",
+       "face": "sweating",
+       "wear": "blue"
+      },
+      {
+       "pose": "carry",
+       "face": "unimpressed",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "bag",
+      "rock"
+     ],
+     "text": "HOLIDAY SPIRIT",
+     "say": "Nothing says holiday spirit quite like hauling forty bags of pea gravel onto a commercial roof."
+    },
+    {
+     "type": "diagram",
+     "title": "MUFFLED BLAST",
+     "steps": [
+      [
+       "dynamite",
+       "16 sticks"
+      ],
+      [
+       "bag",
+       "Gravel bags"
+      ],
+      [
+       "door",
+       "Car door thud"
+      ]
+     ],
+     "say": "When they fired the dynamite under those bags, it sounded like a slamming car door."
+    },
+    {
+     "type": "draw",
+     "bg": "street_night",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "neutral",
+       "wear": "white",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "car",
+      "door"
+     ],
+     "text": "THUD.",
+     "say": "Down at street level, nobody even blinked at one quiet little thud."
+    },
+    {
+     "type": "draw",
+     "bg": "control_room",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "sleepy",
+       "wear": "blue",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "alarm",
+      "bell"
+     ],
+     "cross": true,
+     "say": "So why didn't the bank's state-of-the-art seismic and audio alarms wake up the police?"
+    }
+   ],
+   "say": "So picture this: on Good Friday evening after closing, the crew climbed onto the bank's flat gravel roof. Beneath them sat a 22-inch ceiling of reinforced concrete woven with thick steel rebar. Amil Dinsio carefully laid 16 sticks of dynamite directly over the vault, which sounds insane, until you see how they muffled the blast. To deaden the explosion, they stacked dozens of 50-pound bags of dirt and pea gravel. Nothing says holiday spirit quite like hauling forty bags of pea gravel onto a commercial roof. When they fired the dynamite under those bags, it sounded like a slamming car door. Down at street level, nobody even blinked at one quiet little thud. So why didn't the bank's state-of-the-art seismic and audio alarms wake up the police?"
+  },
+  {
+   "chapter": "The Foam Trick",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "control_room",
+     "people": [
+      {
+       "pose": "point",
+       "face": "smug",
+       "wear": "rich",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "sensor",
+      "wire"
+     ],
+     "label": "BANK SECURITY",
+     "say": "See, the United California Bank had advanced acoustic sensors and seismic wires rigged straight to police dispatch."
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "thinking",
+       "wear": "blue"
+      },
+      {
+       "pose": "look",
+       "face": "worried",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "foam",
+      "drill"
+     ],
+     "say": "Before cutting the remaining steel rebar, the crew sprayed thick industrial foam over the sensors and walls."
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "SOUND WAVES",
+      "prop": "speaker",
+      "mark": "x"
+     },
+     "right": {
+      "title": "FOAM INSULATION",
+      "prop": "foam",
+      "mark": "tick"
+     },
+     "say": "That expanding foam swallowed every mechanical vibration and sound signal before it could leave the room."
+    },
+    {
+     "type": "me",
+     "pose": "facepalm",
+     "face": "unimpressed",
+     "prop": "can",
+     "text": "DEFEATED",
+     "say": "Bank designers spent small fortunes on acoustic science, only to get defeated by a can of spray foam."
+    },
+    {
+     "type": "big",
+     "text": "0 ALARMS.",
+     "say": "Zero alarms went off at police headquarters across the entire three-day Easter weekend."
+    },
+    {
+     "type": "draw",
+     "bg": "control_room",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "sleepy",
+       "wear": "blue",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "clock"
+     ],
+     "label": "POLICE HQ",
+     "say": "While dispatchers watched the clock tick through three peaceful days,"
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "excited",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "ladder",
+      "rope"
+     ],
+     "say": "the burglars dropped a custom aluminum and nylon rope ladder through the jagged hole and climbed straight into the vault."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "frame": "close",
+     "people": [
+      {
+       "pose": "look",
+       "face": "thinking",
+       "wear": "green"
+      }
+     ],
+     "props": [
+      "safe",
+      "lock"
+     ],
+     "text": "458 BOXES",
+     "say": "Now inside the vault, how would they crack open hundreds of locked steel deposit boxes before Monday?"
+    }
+   ],
+   "say": "See, the United California Bank had advanced acoustic sensors and seismic wires rigged straight to police dispatch. Before cutting the remaining steel rebar, the crew sprayed thick industrial foam over the sensors and walls. That expanding foam swallowed every mechanical vibration and sound signal before it could leave the room. Bank designers spent small fortunes on acoustic science, only to get defeated by a can of spray foam. Zero alarms went off at police headquarters across the entire three-day Easter weekend. While dispatchers watched the clock tick through three peaceful days, the burglars dropped a custom aluminum and nylon rope ladder through the jagged hole and climbed straight into the vault. Now inside the vault, how would they crack open hundreds of locked steel deposit boxes before Monday?"
+  },
+  {
+   "chapter": "Breakroom Butter Surgery",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "flex",
+       "face": "smug",
+       "wear": "red",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "crowbar",
+      "tool"
+     ],
+     "label": "JAMES DINSIO",
+     "say": "It turns out Amil's brother James had forged custom leverage pry bars out of heat-treated crowbars."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "dig",
+       "face": "excited",
+       "wear": "red"
+      },
+      {
+       "pose": "carry",
+       "face": "happy",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "money",
+      "gold_bar"
+     ],
+     "text": "EVERY 20 SECONDS",
+     "say": "Using that tool, they popped a locked deposit box every 20 seconds for cash and gold."
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "frame": "close",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "scared",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "drill",
+      "fire"
+     ],
+     "say": "Midway through the heist, James accidentally branded his arm against a red-hot drill bit."
+    },
+    {
+     "type": "me",
+     "pose": "scared",
+     "face": "shocked",
+     "prop": "fire",
+     "text": "THIRD-DEGREE BURN",
+     "say": "Picture a severe third-degree burn in a pitch-black vault with zero doctors around."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "run",
+       "face": "sweating",
+       "wear": "blue"
+      },
+      {
+       "pose": "look",
+       "face": "worried",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "refrigerator",
+      "butter"
+     ],
+     "label": "BREAKROOM",
+     "say": "Suffering in the dark, they raided the employee breakroom refrigerator and grabbed a stick of butter."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "frame": "close",
+     "people": [
+      {
+       "pose": "give",
+       "face": "sweating",
+       "wear": "blue"
+      },
+      {
+       "pose": "sit",
+       "face": "sad",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "butter",
+      "hand"
+     ],
+     "say": "They slathered dairy butter across the wound as field surgery and went right back to work."
+    },
+    {
+     "type": "list",
+     "title": "BREAKROOM BUTTER",
+     "items": [
+      [
+       "bread",
+       "Office toast"
+      ],
+      [
+       "butter",
+       "Felony vault surgery"
+      ]
+     ],
+     "say": "Breakroom butter: keeping office toast edible and felony vault surgeries manageable since 1972."
+    },
+    {
+     "type": "big",
+     "text": "458 BOXES.",
+     "say": "By Monday, they had forced open 458 steel safety deposit boxes,"
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "pose": "think",
+       "face": "confused",
+       "wear": "blue"
+      },
+      {
+       "pose": "shrug",
+       "face": "thinking",
+       "wear": "green"
+      }
+     ],
+     "props": [
+      "money_bag",
+      "money"
+     ],
+     "text": "MILLIONS LEFT",
+     "say": "leaving one problem: what did they do with all the millions they couldn't carry?"
+    }
+   ],
+   "say": "It turns out Amil's brother James had forged custom leverage pry bars out of heat-treated crowbars. Using that tool, they popped a locked deposit box every 20 seconds for cash and gold. Midway through the heist, James accidentally branded his arm against a red-hot drill bit. Picture a severe third-degree burn in a pitch-black vault with zero doctors around. Suffering in the dark, they raided the employee breakroom refrigerator and grabbed a stick of butter. They slathered dairy butter across the wound as field surgery and went right back to work. Breakroom butter: keeping office toast edible and felony vault surgeries manageable since 1972. By Monday, they had forced open 458 steel safety deposit boxes, leaving one problem: what did they do with all the millions they couldn't carry?"
+  },
+  {
+   "chapter": "Trashing the Millions",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "dig",
+       "face": "excited",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "box",
+      "gold"
+     ],
+     "label": "AMIL DINSIO",
+     "say": "Inside one metal box, the crew struck what looked like the ultimate jackpot:"
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "shocked",
+       "hold": "scroll",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "money"
+     ],
+     "text": "$100,000 CERTIFICATES",
+     "say": "hundreds of mint-condition, ultra-rare $100,000 U.S. gold certificates."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "throw",
+       "face": "disgusted",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "scroll",
+      "debris"
+     ],
+     "say": "Except gold certificates were strictly illegal for private citizens to hold, and ruthlessly tracked by the Treasury."
+    },
+    {
+     "type": "me",
+     "pose": "unimpressed",
+     "face": "unimpressed",
+     "text": "PURE JUNK",
+     "say": "So Dinsio just tossed them onto the concrete floor like junk mail."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "smug",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "contract",
+      "rubble"
+     ],
+     "say": "Imagine sweeping over a million dollars in corporate stocks and bearer bonds off the table because you literally cannot be bothered to carry it."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "neutral",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "water",
+      "scroll"
+     ],
+     "text": "RUINED FOAM",
+     "say": "By dawn, negotiable certificates lay ankle-deep, dissolving in puddles of fire extinguisher foam."
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "BONDS & CHECKS",
+      "prop": "contract",
+      "mark": "x"
+     },
+     "right": {
+      "title": "GOLD & CASH",
+      "prop": "gold_bar",
+      "mark": "tick"
+     },
+     "say": "The crew focused solely on untraceable cash, solid gold bullion, and loose gemstones."
+    },
+    {
+     "type": "me",
+     "pose": "think",
+     "face": "thinking",
+     "say": "Which left them with hundreds of pounds of pure treasure, and an awkward problem:"
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "carry",
+       "face": "sweating",
+       "hold": "bag",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "airplane"
+     ],
+     "say": "how do you haul hundreds of pounds of stolen gold onto a commercial airliner?"
+    }
+   ],
+   "say": "Inside one metal box, the crew struck what looked like the ultimate jackpot: hundreds of mint-condition, ultra-rare $100,000 U.S. gold certificates. Except gold certificates were strictly illegal for private citizens to hold, and ruthlessly tracked by the Treasury. So Dinsio just tossed them onto the concrete floor like junk mail. Imagine sweeping over a million dollars in corporate stocks and bearer bonds off the table because you literally cannot be bothered to carry it. By dawn, negotiable certificates lay ankle-deep, dissolving in puddles of fire extinguisher foam. The crew focused solely on untraceable cash, solid gold bullion, and loose gemstones. Which left them with hundreds of pounds of pure treasure, and an awkward problem: how do you haul hundreds of pounds of stolen gold onto a commercial airliner?"
+  },
+  {
+   "chapter": "The Fatal Dishwasher",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "pose": "dig",
+       "face": "neutral",
+       "hold": "brush",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "sponge",
+      "rubble"
+     ],
+     "text": "CLEAN CRIME",
+     "say": "Inside the vault, the crew was fanatical. They wiped down every pry tool, ladder rung, and tile.",
+     "ai": "Burglar wiping down every surface in a vault with a cloth"
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "give",
+       "face": "happy",
+       "hold": "card",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "desk_front"
+     ],
+     "label": "HARRY BARBER",
+     "say": "Except Harry Barber had booked their rental cars and plane tickets using his actual legal name."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "sleepy",
+       "hold": "bag",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "door"
+     ],
+     "text": "RUSH HOUR",
+     "say": "Then, rushing out of their rented San Clemente cottage to catch flights home to Ohio,"
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "unimpressed"
+      }
+     ],
+     "props": [
+      "bowl",
+      "mug"
+     ],
+     "say": "they forgot one tiny chore: pushing the start button on the electric dishwasher."
+    },
+    {
+     "type": "me",
+     "pose": "facepalm",
+     "face": "disgusted",
+     "say": "Imagine outsmarting seismic military-grade vault sensors only to get crushed by a Whirlpool appliance."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "point",
+       "face": "excited",
+       "hold": "magnifier",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "bowl"
+     ],
+     "text": "24 PRINTS",
+     "say": "FBI agents checking local rentals found dirty dishes inside, lifting twenty-four pristine fingerprints."
+    },
+    {
+     "type": "diagram",
+     "title": "FORENSIC MATCH",
+     "steps": [
+      [
+       "debris",
+       "Roof Gravel"
+      ],
+      [
+       "microscope",
+       "Lab Analysis"
+      ],
+      [
+       "rubble",
+       "Carpet Dust"
+      ]
+     ],
+     "say": "Lab tests quickly proved pea gravel dust from the living room carpet was an exact match to the bank roof blast."
+    },
+    {
+     "type": "draw",
+     "bg": "mountains",
+     "people": [
+      {
+       "pose": "run",
+       "face": "worried",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "tree"
+     ],
+     "say": "Yet while handcuffs clicked across Ohio, one crew member somehow vanished off the face of the earth."
+    }
+   ],
+   "say": "Inside the vault, the crew was fanatical. They wiped down every pry tool, ladder rung, and tile. Except Harry Barber had booked their rental cars and plane tickets using his actual legal name. Then, rushing out of their rented San Clemente cottage to catch flights home to Ohio, they forgot one tiny chore: pushing the start button on the electric dishwasher. Imagine outsmarting seismic military-grade vault sensors only to get crushed by a Whirlpool appliance. FBI agents checking local rentals found dirty dishes inside, lifting twenty-four pristine fingerprints. Lab tests quickly proved pea gravel dust from the living room carpet was an exact match to the bank roof blast. Yet while handcuffs clicked across Ohio, one crew member somehow vanished off the face of the earth."
+  }
+ ],
+ "made_by": "gemini-writer"
+}

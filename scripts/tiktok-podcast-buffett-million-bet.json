@@ -1,0 +1,651 @@
+{
+ "format": "studio",
+ "platform": "tiktok",
+ "vertical": true,
+ "tiktok_format": "podcast",
+ "title": "Buffett's $1 Million Bet Against Wall Street",
+ "part": 1,
+ "parts": 1,
+ "music": "calm",
+ "narrator": {
+  "voice": "g:Charon",
+  "kokoro": "bm_george"
+ },
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "gender": "female",
+   "voice": "g:Kore",
+   "kokoro": "af_heart",
+   "speed": 1.12,
+   "style": "sharp, curious, a little sarcastic; asks what the viewer is thinking",
+   "look": {
+    "female": true,
+    "skin": "tan",
+    "hair": "ponytail",
+    "hair_color": "dark_brown",
+    "outfit": "hoodie",
+    "color": "teal",
+    "hat": "headphones",
+    "hat_color": "#2d2d33"
+   }
+  },
+  "leo": {
+   "name": "Leo",
+   "gender": "male",
+   "voice": "g:Puck",
+   "kokoro": "am_puck",
+   "speed": 1.12,
+   "style": "upbeat money nerd who tells the story with energy and real numbers",
+   "look": {
+    "skin": "light",
+    "hair": "curly",
+    "hair_color": "brown",
+    "glasses": "round",
+    "facial": "beard",
+    "outfit": "shirt",
+    "color": "orange",
+    "hat": "headphones",
+    "hat_color": "#2d2d33"
+   }
+  },
+  "buffett": {
+   "name": "Warren Buffett",
+   "gender": "male",
+   "voice": "g:Sadaltager",
+   "kokoro": "am_michael",
+   "look": {
+    "age": "old",
+    "hair": "thin_combed",
+    "hair_color": "white",
+    "glasses": "thick",
+    "outfit": "suit",
+    "color": "grey",
+    "tie": "red",
+    "skin": "light"
+   }
+  },
+  "ted": {
+   "name": "Ted Seides",
+   "gender": "male",
+   "voice": "g:Iapetus",
+   "kokoro": "am_eric",
+   "look": {
+    "hair": "short",
+    "hair_color": "brown",
+    "outfit": "suit",
+    "color": "navy",
+    "tie": "blue",
+    "skin": "light"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "title": "The bet",
+   "shots": [
+    {
+     "say": "Warren Buffett bet one million dollars against Wall Street.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "curious"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "$1,000,000 BET"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "Wait. Against Wall Street? He IS Wall Street.",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "shocked",
+       "pose": "shrug"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "Not the way they play. Here's the bet.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "point_left"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "2007. He says a boring index fund will beat the pros.",
+     "speaker": "leo",
+     "vo": true,
+     "set": "boss_office",
+     "cast": [
+      {
+       "who": "buffett",
+       "x": 0.5,
+       "pose": "explain",
+       "face": "smug"
+      }
+     ],
+     "items": [
+      {
+       "kind": "calendar",
+       "text": "2007",
+       "on": {
+        "x": 0.5,
+        "y": 0.2
+       }
+      }
+     ],
+     "camera": "close:buffett"
+    },
+    {
+     "say": "Ten years. No tricks. Just the whole market.",
+     "speaker": "buffett",
+     "set": "boss_office",
+     "cast": [
+      {
+       "who": "buffett",
+       "x": 0.5,
+       "pose": "point_up",
+       "face": "happy"
+      }
+     ],
+     "items": [
+      {
+       "kind": "tag",
+       "text": "10 YEARS",
+       "on": "buffett",
+       "at": "years"
+      }
+     ],
+     "camera": "close:buffett"
+    },
+    {
+     "say": "And who was dumb enough to take that bet?",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "skeptical"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "Not dumb. A hedge fund guy named Ted Seides.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:leo"
+    },
+    {
+     "say": "He picks five funds, run by the smartest people money can buy.",
+     "speaker": "leo",
+     "vo": true,
+     "set": "boardroom",
+     "cast": [
+      {
+       "who": "ted",
+       "x": 0.5,
+       "pose": "point",
+       "face": "smug"
+      }
+     ],
+     "items": [
+      {
+       "kind": "tag",
+       "text": "5 HEDGE FUNDS",
+       "on": "ted",
+       "at": "five"
+      }
+     ],
+     "camera": "close:ted"
+    },
+    {
+     "say": "Five teams of experts versus one lazy fund. Easy.",
+     "speaker": "ted",
+     "set": "boardroom",
+     "cast": [
+      {
+       "who": "ted",
+       "x": 0.5,
+       "pose": "shrug",
+       "face": "happy"
+      }
+     ],
+     "camera": "close:ted"
+    },
+    {
+     "say": "Okay, I'd bet on the experts too, honestly.",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral",
+       "pose": "shrug"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "smug"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "Everyone did. Then 2008 happened.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "serious"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "2008",
+       "at": "2008"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "The market crashed. Both sides lost money that first year.",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "chart",
+      "title": "2008",
+      "series": [
+       {
+        "name": "Market",
+        "values": [
+         100,
+         92,
+         80,
+         70,
+         63
+        ],
+        "end_label": "-37%"
+       }
+      ],
+      "labels": [
+       "Jan",
+       "Dec"
+      ]
+     }
+    },
+    {
+     "say": "So the pros should win the comeback, right?",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "curious"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "That's what they're paid for. Watch this.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "smug",
+       "pose": "point_left"
+      }
+     ],
+     "items": [],
+     "camera": "close:leo"
+    },
+    {
+     "say": "Ten years later, the index fund was up about one hundred twenty-six percent.",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "chart",
+      "title": "2008-2017",
+      "series": [
+       {
+        "name": "Index fund",
+        "values": [
+         100,
+         80,
+         105,
+         130,
+         160,
+         190,
+         226
+        ],
+        "end_label": "+126%"
+       },
+       {
+        "name": "Hedge funds",
+        "values": [
+         100,
+         95,
+         105,
+         115,
+         122,
+         130,
+         136
+        ],
+        "end_label": "+36%"
+       }
+      ],
+      "labels": [
+       "2008",
+       "2017"
+      ]
+     }
+    },
+    {
+     "say": "The five hedge funds? About thirty-six percent on average.",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "list",
+      "title": "AFTER 10 YEARS",
+      "items": [
+       "Index fund: +126%",
+       "Hedge funds: +36%"
+      ],
+      "highlight": "1"
+     }
+    },
+    {
+     "say": "No way. The lazy fund won by that much?",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "shocked",
+       "pose": "hands_up"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "Fees. The pros charged so much, it ate the gains.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "serious",
+       "pose": "explain"
+      }
+     ],
+     "items": [
+      {
+       "kind": "stamp",
+       "text": "FEES",
+       "on": "leo",
+       "at": "fees"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "Ted even admitted he lost before the bet ended.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "And the prize went to a charity for girls in Omaha.",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "check",
+      "to": "Girls Inc. of Omaha",
+      "amount": "$2,222,279"
+     }
+    },
+    {
+     "say": "Two point two million? I thought it was one.",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "curious"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "The bet money was invested too. In Berkshire.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "smug",
+       "pose": "point_up"
+      }
+     ],
+     "items": [],
+     "camera": "close:leo"
+    },
+    {
+     "say": "So the guy betting on boring... made the most money.",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "laughing"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "Boring wins. It usually does.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "smug"
+      }
+     ],
+     "items": [],
+     "camera": "close:leo"
+    }
+   ]
+  }
+ ],
+ "cta_text": "WHO WOULD YOU BET ON?",
+ "cta_sub": "COMMENT BELOW",
+ "cta_say": "Would you have bet on the experts? Tell me below.",
+ "thumbnail": {
+  "text": "$1M BET",
+  "who": "leo",
+  "face": "shocked"
+ },
+ "tiktok": {
+  "caption": "Buffett bet $1 million that a 'lazy' fund would beat Wall Street's best. 10 years later...",
+  "hashtags": [
+   "#warrenbuffett",
+   "#investing",
+   "#money",
+   "#finance",
+   "#indexfunds"
+  ],
+  "hook_text": "$1,000,000 BET",
+  "yt_title": "Buffett Bet $1M Against Wall Street - and Won",
+  "next": "Why most professional fund managers lose to the market"
+ },
+ "seo": {
+  "title": "Buffett's $1 Million Bet Against Wall Street",
+  "tags": [
+   "warren buffett",
+   "hedge funds",
+   "index fund",
+   "investing"
+  ]
+ },
+ "made_by": "sample"
+}

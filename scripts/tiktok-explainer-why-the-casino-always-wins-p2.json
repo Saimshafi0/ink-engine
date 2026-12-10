@@ -1,0 +1,817 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "explainer",
+  "title": "Why the Casino Always Wins: 26 Blacks in a Row",
+  "topic": "Why the casino always wins",
+  "part": 2,
+  "parts": 2,
+  "series": "Why the Casino Always Wins",
+  "music": "calm",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.15,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "cast": {
+    "francois_blanc": {
+      "name": "François Blanc",
+      "look": {
+        "female": false,
+        "age": "old",
+        "skin": "fair",
+        "hair": "receding",
+        "hair_color": "white",
+        "glasses": false,
+        "facial": "white mustache",
+        "build": "average",
+        "outfit": "victorian suit",
+        "color": "black",
+        "color2": "white",
+        "tie": true,
+        "hat": false
+      },
+      "ages": {
+        "1913": "deceased founder portrait"
+      },
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "dignified casino magnate",
+      "kokoro": "am_michael"
+    },
+    "croupier_henri": {
+      "name": "Croupier Henri",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "pale",
+        "hair": "slicked side part",
+        "hair_color": "dark brown",
+        "glasses": false,
+        "facial": "clean shaven",
+        "build": "lean",
+        "outfit": "formal croupier waistcoat",
+        "color": "black",
+        "color2": "white",
+        "tie": true,
+        "hat": false
+      },
+      "ages": {
+        "1913": "35 years old"
+      },
+      "gender": "male",
+      "voice": "g:Orus",
+      "style": "calm, impassive casino dealer",
+      "kokoro": "am_adam"
+    },
+    "lord_edward": {
+      "name": "Lord Edward",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "wavy short",
+        "hair_color": "blonde",
+        "glasses": true,
+        "facial": "well groomed beard",
+        "build": "stocky",
+        "outfit": "edwardian tuxedo",
+        "color": "midnight blue",
+        "color2": "white",
+        "tie": true,
+        "hat": true
+      },
+      "ages": {
+        "1913": "42 years old"
+      },
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "overconfident high-roller aristocrat",
+      "kokoro": "am_eric"
+    },
+    "leo": {
+      "name": "Leo",
+      "gender": "male",
+      "voice": "g:Puck",
+      "kokoro": "am_puck",
+      "speed": 1.12,
+      "style": "upbeat money nerd who tells the story with energy and real numbers",
+      "look": {
+        "skin": "light",
+        "hair": "curly",
+        "hair_color": "brown",
+        "glasses": "round",
+        "facial": "beard",
+        "outfit": "shirt",
+        "color": "orange",
+        "hat": "headphones",
+        "hat_color": "#2d2d33"
+      }
+    }
+  },
+  "chapters": [
+    {
+      "title": "The 136 Million to One Trap",
+      "shots": [
+        {
+          "say": "In Monte Carlo, a roulette wheel hit black twenty-six times straight.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "shocked",
+              "at": "twenty-six"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "26 BLACKS IN A ROW",
+              "at": "twenty-six"
+            },
+            {
+              "kind": "label",
+              "text": "1 IN 136,823,184 ODDS",
+              "on": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "at": "Monte"
+            }
+          ],
+          "camera": "push",
+          "mood": "normal",
+          "sfx": [
+            "boom"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "If red was overdue, why did everyone go bankrupt?",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "confused",
+              "at": "bankrupt"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "50-50 CHANCE?",
+              "on": {
+                "x": 0.5,
+                "y": 0.22
+              },
+              "at": "overdue"
+            }
+          ],
+          "camera": "close:leo",
+          "mood": "normal",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "say": "Because every single spin is an independent trial with zero memory.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "thinking",
+              "at": "independent"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ZERO MEMORY",
+              "on": "leo",
+              "at": "zero"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "At ten twenty PM, spin twenty-six landed squarely on black.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "panel",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock",
+              "frame"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.45,
+              "pose": "point",
+              "face": "neutral",
+              "behind": true,
+              "at": "black"
+            },
+            {
+              "who": "lord_edward",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "scared",
+              "face": "shocked",
+              "at": "spin"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "22:20 PM - SPIN 26: BLACK",
+              "at": "ten"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "dark",
+          "sfx": [
+            "hit"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "Monte Carlo staff brought wooden trays to stack lost chips.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "panel",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "frame"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "carry",
+              "face": "neutral",
+              "hold": "cash_stack",
+              "at": "chips"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "RESERVE CASINO TRAYS",
+              "on": "croupier_henri",
+              "at": "trays"
+            }
+          ],
+          "camera": "close:croupier_henri",
+          "mood": "dark",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "say": "Author Darrell Huff recorded players lost millions fighting the streak.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "point_left",
+              "face": "shocked",
+              "at": "millions"
+            }
+          ],
+          "items": [
+            {
+              "kind": "document",
+              "title": "HOW TO LIE WITH STATISTICS",
+              "lines": [
+                "The black showed up 26 times...",
+                "Players lost millions betting red."
+              ],
+              "signature": "Darrell Huff (1954)"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "say": "Rouge! Number thirty-two red finally lands!",
+          "speaker": "croupier_henri",
+          "set": {
+            "kind": "interior",
+            "wall": "panel",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "present",
+              "face": "excited",
+              "behind": true,
+              "at": "Rouge"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "SPIN 27: RED 32",
+              "at": "Rouge"
+            }
+          ],
+          "camera": "close:croupier_henri",
+          "mood": "normal",
+          "sfx": [
+            "bell"
+          ]
+        },
+        {
+          "say": "Red finally hit, but every punter was already liquidated.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "panel",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "frame"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "lord_edward",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "sad",
+              "at": "liquidated"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "BANKROLL: 0 FRANCS",
+              "on": "lord_edward",
+              "at": "liquidated"
+            }
+          ],
+          "camera": "close:lord_edward",
+          "mood": "dark",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "say": "Look at the wheel diagram to see the hidden math.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.35,
+              "pose": "present",
+              "face": "thinking",
+              "at": "diagram"
+            }
+          ],
+          "items": [
+            {
+              "kind": "list",
+              "title": "FRENCH ROULETTE WHEEL",
+              "items": [
+                "37 Total Pockets",
+                "18 Red Pockets",
+                "18 Black Pockets",
+                "1 Green Pocket (Zero)"
+              ],
+              "highlight": "0"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal",
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "calm"
+        },
+        {
+          "say": "There are thirty-six colored pockets plus one green zero.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral",
+              "at": "colored"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "37 TOTAL POCKETS",
+              "on": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "at": "thirty-six"
+            }
+          ],
+          "camera": "close:leo",
+          "mood": "normal",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "Red's true chance was always forty-eight point six-five percent.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "neutral",
+              "at": "forty-eight"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "18 / 37 = 48.65%",
+              "on": {
+                "x": 0.5,
+                "y": 0.22
+              },
+              "at": "Red's"
+            },
+            {
+              "kind": "tag",
+              "text": "NEVER 50%",
+              "on": "leo",
+              "at": "percent"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "say": "That tiny green slot creates an immovable house edge.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "smug",
+              "at": "edge"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "2.7% HOUSE EDGE",
+              "at": "immovable"
+            }
+          ],
+          "camera": "push",
+          "mood": "normal",
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "Red wins sometimes, but Blanc always wins!",
+          "speaker": "francois_blanc",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#1a3320",
+            "floor": "wood",
+            "window": "day",
+            "decor": [
+              "frame",
+              "clock"
+            ],
+            "furniture": "podium"
+          },
+          "time": "day",
+          "cast": [
+            {
+              "who": "francois_blanc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "hips",
+              "face": "smug",
+              "at": "always"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "CASINO FOUNDER FRANÇOIS BLANC",
+              "on": "francois_blanc",
+              "at": "Blanc"
+            }
+          ],
+          "camera": "close:francois_blanc",
+          "mood": "normal",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "The casino strictly capped maximum bets at six thousand francs.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "neutral",
+              "at": "capped"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "LIMIT: 6,000 FRANCS",
+              "on": {
+                "x": 0.5,
+                "y": 0.22
+              },
+              "at": "six"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "say": "Table limits deliberately shatter every doubling strategy ever invented.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "thinking",
+              "at": "shatter"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "MARTINGALE DESTROYED",
+              "on": "leo",
+              "at": "doubling"
+            }
+          ],
+          "camera": "close:leo",
+          "mood": "normal",
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "Ruined aristocrats walked silently onto the Mediterranean terrace.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "exterior",
+            "sky": "night",
+            "far": "sea",
+            "buildings": [
+              "tower"
+            ],
+            "ground": "plaza",
+            "near": [
+              "lamp",
+              "fence"
+            ]
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "lord_edward",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "sad",
+              "do": "walk_to:0.7",
+              "at": "walked"
+            }
+          ],
+          "camera": "pull",
+          "mood": "dark",
+          "sfx": [
+            "footsteps"
+          ],
+          "music": "sad"
+        },
+        {
+          "say": "While Monte Carlo locked away millions in clear house profit.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "brick",
+            "wall_color": "#111111",
+            "floor": "concrete",
+            "window": "none",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "celebrate",
+              "face": "smug",
+              "hold": "cash_stack",
+              "at": "profit"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "+MILLIONS OF FRANCS",
+              "on": {
+                "x": 0.5,
+                "y": 0.22
+              },
+              "up": true,
+              "at": "millions"
+            }
+          ],
+          "camera": "close:croupier_henri",
+          "mood": "dark",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "The wheel never owes you, and math never forgets.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "smug",
+              "at": "never"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "MATH NEVER FORGETS",
+              "at": "forgets"
+            }
+          ],
+          "camera": "push",
+          "mood": "normal",
+          "sfx": [
+            "boom"
+          ],
+          "music": "hope"
+        },
+        {
+          "say": "What would you have done? Tell me in the comments.",
+          "text": "WHAT WOULD YOU DO?",
+          "sub": "COMMENT BELOW",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "Why a roulette wheel hit black 26 times in a row and ruined 50 millionaires in 2 hours.",
+    "hashtags": [
+      "#finance",
+      "#probability",
+      "#math",
+      "#gamblersfallacy",
+      "#money"
+    ],
+    "hook_text": "26 BLACKS IN A ROW",
+    "yt_title": "Why the Casino Always Wins: The Monte Carlo Roulette Fallacy",
+    "next": "how card counting mathematically flipped the odds against casinos"
+  },
+  "thumbnail": {
+    "text": "1 IN 136M ODDS",
+    "who": "leo",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "The Monte Carlo Roulette Fallacy: Why the Casino Always Wins",
+    "tags": [
+      "gamblers fallacy",
+      "monte carlo 1913",
+      "roulette odds",
+      "casino house edge",
+      "math explainer",
+      "francois blanc",
+      "probability",
+      "martingale strategy",
+      "finance education",
+      "money talk"
+    ]
+  },
+  "made_by": "tiktok-writer"
+}

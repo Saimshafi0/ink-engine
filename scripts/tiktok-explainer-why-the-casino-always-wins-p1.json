@@ -1,0 +1,1093 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "explainer",
+  "title": "Why the Casino Always Wins (Part 1)",
+  "topic": "Why the casino always wins",
+  "part": 1,
+  "parts": 2,
+  "series": "Why the Casino Always Wins",
+  "music": "calm",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.15,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "cast": {
+    "francois_blanc": {
+      "name": "François Blanc",
+      "look": {
+        "female": false,
+        "age": "old",
+        "skin": "fair",
+        "hair": "receding",
+        "hair_color": "white",
+        "glasses": false,
+        "facial": "white mustache",
+        "build": "average",
+        "outfit": "victorian suit",
+        "color": "black",
+        "color2": "white",
+        "tie": true,
+        "hat": false
+      },
+      "ages": {
+        "1913": "deceased founder portrait"
+      },
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "dignified casino magnate",
+      "kokoro": "am_michael"
+    },
+    "croupier_henri": {
+      "name": "Croupier Henri",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "pale",
+        "hair": "slicked side part",
+        "hair_color": "dark brown",
+        "glasses": false,
+        "facial": "clean shaven",
+        "build": "lean",
+        "outfit": "formal croupier waistcoat",
+        "color": "black",
+        "color2": "white",
+        "tie": true,
+        "hat": false
+      },
+      "ages": {
+        "1913": "35 years old"
+      },
+      "gender": "male",
+      "voice": "g:Orus",
+      "style": "calm, impassive casino dealer",
+      "kokoro": "am_adam"
+    },
+    "lord_edward": {
+      "name": "Lord Edward",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "wavy short",
+        "hair_color": "blonde",
+        "glasses": true,
+        "facial": "well groomed beard",
+        "build": "stocky",
+        "outfit": "edwardian tuxedo",
+        "color": "midnight blue",
+        "color2": "white",
+        "tie": true,
+        "hat": true
+      },
+      "ages": {
+        "1913": "42 years old"
+      },
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "overconfident high-roller aristocrat",
+      "kokoro": "am_eric"
+    },
+    "leo": {
+      "name": "Leo",
+      "gender": "male",
+      "voice": "g:Puck",
+      "kokoro": "am_puck",
+      "speed": 1.12,
+      "style": "upbeat money nerd who tells the story with energy and real numbers",
+      "look": {
+        "skin": "light",
+        "hair": "curly",
+        "hair_color": "brown",
+        "glasses": "round",
+        "facial": "beard",
+        "outfit": "shirt",
+        "color": "orange",
+        "hat": "headphones",
+        "hat_color": "#2d2d33"
+      }
+    }
+  },
+  "chapters": [
+    {
+      "title": "The Monte Carlo Fallacy",
+      "shots": [
+        {
+          "say": "They lost millions betting on one single color!",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "LOST MILLIONS ON RED",
+              "at": "lost"
+            }
+          ],
+          "camera": "close:leo",
+          "mood": "normal",
+          "light": "spot",
+          "sfx": "boom",
+          "music": "tension"
+        },
+        {
+          "say": "How did one table bankrupt fifty millionaires in two hours?",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "50 BANKRUPT?",
+              "on": "leo",
+              "at": "fifty"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal",
+          "light": "spot",
+          "music": "tension"
+        },
+        {
+          "say": "It is called the Gambler's Fallacy.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "present",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "GAMBLER'S FALLACY",
+              "on": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "at": "Gambler's"
+            }
+          ],
+          "camera": "push",
+          "mood": "normal",
+          "light": "spot",
+          "sfx": "pop",
+          "music": "tension"
+        },
+        {
+          "say": "People believe past spins somehow change future odds.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "PAST = FUTURE?",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "odds"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal",
+          "light": "spot",
+          "music": "tension"
+        },
+        {
+          "say": "",
+          "speaker": "narrator",
+          "set": "black",
+          "time": "night",
+          "type": "card",
+          "card": "August 18, 1913",
+          "sub": "Salle Garnier, Monte Carlo",
+          "camera": "static",
+          "mood": "dark",
+          "light": "none",
+          "sfx": "tick",
+          "music": "tension",
+          "cast": []
+        },
+        {
+          "say": "Rien ne va plus!",
+          "speaker": "croupier_henri",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock",
+              "sign:CASINO DE MONTE-CARLO"
+            ],
+            "furniture": "table"
+          },
+          "sign": "SALLE GARNIER",
+          "time": "night",
+          "cast": [
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "camera": "close:croupier_henri",
+          "mood": "night",
+          "light": "lamp",
+          "sfx": "bell",
+          "music": "tension"
+        },
+        {
+          "say": "At 9:05 PM, the ball lands on black.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "look",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "SPIN 1: BLACK",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "black"
+            }
+          ],
+          "camera": "push",
+          "mood": "night",
+          "light": "lamp",
+          "music": "tension"
+        },
+        {
+          "say": "By spin eight, black hits again!",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "lord_edward",
+              "age": "old",
+              "x": 0.45,
+              "pose": "lean",
+              "face": "shocked"
+            },
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "stand",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "SPIN 8: BLACK",
+              "on": {
+                "x": 0.45,
+                "y": 0.2
+              },
+              "at": "eight"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "night",
+          "light": "lamp",
+          "sfx": "crowd",
+          "music": "tension"
+        },
+        {
+          "say": "Red is due, double the wager!",
+          "speaker": "lord_edward",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "lord_edward",
+              "age": "old",
+              "x": 0.5,
+              "pose": "point",
+              "face": "excited",
+              "hold": "gold_coin"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "gold_coin",
+              "x": 0.5,
+              "y": 0.6,
+              "size": 0.15,
+              "at": "wager",
+              "anim": "pop"
+            }
+          ],
+          "camera": "close:lord_edward",
+          "mood": "night",
+          "light": "lamp",
+          "sfx": "ding",
+          "music": "tension"
+        },
+        {
+          "say": "Spin ten hits black again.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "lord_edward",
+              "age": "old",
+              "x": 0.4,
+              "pose": "scared",
+              "face": "sweating"
+            },
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "10 BLACKS IN A ROW",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "black"
+            }
+          ],
+          "camera": "auto",
+          "mood": "night",
+          "light": "lamp",
+          "sfx": "hit",
+          "music": "tension"
+        },
+        {
+          "say": "Gamblers use the Martingale system, doubling every bet.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "list",
+              "title": "MARTINGALE STRATEGY",
+              "items": [
+                "Bet: 100 Francs",
+                "Lose: Bet 200",
+                "Lose: Bet 400",
+                "Lose: Bet 800"
+              ],
+              "highlight": "2"
+            }
+          ],
+          "camera": "wide",
+          "mood": "normal",
+          "light": "spot",
+          "sfx": "whoosh",
+          "music": "tension"
+        },
+        {
+          "say": "Twelve blacks in a row is one in 4,096.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ODDS: 1 IN 4,096",
+              "on": "leo",
+              "at": "4,096"
+            }
+          ],
+          "camera": "push",
+          "mood": "danger",
+          "light": "spot",
+          "sfx": "ding",
+          "music": "tension"
+        },
+        {
+          "say": "Players abandon baccarat tables to crowd the wheel.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "sign:ROULETTE"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "lord_edward",
+              "age": "old",
+              "x": 0.45,
+              "pose": "wave",
+              "face": "excited",
+              "do": "enter_left",
+              "at": "crowd"
+            },
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "camera": "auto",
+          "mood": "night",
+          "light": "lamp",
+          "sfx": "crowd",
+          "music": "tension"
+        },
+        {
+          "say": "Piles of gold coins land on red.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "lord_edward",
+              "age": "old",
+              "x": 0.4,
+              "pose": "throw",
+              "face": "excited",
+              "hold": "gold_coin"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "coins",
+              "x": 0.55,
+              "y": 0.65,
+              "size": 0.25,
+              "at": "coins",
+              "anim": "fall"
+            },
+            {
+              "kind": "label",
+              "text": "ALL ON RED",
+              "on": {
+                "x": 0.55,
+                "y": 0.45
+              },
+              "at": "red"
+            }
+          ],
+          "camera": "close:lord_edward",
+          "mood": "night",
+          "light": "lamp",
+          "sfx": "pop",
+          "music": "tension"
+        },
+        {
+          "say": "Spin fifteen drops into black again.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "look",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "15 CONSECUTIVE BLACKS",
+              "on": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "at": "black"
+            }
+          ],
+          "camera": "push",
+          "mood": "danger",
+          "light": "lamp",
+          "sfx": "hit",
+          "music": "tension"
+        },
+        {
+          "say": "Henri calmly rakes in millions in chips.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "give",
+              "face": "smug",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "cash_stack",
+              "x": 0.5,
+              "y": 0.65,
+              "size": 0.2,
+              "at": "millions",
+              "anim": "slide_right"
+            }
+          ],
+          "camera": "close:croupier_henri",
+          "mood": "night",
+          "light": "lamp",
+          "sfx": "whoosh",
+          "music": "tension"
+        },
+        {
+          "say": "Here is the twist: roulette wheels have no memory!",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "NO MEMORY",
+              "at": "memory"
+            }
+          ],
+          "camera": "crash",
+          "mood": "danger",
+          "light": "spot",
+          "sfx": "boom",
+          "music": "danger"
+        },
+        {
+          "say": "Spin seventeen lands on black once more!",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "lord_edward",
+              "age": "old",
+              "x": 0.45,
+              "pose": "facepalm",
+              "face": "sweating"
+            },
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "SPIN 17: BLACK",
+              "on": {
+                "x": 0.45,
+                "y": 0.25
+              },
+              "at": "seventeen"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "night",
+          "light": "lamp",
+          "sfx": "crowd",
+          "music": "danger"
+        },
+        {
+          "say": "Suddenly, they smash into the casino's table limit!",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "TABLE LIMIT!",
+              "on": "leo",
+              "at": "limit"
+            }
+          ],
+          "camera": "close:leo",
+          "mood": "danger",
+          "light": "spot",
+          "sfx": "alarm",
+          "music": "danger"
+        },
+        {
+          "say": "Monte Carlo capped single bets at 6,000 francs.",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "present",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "6,000 FRANCS MAX",
+              "on": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "at": "6,000"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal",
+          "light": "spot",
+          "sfx": "pop",
+          "music": "danger"
+        },
+        {
+          "say": "Without doubling, the Martingale system instantly collapsed!",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "chart",
+              "title": "MARTINGALE FAILURE",
+              "series": [
+                {
+                  "name": "Losses",
+                  "values": [
+                    100,
+                    300,
+                    700,
+                    1500,
+                    3100,
+                    6000
+                  ],
+                  "end_label": "BUST"
+                }
+              ],
+              "labels": [
+                "S1",
+                "S2",
+                "S3",
+                "S4",
+                "S5",
+                "MAX"
+              ]
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "light": "spot",
+          "sfx": "hit",
+          "music": "danger"
+        },
+        {
+          "say": "Desperate aristocrats sprint to pledge family jewelry!",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "panel",
+            "wall_color": "#1a1510",
+            "floor": "tile",
+            "window": "night",
+            "decor": [
+              "sign:CAISSE (CASHIER)"
+            ],
+            "furniture": "counter"
+          },
+          "sign": "CAISSE",
+          "time": "night",
+          "cast": [
+            {
+              "who": "lord_edward",
+              "age": "old",
+              "x": 0.5,
+              "pose": "run",
+              "face": "sweating",
+              "hold": "briefcase",
+              "do": "walk_to:0.5",
+              "at": "sprint"
+            }
+          ],
+          "camera": "auto",
+          "mood": "danger",
+          "light": "lamp",
+          "sfx": "footsteps",
+          "music": "danger"
+        },
+        {
+          "say": "Black hits for the twentieth time.",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "SPIN 20: BLACK (1 IN 1,000,000)",
+              "on": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "at": "twentieth"
+            }
+          ],
+          "camera": "push",
+          "mood": "danger",
+          "light": "lamp",
+          "sfx": "bell",
+          "music": "danger"
+        },
+        {
+          "say": "Then spin twenty-five drops into black!",
+          "speaker": "narrator",
+          "set": {
+            "kind": "interior",
+            "wall": "wallpaper",
+            "wall_color": "#2c1810",
+            "floor": "carpet",
+            "window": "night",
+            "decor": [
+              "clock"
+            ],
+            "furniture": "table"
+          },
+          "time": "night",
+          "cast": [
+            {
+              "who": "lord_edward",
+              "age": "old",
+              "x": 0.4,
+              "pose": "scared",
+              "face": "shocked"
+            },
+            {
+              "who": "croupier_henri",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "look",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "SPIN 25: STILL BLACK",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "twenty-five"
+            }
+          ],
+          "camera": "close:lord_edward",
+          "mood": "danger",
+          "light": "lamp",
+          "sfx": "boom",
+          "music": "danger"
+        },
+        {
+          "say": "Now, the wheel spins for turn twenty-six!",
+          "speaker": "leo",
+          "set": "explainer",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "SPIN 26: ???",
+              "on": "leo",
+              "at": "twenty-six"
+            }
+          ],
+          "camera": "crash",
+          "mood": "danger",
+          "light": "spot",
+          "sfx": "riser",
+          "music": "silence"
+        },
+        {
+          "say": "Part 2 is next. Comment 2 if you want it.",
+          "text": "PART 2?",
+          "sub": "COMMENT \"2\"",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "In 1913, 50 millionaires lost everything betting on red. Here is the math trap that bankrupted them all.",
+    "hashtags": [
+      "#math",
+      "#probability",
+      "#casino",
+      "#moneytok",
+      "#history"
+    ],
+    "hook_text": "LOST MILLIONS ON RED",
+    "yt_title": "How One Roulette Table Bankrupted 50 Millionaires (Part 1)",
+    "next": "how spin 26 exposed the casino's unstoppable house edge"
+  },
+  "thumbnail": {
+    "text": "LOST IT ALL",
+    "who": "lord_edward",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "Why the Casino Always Wins: The Monte Carlo Roulette Fallacy",
+    "tags": [
+      "gamblers fallacy",
+      "monte carlo 1913",
+      "roulette odds",
+      "martingale strategy",
+      "house edge explained",
+      "casino math",
+      "money talk",
+      "probability anomaly",
+      "table limits",
+      "financial education"
+    ]
+  },
+  "made_by": "tiktok-writer"
+}

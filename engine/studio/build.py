@@ -72,11 +72,27 @@ def normalize(data):
         if shots:
             out.append(dict(ch, shots=shots))
     data["chapters"] = out
+    tiktok = str(data.get("platform") or "").lower() == "tiktok"
+    if tiktok:
+        data["vertical"] = True
     if data.get("vertical") and data.get("cta", True) is not False and out:
         last = out[-1]["shots"]
         if str(last[-1].get("type")) != "cta":
-            last.append({"type": "cta", "say": data.get("cta_say") or "Want the full video? Comment below. And subscribe.",
-                         "speaker": "narrator", "text": "WANT THE FULL VIDEO?", "sub": "COMMENT BELOW", "sfx": ["ding"]})
+            if tiktok:
+                # no platform words at all (the same file is posted on TikTok AND YouTube Shorts)
+                part, parts = int(data.get("part") or 1), int(data.get("parts") or 1)
+                if parts > part:
+                    nxt = part + 1
+                    cta = {"say": data.get("cta_say") or f"Part {nxt} is next. Comment {nxt} if you want it.",
+                           "text": data.get("cta_text") or f"PART {nxt}?", "sub": data.get("cta_sub") or f'COMMENT "{nxt}"'}
+                else:
+                    cta = {"say": data.get("cta_say") or "What would you have done? Tell me in the comments.",
+                           "text": data.get("cta_text") or "WHAT WOULD YOU DO?", "sub": data.get("cta_sub") or "COMMENT BELOW"}
+                who = "leo" if (data.get("tiktok_format") == "podcast" and "leo" in cast) else "narrator"
+                last.append(dict(cta, type="cta", speaker=who, button=False, sfx=["ding"]))
+            else:
+                last.append({"type": "cta", "say": data.get("cta_say") or "Want the full video? Comment below. And subscribe.",
+                             "speaker": "narrator", "text": "WANT THE FULL VIDEO?", "sub": "COMMENT BELOW", "sfx": ["ding"]})
     # auto voices for anyone without one (different voice per character)
     used = set()
     nar = data.setdefault("narrator", {})
@@ -166,11 +182,13 @@ def make_audio(data, flat, settings, log=print, progress=None):
             pieces.append(np.zeros(int(gap_before * V.SR), np.float32))
             t += gap_before
         try:
-            a, ws = V.narrate([" ".join(texts)], voice, speed, gap=.16, chunk_gaps=[0.0])
+            who = data["narrator"] if sp == "narrator" else (data["cast"].get(sp) or {})
+            spd = float(who.get("speed") or speed)
+            a, ws = V.narrate([" ".join(texts)], voice, spd, gap=.16, chunk_gaps=[0.0])
         except V.GeminiVoiceFailed as e:
             log(f"NOTE: Gemini voice for '{sp}' failed ({str(e)[:80]}). Using Kokoro {fallback}.")
             gem = False
-            a, ws = V.narrate([" ".join(texts)], fallback, speed, gap=.16, chunk_gaps=[0.0])
+            a, ws = V.narrate([" ".join(texts)], fallback, spd, gap=.16, chunk_gaps=[0.0])
         # map words back to shots
         counts = [len(x.split()) for x in texts]
         q, left = i, counts[0]
@@ -280,6 +298,7 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
         res_ = str(settings.get("resolution") or data.get("resolution") or "1080").lower()
         big = res_ in ("4k", "2160", "2160p", "uhd")
         vert = bool(data.get("vertical"))
+        tiktok = str(data.get("platform") or "").lower() == "tiktok"
         if vert:
             OW, OH = (2160, 3840) if big else (1080, 1920)
         else:
@@ -298,14 +317,14 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
                 env = R.mouth_envelope(audio, t0, n)
                 env = [float(x) for x in env]
             rel = [(R._norm_word(w["w"]), round(w["s"] - t0, 3)) for w in f.get("words", [])]
-            key = hashlib.sha1((json.dumps(sh, sort_keys=True) + json.dumps(rel) + f"st2{n}{OW}x{OH}" +
+            key = hashlib.sha1((json.dumps(sh, sort_keys=True) + json.dumps(rel) + f"st3{n}{OW}x{OH}{tiktok}" +
                                 json.dumps(data["cast"], sort_keys=True)).encode()).hexdigest()[:12]
             tasks.append(dict(idx=i, shot=sh, frames=n, W=OW, H=OH, out=os.path.join(work, f"s_{i:04d}_{key}.mp4"), reuse=True,
                               words=rel, cast=data["cast"], env=env, seed=i * 7 + 1, set_seed=(f["chapter"] * 31 + 7),
                               t0=t0, stopfile=pr.stop, gemini_key=settings.get("gemini_key"),
                               groups=([g for g in groups if g[-1]["e"] + .7 >= t0 and g[0]["s"] - .1 <= f["f1"] / FPS]
                                       if vert and sh.get("type") not in ("card", "cta") and not sh.get("full") else []),
-                              cap_y=.74))
+                              cap_y=(.7 if tiktok else .74), cap_x=(.47 if tiktok else .5), cap_w=(840 if tiktok else 960)))
         pr.set(4, 0, f"{len(tasks)} shots")
         res = run_pool(tasks, progress=lambda fr: pr.set(4, fr, f"{int(fr * len(tasks))}/{len(tasks)} shots"))
         segs = [res[i] for i in range(len(tasks))]
@@ -355,7 +374,7 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
         except Exception as e:
             log(f"NOTE: SEO text skipped ({e})")
         shutil.rmtree(work, ignore_errors=True)
-        meta = dict(title=data.get("title"), duration=round(total, 1), shots=len(flat), style="studio", preview=preview)
+        meta = dict(title=data.get("title"), duration=round(total, 1), shots=len(flat), style=("tiktok" if tiktok else ("short" if vert else "studio")), preview=preview)
         safe_write_json(os.path.join(folder, "meta.json"), meta)
         pr.finish(dict(folder=folder, **meta))
         log(f"DONE: {folder}")
@@ -479,3 +498,45 @@ def write_seo(data, flat, folder, total):
         with open(os.path.join(folder, "info.txt"), "w", encoding="utf-8") as fh:
             fh.write(f"TITLE:\n{title}\n\nDESCRIPTION:\n{d2}\n\nTAGS:\n{', '.join(seo.get('tags') or [])}\n\n"
                      f"COVER: cover_vertical.jpg\nLength: {total:.1f} s\n")
+    if str(data.get("platform") or "").lower() == "tiktok":
+        write_tiktok_txt(data, folder, total)
+
+
+POST_TIMES = [
+    ("USA (main money audience)", ["5:00 - 7:00 AM PKT  (= 7-9 PM New York, people relaxing after work)",
+                                   "10:00 - 11:30 PM PKT (= 12-1:30 PM New York, lunch break)"]),
+    ("UK / Europe", ["11:00 PM - 1:00 AM PKT (= 6-8 PM London)"]),
+    ("Pakistan / India / Gulf", ["8:00 - 11:00 PM PKT"]),
+]
+
+
+def write_tiktok_txt(data, folder, total):
+    tk = data.get("tiktok") or {}
+    seo = data.get("seo") or {}
+    cap = (tk.get("caption") or seo.get("title") or data.get("title") or "").strip()
+    tags = [("#" + str(t).lstrip("#").replace(" ", "")) for t in (tk.get("hashtags") or seo.get("tags") or [])][:5]
+    if not tags:
+        tags = ["#money", "#finance", "#story"]
+    part, parts = int(data.get("part") or 1), int(data.get("parts") or 1)
+    lines = ["=== TIKTOK ===", "", "CAPTION (copy-paste):", f"{cap} {' '.join(tags)}".strip(), "",
+             f"ON-SCREEN HOOK (already in the video): {tk.get('hook_text') or '-'}",
+             "COVER: cover_vertical.jpg  (or pick the frame at 0.5 s)",
+             f"LENGTH: {total:.0f} s" + (f"   |  PART {part} of {parts}" if parts > 1 else ""), "",
+             "BEST TIME TO POST (starting point - after 10 videos check TikTok Analytics > Followers > Most active times):"]
+    for who, ts in POST_TIMES:
+        lines.append(f"  {who}:")
+        lines += [f"    - {t}" for t in ts]
+    lines += ["  (Mid-March to early November, USA/UK summer time: 1 hour EARLIER.)",
+              "  Best days: Tue, Wed, Thu.  Post 1-2 a day at the same times, every day.", "",
+              "CHECKLIST:",
+              "  - Sound: keep the video's own audio (it has voice + music).",
+              "  - First comment yourself: ask the question from the end of the video.",
+              "  - Reply to the first comments in the first hour (it pushes the video).",
+              "  - The video says nothing about TikTok/subscribe, so the SAME file can go on YouTube Shorts.", "",
+              "=== SAME VIDEO ON YOUTUBE SHORTS ===",
+              f"TITLE: {(tk.get('yt_title') or seo.get('title') or cap)[:95]}",
+              f"DESCRIPTION: {cap}\n\n#shorts {' '.join(tags[:3])}"]
+    if tk.get("next"):
+        lines += ["", f"NEXT PART IDEA: {tk['next']}"]
+    with open(os.path.join(folder, "tiktok.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")

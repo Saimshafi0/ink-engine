@@ -1,0 +1,2322 @@
+{
+ "format": "studio",
+ "title": "Jeff Bezos Told His Parents They'd Probably Lose It All. They Gave Him $245,573.",
+ "topic": "How Jeff Bezos built his fortune from a garage",
+ "music": "calm",
+ "speed": 1.0,
+ "narrator": {
+  "voice": "g:Charon",
+  "kokoro": "bm_george",
+  "speed": 1.25,
+  "style": "calm, thoughtful documentary narrator, clear and steady with weight; understated, never hype"
+ },
+ "cast": {
+  "jeff": {
+   "name": "Jeff Bezos",
+   "look": {
+    "age": "adult",
+    "hair": "bald",
+    "outfit": "vest",
+    "color": "navy",
+    "build": "normal"
+   },
+   "ages": {
+    "kid": {
+     "hair": "short",
+     "hair_color": "brown",
+     "outfit": "tshirt",
+     "color": "blue"
+    },
+    "young": {
+     "hair": "short",
+     "hair_color": "dark_brown",
+     "outfit": "shirt",
+     "color": "light_blue",
+     "color2": "khaki"
+    }
+   },
+   "voice": "g:Orus",
+   "kokoro": "am_michael",
+   "kid_voice": "g:Puck",
+   "kid_kokoro": "am_puck",
+   "style": "upbeat, energetic, confident, quick to laugh"
+  },
+  "mike": {
+   "name": "Mike Bezos",
+   "look": {
+    "hair": "short",
+    "hair_color": "black",
+    "outfit": "shirt",
+    "color": "white",
+    "facial": "mustache",
+    "skin": "tan",
+    "glasses": "round"
+   },
+   "ages": {
+    "teen": {
+     "glasses": "none",
+     "facial": "none",
+     "outfit": "shirt",
+     "color": "white"
+    },
+    "old": {
+     "hair_color": "white"
+    }
+   },
+   "voice": "g:Iapetus",
+   "kokoro": "am_eric",
+   "style": "warm, slight Cuban accent"
+  },
+  "jackie": {
+   "name": "Jackie Bezos",
+   "look": {
+    "female": true,
+    "hair": "bob",
+    "hair_color": "brown",
+    "outfit": "dress",
+    "color": "red"
+   },
+   "ages": {
+    "teen": {
+     "hair": "long"
+    },
+    "old": {
+     "hair_color": "grey"
+    }
+   },
+   "voice": "g:Kore",
+   "kokoro": "af_heart"
+  },
+  "shaw": {
+   "name": "David Shaw",
+   "look": {
+    "hair": "side_part",
+    "hair_color": "grey",
+    "outfit": "suit",
+    "color": "charcoal",
+    "facial": "beard"
+   },
+   "voice": "g:Achird",
+   "kokoro": "bm_lewis",
+   "style": "calm, reasonable, measured"
+  },
+  "mackenzie": {
+   "name": "MacKenzie",
+   "look": {
+    "female": true,
+    "hair": "long",
+    "hair_color": "brown",
+    "outfit": "sweater",
+    "color": "green"
+   },
+   "voice": "g:Aoede",
+   "kokoro": "af_bella"
+  },
+  "worker": {
+   "name": "Employee",
+   "look": {
+    "outfit": "tshirt",
+    "color": "green",
+    "hair": "curly",
+    "hair_color": "red"
+   },
+   "voice": "g:Puck",
+   "kokoro": "am_liam",
+   "style": "matter-of-fact, slightly amused"
+  }
+ },
+ "chapters": [
+  {
+   "title": "Cold open",
+   "shots": [
+    {
+     "say": "In 1995, Jeff Bezos asked his parents for money.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.3,
+       "face": "neutral",
+       "age": "young"
+      },
+      {
+       "who": "mike",
+       "x": 0.6,
+       "face": "happy"
+      },
+      {
+       "who": "jackie",
+       "x": 0.8,
+       "face": "happy"
+      }
+     ],
+     "items": [
+      {
+       "kind": "calendar",
+       "text": "1995",
+       "x": 0.5,
+       "y": 0.2,
+       "at": "1995"
+      }
+     ],
+     "camera": "auto",
+     "music": "calm",
+     "transition": "fade"
+    },
+    {
+     "say": "Not for a house. For a website that sold books.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.4,
+       "face": "excited",
+       "pose": "explain",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "laptop",
+       "x": 0.68,
+       "y": 0.55,
+       "size": 0.14,
+       "anim": "pop",
+       "at": "website"
+      },
+      {
+       "kind": "prop",
+       "name": "book",
+       "x": 0.82,
+       "y": 0.55,
+       "size": 0.1,
+       "anim": "pop",
+       "at": "books"
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "Before they said yes, he warned them.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.35,
+       "face": "neutral",
+       "age": "young"
+      },
+      {
+       "who": "mike",
+       "x": 0.65,
+       "face": "thinking"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "There's a seventy percent chance you lose all of it.",
+     "speaker": "jeff",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.5,
+       "face": "neutral",
+       "pose": "point_up",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "note",
+       "text": "70% CHANCE TO LOSE IT ALL",
+       "at": "seventy",
+       "x": 0.78,
+       "y": 0.3
+      }
+     ],
+     "camera": "close:jeff"
+    },
+    {
+     "say": "They gave him two hundred and forty-five thousand dollars anyway.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "check",
+      "to": "Jeff Bezos",
+      "amount": "$245,573"
+     },
+     "sfx": [
+      "ding"
+     ]
+    },
+    {
+     "say": "A big part of their savings.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "mike",
+       "x": 0.4,
+       "face": "worried"
+      },
+      {
+       "who": "jackie",
+       "x": 0.62,
+       "face": "smug"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "That money became part of one of the biggest fortunes on Earth.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "chart",
+      "title": "Jeff Bezos' net worth",
+      "series": [
+       {
+        "name": "Bezos",
+        "values": [
+         0,
+         1,
+         4,
+         9,
+         7,
+         12,
+         30,
+         70,
+         110,
+         180,
+         220
+        ],
+        "end_label": "$200 BILLION+"
+       }
+      ],
+      "labels": [
+       "1995",
+       "2020s"
+      ]
+     },
+     "music": "hope"
+    },
+    {
+     "say": "But for years, it looked like he would lose every cent.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "sweating",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "chart_down",
+       "x": 0.74,
+       "y": 0.45,
+       "size": 0.16,
+       "anim": "pop",
+       "at": "lose"
+      }
+     ],
+     "camera": "crash",
+     "music": "tension"
+    },
+    {
+     "say": "This is how a man with a garage, and a door for a desk...",
+     "speaker": "narrator",
+     "set": {
+      "preset": "home_office",
+      "furniture": "desk"
+     },
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "happy",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "door",
+       "x": 0.78,
+       "y": 0.55,
+       "size": 0.2,
+       "anim": "pop",
+       "at": "door"
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "became one of the richest people who ever lived.",
+     "speaker": "narrator",
+     "set": "stage",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.5,
+       "face": "laugh",
+       "pose": "wave"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "JEFF BEZOS",
+       "on": "jeff"
+      }
+     ],
+     "camera": "pull"
+    }
+   ]
+  },
+  {
+   "title": "The Kid Who Took Things Apart",
+   "sub": "Albuquerque, 1964",
+   "shots": [
+    {
+     "type": "card",
+     "card": "The Kid Who Took Things Apart",
+     "sub": "Albuquerque, 1964",
+     "say": "",
+     "speaker": "narrator",
+     "cast": []
+    },
+    {
+     "say": "He was born in Albuquerque, New Mexico, in 1964.",
+     "speaker": "narrator",
+     "set": "suburb",
+     "cast": [
+      {
+       "who": "jackie",
+       "age": "teen",
+       "x": 0.45,
+       "face": "happy",
+       "hold": "gift"
+      }
+     ],
+     "items": [
+      {
+       "kind": "calendar",
+       "text": "1964",
+       "x": 0.76,
+       "y": 0.28,
+       "at": "1964"
+      }
+     ],
+     "camera": "push",
+     "mood": "flashback"
+    },
+    {
+     "say": "His mother, Jackie, was seventeen.",
+     "speaker": "narrator",
+     "set": "suburb",
+     "cast": [
+      {
+       "who": "jackie",
+       "age": "teen",
+       "x": 0.45,
+       "face": "worried"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "AGE 17",
+       "on": "jackie",
+       "at": "seventeen"
+      }
+     ],
+     "camera": "close:jackie",
+     "mood": "flashback"
+    },
+    {
+     "say": "When he was four, she married Miguel Bezos.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "jackie",
+       "x": 0.35,
+       "face": "happy"
+      },
+      {
+       "who": "mike",
+       "x": 0.62,
+       "face": "happy"
+      },
+      {
+       "who": "jeff",
+       "age": "kid",
+       "x": 0.85,
+       "face": "happy"
+      }
+     ],
+     "items": [],
+     "camera": "auto",
+     "mood": "flashback"
+    },
+    {
+     "say": "Mike had come from Cuba alone, at fifteen, speaking almost no English.",
+     "speaker": "narrator",
+     "set": "harbor",
+     "cast": [
+      {
+       "who": "mike",
+       "age": "teen",
+       "x": 0.45,
+       "face": "worried",
+       "hold": "suitcase"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "AGE 15",
+       "on": "mike"
+      },
+      {
+       "kind": "note",
+       "text": "CUBA → USA",
+       "at": "cuba",
+       "x": 0.78,
+       "y": 0.3
+      }
+     ],
+     "camera": "pan_right",
+     "mood": "flashback"
+    },
+    {
+     "say": "He adopted Jeff, and gave him his name.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "mike",
+       "x": 0.4,
+       "face": "happy"
+      },
+      {
+       "who": "jeff",
+       "age": "kid",
+       "x": 0.62,
+       "face": "happy"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "BEZOS",
+       "on": "jeff",
+       "at": "name"
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "As a toddler, Jeff took his own crib apart with a screwdriver.",
+     "speaker": "narrator",
+     "set": "bedroom",
+     "cast": [
+      {
+       "who": "jeff",
+       "age": "kid",
+       "x": 0.45,
+       "face": "excited",
+       "hold": "screwdriver"
+      }
+     ],
+     "items": [],
+     "camera": "close:jeff"
+    },
+    {
+     "say": "Summers, he worked on his grandfather's ranch in Texas.",
+     "speaker": "narrator",
+     "set": "farm",
+     "cast": [
+      {
+       "who": "jeff",
+       "age": "kid",
+       "x": 0.35,
+       "face": "happy"
+      },
+      {
+       "who": "grandpa",
+       "x": 0.65,
+       "face": "happy",
+       "look": {
+        "age": "old",
+        "hair": "short",
+        "hair_color": "white",
+        "hat": "cowboy",
+        "outfit": "shirt",
+        "color": "tan"
+       }
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "COTULLA, TEXAS",
+       "x": 0.5,
+       "y": 0.2
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "When something broke, nobody called for help. They fixed it.",
+     "speaker": "narrator",
+     "set": "farm",
+     "cast": [
+      {
+       "who": "jeff",
+       "age": "kid",
+       "x": 0.4,
+       "face": "thinking",
+       "pose": "hold"
+      },
+      {
+       "who": "grandpa",
+       "x": 0.66,
+       "face": "smug",
+       "pose": "point",
+       "look": {}
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "wrench",
+       "x": 0.55,
+       "y": 0.6,
+       "size": 0.1,
+       "anim": "pop",
+       "at": "fixed"
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "He went to Princeton. Computer science and electrical engineering.",
+     "speaker": "narrator",
+     "set": "campus",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.42,
+       "face": "happy",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "PRINCETON, 1986",
+       "on": "jeff"
+      }
+     ],
+     "camera": "push",
+     "sign": "PRINCETON"
+    }
+   ]
+  },
+  {
+   "title": "The Regret",
+   "sub": "New York, 1994",
+   "shots": [
+    {
+     "type": "card",
+     "card": "The Regret",
+     "sub": "New York, 1994",
+     "say": "",
+     "speaker": "narrator",
+     "cast": []
+    },
+    {
+     "say": "By twenty-six, he was a senior vice president on Wall Street.",
+     "speaker": "narrator",
+     "set": "downtown",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "smug",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "AGE 26",
+       "on": "jeff"
+      },
+      {
+       "kind": "label",
+       "text": "D. E. SHAW",
+       "x": 0.5,
+       "y": 0.2
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "A big salary. A bigger bonus coming.",
+     "speaker": "narrator",
+     "set": "boss_office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.4,
+       "face": "happy",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "money",
+       "x": 0.7,
+       "y": 0.55,
+       "size": 0.16,
+       "anim": "pop",
+       "at": "salary"
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "Then, in 1994, he read one number.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "neutral",
+       "react": "shocked",
+       "at": "number",
+       "age": "young"
+      }
+     ],
+     "items": [],
+     "camera": "close:jeff",
+     "music": "tension"
+    },
+    {
+     "say": "Use of the web was growing about two thousand three hundred percent a year.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.35,
+       "face": "shocked",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "2,300%",
+       "x": 0.72,
+       "y": 0.32,
+       "at": "two",
+       "up": true
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "Nothing grows that fast. Except this did.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "chart",
+      "title": "Web use, 1994",
+      "series": [
+       {
+        "name": "Web",
+        "values": [
+         1,
+         2,
+         4,
+         9,
+         20,
+         45,
+         100
+        ],
+        "end_label": "×23 A YEAR"
+       }
+      ],
+      "labels": [
+       "Jan",
+       "Dec"
+      ]
+     }
+    },
+    {
+     "say": "He made a list of things people might buy online. Books won.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "list",
+      "title": "What to sell online?",
+      "items": [
+       "Music",
+       "Software",
+       "Books: millions of titles",
+       "Clothes"
+      ],
+      "highlight": "3"
+     }
+    },
+    {
+     "say": "No real store could hold every book. A website could.",
+     "speaker": "narrator",
+     "set": "grocery",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.4,
+       "face": "excited",
+       "pose": "explain",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "books",
+       "x": 0.72,
+       "y": 0.55,
+       "size": 0.16,
+       "anim": "pop",
+       "at": "book"
+      }
+     ],
+     "camera": "two_shot",
+     "sign": "BOOKS"
+    },
+    {
+     "say": "His boss took him on a long walk through Central Park.",
+     "speaker": "narrator",
+     "set": "park",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.38,
+       "pose": "walk",
+       "face": "neutral",
+       "age": "young"
+      },
+      {
+       "who": "shaw",
+       "x": 0.62,
+       "pose": "walk",
+       "face": "thinking"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "DAVID SHAW",
+       "on": "shaw"
+      }
+     ],
+     "camera": "pan_right"
+    },
+    {
+     "say": "Good idea. But better for someone without a great job already.",
+     "speaker": "shaw",
+     "set": "park",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.38,
+       "face": "worried",
+       "age": "young"
+      },
+      {
+       "who": "shaw",
+       "x": 0.62,
+       "pose": "explain",
+       "face": "neutral"
+      }
+     ],
+     "items": [],
+     "camera": "close:shaw"
+    },
+    {
+     "say": "So Jeff imagined himself at eighty, looking back.",
+     "speaker": "narrator",
+     "set": "home_office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.42,
+       "face": "thinking",
+       "pose": "think",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "thought",
+       "text": "Age 80. Any regrets?",
+       "on": "jeff",
+       "at": "eighty"
+      }
+     ],
+     "camera": "push",
+     "time": "night",
+     "light": "lamp"
+    },
+    {
+     "say": "When I'm eighty, I'm not going to regret trying this.",
+     "speaker": "jeff",
+     "set": "home_office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.5,
+       "face": "happy",
+       "age": "young"
+      }
+     ],
+     "items": [],
+     "camera": "close:jeff",
+     "time": "night",
+     "light": "lamp"
+    },
+    {
+     "say": "He quit. In the middle of the year. Before his bonus.",
+     "speaker": "narrator",
+     "set": "boss_office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "smug",
+       "do": "exit_right",
+       "at": "quit",
+       "hold": "briefcase",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "stamp",
+       "text": "NO BONUS",
+       "at": "bonus",
+       "x": 0.5,
+       "y": 0.3
+      }
+     ],
+     "camera": "auto",
+     "sfx": [
+      "door"
+     ]
+    },
+    {
+     "say": "He and his wife MacKenzie drove west. She drove. He typed the business plan.",
+     "speaker": "narrator",
+     "set": "desert",
+     "cast": [
+      {
+       "who": "mackenzie",
+       "x": 0.4,
+       "face": "happy",
+       "in": "car"
+      },
+      {
+       "who": "jeff",
+       "x": 0.75,
+       "face": "thinking",
+       "hold": "laptop",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "NEW YORK → SEATTLE",
+       "x": 0.5,
+       "y": 0.18
+      }
+     ],
+     "camera": "pan_right"
+    }
+   ]
+  },
+  {
+   "title": "The Garage",
+   "sub": "Bellevue, 1994",
+   "shots": [
+    {
+     "type": "card",
+     "card": "The Garage",
+     "sub": "Bellevue, Washington, 1994",
+     "say": "",
+     "speaker": "narrator",
+     "cast": []
+    },
+    {
+     "say": "They rented a small house near Seattle. The office was the garage.",
+     "speaker": "narrator",
+     "set": "backyard",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.4,
+       "face": "happy",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "THE GARAGE",
+       "x": 0.5,
+       "y": 0.2
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "The first name was Cadabra. A lawyer heard it as cadaver.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.32,
+       "face": "excited",
+       "age": "young"
+      },
+      {
+       "who": "lawyer",
+       "x": 0.66,
+       "face": "disgusted",
+       "look": {
+        "outfit": "suit",
+        "color": "grey",
+        "glasses": "round",
+        "hair": "balding"
+       }
+      }
+     ],
+     "items": [
+      {
+       "kind": "note",
+       "text": "CADABRA?",
+       "at": "cadabra",
+       "x": 0.5,
+       "y": 0.2
+      },
+      {
+       "kind": "stamp",
+       "text": "CADAVER?!",
+       "at": "cadaver",
+       "x": 0.68,
+       "y": 0.3
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "So he picked the biggest river on Earth. Amazon. It started with A.",
+     "speaker": "narrator",
+     "set": "home_office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.42,
+       "face": "smug",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "AMAZON.COM",
+       "at": "amazon",
+       "x": 0.5,
+       "y": 0.24
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "The desks were wooden doors on legs. Cheap, and good enough.",
+     "speaker": "narrator",
+     "set": {
+      "preset": "home_office",
+      "furniture": "table"
+     },
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "happy",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "door",
+       "x": 0.74,
+       "y": 0.55,
+       "size": 0.2,
+       "anim": "pop",
+       "at": "doors"
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "Raising money was harder. About sixty meetings. Most investors said no.",
+     "speaker": "narrator",
+     "set": "boardroom",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.32,
+       "face": "worried",
+       "age": "young"
+      },
+      {
+       "who": "investor",
+       "x": 0.68,
+       "face": "unimpressed",
+       "pose": "crossed",
+       "look": {
+        "age": "old",
+        "outfit": "suit",
+        "color": "black",
+        "hair": "slick",
+        "hair_color": "grey"
+       }
+      }
+     ],
+     "items": [
+      {
+       "kind": "stamp",
+       "text": "NO",
+       "at": "no",
+       "x": 0.68,
+       "y": 0.28
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "Twenty-two people put in about a million dollars, together.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.5,
+       "face": "happy",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$1 MILLION",
+       "x": 0.5,
+       "y": 0.25,
+       "at": "million"
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "On July sixteenth, 1995, the website went live.",
+     "speaker": "narrator",
+     "set": "home_office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.4,
+       "face": "excited",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "calendar",
+       "text": "JULY 16",
+       "month": "1995",
+       "x": 0.74,
+       "y": 0.3,
+       "at": "july"
+      },
+      {
+       "kind": "prop",
+       "name": "laptop",
+       "x": 0.6,
+       "y": 0.56,
+       "size": 0.12,
+       "anim": "pop"
+      }
+     ],
+     "camera": "push",
+     "sfx": [
+      "ding"
+     ]
+    },
+    {
+     "say": "A bell rang every time someone ordered.",
+     "speaker": "narrator",
+     "set": "home_office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "happy",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "bell",
+       "x": 0.7,
+       "y": 0.45,
+       "size": 0.12,
+       "anim": "pop",
+       "at": "bell"
+      }
+     ],
+     "camera": "close:jeff",
+     "sfx": [
+      "bell"
+     ]
+    },
+    {
+     "say": "Within weeks, it rang so often they turned it off.",
+     "speaker": "narrator",
+     "set": "home_office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.42,
+       "face": "laugh",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "bell",
+       "x": 0.7,
+       "y": 0.45,
+       "size": 0.12,
+       "anim": "pop"
+      },
+      {
+       "kind": "stamp",
+       "text": "OFF",
+       "at": "off",
+       "x": 0.7,
+       "y": 0.32
+      }
+     ],
+     "camera": "auto",
+     "sfx": [
+      "bell",
+      "bell"
+     ]
+    },
+    {
+     "say": "In the first month, orders came from all fifty states and forty-five countries.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "list",
+      "title": "First month",
+      "items": [
+       "50 U.S. states",
+       "45 countries",
+       "Packed by hand, on the floor"
+      ],
+      "highlight": "1"
+     }
+    },
+    {
+     "say": "They packed boxes on their knees. Jeff said: let's get knee pads.",
+     "speaker": "narrator",
+     "set": "factory_floor",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.35,
+       "face": "thinking",
+       "age": "young"
+      },
+      {
+       "who": "worker",
+       "x": 0.66,
+       "face": "unimpressed",
+       "pose": "hold",
+       "look": {
+        "outfit": "tshirt",
+        "color": "green",
+        "hair": "curly"
+       }
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "box",
+       "x": 0.5,
+       "y": 0.62,
+       "size": 0.12,
+       "anim": "pop"
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "We need packing tables.",
+     "speaker": "worker",
+     "set": "factory_floor",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.35,
+       "face": "shocked",
+       "age": "young"
+      },
+      {
+       "who": "worker",
+       "x": 0.66,
+       "face": "smug",
+       "pose": "point_up",
+       "look": {
+        "outfit": "tshirt",
+        "color": "green",
+        "hair": "curly"
+       }
+      }
+     ],
+     "items": [],
+     "camera": "close:worker"
+    },
+    {
+     "say": "He called it the smartest idea he'd ever heard.",
+     "speaker": "narrator",
+     "set": "factory_floor",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "laugh",
+       "age": "young"
+      }
+     ],
+     "items": [],
+     "camera": "close:jeff"
+    }
+   ]
+  },
+  {
+   "title": "Get Big Fast",
+   "sub": "1997 - 2001",
+   "shots": [
+    {
+     "type": "card",
+     "card": "Get Big Fast",
+     "sub": "1997 - 2001",
+     "say": "",
+     "speaker": "narrator",
+     "cast": []
+    },
+    {
+     "say": "In May 1997, Amazon went public. Eighteen dollars a share.",
+     "speaker": "narrator",
+     "set": "stock_exchange",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "excited",
+       "pose": "celebrate",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$18",
+       "x": 0.74,
+       "y": 0.3,
+       "at": "eighteen",
+       "up": true
+      }
+     ],
+     "camera": "push",
+     "sfx": [
+      "bell"
+     ]
+    },
+    {
+     "say": "It lost money every single year. On purpose.",
+     "speaker": "narrator",
+     "set": "boardroom",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "smug",
+       "pose": "crossed",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "stamp",
+       "text": "LOSS",
+       "at": "lost",
+       "x": 0.72,
+       "y": 0.32
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "Every dollar went back into the company. Warehouses. Software. Lower prices.",
+     "speaker": "narrator",
+     "set": "factory_floor",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.4,
+       "face": "happy",
+       "pose": "present",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "box",
+       "x": 0.62,
+       "y": 0.62,
+       "size": 0.1,
+       "anim": "pop",
+       "at": "warehouses"
+      },
+      {
+       "kind": "prop",
+       "name": "laptop",
+       "x": 0.74,
+       "y": 0.52,
+       "size": 0.12,
+       "anim": "pop",
+       "at": "software"
+      },
+      {
+       "kind": "price",
+       "text": "-10%",
+       "x": 0.86,
+       "y": 0.3,
+       "at": "prices",
+       "up": false
+      }
+     ],
+     "camera": "pan_right"
+    },
+    {
+     "say": "A financial magazine called it Amazon dot bomb.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "newspaper",
+      "title": "BARRON'S",
+      "headline": "Amazon.bomb"
+     }
+    },
+    {
+     "say": "In 1999, Time named him Person of the Year.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "newspaper",
+      "title": "TIME",
+      "headline": "Person of the Year: Jeff Bezos"
+     },
+     "sfx": [
+      "ding"
+     ]
+    },
+    {
+     "say": "Then the dot-com bubble burst.",
+     "speaker": "narrator",
+     "set": "downtown",
+     "cast": [],
+     "items": [
+      {
+       "kind": "ticker",
+       "text": "NASDAQ ▼▼▼",
+       "x": 0.5,
+       "y": 0.25,
+       "up": false,
+       "at": "burst"
+      }
+     ],
+     "camera": "crash",
+     "sfx": [
+      "hit"
+     ],
+     "music": "danger",
+     "mood": "danger"
+    },
+    {
+     "say": "Amazon's stock fell from over a hundred dollars to about six.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "chart",
+      "title": "Amazon stock, 1999 - 2001",
+      "series": [
+       {
+        "name": "AMZN",
+        "values": [
+         80,
+         107,
+         70,
+         40,
+         20,
+         12,
+         6
+        ],
+        "end_label": "$6"
+       }
+      ],
+      "labels": [
+       "1999",
+       "2001"
+      ],
+      "zero": true
+     }
+    },
+    {
+     "say": "More than ninety percent, gone.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "sweating",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "-94%",
+       "x": 0.72,
+       "y": 0.32,
+       "at": "ninety",
+       "up": false
+      }
+     ],
+     "camera": "close:jeff"
+    },
+    {
+     "say": "He laid off thirteen hundred people.",
+     "speaker": "narrator",
+     "set": "factory_floor",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.5,
+       "face": "sad",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "stamp",
+       "text": "1,300 JOBS",
+       "at": "thirteen",
+       "x": 0.5,
+       "y": 0.25
+      }
+     ],
+     "camera": "auto",
+     "music": "sad"
+    },
+    {
+     "say": "His letter to shareholders that year began with one word. Ouch.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "document",
+      "title": "Letter to Shareholders, 2000",
+      "lines": [
+       "Ouch.",
+       "It's been a brutal year for many",
+       "in the capital markets."
+      ],
+      "signature": "Jeff Bezos"
+     }
+    },
+    {
+     "say": "But he kept one number in mind. Customers were still growing.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.4,
+       "face": "thinking",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "CUSTOMERS ▲",
+       "x": 0.72,
+       "y": 0.32,
+       "at": "customers",
+       "up": true
+      }
+     ],
+     "camera": "push",
+     "music": "hope"
+    },
+    {
+     "say": "And he didn't sell. He kept his shares.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "smug",
+       "pose": "crossed",
+       "hold": "stock",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "stamp",
+       "text": "NOT SELLING",
+       "at": "sell",
+       "x": 0.72,
+       "y": 0.35
+      }
+     ],
+     "camera": "close:jeff"
+    }
+   ]
+  },
+  {
+   "title": "The Flywheel",
+   "sub": "2005 - 2007",
+   "shots": [
+    {
+     "type": "card",
+     "card": "The Flywheel",
+     "sub": "2005 - 2007",
+     "say": "",
+     "speaker": "narrator",
+     "cast": []
+    },
+    {
+     "say": "In 2005, he launched Prime. Free two-day shipping for seventy-nine dollars a year.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "customer",
+       "x": 0.4,
+       "face": "happy",
+       "look": {
+        "female": true,
+        "hair": "ponytail",
+        "outfit": "sweater",
+        "color": "teal"
+       }
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$79 / YEAR",
+       "x": 0.72,
+       "y": 0.3,
+       "at": "seventy"
+      },
+      {
+       "kind": "prop",
+       "name": "box",
+       "x": 0.65,
+       "y": 0.62,
+       "size": 0.12,
+       "anim": "pop",
+       "at": "shipping"
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "His own team said it would lose money. At first, it did.",
+     "speaker": "narrator",
+     "set": "boardroom",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.3,
+       "face": "smug"
+      },
+      {
+       "who": "cfo",
+       "x": 0.66,
+       "face": "worried",
+       "pose": "explain",
+       "look": {
+        "outfit": "suit",
+        "color": "grey",
+        "glasses": "square"
+       }
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "chart_down",
+       "x": 0.5,
+       "y": 0.3,
+       "size": 0.12,
+       "anim": "pop",
+       "at": "lose"
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "But people with Prime started buying much more.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "customer",
+       "x": 0.4,
+       "face": "excited",
+       "pose": "celebrate",
+       "look": {
+        "female": true,
+        "hair": "ponytail",
+        "outfit": "sweater",
+        "color": "teal"
+       }
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "box",
+       "x": 0.6,
+       "y": 0.62,
+       "size": 0.1,
+       "anim": "pop"
+      },
+      {
+       "kind": "prop",
+       "name": "box",
+       "x": 0.7,
+       "y": 0.62,
+       "size": 0.1,
+       "anim": "pop",
+       "at": "more"
+      },
+      {
+       "kind": "prop",
+       "name": "box",
+       "x": 0.8,
+       "y": 0.62,
+       "size": 0.1,
+       "anim": "pop",
+       "at": "more"
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "In 2006, Amazon started renting its computers to other companies.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.4,
+       "face": "happy"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "AWS",
+       "at": "renting",
+       "x": 0.72,
+       "y": 0.3
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "Amazon Web Services became the most profitable part of the company.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "chart",
+      "title": "Amazon Web Services",
+      "series": [
+       {
+        "name": "AWS",
+        "values": [
+         1,
+         2,
+         5,
+         10,
+         20,
+         40,
+         80,
+         100
+        ],
+        "end_label": "THE PROFIT ENGINE"
+       }
+      ],
+      "labels": [
+       "2006",
+       "2020s"
+      ]
+     }
+    },
+    {
+     "say": "He drew the plan on a napkin. A circle.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "document",
+      "title": "The flywheel",
+      "lines": [
+       "Lower prices",
+       "More customers",
+       "More sellers",
+       "Lower costs",
+       "Lower prices again"
+      ],
+      "signature": "JB"
+     }
+    },
+    {
+     "say": "Lower prices bring customers. Customers bring sellers. Sellers bring lower prices.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.42,
+       "pose": "explain",
+       "face": "happy"
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "THE FLYWHEEL",
+       "x": 0.72,
+       "y": 0.25
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "Every turn made the wheel spin faster.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.5,
+       "face": "laugh"
+      }
+     ],
+     "items": [],
+     "camera": "close:jeff"
+    }
+   ]
+  },
+  {
+   "title": "Owning It",
+   "sub": "2017 - 2021",
+   "shots": [
+    {
+     "type": "card",
+     "card": "Owning It",
+     "sub": "2017 - 2021",
+     "say": "",
+     "speaker": "narrator",
+     "cast": []
+    },
+    {
+     "say": "By 2017, he was the richest person in the world.",
+     "speaker": "narrator",
+     "cast": [],
+     "items": [],
+     "camera": "push",
+     "full": {
+      "kind": "list",
+      "title": "Richest people, 2017",
+      "items": [
+       "Jeff Bezos",
+       "Bill Gates",
+       "Warren Buffett"
+      ],
+      "highlight": "1"
+     },
+     "sfx": [
+      "ding"
+     ]
+    },
+    {
+     "say": "Not from his salary. That was about eighty-one thousand dollars a year.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.42,
+       "face": "smug"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$81,840 / YEAR",
+       "x": 0.72,
+       "y": 0.3,
+       "at": "eighty"
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "Almost all of it came from owning a big piece of Amazon, and not selling early.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.42,
+       "face": "happy",
+       "hold": "stock"
+      }
+     ],
+     "items": [
+      {
+       "kind": "note",
+       "text": "OWNER, NOT EMPLOYEE",
+       "at": "owning",
+       "x": 0.74,
+       "y": 0.34
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "In 2019, his marriage ended. MacKenzie kept four percent of Amazon.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.35,
+       "face": "sad"
+      },
+      {
+       "who": "mackenzie",
+       "x": 0.66,
+       "face": "neutral"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "4%",
+       "x": 0.5,
+       "y": 0.22,
+       "at": "four"
+      }
+     ],
+     "camera": "two_shot",
+     "music": "sad"
+    },
+    {
+     "say": "In 2021, he stepped down as CEO.",
+     "speaker": "narrator",
+     "set": "boardroom",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.4,
+       "face": "happy",
+       "pose": "give"
+      },
+      {
+       "who": "jassy",
+       "x": 0.68,
+       "face": "happy",
+       "look": {
+        "hair": "balding",
+        "hair_color": "grey",
+        "outfit": "suit",
+        "color": "navy"
+       }
+      }
+     ],
+     "items": [
+      {
+       "kind": "label",
+       "text": "ANDY JASSY",
+       "on": "jassy"
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "Two weeks later, he flew to space in a rocket he paid for.",
+     "speaker": "narrator",
+     "set": {
+      "kind": "exterior",
+      "sky": "day",
+      "far": "dunes",
+      "buildings": [],
+      "ground": "sand"
+     },
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.32,
+       "face": "excited",
+       "hat": "cowboy",
+       "pose": "celebrate"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "rocket",
+       "x": 0.7,
+       "y": 0.42,
+       "size": 0.4,
+       "anim": "grow",
+       "at": "rocket"
+      }
+     ],
+     "camera": "pull",
+     "sfx": [
+      "rumble"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The Seventy Percent",
+   "sub": "",
+   "shots": [
+    {
+     "type": "card",
+     "card": "The Seventy Percent",
+     "sub": "",
+     "say": "",
+     "speaker": "narrator",
+     "cast": []
+    },
+    {
+     "say": "Remember the warning he gave his parents?",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.35,
+       "face": "neutral",
+       "age": "young"
+      },
+      {
+       "who": "mike",
+       "x": 0.6
+      },
+      {
+       "who": "jackie",
+       "x": 0.8
+      }
+     ],
+     "items": [],
+     "camera": "auto",
+     "mood": "flashback",
+     "music": "calm"
+    },
+    {
+     "say": "Seventy percent chance to lose everything.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.5,
+       "face": "neutral",
+       "pose": "point_up",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "70%",
+       "on": "jeff",
+       "at": "seventy"
+      }
+     ],
+     "camera": "close:jeff",
+     "mood": "flashback"
+    },
+    {
+     "say": "Bloomberg later estimated their stake could be worth billions.",
+     "speaker": "narrator",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "mike",
+       "age": "old",
+       "x": 0.4,
+       "face": "laugh"
+      },
+      {
+       "who": "jackie",
+       "age": "old",
+       "x": 0.62,
+       "face": "happy"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$ BILLIONS",
+       "x": 0.5,
+       "y": 0.22,
+       "at": "billions",
+       "up": true
+      }
+     ],
+     "camera": "two_shot"
+    },
+    {
+     "say": "He never got rich from a paycheck.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "neutral"
+      }
+     ],
+     "items": [],
+     "camera": "push"
+    },
+    {
+     "say": "He got rich by owning something, keeping it, and making it better every year.",
+     "speaker": "narrator",
+     "set": "office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [
+      {
+       "kind": "note",
+       "text": "OWN IT. KEEP IT. IMPROVE IT.",
+       "at": "owning",
+       "x": 0.75,
+       "y": 0.34
+      }
+     ],
+     "camera": "auto"
+    },
+    {
+     "say": "And by being ready to lose it all.",
+     "speaker": "narrator",
+     "set": "home_office",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "thinking",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "prop",
+       "name": "door",
+       "x": 0.74,
+       "y": 0.55,
+       "size": 0.18,
+       "anim": "pop"
+      }
+     ],
+     "camera": "close:jeff",
+     "mood": "flashback"
+    },
+    {
+     "say": "Seventy percent chance he would fail.",
+     "speaker": "narrator",
+     "set": "backyard",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.45,
+       "face": "neutral",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "70%",
+       "at": "seventy",
+       "x": 0.5,
+       "y": 0.25
+      }
+     ],
+     "camera": "push"
+    },
+    {
+     "say": "He bet everything on the other thirty.",
+     "speaker": "narrator",
+     "set": "backyard",
+     "cast": [
+      {
+       "who": "jeff",
+       "x": 0.5,
+       "face": "smug",
+       "age": "young"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "30%",
+       "at": "thirty",
+       "x": 0.5,
+       "y": 0.25
+      }
+     ],
+     "camera": "close:jeff",
+     "music": "hope"
+    },
+    {
+     "type": "card",
+     "card": "Jeff Bezos",
+     "sub": "From a garage, 1994",
+     "say": "",
+     "speaker": "narrator",
+     "cast": []
+    }
+   ]
+  }
+ ],
+ "thumbnail": {
+  "text": "70% TO LOSE IT ALL",
+  "who": "jeff",
+  "face": "shocked",
+  "shot": 3
+ },
+ "seo": {
+  "title": "Jeff Bezos Told His Parents They'd Probably Lose It All. They Gave Him $245,573.",
+  "titles": [
+   "How Jeff Bezos Got Rich From a Garage",
+   "The 70% Bet That Made Jeff Bezos a Billionaire",
+   "Amazon Lost 94% of Its Value. Bezos Didn't Sell."
+  ],
+  "description": "In 1995, Jeff Bezos told his parents there was a 70% chance they'd lose every dollar they gave him. They gave him $245,573 anyway. From a garage near Seattle and desks made of doors, through the dot-com crash, Prime, AWS and the flywheel, this is how one of the biggest fortunes in history was really built.",
+  "tags": [
+   "jeff bezos",
+   "amazon",
+   "how jeff bezos got rich",
+   "jeff bezos story",
+   "amazon history",
+   "bezos parents",
+   "regret minimization",
+   "dot com crash",
+   "aws",
+   "amazon prime",
+   "flywheel",
+   "biography",
+   "animated documentary",
+   "business story",
+   "entrepreneur"
+  ],
+  "sources": [
+   "Brad Stone, The Everything Store (2013)",
+   "Amazon shareholder letters (1997, 2000)",
+   "Bloomberg (2018): Bezos parents' Amazon stake",
+   "Fortune (2025): Bezos on the 60 meetings to raise Amazon's seed money"
+  ]
+ }
+}

@@ -74,7 +74,10 @@ class Actor:
             return (x - cw / 2, self.gy - cw * 420 / 800 + 30 * self.s, x + cw / 2, self.gy + 30 * self.s)
         h = (420 - self.top_local) * self.s
         w = 260 * self.s
-        return (x - w / 2, self.gy - h - 10, x + w / 2, self.gy + 15)
+        y1 = self.gy + 15
+        if getattr(self, "cut_y", None):                 # behind a desk: the hidden legs are not framed
+            y1 = min(y1, self.cut_y + 60)
+        return (x - w / 2, self.gy - h - 10, x + w / 2, y1)
 
     def head_box(self):
         x = self.target_x if self.target_x is not None else self.x
@@ -285,7 +288,7 @@ def camera_path(cam, actors, items, dur, speaker, extra=()):
         a = actors.get(who) or actors.get(speaker) or (next(iter(actors.values())) if actors else None)
         if a:
             hb = a.head_box()
-            mine = [it.box() for it in items if it.on == a.spec.get("who")]
+            mine = [it.box() for it in items]          # nothing on screen is ever cut, even in a close-up
             base = union([hb] + mine)
     elif cam in ("two_shot", "medium", "auto", "follow", "push", "pull", "pan_left", "pan_right", "static", "whip", "crash", "tilt_up", "tilt_down"):
         pass
@@ -300,6 +303,14 @@ def camera_path(cam, actors, items, dur, speaker, extra=()):
     else:
         z_fit = min(z_fit, 2.0 if cam in ("close", "closeup", "close_up", "face") else 1.45)
     cx0, cy0 = (base[0] + base[2]) / 2, (base[1] + base[3]) / 2
+    if VWF < .8 and actors:
+        # tall frame: keep the face in the upper part, so the captions (lower third) never sit on a face
+        a = (actors.get(who) or actors.get(speaker)) if cam in ("close", "closeup", "close_up", "face") else None
+        heads = [a.head_box()] if a else [b.head_box() for b in actors.values()]
+        hy = sum((h[1] + h[3]) / 2 for h in heads) / len(heads)
+        want = hy + SH / z_fit * .1
+        if want > cy0:
+            cy0 = want
 
     def at(t):
         k = ease(t / max(.5, dur))
@@ -439,11 +450,16 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
         g = gy - (60 if depth in ("back", "far") else 0) + (40 if depth == "close" else 0)
         if depth == "close":
             sc *= 1.25
-        behind = (bool(c.get("behind")) or depth == "behind") and ST.norm(set_spec).get("kind") == "interior"
-        if behind:
+        podcast = ST.norm(set_spec).get("furniture") == "podcast_desk"
+        behind = ((bool(c.get("behind", podcast)) or depth == "behind") and ST.norm(set_spec).get("kind") == "interior"
+                  and not c.get("in"))
+        if behind and not podcast:
             g -= 30
         a = Actor(dict(c, who=who), look, sc, x, g, who == speaker, words, dur, i)
         a.behind = behind
+        a.mic = bool(c.get("mic", podcast and behind))
+        if podcast and behind:
+            a.cut_y = gy - ST.PODCAST_TOP
         a.vehicle = str(c.get("in") or "").lower() or None
         actors[who] = a
     # look direction: listeners look at the speaker
@@ -620,6 +636,30 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
                     _paste(frame_rgba, hp, hox, hoy)
         if not mid_done:
             frame_rgba.alpha_composite(_view(midl, cx, cy, z, OW, OH, lay_px, factor=1.0, rgba=True))
+        # desk mics (podcast) in front of the desk and the people
+        mics = [a for a in actors.values() if getattr(a, "mic", False)]
+        if mics:
+            mid_x = sum(a.x for a in actors.values()) / len(actors)
+            for a in mics:
+                anc = CH.anchors(a.look, "stand", False)
+                hx_, hy_ = anc["head"]
+                hr_ = anc["r"]
+                head_x = a.x + (hx_ - 150) * a.s
+                mouth_y = a.gy - (420 - hy_) * a.s + hr_ * a.s * .55
+                desk_top = gy - ST.PODCAST_TOP
+                k_ = max(.2, (desk_top - mouth_y) / 222.0)
+                inward = 1 if (a.x < mid_x - 5 or len(actors) == 1) else -1
+                if len(actors) == 1:
+                    inward = -1
+                bx_ = head_x - inward * (hr_ * a.s * 1.05) - 100 * k_
+                by_ = desk_top - 292 * k_
+                if not hasattr(a, "mic_im"):
+                    a.mic_im = V.render(V.doc(200, 300, ST.mic_svg(inward), vb="0 0 200 300"), max(8, int(200 * k_ * a.peak)))
+                mi = a.mic_im
+                if abs(ppu / a.peak - 1) > .004:
+                    mi = mi.resize((max(2, int(mi.size[0] * ppu / a.peak)), max(2, int(mi.size[1] * ppu / a.peak))), Image.BILINEAR)
+                mox, moy = _to_out(bx_, by_, cx, cy, z, OW, OH)
+                _paste(frame_rgba, mi, mox, moy)
         # items
         for it in items:
             k = (t - it.t0) * FPS
@@ -658,7 +698,8 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
         if tkind in ("fade", "flash", "whip") and i < 10:
             fr = FX.transition(fr, tkind, i)
         if capg:
-            fr = R._caption_on(fr, capg, task.get("t0", 0) + t, capcache, task.get("cap_y", .74))
+            fr = R._caption_on(fr, capg, task.get("t0", 0) + t, capcache, task.get("cap_y", .74),
+                               task.get("cap_x", .5), task.get("cap_w", 960))
         proc.stdin.write(fr.tobytes())
     return events
 

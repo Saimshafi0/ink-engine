@@ -22,7 +22,7 @@ def schema_doc():
 {{"say": "the spoken line", "speaker": "narrator" or a cast key (then that character SAYS the line in their own voice),
  "set": SET or {{"kind":"interior","wall":"wood|plain|stripes|panel|brick|tiles|wallpaper|curtain","wall_color":"#hex","floor":"wood|checker|tile|carpet|concrete",
           "window":"day|night|dusk|none","decor":["clock","frame","sign:TEXT","chalkboard:LINE1|LINE2","shelves:candy|jars|books","poster:TEXT","bookshelf","calendar:1956","ticker:TEXT","menu","flag","chart"],
-          "furniture":"desk|counter|glass_counter|table|couch|bench|podium|chairs|bed|none"}}
+          "furniture":"desk|counter|glass_counter|table|couch|bench|podium|chairs|bed|podcast_desk|none"}}
         or {{"kind":"exterior","sky":"day|dusk|night|overcast|snow","far":"city|hills|trees|sea|none","buildings":["house","shop:TEXT","store:TEXT","tower","factory:TEXT","bank:TEXT","school:TEXT","fastfood:TEXT","warehouse","barn","church"],
           "ground":"road|grass|snow|sand|plaza|dirt|rails","near":["lamp","tree","bush","fence","car","hydrant"]}},
  "sign": "TEXT on the main sign of the set (shop name, bank name...)", "time": "day|night|dusk",
@@ -47,7 +47,7 @@ DRAWN OBJECTS (best quality; any other simple noun also works, it gets drawn aut
 CAST LOOK: {{"female": bool, "age": "kid|teen|adult|old", "skin": "light|fair|tan|olive|brown|dark", "hair": "short|side_part|thin_combed|bald|balding|buzz|curly|afro|long|bob|ponytail|bun|spiky|slick",
   "hair_color": "brown|dark_brown|black|blonde|red|grey|white|silver|auburn", "glasses": "none|round|square|thick", "facial": "none|mustache|beard|goatee|stubble",
   "build": "slim|normal|heavy", "outfit": "suit|shirt|polo|uniform|sweater|tshirt|dress|coat|apron|overalls|robe|hoodie|vest", "color": "navy|grey|charcoal|black|brown|tan|beige|cream|white|red|maroon|green|dark_green|olive|yellow|mustard|orange|pink|purple|teal|khaki|denim|blue|light_blue",
-  "color2": second colour (trousers / tie), "tie": colour, "hat": "none|cap|fedora|hardhat|police|chef|crown|beanie|cowboy|top_hat|turban|helmet|headscarf|beret", "hat_color": colour, "badge": bool}}"""
+  "color2": second colour (trousers / tie), "tie": colour, "hat": "none|cap|fedora|hardhat|police|chef|crown|beanie|cowboy|top_hat|turban|helmet|headscarf|beret|headphones", "hat_color": colour, "badge": bool}}"""
 
 
 VISUAL_RULES = """VISUAL RULES (this is what makes the video feel premium):
@@ -158,7 +158,8 @@ def check_and_fix(data):
             for c in ccast:
                 if c.get("who") and c["who"] not in cast and not c.get("look"):
                     c.setdefault("look", {})
-            if sp != "narrator" and not any(c.get("who") == sp for c in ccast):
+            if sp != "narrator" and not sh.get("vo") and not sh.get("full") and sh.get("type") not in ("card", "cta") \
+                    and not any(c.get("who") == sp for c in ccast):
                 ccast.append({"who": sp, "x": .5, "face": "neutral"})
                 notes.append(f"added speaker {sp} on screen")
             sh["cast"] = ccast
@@ -250,8 +251,12 @@ SHORT_RULES = """1-MINUTE STORY SHORT (9:16, YouTube Shorts). Same characters an
 - No shaking unless something really crashes. No gore."""
 
 
-def write_short(key, topic, out_dir=None, progress=None, voice="g:Charon"):
+def write_short(key, topic, out_dir=None, progress=None, voice="g:Charon", style="story", seconds=55, hook=None):
     """Topic -> research -> one studio script in 9:16 (vertical: true) with checks."""
+    from . import tiktok as TK
+    seconds = max(25, min(90, int(seconds or 55)))
+    words = int(seconds * 2.5)
+    style_line = TK.SHORT_STYLES.get(style, TK.SHORT_STYLES["story"])
     def step(p, m):
         if progress:
             progress(p, m)
@@ -262,6 +267,10 @@ def write_short(key, topic, out_dir=None, progress=None, voice="g:Charon"):
 RESEARCH (use only these facts): {json.dumps(res, ensure_ascii=False)[:16000]}
 
 {SHORT_RULES}
+STYLE OF THIS SHORT: {style_line}
+LENGTH: about {seconds} seconds = {words - 10}-{words + 10} spoken words, {max(10, int(words / 7))}-{int(words / 5)} shots (this overrides the numbers above).
+{("USE THIS HOOK AS THE FIRST LINE: " + hook) if hook else ""}
+The first shot also shows the hook as on-screen text: an item {{"kind": "big", "text": "3-6 WORDS"}}.
 
 {VISUAL_RULES}
 

@@ -155,7 +155,7 @@ def svg(look, state=None, uid="c"):
 
     hr = r
     hst = str(L["hair"]).lower()
-    if hst in ("long", "bob", "ponytail") and L.get("hat") in (None, "none", ""):
+    if hst in ("long", "bob", "ponytail") and L.get("hat") in (None, "none", "", "headphones", "headset"):
         ln_ = {"long": 1.55, "bob": .85, "ponytail": .6}[hst]
         out.append(f'<path d="M{hx - hr * 1.08:.1f},{hy - hr * .1:.1f} Q{hx - hr * 1.15:.1f},{hy + hr * ln_:.1f} {hx - hr * .75:.1f},{hy + hr * ln_:.1f} '
                    f'L{hx + hr * .75:.1f},{hy + hr * ln_:.1f} Q{hx + hr * 1.15:.1f},{hy + hr * ln_:.1f} {hx + hr * 1.08:.1f},{hy - hr * .1:.1f} Z" '
@@ -409,6 +409,8 @@ def _face(hx, hy, r, face, st, L, skin, ow, s):
 def _hair(hx, hy, r, st, c, ow, L):
     o = []
     hat = str(L.get("hat", "none")).lower()
+    if hat in ("headphones", "headset"):
+        hat = "none"
     if st in ("bald", "none") or (hat not in ("none", "") and st not in ("long", "bob", "ponytail")):
         if st == "bald":
             o.append(f'<ellipse cx="{hx - r * .35:.1f}" cy="{hy - r * .6:.1f}" rx="{r * .2:.1f}" ry="{r * .1:.1f}" fill="#fff" opacity=".35"/>')
@@ -556,6 +558,13 @@ def _hat(hx, hy, r, kind, ow, hc):
         c = hc or "#7a5a9e"
         o.append(f'<path d="M{hx - r * 1.15:.1f},{hy + r * .6:.1f} Q{hx - r * 1.25:.1f},{hy - r * 1.3:.1f} {hx:.1f},{hy - r * 1.25:.1f} Q{hx + r * 1.25:.1f},{hy - r * 1.3:.1f} {hx + r * 1.15:.1f},{hy + r * .6:.1f} '
                  f'Q{hx + r * .9:.1f},{hy - r * .7:.1f} {hx:.1f},{hy - r * .78:.1f} Q{hx - r * .9:.1f},{hy - r * .7:.1f} {hx - r * 1.15:.1f},{hy + r * .6:.1f} Z" fill="{c}" {st_}/>')
+    elif kind in ("headphones", "headset"):
+        c = hc or "#2d2d33"
+        o.append(f'<path d="M{hx - r * 1.08:.1f},{hy - r * .05:.1f} Q{hx - r * 1.15:.1f},{hy - r * 1.45:.1f} {hx:.1f},{hy - r * 1.4:.1f} Q{hx + r * 1.15:.1f},{hy - r * 1.45:.1f} {hx + r * 1.08:.1f},{hy - r * .05:.1f}" '
+                 f'fill="none" stroke="{c}" stroke-width="{r * .2:.1f}" stroke-linecap="round"/>')
+        for sx in (-1, 1):
+            o.append(f'<rect x="{hx + sx * r * 1.08 - r * .24:.1f}" y="{hy - r * .38:.1f}" width="{r * .48:.1f}" height="{r * .7:.1f}" rx="{r * .18:.1f}" fill="{c}" {st_}/>'
+                     f'<rect x="{hx + sx * r * 1.08 - r * .1:.1f}" y="{hy - r * .25:.1f}" width="{r * .2:.1f}" height="{r * .44:.1f}" rx="4" fill="#ff4fa0"/>')
     elif kind == "beret":
         c = hc or "#2d2d31"
         o.append(f'<ellipse cx="{hx + r * .15:.1f}" cy="{hy - r * .85:.1f}" rx="{r * 1.05:.1f}" ry="{r * .35:.1f}" fill="{c}" {st_}/>')

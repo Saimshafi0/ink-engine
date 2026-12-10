@@ -230,6 +230,33 @@ def _chairs(gy, n=6, color="#c4453a"):
     return "".join(o)
 
 
+PODCAST_TOP = 175
+
+
+def _podcast_desk(cx, gy, w=1500):
+    top = gy - PODCAST_TOP
+    x = cx - w / 2
+    return (f'<path d="M{x},{top + 30} L{x + w},{top + 30} L{x + w - 60},{gy + 40} L{x + 60},{gy + 40} Z" fill="#3a2f2a" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="{x + 60}" y="{top + 90}" width="{w - 120}" height="14" fill="#ff4fa0" opacity=".8"/>'
+            f'<rect x="{x - 20}" y="{top}" width="{w + 40}" height="34" rx="8" fill="#5c4a3e" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="{cx - 70}" y="{top - 40}" width="140" height="44" rx="6" fill="#2b2b30" stroke="{INK}" stroke-width="5"/>'
+            + "".join(f'<circle cx="{cx - 45 + q * 30}" cy="{top - 18}" r="7" fill="{c_}"/>' for q, c_ in enumerate(["#5ad16a", "#ffd23a", "#ff4f4f", "#4ac0ff"])))
+
+
+def mic_svg(face=1):
+    """Desk mic on a boom arm, drawn in a 200x300 box; the mic head points to +x*face."""
+    g = (f'<rect x="70" y="270" width="60" height="22" rx="6" fill="#2b2b30" stroke="{INK}" stroke-width="5"/>'
+         f'<path d="M100,272 L100,170 L150,95" fill="none" stroke="#3a3a40" stroke-width="12" stroke-linecap="round"/>'
+         f'<path d="M100,272 L100,170 L150,95" fill="none" stroke="{INK}" stroke-width="3"/>'
+         f'<circle cx="100" cy="170" r="9" fill="#55555c" stroke="{INK}" stroke-width="4"/>'
+         f'<g transform="rotate(-35 155 70)"><rect x="128" y="22" width="56" height="100" rx="28" fill="#2d2d33" stroke="{INK}" stroke-width="6"/>'
+         + "".join(f'<line x1="136" y1="{40 + q * 14}" x2="176" y2="{40 + q * 14}" stroke="#6a6a72" stroke-width="4"/>' for q in range(5))
+         + f'<rect x="124" y="98" width="64" height="12" rx="4" fill="#888890" stroke="{INK}" stroke-width="3"/></g>')
+    if face < 0:
+        g = f'<g transform="translate(200 0) scale(-1 1)">{g}</g>'
+    return g
+
+
 def _register(x, gy):
     return (f'<rect x="{x - 90}" y="{gy - 420}" width="180" height="120" rx="10" fill="#7d8088" stroke="{INK}" stroke-width="5"/>'
             f'<rect x="{x - 70}" y="{gy - 460}" width="140" height="50" rx="6" fill="#14171a" stroke="{INK}" stroke-width="4"/>'
@@ -394,6 +421,9 @@ PRESETS = {
     "boardroom": {"kind": "interior", "wall": "wood", "wall_color": "#8a5a36", "floor": "carpet", "window": "day", "decor": ["frame", "chart"], "furniture": "table"},
     "newsroom": {"kind": "interior", "wall": "plain", "wall_color": "#e9c95a", "floor": "wood", "window": "day", "decor": ["sign:CITY DESK", "clock"], "furniture": "desk"},
     "courtroom": {"kind": "interior", "wall": "wood", "wall_color": "#8a5a36", "floor": "wood", "window": "none", "decor": ["flag", "clock"], "furniture": "podium"},
+    "podcast_studio": {"kind": "interior", "wall": "foam", "wall_color": "#2b2f3d", "floor": "carpet", "window": "none", "decor": ["neon:", "plant", "shelf_glow"], "furniture": "podcast_desk"},
+    "podcast_warm": {"kind": "interior", "wall": "brick", "wall_color": "#8a4a3a", "floor": "wood", "window": "none", "decor": ["neon:", "bookshelf", "plant"], "furniture": "podcast_desk"},
+    "explainer": {"kind": "interior", "wall": "plain", "wall_color": "#f3e6c9", "floor": "wood", "window": "none", "decor": ["chart", "plant"], "furniture": "none"},
     "stage": {"kind": "interior", "wall": "curtain", "wall_color": "#7a2626", "floor": "wood", "window": "none", "decor": [], "furniture": "table_red"},
     "hearing": {"kind": "interior", "wall": "wood", "wall_color": "#6e4a32", "floor": "carpet", "window": "none", "decor": ["sign:"], "furniture": "desk"},
     "hospital": {"kind": "interior", "wall": "plain", "wall_color": "#e3efe9", "floor": "tile", "window": "day", "decor": ["clock"], "furniture": "bed"},
@@ -424,7 +454,9 @@ PRESETS = {
     "table_top": {"kind": "plain", "color": "#b98a5e", "texture": "wood"},
     "black": {"kind": "plain", "color": "#0d0d0f"},
 }
-ALIASES = {"bank": "bank_lobby", "store": "shop", "office_room": "office", "school": "classroom", "class": "classroom",
+ALIASES = {"podcast": "podcast_studio", "studio_podcast": "podcast_studio", "podcast_room": "podcast_studio", "talk_show": "podcast_studio",
+           "explainer_studio": "explainer", "whiteboard": "explainer",
+           "bank": "bank_lobby", "store": "shop", "office_room": "office", "school": "classroom", "class": "classroom",
            "home": "living_room", "house": "living_room", "mcdonalds": "drive_thru", "restaurant": "diner", "cafe": "diner",
            "city": "downtown", "town": "main_street", "neighborhood": "suburb", "neighbourhood": "suburb", "road": "street",
            "office_building": "downtown", "meeting": "boardroom", "conference": "boardroom", "court": "courtroom",
@@ -529,6 +561,17 @@ def _interior(s, seed):
         for q in range(int((gy - y0) / 80) + 1):
             for c in range(int(w / 80) + 1):
                 far.append(f'<circle cx="{x0 + c * 80 + (40 if q % 2 else 0)}" cy="{y0 + q * 80}" r="6" fill="{shade(wc, .9)}"/>')
+    elif wall == "foam":
+        for q in range(int((gy - y0) / 120) + 1):
+            for c in range(int(w / 120) + 1):
+                xx, yy = x0 + c * 120, y0 + 80 + q * 120
+                k_ = .9 if (q + c) % 2 else 1.08
+                far.append(f'<rect x="{xx + 6}" y="{yy + 6}" width="108" height="108" rx="10" fill="{shade(wc, k_)}"/>')
+                for l in range(1, 4):
+                    if (q + c) % 2:
+                        far.append(f'<line x1="{xx + 6 + l * 27}" y1="{yy + 12}" x2="{xx + 6 + l * 27}" y2="{yy + 108}" stroke="{shade(wc, .75)}" stroke-width="3"/>')
+                    else:
+                        far.append(f'<line x1="{xx + 12}" y1="{yy + 6 + l * 27}" x2="{xx + 108}" y2="{yy + 6 + l * 27}" stroke="{shade(wc, .8)}" stroke-width="3"/>')
     elif wall == "curtain":
         for q in range(int(w / 110) + 1):
             far.append(f'<rect x="{x0 + q * 110}" y="{y0}" width="55" height="{gy - y0}" fill="{shade(wc, .85)}"/>')
@@ -581,6 +624,24 @@ def _interior(s, seed):
             far.append(_quote_board(360, 240, 1200, 310, seed))
         elif name == "menu":
             far.append(_menu(140, 110, 520, 360, None))
+        elif name == "neon":
+            t = (big_sign or arg or "ON AIR").upper()
+            big_sign = None
+            fs = _fit(t, 760, 110)
+            far.append(f'<rect x="560" y="120" width="800" height="170" rx="30" fill="#1a1c26" stroke="{INK}" stroke-width="6"/>'
+                       + _txt(960, 238, t, fs, "#ff4fa0", "Bangers", "400", extra='stroke="#ff4fa0" stroke-width="10" stroke-opacity=".35"')
+                       + _txt(960, 238, t, fs, "#ffd6ec", "Bangers", "400"))
+        elif name == "plant":
+            px_ = 1760 if win in ("none", None) else 120
+            far.append(f'<rect x="{px_ - 50}" y="{gy - 150}" width="100" height="130" rx="10" fill="#c96f4a" stroke="{INK}" stroke-width="5"/>'
+                       + "".join(f'<path d="M{px_},{gy - 150} Q{px_ + a_ * 1.6},{gy - 330} {px_ + a_ * 2.4},{gy - 420 + abs(a_) * 1.5} Q{px_ + a_ * .6},{gy - 300} {px_},{gy - 150} Z" fill="#4f9a5e" stroke="{INK}" stroke-width="4"/>'
+                                 for a_ in (-70, -30, 10, 50, 85)))
+        elif name == "shelf_glow":
+            far.append(f'<rect x="100" y="380" width="340" height="22" fill="#6b4a32" stroke="{INK}" stroke-width="4"/>'
+                       f'<rect x="100" y="400" width="340" height="8" fill="#ffb84a" opacity=".55"/>'
+                       f'<rect x="130" y="300" width="60" height="80" fill="#e0ad3a" stroke="{INK}" stroke-width="4"/>'
+                       f'<circle cx="260" cy="345" r="34" fill="#4aa3c9" stroke="{INK}" stroke-width="4"/>'
+                       f'<rect x="330" y="320" width="80" height="60" fill="#c4453a" stroke="{INK}" stroke-width="4"/>')
         elif name == "flag":
             far.append(f'<rect x="1790" y="160" width="10" height="560" fill="#8a7a5a"/><path d="M1800,170 L1980,180 L1980,300 L1800,290 Z" fill="#3f5f9a" stroke="{INK}" stroke-width="4"/>'
                        f'<path d="M1800,230 L1980,240" stroke="#c4453a" stroke-width="14"/>')
@@ -636,6 +697,8 @@ def _interior(s, seed):
         mid.append(_chairs(gy - 10, 7))
     elif fur == "bed":
         mid.append(_bed(W * .62, gy + 10))
+    elif fur == "podcast_desk":
+        mid.append(_podcast_desk(W * .5, gy))
     elif fur == "register":
         mid.append(_register(W * .7, gy))
     near = []

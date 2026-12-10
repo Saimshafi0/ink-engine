@@ -106,11 +106,26 @@ def _trim(a, thr=0.008):
     return a[s:e]
 
 
+def _atempo(a, speed):
+    """Change speed without changing the voice's pitch (ffmpeg atempo)."""
+    import subprocess
+    from .render import ffmpeg_bin
+    sp = max(.5, min(2.0, speed))
+    try:
+        p = subprocess.run([ffmpeg_bin(), "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                            "-filter:a", f"atempo={sp:.3f}", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"],
+                           input=a.astype(np.float32).tobytes(), stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+        out = np.frombuffer(p.stdout, dtype=np.float32)
+        return out.copy() if len(out) > SR * .1 else a
+    except Exception:
+        return a
+
+
 def _gemini_tts(spoken, voice, speed):
     from . import gemini as G
     if not GEMINI_KEY:
         raise GeminiVoiceFailed("Gemini voice ke liye Settings mein Gemini key daalein.")
-    style = GEMINI_STYLE + ("" if abs(speed - 1.0) < .05 else (", a bit faster" if speed > 1 else ", a bit slower"))
+    style = GEMINI_STYLE
     try:
         raw = G.speech(GEMINI_KEY, spoken, voice.split(":", 1)[1], style)
     except Exception as e:
@@ -135,6 +150,8 @@ def tts(text, voice="am_michael", speed=1.0):
     a = None
     if str(voice).startswith("g:"):
         a = _trim(_gemini_tts(spoken, voice, speed))
+        if abs(float(speed) - 1.0) > .02:
+            a = _atempo(a, float(speed))        # exact speed, same voice and pitch
         tmp = path + ".tmp.npy"
         np.save(tmp, a)
         os.replace(tmp, path)

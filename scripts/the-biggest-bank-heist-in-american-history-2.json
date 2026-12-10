@@ -1,0 +1,801 @@
+{
+ "title": "How Dirty Dishes Ruined the Biggest Bank Heist in History",
+ "thumbnail_text": "NIXON'S $200M HEIST?!",
+ "voice": "g:Sadaltager",
+ "speed": 1.2,
+ "more_visuals": true,
+ "topic": "The Biggest Bank Heist in American History",
+ "thumbnails": [
+  {
+   "text": "NIXON'S $200M HEIST?!",
+   "title": "The $200M Bank Heist Ruined by a Dishwasher",
+   "image": "Stick figure burglar holding a massive sack of cash on top of a blasted bank roof, while a big red circle highlights a dirty plate left inside a dishwasher below. Text overlay reads '$200,000,000 STOLEN'.",
+   "ai_prompt": "Stick figure burglar holding a massive sack of cash on top of a blasted bank roof, while a big red circle highlights a dirty plate left inside a dishwasher below. Text overlay reads '$200,000,000 STOLEN'."
+  },
+  {
+   "text": "DIRTY DISHES FAIL!",
+   "title": "How Dirty Dishes Solved America's Biggest Heist",
+   "image": "FBI agent stick figure examining a glowing yellow dirty dinner plate with a magnifying glass inside a messy kitchen, while robbers run away in the background with bags of money. Big red arrow pointing to the plate.",
+   "ai_prompt": "FBI agent stick figure examining a glowing yellow dirty dinner plate with a magnifying glass inside a messy kitchen, while robbers run away in the background with bags of money. Big red arrow pointing to the plate."
+  },
+  {
+   "text": "3 DAYS IN VAULT!",
+   "title": "The Craziest Bank Vault Burglary in History",
+   "image": "Stick figures using dynamite and glowing thermal torches to cut through a thick concrete bank vault roof, split screen with shocked bank tellers discovering soap and smashed boxes on Monday morning.",
+   "ai_prompt": "Stick figures using dynamite and glowing thermal torches to cut through a thick concrete bank vault roof, split screen with shocked bank tellers discovering soap and smashed boxes on Monday morning."
+  }
+ ],
+ "seo": {
+  "titles": [
+   "How Dirty Dishes Solved the Biggest Bank Heist in History",
+   "The $200 Million Bank Heist That Targeted Richard Nixon",
+   "America's Biggest Bank Robbery: The Laguna Niguel Heist",
+   "Why Master Criminals Got Caught By an Unwashed Dishwasher",
+   "The 1972 Bank Burglary That Shocked the FBI"
+  ],
+  "best_title": "How Dirty Dishes Solved the Biggest Bank Heist in History",
+  "description_hook": "In 1972, a crew of safecrackers stole $30 million from a bank vault in California. They bypassed high-tech alarms and 22 inches of concrete, only to get caught by dirty dishes.",
+  "paragraphs": [
+   "The United California Bank heist in Laguna Niguel remains the largest bank burglary in American history by inflation-adjusted value, totaling over $200 million today. Mastermind Amil Dinsio and his crew targeted the bank following rumors of an illegal Richard Nixon campaign slush fund.",
+   "After spending three days inside the vault breaking open 500 safe deposit boxes, the thieves covered the floor in dish detergent to wipe fingerprints. However, a single unwashed plate in their rental home dishwasher gave the FBI the clue they needed to solve operation CALROB."
+  ],
+  "sources": [
+   "Superthief - Rick Porrello (2005)",
+   "Inside the Vault - Amil Dinsio (2014)",
+   "FBI History: Famous Cases - Federal Bureau of Investigation (2018)",
+   "Los Angeles Times Archives (1972)",
+   "The New York Times Archives (1972)"
+  ],
+  "tags": [
+   "bank heist",
+   "biggest bank heist",
+   "history explainer",
+   "ink explainer",
+   "united california bank heist",
+   "amil dinsio",
+   "richard nixon slush fund",
+   "laguna niguel heist",
+   "true crime history",
+   "fbi famous cases",
+   "watergate connection",
+   "1972 bank robbery",
+   "animated history",
+   "superthief",
+   "unsolved mysteries"
+  ],
+  "hashtags": [
+   "#history",
+   "#truecrime",
+   "#bankheist",
+   "#animation"
+  ],
+  "pinned_comment": "If you spent 3 days inside a bank vault for $200 million, what is the ONE mistake you think you'd accidentally make?"
+ },
+ "scenes": [
+  {
+   "chapter": "The Unwashed Dishwasher",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "shocked",
+       "wear": "blue",
+       "hat": "helmet"
+      },
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "blue",
+       "hat": "helmet"
+      }
+     ],
+     "props": [
+      "gun"
+     ],
+     "label": "FBI RAID 1972",
+     "ai": "FBI agents bursting through the door of a luxury California townhouse in 1972",
+     "say": "FBI agents stormed a quiet California townhouse in 1972 expecting an armed syndicate."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "look",
+       "face": "confused",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "desk",
+      "money_bag",
+      "coins"
+     ],
+     "text": "$30 MILLION CASH",
+     "ai": "FBI agent standing shocked next to a dining table stacked with cash",
+     "say": "Instead, they found thirty million stolen dollars sitting unguarded in broad daylight."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "point",
+       "face": "disgusted",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "drain",
+      "water",
+      "pot"
+     ],
+     "label": "DIRTY SINK",
+     "ai": "Close up of FBI agent pointing at a kitchen sink overflowing with unwashed dirty plates",
+     "say": "Right next to a kitchen sink filled with crusty, unwashed dinner plates."
+    },
+    {
+     "type": "draw",
+     "bg": "white",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "thinking"
+      }
+     ],
+     "props": [
+      "bank"
+     ],
+     "say": "Here is how seven master thieves pulled off America's biggest bank vault crack, only to be undone by a single kitchen chore.",
+     "auto_visual": true,
+     "text": "THE LAZY HEIST",
+     "frame": "medium"
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "neutral",
+       "wear": "black",
+       "hold": "brush"
+      }
+     ],
+     "props": [
+      "door"
+     ],
+     "text": "WIPING EVIDENCE",
+     "ai": "Burglar carefully wiping down a door handle with a rag",
+     "say": "They meticulously wiped down every doorknob, wall, and counter in the getaway house."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "facepalm",
+       "face": "worried",
+       "wear": "black"
+      }
+     ],
+     "props": [
+      "pot",
+      "water"
+     ],
+     "cross": true,
+     "ai": "The kitchen dishwasher sitting filled with dirty dishes, unstarted",
+     "say": "Then they loaded the dishwasher, forgot to press the start button, and left town."
+    },
+    {
+     "type": "draw",
+     "bg": "street_night",
+     "people": [
+      {
+       "pose": "point",
+       "face": "shocked",
+       "wear": "rich",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "phone",
+      "house"
+     ],
+     "label": "LANDLORD",
+     "ai": "Townhouse landlord pointing frantically while talking to police officers",
+     "say": "When the landlord smelled rotting food days later, he called in federal agents."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "think",
+       "face": "neutral",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "magnifying_glass",
+      "pot"
+     ],
+     "text": "100+ FINGERPRINTS",
+     "ai": "Forensic technician examining a ceramic dinner plate with a magnifying glass",
+     "say": "Forensics easily pulled over one hundred pristine fingerprints straight off the greasy glassware."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "laugh"
+      }
+     ],
+     "props": [
+      "prison"
+     ],
+     "say": "Turns out, failing to run the dishwasher carries a twenty-year federal prison sentence.",
+     "auto_visual": true,
+     "text": "DO YOUR CHORES"
+    }
+   ],
+   "say": "FBI agents stormed a quiet California townhouse in 1972 expecting an armed syndicate. Instead, they found thirty million stolen dollars sitting unguarded in broad daylight. Right next to a kitchen sink filled with crusty, unwashed dinner plates. Here is how seven master thieves pulled off America's biggest bank vault crack, only to be undone by a single kitchen chore. They meticulously wiped down every doorknob, wall, and counter in the getaway house. Then they loaded the dishwasher, forgot to press the start button, and left town. When the landlord smelled rotting food days later, he called in federal agents. Forensics easily pulled over one hundred pristine fingerprints straight off the greasy glassware. Turns out, failing to run the dishwasher carries a twenty-year federal prison sentence."
+  },
+  {
+   "chapter": "Target Laguna Niguel",
+   "shots": [
+    {
+     "type": "me",
+     "say": "So picture this: real estate rule number one is location, location, location.",
+     "pose": "explain",
+     "face": "smug"
+    },
+    {
+     "type": "map",
+     "region": "Americas",
+     "label": "LAGUNA NIGUEL",
+     "prop": "house",
+     "say": "Especially when you are planning to blow up a bank roof with dynamite in California."
+    },
+    {
+     "type": "draw",
+     "bg": "mountains",
+     "people": [
+      {
+       "pose": "look",
+       "face": "thinking",
+       "wear": "rich"
+      }
+     ],
+     "props": [
+      "house"
+     ],
+     "say": "In 1972, the United California Bank branch in Laguna Niguel sat in complete isolation among undeveloped rolling hills."
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "smug"
+      }
+     ],
+     "props": [
+      "car"
+     ],
+     "say": "At night, suburban traffic dropped to zero, meaning a crew could work on the roof completely undetected."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "point",
+       "face": "shocked",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "wall_fence"
+     ],
+     "say": "Inside, the vault ceiling was protected by 22 inches of steel-reinforced concrete."
+    },
+    {
+     "type": "diagram",
+     "title": "SECURITY MATRIX",
+     "steps": [
+      [
+       "flashlight",
+       "Seismic Alarms"
+      ],
+      [
+       "magnifier",
+       "Optical Sensors"
+      ]
+     ],
+     "say": "Plus, the bank was equipped with advanced seismic and optical security alarm systems."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "think",
+       "face": "smug"
+      }
+     ],
+     "props": [
+      "clock"
+     ],
+     "say": "So Dinsio planned the breach specifically for St. Patrick's Day weekend in March 1972, giving them three full days."
+    },
+    {
+     "type": "me",
+     "say": "Which brings up an obvious question: how did they practice a job this massive before pulling it off for real?",
+     "pose": "think",
+     "face": "confused"
+    }
+   ],
+   "say": "So picture this: real estate rule number one is location, location, location. Especially when you are planning to blow up a bank roof with dynamite in California. In 1972, the United California Bank branch in Laguna Niguel sat in complete isolation among undeveloped rolling hills. At night, suburban traffic dropped to zero, meaning a crew could work on the roof completely undetected. Inside, the vault ceiling was protected by 22 inches of steel-reinforced concrete. Plus, the bank was equipped with advanced seismic and optical security alarm systems. So Dinsio planned the breach specifically for St. Patrick's Day weekend in March 1972, giving them three full days. Which brings up an obvious question: how did they practice a job this massive before pulling it off for real?"
+  },
+  {
+   "chapter": "The Ohio Dress Rehearsal",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "neutral"
+      }
+     ],
+     "props": [
+      "sign"
+     ],
+     "say": "Because always practice on a smaller bank first—it's just good criminal etiquette."
+    },
+    {
+     "type": "timeline",
+     "title": "THE BLUEPRINT",
+     "points": [
+      [
+       "1971",
+       "house"
+      ],
+      [
+       "1972",
+       "money_bag"
+      ]
+     ],
+     "say": "Back in 1971, months before California, the crew executed a heist at First National Bank in Lordstown, Ohio."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "dig",
+       "face": "neutral",
+       "hold": "tool"
+      }
+     ],
+     "props": [
+      "rubble"
+     ],
+     "say": "They used identical roof-drilling techniques to breach the Ohio vault from above."
+    },
+    {
+     "type": "draw",
+     "bg": "office_desk",
+     "people": [
+      {
+       "pose": "point",
+       "face": "smug",
+       "wear": "rich"
+      }
+     ],
+     "props": [
+      "contract"
+     ],
+     "say": "That previous job served as their ultimate blueprint and proof of concept."
+    },
+    {
+     "type": "big",
+     "text": "$30 MILLION TARGET.",
+     "say": "The practice run gave them total confidence for the $30 million California job."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "look",
+       "face": "shocked",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "magnifier"
+     ],
+     "say": "And later, these exact structural similarities directly pointed federal investigators straight to Dinsio's crew."
+    },
+    {
+     "type": "me",
+     "say": "Now, here's the thing: how do you muffle dynamite blasts inside a quiet suburban neighborhood without alerting police?",
+     "pose": "explain",
+     "face": "thinking"
+    }
+   ],
+   "say": "Because always practice on a smaller bank first—it's just good criminal etiquette. Back in 1971, months before California, the crew executed a heist at First National Bank in Lordstown, Ohio. They used identical roof-drilling techniques to breach the Ohio vault from above. That previous job served as their ultimate blueprint and proof of concept. The practice run gave them total confidence for the $30 million California job. And later, these exact structural similarities directly pointed federal investigators straight to Dinsio's crew. Now, here's the thing: how do you muffle dynamite blasts inside a quiet suburban neighborhood without alerting police?"
+  },
+  {
+   "chapter": "Blowing Through Concrete",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "point",
+       "face": "smug"
+      }
+     ],
+     "props": [
+      "key"
+     ],
+     "say": "First, they completely bypassed both the main seismic and optical security alarms prior to drilling."
+    },
+    {
+     "type": "draw",
+     "bg": "night",
+     "people": [
+      {
+       "pose": "dig",
+       "face": "neutral"
+      }
+     ],
+     "props": [
+      "tool",
+      "rubble"
+     ],
+     "say": "Over several days, the crew scaled the roof and drilled holes into the vault steel."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "carry",
+       "face": "happy"
+      }
+     ],
+     "props": [
+      "fire"
+     ],
+     "say": "And soundproofing your dynamite with foam spray and thick fiberglass insulation is peak DIY home improvement."
+    },
+    {
+     "type": "draw",
+     "bg": "street_night",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "neutral",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "car"
+     ],
+     "say": "Passersby and local police officers drove past the bank completely oblivious to blasts happening inside."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "neutral"
+      }
+     ],
+     "props": [
+      "torch"
+     ],
+     "say": "To slice through steel girders, they used thermal arc torches reaching over 1,000°F."
+    },
+    {
+     "type": "crowd",
+     "bg": "room",
+     "count": 4,
+     "poses": [
+      "celebrate",
+      "carry",
+      "look",
+      "point"
+     ],
+     "hold": "money_bag",
+     "say": "Finally, the concrete gave way, dropping them straight into the massive bank vault."
+    },
+    {
+     "type": "me",
+     "say": "And that's where it gets weird: once inside the vault, how much loot could they actually physically pull out?",
+     "pose": "think",
+     "face": "confused"
+    }
+   ],
+   "say": "First, they completely bypassed both the main seismic and optical security alarms prior to drilling. Over several days, the crew scaled the roof and drilled holes into the vault steel. And soundproofing your dynamite with foam spray and thick fiberglass insulation is peak DIY home improvement. Passersby and local police officers drove past the bank completely oblivious to blasts happening inside. To slice through steel girders, they used thermal arc torches reaching over 1,000°F. Finally, the concrete gave way, dropping them straight into the massive bank vault. And that's where it gets weird: once inside the vault, how much loot could they actually physically pull out?"
+  },
+  {
+   "chapter": "The Travel Manifest Blunder",
+   "shots": [
+    {
+     "type": "me",
+     "pose": "explain",
+     "face": "thinking",
+     "say": "So picture this: the FBI was already closing in thanks to those dirty dishes.",
+     "text": "SLOPPY MISTAKES"
+    },
+    {
+     "type": "draw",
+     "bg": "street_night",
+     "people": [
+      {
+       "pose": "point",
+       "face": "thinking",
+       "wear": "blue"
+      },
+      {
+       "pose": "carry",
+       "face": "neutral",
+       "wear": "rich",
+       "hold": "bag"
+      }
+     ],
+     "props": [
+      "bag"
+     ],
+     "label": "CAB DRIVER",
+     "ai": "Cab driver watching suspicious men loading heavy luggage in the street",
+     "say": "A local cab driver tipped off agents after giving a lift to men with thick Ohio accents hauling heavy luggage."
+    },
+    {
+     "type": "diagram",
+     "title": "THE MASTER PLAN",
+     "steps": [
+      [
+       "tool",
+       "Disable seismic vault alarms"
+      ],
+      [
+       "boarding_ticket",
+       "Book flights under real names"
+      ]
+     ],
+     "say": "Step 1: Disable high-tech seismic alarms. Step 2: Book commercial flight tickets under your real name."
+    },
+    {
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "pose": "look",
+       "face": "shocked",
+       "wear": "blue",
+       "hold": "magnifying_glass"
+      }
+     ],
+     "props": [
+      "boarding_ticket",
+      "magnifying_glass"
+     ],
+     "label": "FBI AGENTS",
+     "ai": "FBI agent examining flight manifests with magnifying glass",
+     "say": "Agents cross-referenced commercial flight manifests from Ohio to Los Angeles around the exact heist dates."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "point",
+       "face": "neutral",
+       "wear": "green"
+      },
+      {
+       "pose": "scared",
+       "face": "worried",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "photo"
+     ],
+     "label": "EARL DAWSON",
+     "ai": "FBI agents watching suspect Earl Dawson under surveillance",
+     "say": "Combined with ongoing surveillance of suspect Earl Dawson, investigators pieced the gang together fast."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "run",
+       "face": "scared",
+       "wear": "rich"
+      },
+      {
+       "pose": "run",
+       "face": "sweating",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "tv",
+      "bag"
+     ],
+     "ai": "Burglars panicking in front of TV news report and fleeing townhouse",
+     "say": "The crew panicked after seeing news reports and fled their rental house in a desperate rush."
+    },
+    {
+     "type": "me",
+     "pose": "think",
+     "face": "thinking",
+     "say": "Which brings up a wild open loop: was this massive heist linked to an even bigger political scandal brewing in Washington?",
+     "text": "WASHINGTON SCANDAL?"
+    }
+   ],
+   "say": "So picture this: the FBI was already closing in thanks to those dirty dishes. A local cab driver tipped off agents after giving a lift to men with thick Ohio accents hauling heavy luggage. Step 1: Disable high-tech seismic alarms. Step 2: Book commercial flight tickets under your real name. Agents cross-referenced commercial flight manifests from Ohio to Los Angeles around the exact heist dates. Combined with ongoing surveillance of suspect Earl Dawson, investigators pieced the gang together fast. The crew panicked after seeing news reports and fled their rental house in a desperate rush. Which brings up a wild open loop: was this massive heist linked to an even bigger political scandal brewing in Washington?"
+  },
+  {
+   "chapter": "The 8-Year Fugitive",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "run",
+       "face": "smug",
+       "wear": "green"
+      }
+     ],
+     "props": [
+      "bag"
+     ],
+     "label": "HARRY BARBER",
+     "ai": "Harry Barber running away smoothly with stolen loot bag",
+     "say": "Not quite. Dinsio's nephew Harry Barber escaped the initial FBI dragnet entirely."
+    },
+    {
+     "type": "map",
+     "region": "Americas",
+     "label": "PENNSYLVANIA HIDE OUT",
+     "prop": "house",
+     "say": "Barber lived quietly under assumed identities in Pennsylvania for over seven years."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "facepalm",
+       "face": "disgusted",
+       "wear": "green"
+      }
+     ],
+     "props": [
+      "bowl"
+     ],
+     "ai": "Fugitive looking at unwashed plate in sink facepalming",
+     "say": "Seven years on the run, all because nobody wanted to wash a plate."
+    },
+    {
+     "type": "draw",
+     "bg": "street_night",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "shocked",
+       "wear": "green"
+      },
+      {
+       "pose": "point",
+       "face": "neutral",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "gun"
+     ],
+     "label": "ARRESTED 1980",
+     "ai": "FBI agents arresting Harry Barber in 1980",
+     "say": "Federal agents finally tracked down and arrested Barber in 1980."
+    },
+    {
+     "type": "timeline",
+     "title": "SECURITY REVOLUTION",
+     "points": [
+      [
+       "1972",
+       "collapsed_wall"
+      ],
+      [
+       "1980",
+       "computer"
+      ]
+     ],
+     "say": "The heist changed bank architecture forever, prompting seismic sensors and automated print databases."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "flex",
+       "face": "excited",
+       "wear": "rich"
+      }
+     ],
+     "props": [
+      "money_bag",
+      "gold_bar"
+     ],
+     "label": "$200 MILLION RECORD",
+     "ai": "Stick figure celebrating next to massive pile of gold and cash",
+     "say": "It remains the largest bank burglary in American history by adjusted value."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "shocked",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "bowl",
+      "wall_fence"
+     ],
+     "ai": "Thief standing next to massive thick concrete vault wall holding dirty dish",
+     "say": "So, master criminals bypassed 22 inches of concrete and $200 million security, only to get undone by an unwashed plate."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "sweating",
+       "wear": "green"
+      }
+     ],
+     "props": [
+      "bowl",
+      "phone"
+     ],
+     "text": "100 FBI AGENTS",
+     "ai": "Person sweating over dirty dish in sink with FBI alert icon",
+     "say": "Next time you leave dirty dishes in the sink, just remember: it could be worse, you could have accidentally alerted 100 FBI agents."
+    },
+    {
+     "type": "me",
+     "pose": "explain",
+     "face": "happy",
+     "say": "Would you have checked the dishwasher, or burned the evidence? Let me know in the comments below.",
+     "text": "WASH OR BURN?"
+    }
+   ],
+   "say": "Not quite. Dinsio's nephew Harry Barber escaped the initial FBI dragnet entirely. Barber lived quietly under assumed identities in Pennsylvania for over seven years. Seven years on the run, all because nobody wanted to wash a plate. Federal agents finally tracked down and arrested Barber in 1980. The heist changed bank architecture forever, prompting seismic sensors and automated print databases. It remains the largest bank burglary in American history by adjusted value. So, master criminals bypassed 22 inches of concrete and $200 million security, only to get undone by an unwashed plate. Next time you leave dirty dishes in the sink, just remember: it could be worse, you could have accidentally alerted 100 FBI agents. Would you have checked the dishwasher, or burned the evidence? Let me know in the comments below."
+  }
+ ],
+ "made_by": "gemini-writer"
+}

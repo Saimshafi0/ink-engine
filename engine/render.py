@@ -761,7 +761,7 @@ def render_segment(task):
     return task["idx"], out
 
 
-def _caption_on(fr, groups, t, cache, cap_y):
+def _caption_on(fr, groups, t, cache, cap_y, cap_x=.5, cap_w=960):
     """Word-synced captions burned into a full-screen frame (story shorts)."""
     gi = None
     for k, g in enumerate(groups):
@@ -780,7 +780,7 @@ def _caption_on(fr, groups, t, cache, cap_y):
     W, H = fr.size
     sc = W / 1080.0
     if key not in cache:
-        im = caption_image(g, wi, width=960)
+        im = caption_image(g, wi, width=cap_w)
         if abs(sc - 1) > .01:
             im = im.resize((int(im.size[0] * sc), int(im.size[1] * sc)), Image.LANCZOS)
         cache[key] = im
@@ -790,7 +790,7 @@ def _caption_on(fr, groups, t, cache, cap_y):
         k = .82 + .18 * ease(age / .12)
         ci = ci.resize((max(1, int(ci.size[0] * k)), max(1, int(ci.size[1] * k))), Image.BILINEAR)
     fr = fr.copy()
-    fr.paste(ci, (int((W - ci.size[0]) / 2), int(H * cap_y - ci.size[1] / 2)), ci)
+    fr.paste(ci, (int(W * cap_x - ci.size[0] / 2), int(H * cap_y - ci.size[1] / 2)), ci)
     return fr
 
 

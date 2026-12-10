@@ -55,7 +55,7 @@ def ensure_repo(token, login):
     st, js = net.get_json(f"{API}/repos/{login}/{REPO}", headers=_h(token))
     if st == 200:
         return js.get("default_branch", "main")
-    _req(token, "POST", "/user/repos", {"name": REPO, "private": False, "auto_init": True,
+    _req(token, "POST", "/user/repos", {"name": REPO, "private": True, "auto_init": True,
                                          "description": "Ink Engine - stick figure history videos (made by the app)"})
     for _ in range(10):
         time.sleep(2)
