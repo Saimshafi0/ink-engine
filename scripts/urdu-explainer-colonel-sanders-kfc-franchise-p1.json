@@ -1,0 +1,476 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "explainer",
+  "title": "کرنل سینڈرز کی کہانی - حصہ اول",
+  "topic": "How Colonel Sanders started KFC franchising in his sixties",
+  "part": 1,
+  "parts": 2,
+  "series": "کرنل سینڈرز کی کہانی",
+  "music": "hope",
+  "structure": "countdown",
+  "hook_style": "a shocking number",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.05,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "lang": "ur",
+  "captions": false,
+  "voice_provider": "g",
+  "cast": {
+    "sanders": {
+      "name": "کرنل ہارلینڈ سینڈرز",
+      "look": {
+        "female": false,
+        "age": "old",
+        "skin": "fair",
+        "hair": "short",
+        "hair_color": "white",
+        "glasses": false,
+        "facial": "goatee",
+        "build": "average",
+        "outfit": "suit",
+        "color": "white",
+        "color2": "black",
+        "tie": "string_tie",
+        "hat": "none"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Algenib",
+      "style": "animated",
+      "kokoro": "am_michael"
+    },
+    "harman": {
+      "name": "پیٹ ہارمن",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "short",
+        "hair_color": "brown",
+        "glasses": false,
+        "facial": "none",
+        "build": "average",
+        "outfit": "shirt",
+        "color": "blue",
+        "color2": "white",
+        "tie": "none",
+        "hat": "none"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "animated",
+      "kokoro": "am_adam"
+    },
+    "leo": {
+      "name": "Ali",
+      "gender": "male",
+      "voice": "g:Charon",
+      "kokoro": "am_puck",
+      "speed": 1.05,
+      "style": "upbeat money nerd who tells the story with energy and real numbers",
+      "look": {
+        "skin": "light",
+        "hair": "curly",
+        "hair_color": "brown",
+        "glasses": "round",
+        "facial": "beard",
+        "outfit": "shirt",
+        "color": "orange",
+        "hat": "headphones",
+        "hat_color": "#2d2d33"
+      },
+      "ages": {}
+    }
+  },
+  "chapters": [
+    {
+      "title": "دیوالیہ پن",
+      "shots": [
+        {
+          "say": "پینسٹھ سال کی عمر میں جیب میں صرف ایک سو پانچ ڈالر تھے۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "sign": "سینڈرز کیفے",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "skin": "fair",
+              "hair": "white",
+              "facial": "goatee",
+              "build": "normal",
+              "outfit": "suit",
+              "color": "white",
+              "color2": "black",
+              "tie": "black",
+              "hat": "none",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "sad",
+              "at": "پینسٹھ"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "ایک سو پانچ ڈالر",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "ڈالر"
+            }
+          ],
+          "camera": "close:sanders",
+          "mood": "normal",
+          "music": "sad",
+          "transition": "fade"
+        },
+        {
+          "say": "انیس سو ترپن میں نیا ہائی وے بنا اور کینٹکی کا ریسٹورنٹ ڈوب گیا۔",
+          "speaker": "narrator",
+          "set": "street",
+          "sign": "ہائی وے ۲۵",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "skin": "fair",
+              "hair": "white",
+              "facial": "goatee",
+              "build": "normal",
+              "outfit": "suit",
+              "color": "white",
+              "color2": "black",
+              "tie": "black",
+              "hat": "none",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "shocked",
+              "at": "ہائی"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "ریسٹورنٹ بند",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "ڈوب"
+            }
+          ],
+          "head": "کوربن، کینٹکی",
+          "camera": "two_shot",
+          "mood": "normal",
+          "music": "sad",
+          "transition": "fade"
+        },
+        {
+          "say": "سب کچھ نیلام ہو گیا اور صرف ایک چیک بچا۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "sign": "نیلامی",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "skin": "fair",
+              "hair": "white",
+              "facial": "goatee",
+              "build": "normal",
+              "outfit": "suit",
+              "color": "white",
+              "color2": "black",
+              "tie": "black",
+              "hat": "none",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "sad",
+              "at": "سب"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "دیوالیہ پن",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "نیلام"
+            }
+          ],
+          "camera": "close:sanders",
+          "mood": "normal",
+          "music": "sad",
+          "transition": "fade"
+        },
+        {
+          "say": "کرنل ہارلینڈ سینڈرز نے ہمت نہیں ہاری۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "sign": "سینڈرز",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "skin": "fair",
+              "hair": "white",
+              "facial": "goatee",
+              "build": "normal",
+              "outfit": "suit",
+              "color": "white",
+              "color2": "black",
+              "tie": "black",
+              "hat": "none",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "happy",
+              "at": "کرنل"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "ہار نہیں مانی",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "ہمت"
+            }
+          ],
+          "camera": "close:sanders",
+          "mood": "normal",
+          "music": "hope",
+          "transition": "fade"
+        },
+        {
+          "say": "انہوں نے اپنی پرانی فورڈ کار میں پریشر ککر رکھا۔",
+          "speaker": "narrator",
+          "set": "street",
+          "sign": "سفر",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "skin": "fair",
+              "hair": "white",
+              "facial": "goatee",
+              "build": "normal",
+              "outfit": "suit",
+              "color": "white",
+              "color2": "black",
+              "tie": "black",
+              "hat": "none",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "thinking",
+              "at": "انہوں"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "پریشر ککر",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "پریشر"
+            }
+          ],
+          "head": "کار کا سفر",
+          "camera": "two_shot",
+          "mood": "normal",
+          "music": "hope",
+          "transition": "fade"
+        },
+        {
+          "say": "ساتھ میں گیارہ مصالحوں کا خفیہ فارمولا بھی تھا۔",
+          "speaker": "narrator",
+          "set": "kitchen",
+          "sign": "مصالحے",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "skin": "fair",
+              "hair": "white",
+              "facial": "goatee",
+              "build": "normal",
+              "outfit": "suit",
+              "color": "white",
+              "color2": "black",
+              "tie": "black",
+              "hat": "none",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "happy",
+              "at": "ساتھ"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "گیارہ مصالحے",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "گیارہ"
+            }
+          ],
+          "camera": "close:sanders",
+          "mood": "normal",
+          "music": "hope",
+          "transition": "fade"
+        },
+        {
+          "say": "وہ کار کی پچھلی سیٹ پر سوتے اور سڑکوں پر سفر کرتے۔",
+          "speaker": "narrator",
+          "set": "street",
+          "sign": "سفر",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "skin": "fair",
+              "hair": "white",
+              "facial": "goatee",
+              "build": "normal",
+              "outfit": "suit",
+              "color": "white",
+              "color2": "black",
+              "tie": "black",
+              "hat": "none",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "sleepy",
+              "at": "وہ"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "کار میں سونا",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "سیٹ"
+            }
+          ],
+          "head": "سڑکوں کا سفر",
+          "camera": "two_shot",
+          "mood": "night",
+          "music": "tension",
+          "transition": "fade"
+        },
+        {
+          "say": "کیا ایک بوڑھا آدمی سڑکوں پر بزنس کھڑا کر سکتا تھا؟",
+          "speaker": "narrator",
+          "set": "explainer",
+          "sign": "سوال",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "skin": "fair",
+              "hair": "white",
+              "facial": "goatee",
+              "build": "normal",
+              "outfit": "suit",
+              "color": "white",
+              "color2": "black",
+              "tie": "black",
+              "hat": "none",
+              "x": 0.5,
+              "pose": "think",
+              "face": "thinking",
+              "at": "کیا"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "بڑا سوال",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "بزنس"
+            }
+          ],
+          "camera": "close:sanders",
+          "mood": "normal",
+          "music": "tension",
+          "transition": "fade"
+        },
+        {
+          "say": "اگلا حصہ چاہیے؟ کمنٹ میں لکھیں۔",
+          "text": "حصہ 2؟",
+          "sub": "کمنٹ کریں",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "پینسٹھ سال کی عمر میں جب سب ختم ہو گیا تو کرنل سینڈرز نے کیا کیا؟",
+    "hashtags": [
+      "#KFC",
+      "#ColSanders",
+      "#MoneyTalk",
+      "#Business",
+      "#Urdu"
+    ],
+    "hook_text": "پینسٹھ سال کی عمر میں سب ختم",
+    "yt_title": "کیا پینسٹھ سال کی عمر میں سب ختم ہو جاتا ہے؟",
+    "next": "اگلے حصے میں دیکھیے کیسے ہوا پہلا بڑا معاہدہ!"
+  },
+  "thumbnail": {
+    "text": "ایک سو پانچ ڈالر",
+    "who": "sanders",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "کرنل سینڈرز کی کہانی",
+    "tags": [
+      "KFC history",
+      "Colonel Sanders story",
+      "Money Talk",
+      "Urdu documentary",
+      "Business success",
+      "Startup story",
+      "Inspiration",
+      "KFC founder",
+      "Financial freedom",
+      "True story"
+    ]
+  },
+  "made_by": "tiktok-writer",
+  "show": "MONEY TALK",
+  "headline": "پینسٹھ سال کی عمر میں سب ختم"
+}

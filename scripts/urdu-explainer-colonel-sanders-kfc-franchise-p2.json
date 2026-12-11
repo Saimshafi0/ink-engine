@@ -1,0 +1,402 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "explainer",
+  "title": "کرنل سینڈرز کی کہانی پارٹ ٹو",
+  "topic": "How Colonel Sanders started KFC franchising in his sixties",
+  "part": 2,
+  "parts": 2,
+  "series": "کرنل سینڈرز کی کہانی",
+  "music": "hope",
+  "structure": "countdown",
+  "hook_style": "a shocking number",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.05,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "lang": "ur",
+  "captions": false,
+  "voice_provider": "g",
+  "cast": {
+    "sanders": {
+      "name": "کرنل ہارلینڈ سینڈرز",
+      "look": {
+        "female": false,
+        "age": "old",
+        "skin": "fair",
+        "hair": "short",
+        "hair_color": "white",
+        "glasses": false,
+        "facial": "goatee",
+        "build": "average",
+        "outfit": "suit",
+        "color": "white",
+        "color2": "black",
+        "tie": "string_tie",
+        "hat": "none"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Algenib",
+      "style": "animated",
+      "kokoro": "am_michael"
+    },
+    "harman": {
+      "name": "پیٹ ہارمن",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "short",
+        "hair_color": "brown",
+        "glasses": false,
+        "facial": "none",
+        "build": "average",
+        "outfit": "shirt",
+        "color": "blue",
+        "color2": "white",
+        "tie": "none",
+        "hat": "none"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "animated",
+      "kokoro": "am_adam"
+    },
+    "leo": {
+      "name": "Ali",
+      "gender": "male",
+      "voice": "g:Charon",
+      "kokoro": "am_puck",
+      "speed": 1.05,
+      "style": "upbeat money nerd who tells the story with energy and real numbers",
+      "look": {
+        "skin": "light",
+        "hair": "curly",
+        "hair_color": "brown",
+        "glasses": "round",
+        "facial": "beard",
+        "outfit": "shirt",
+        "color": "orange",
+        "hat": "headphones",
+        "hat_color": "#2d2d33"
+      },
+      "ages": {}
+    }
+  },
+  "chapters": [
+    {
+      "title": "پہلا معاہدہ",
+      "shots": [
+        {
+          "say": "انیس سو چون میں وہ سالٹ لیک سٹی پہنچے۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "سالٹ لیک سٹی",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "سالٹ"
+            }
+          ],
+          "camera": "close:sanders",
+          "mood": "normal",
+          "music": "hope"
+        },
+        {
+          "say": "वहाँ پيٹ ہارمن سے ملاقات ہوئی جنہوں نے پہلا معاہدہ کیا۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "x": 0.35,
+              "pose": "stand",
+              "face": "happy"
+            },
+            {
+              "who": "harman",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "shake",
+              "face": "happy"
+            }
+          ],
+          "head": "پیٹ ہارمن",
+          "items": [
+            {
+              "kind": "label",
+              "text": "پہلا معاہدہ",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "معاہدہ"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "normal",
+          "music": "hope"
+        },
+        {
+          "say": "یہاں تک کہ پہلی بار چکن کی بالٹی متعارف کروائی گئی۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "time": "day",
+          "cast": [
+            {
+              "who": "harman",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "present",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "چکن بالٹی",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "بالٹی"
+            },
+            {
+              "kind": "prop",
+              "name": "bucket",
+              "x": 0.5,
+              "y": 0.6,
+              "size": 0.2,
+              "at": "بالٹی",
+              "anim": "pop"
+            }
+          ],
+          "camera": "close:harman",
+          "mood": "normal",
+          "music": "hope"
+        },
+        {
+          "say": "فی مرغی صرف چار سے پانچ سینٹ رائلٹی طے پائی۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "پانچ سینٹ رائلٹی",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "سینٹ"
+            }
+          ],
+          "camera": "close:sanders",
+          "mood": "normal",
+          "music": "hope"
+        },
+        {
+          "say": "یہ صرف ہینڈ شیک اور سادہ تحریری معاہدہ تھا۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "x": 0.35,
+              "pose": "stand",
+              "face": "neutral"
+            },
+            {
+              "who": "harman",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "neutral"
+            }
+          ],
+          "head": "ہاتھملا معاہدہ",
+          "items": [
+            {
+              "kind": "label",
+              "text": "ہینڈ شیک ڈیل",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "معاہدہ"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "normal",
+          "music": "hope"
+        },
+        {
+          "say": "انیس سو پچاس میں شیلبی ویل میں مستقل دفتر بنایا گیا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "شیلبی ویل بیس",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "دفتر"
+            }
+          ],
+          "camera": "close:sanders",
+          "mood": "normal",
+          "music": "hope"
+        },
+        {
+          "say": "دس ہزار میل سے زیادہ کا سفر طے کیا گیا۔",
+          "speaker": "narrator",
+          "set": "street",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "دس ہزار میل",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "سفر"
+            }
+          ],
+          "camera": "close:sanders",
+          "mood": "normal",
+          "music": "hope"
+        },
+        {
+          "say": "عمر صرف ایک نمبر ہے اگر ارادہ سچا ہو۔",
+          "speaker": "narrator",
+          "set": "explainer",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sanders",
+              "age": "old",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "عمر صرف ایک نمبر",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "نمبر"
+            }
+          ],
+          "camera": "close:sanders",
+          "mood": "normal",
+          "music": "hope"
+        },
+        {
+          "say": "آپ ہوتے تو کیا کرتے؟ کمنٹ میں بتائیں۔",
+          "text": "آپ کیا کرتے؟",
+          "sub": "کمنٹ میں بتائیں",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "عمر صرف ایک نمبر ہے اگر ارادہ سچا ہو! کرنل سینڈرز کی کامیابی کی کہانی۔",
+    "hashtags": [
+      "#KFC",
+      "#ColonelSanders",
+      "#SuccessStory",
+      "#Urdu",
+      "#MoneyTalk"
+    ],
+    "hook_text": "ایک ہزار بار مسترد",
+    "yt_title": "کرنل سینڈرز کی حیرت انگیز کہانی - پارٹ ٹو",
+    "next": "اگلی کہانی نیازی کی کامیابی پر"
+  },
+  "thumbnail": {
+    "text": "عمر صرف ایک نمبر",
+    "who": "sanders",
+    "face": "happy"
+  },
+  "seo": {
+    "title": "Colonel Sanders Success Story Part 2 in Urdu",
+    "tags": [
+      "KFC",
+      "Colonel Sanders",
+      "Success Story",
+      "Urdu Podcast",
+      "Money Talk",
+      "Business",
+      "Motivation",
+      "Inspiration",
+      "History",
+      "Fast Food"
+    ]
+  },
+  "made_by": "tiktok-writer",
+  "show": "MONEY TALK",
+  "headline": "ایک ہزار بار مسترد"
+}
