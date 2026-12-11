@@ -95,6 +95,89 @@ is NOT spoken). On-screen text (cards, big, tag, stamp, label, list items, docum
 Character names stay the real people."""
 
 
+SAFE_RULES = """MONETIZATION-SAFE (YouTube's "inauthentic content" rules - follow all of them):
+- STORIES, NOT ADVICE. Never tell the viewer to buy, sell, invest in or avoid anything: no stock or crypto picks, no
+  predictions, no "guaranteed" returns, no "you should invest". Every character (the podcast hosts too) is a storyteller,
+  never an expert or adviser, and never says they are one.
+- Every claim comes from the research: real names, numbers, dates. Unsure -> leave it out.
+- One unique story with a clear arc (setup -> decision -> consequence -> meaning). No filler, no stock phrases, no
+  lines that could be pasted into any other video."""
+
+INSIGHT_LONG = """THE TAKE (only where it truly fits): if the story carries a real lesson, the LAST chapter closes with ONE
+reflective passage of 60-80 spoken words (about 30 seconds): the narrator's own view of what this says about people,
+money or decisions - an honest observation that ends in a question to the viewer, never advice. If the story has no
+honest lesson, skip it; never force one."""
+
+INSIGHT_SHORT = """THE TAKE: only if it fits, the last 1-2 lines are an honest observation about people and money (not advice)."""
+
+STRUCTURES = [
+    ("cold_open_flashback", "Open on the most dramatic moment, then jump back to how it started, and return to that moment near the end."),
+    ("three_decisions", "Tell it as the three decisions that changed everything; each chapter is one decision and its cost."),
+    ("two_timelines", "Cut between two moments in time (e.g. the start and the collapse) until they meet."),
+    ("mystery", "Open with a puzzle or a strange number; each chapter is a clue; the answer comes at the end."),
+    ("rise_and_fall", "Classic rise -> peak -> fall -> what remains, with a clear turning point in the middle."),
+    ("countdown", "Count down the final days/hours to the big moment, with flashbacks that explain how they got there."),
+    ("what_if", "Show what really happened next to what could have happened with one different choice."),
+]
+HOOKS = ["a shocking number", "a quote from the person", "a question the viewer can't answer", "the ending first",
+         "a tiny detail that turns out to matter", "a 'everyone thinks X, but' twist"]
+
+
+def variety_note(out_dir=None):
+    """Keep videos from feeling templated: pick a story structure and hook not used in the last few scripts, and list the
+    openings already used so they are not repeated."""
+    import glob
+    import random
+    out_dir = out_dir or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
+    recent = []
+    for f in sorted(glob.glob(os.path.join(out_dir, "*.json")), key=os.path.getmtime, reverse=True)[:20]:
+        try:
+            with open(f, encoding="utf-8") as fh:
+                d = json.load(fh)
+            first = next((sh.get("say") for ch in d.get("chapters") or [] for sh in ch.get("shots") or []
+                          if isinstance(sh, dict) and sh.get("say") and sh.get("type") != "card"), "")
+            recent.append((d.get("structure"), d.get("hook_style"), str(d.get("title") or "")[:60], str(first)[:90]))
+        except Exception:
+            continue
+    used_s = {r[0] for r in recent[:3]}
+    used_h = {r[1] for r in recent[:3]}
+    st = random.choice([x for x in STRUCTURES if x[0] not in used_s] or STRUCTURES)
+    hk = random.choice([h for h in HOOKS if h not in used_h] or HOOKS)
+    avoid = [r[3] for r in recent if r[3]][:12]
+    note = (f"STRUCTURE FOR THIS VIDEO: {st[1]}\nHOOK STYLE: open with {hk}.\n"
+            + (f"OPENINGS ALREADY USED ON THE CHANNEL (do not reuse their wording or shape): {json.dumps(avoid, ensure_ascii=False)}"
+               if avoid else ""))
+    return note, st[0], hk
+
+
+ADVICE_EN = re.compile(r"\b(you|we|everyone|anyone|people)\s+(should|must|need to|have to|ought to|better)\s+"
+                       r"(buy|sell|invest|put (your|all your|their) money|get into|start investing|dump)|"
+                       r"\b(buy|sell)\s+(this|these|it)\s+(now|today|stock)\b|\bguaranteed\s+(return|returns|profit|profits|money)\b|"
+                       r"\b(financial|investment) (tip|tips)\b", re.I)
+ADVICE_UR = re.compile(r"سرمایہ کاری کریں|سرمایہ کاری ضرور|ابھی خریدیں|ضرور خریدیں|فوراً خریدیں|انویسٹ کریں|گارنٹی منافع|پکا منافع")
+
+
+def scrub_advice(data):
+    """Drop any spoken sentence that gives buy/sell/invest advice to the viewer. Returns how many were removed."""
+    n = 0
+    for ch in data.get("chapters") or []:
+        keep = []
+        for sh in ch.get("shots") or []:
+            if not isinstance(sh, dict):
+                continue
+            say = str(sh.get("say") or "")
+            if say and (ADVICE_EN.search(say) or ADVICE_UR.search(say)):
+                parts = [x for x in re.split(r"(?<=[.!?\u06d4\u061f])\s+", say) if x and not (ADVICE_EN.search(x) or ADVICE_UR.search(x))]
+                n += 1
+                if not parts:
+                    continue
+                sh["say"] = " ".join(parts)
+                sh.pop("say_en", None)
+            keep.append(sh)
+        ch["shots"] = keep
+    return n
+
+
 def clean_plan(pl):
     """Gemini sometimes answers in a slightly different shape (a list instead of a dict, a name instead of an
     object). Bring everything back to the shape the engine expects, so nothing crashes later."""
@@ -155,7 +238,7 @@ Return ONLY JSON: {{"topic_en": "one clear English research topic with the real 
     return {"topic_en": topic, "slug_en": topic}
 
 
-def plan(key, topic, minutes, res, lang_rules=""):
+def plan(key, topic, minutes, res, lang_rules="", variety=""):
     words = int(minutes * WPM)
     n_ch = max(4, min(10, int(minutes / 1.6)))
     p = f"""You are the head writer + director of a premium animated YouTube channel (2D cartoon, documentary storytelling,
@@ -165,6 +248,10 @@ RESEARCH (use only these facts): {json.dumps(res, ensure_ascii=False)[:24000]}
 {STY.RETENTION}
 
 {VISUAL_RULES}
+
+{SAFE_RULES}
+{INSIGHT_LONG}
+{variety}
 
 Plan the video. Choose the CAST: the real people (max 6) with a look that makes them recognisable as cartoon characters
 (e.g. an old billionaire: white thin combed hair, thick square glasses, grey suit, red tie), give each a distinct voice
@@ -184,8 +271,9 @@ Return ONLY JSON:
  "seo": {{"description": "3 short paragraphs", "tags": ["15 tags"], "sources": ["real sources"]}}}}
 Make {n_ch} chapters whose "words" add up to ~{words}.
 {lang_rules}
-{('For URDU also return "title_en" (the English title) and "title_roman" (the same title in Roman Urdu); "title", '
-  '"titles" and the thumbnail text are in Urdu script; the seo description has an Urdu paragraph then an English one.') if lang_rules else ""}"""
+{('For URDU: the YouTube packaging is ENGLISH (the channel is English, only the video speaks Urdu): "title", "titles", '
+  '"title_en" and the seo description are English (title under 60 chars, ending "| Urdu"); also "title_roman" (Roman Urdu). '
+  'The THUMBNAIL text is 2-4 big ENGLISH words. Chapter cards and on-screen text inside the video stay Urdu.') if lang_rules else ""}"""
     return _json(key, p, temp=0.85)
 
 
@@ -198,11 +286,13 @@ CAST (use these keys in "who" and "speaker"; looks are fixed): {json.dumps({k: {
 CHAPTER: {json.dumps(ch, ensure_ascii=False)}
 {"COLD OPEN (put these shots BEFORE the chapter card): " + str(pl.get("cold_open")) if first else ""}
 {"ENDING (finish with this): " + str(pl.get("ending")) if last else ""}
+{INSIGHT_LONG if last else ""}
 OPEN LOOPS: {json.dumps(pl.get("loops"), ensure_ascii=False)}
 FACTS: {json.dumps({k: res.get(k) for k in ("timeline", "numbers", "quotes")}, ensure_ascii=False)[:10000]}
 {"PREVIOUS LINES: " + " / ".join(prev) if prev else ""}
 
 NARRATION: conversational, witty, concrete, present the facts like a story. Short sentences. No "in this video", no greetings.
+{SAFE_RULES}
 
 {VISUAL_RULES}
 
@@ -221,6 +311,9 @@ Return ONLY JSON: {{"title": "{ch.get('title', '')}", "sub": "{ch.get('sub', '')
 def check_and_fix(data):
     """Fix what code can fix (long lines, missing speakers on screen, unknown keys, bad 'at' words). Returns notes."""
     notes = []
+    n_adv = scrub_advice(data)
+    if n_adv:
+        notes.append(f"Removed {n_adv} advice line(s) (stories only, no buy/sell tips).")
     cast = data.get("cast") or {}
     for ch in data.get("chapters", []):
         out = []
@@ -295,7 +388,8 @@ def write(key, topic, minutes=12, out_dir=None, progress=None, lang="en", voice=
     step(3, "Research (Gemini + Google)...")
     res = clean_res(STY.research(key, topic))
     step(15, "Plan: chapters, cast, looks, voices...")
-    pl = clean_plan(plan(key, topic, minutes, res, lang_rules))
+    variety, st_name, hook_style = variety_note(out_dir)
+    pl = clean_plan(plan(key, topic, minutes, res, lang_rules, variety))
     chs = [c for c in (pl.get("chapters") or []) if isinstance(c, dict)]
     if len(chs) < 3:
         raise G.GeminiError("Gemini ne poora plan nahi diya. Dobara koshish karein.")
@@ -311,11 +405,14 @@ def write(key, topic, minutes=12, out_dir=None, progress=None, lang="en", voice=
     data = {"format": "studio", "title": pl.get("title") or topic, "topic": topic, "music": "calm",
             "narrator": pl.get("narrator") or {"voice": "g:Charon", "kokoro": "bm_george"},  # (dict, cleaned)
             "cast": pl.get("cast") or {}, "chapters": out, "thumbnail": pl.get("thumbnail") or {},
-            "seo": dict(pl.get("seo") or {}, title=pl.get("title"), titles=pl.get("titles") or []), "made_by": "studio-writer"}
+            "seo": dict(pl.get("seo") or {}, title=pl.get("title"), titles=pl.get("titles") or []), "made_by": "studio-writer",
+            "structure": st_name, "hook_style": hook_style}
     if ur:
         data.update(lang="ur", typed_topic=typed, title_en=pl.get("title_en") or "", title_roman=pl.get("title_roman") or "")
         data["voice_provider"] = str(voice).split(":")[0] if str(voice or "").startswith(("gc:", "az:")) else "g"
         data["seo"]["titles"] = [t for t in [pl.get("title_en"), pl.get("title_roman")] + list(pl.get("titles") or []) if t]
+        if pl.get("title_en"):
+            data["seo"]["title"] = pl["title_en"]
         nar = dict(data["narrator"])
         nar.update(voice=voice or "g:Charon", speed=1.05)
         data["narrator"] = nar
@@ -353,6 +450,7 @@ def write_short(key, topic, out_dir=None, progress=None, voice="g:Charon", style
     """Topic -> research -> one studio script in 9:16 (vertical: true) with checks."""
     from . import tiktok as TK
     seconds = max(25, min(90, int(seconds or 55)))
+    variety, st_name, hook_style = variety_note(out_dir)
     words = int(seconds * 2.5)
     style_line = TK.SHORT_STYLES.get(style, TK.SHORT_STYLES["story"])
     def step(p, m):
@@ -366,6 +464,9 @@ RESEARCH (use only these facts): {json.dumps(res, ensure_ascii=False)[:16000]}
 
 {SHORT_RULES}
 STYLE OF THIS SHORT: {style_line}
+{SAFE_RULES}
+{INSIGHT_SHORT}
+{variety}
 LENGTH: about {seconds} seconds = {words - 10}-{words + 10} spoken words, {max(10, int(words / 7))}-{int(words / 5)} shots (this overrides the numbers above).
 {("USE THIS HOOK AS THE FIRST LINE: " + hook) if hook else ""}
 The first shot also shows the hook as on-screen text: an item {{"kind": "big", "text": "3-6 WORDS"}}.
@@ -388,6 +489,7 @@ Return ONLY JSON:
         raise G.GeminiError("Gemini ne short ki script nahi di. Dobara koshish karein.")
     data["format"] = "studio"
     data["vertical"] = True
+    data["structure"], data["hook_style"] = st_name, hook_style
     data.setdefault("music", "calm")
     step(85, "Checks...")
     check_and_fix(data)

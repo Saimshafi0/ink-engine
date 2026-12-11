@@ -1,0 +1,534 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "podcast",
+  "title": "The 10,000 Bitcoin Pizza Deal",
+  "topic": "The man who paid 10,000 bitcoin for two pizzas",
+  "part": 1,
+  "parts": 1,
+  "series": "The Bitcoin Pizza Deal",
+  "music": "calm",
+  "structure": "three_decisions",
+  "hook_style": "a 'everyone thinks X, but' twist",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.15,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "lang": "en",
+  "captions": true,
+  "voice_provider": "g",
+  "cast": {
+    "laszlo": {
+      "name": "Laszlo Hanyecz",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "short",
+        "hair_color": "brown",
+        "glasses": false,
+        "facial": "none",
+        "build": "average",
+        "outfit": "t-shirt",
+        "color": "blue",
+        "color2": "black",
+        "tie": false,
+        "hat": false
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Algenib",
+      "style": "casual programmer",
+      "kokoro": "am_michael"
+    },
+    "jercos": {
+      "name": "Jeremy Sturdivant",
+      "look": {
+        "female": false,
+        "age": "young adult",
+        "skin": "fair",
+        "hair": "messy",
+        "hair_color": "blonde",
+        "glasses": false,
+        "facial": "none",
+        "build": "slim",
+        "outfit": "hoodie",
+        "color": "green",
+        "color2": "grey",
+        "tie": false,
+        "hat": false
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "college student",
+      "kokoro": "am_adam"
+    },
+    "maya": {
+      "name": "Maya",
+      "gender": "female",
+      "voice": "g:Kore",
+      "kokoro": "af_heart",
+      "speed": 1.12,
+      "style": "sharp, curious, a little sarcastic; asks what the viewer is thinking",
+      "look": {
+        "female": true,
+        "skin": "tan",
+        "hair": "ponytail",
+        "hair_color": "dark_brown",
+        "outfit": "hoodie",
+        "color": "teal",
+        "hat": "headphones",
+        "hat_color": "#2d2d33"
+      },
+      "ages": {}
+    },
+    "leo": {
+      "name": "Leo",
+      "gender": "male",
+      "voice": "g:Puck",
+      "kokoro": "am_puck",
+      "speed": 1.12,
+      "style": "upbeat money nerd who tells the story with energy and real numbers",
+      "look": {
+        "skin": "light",
+        "hair": "curly",
+        "hair_color": "brown",
+        "glasses": "round",
+        "facial": "beard",
+        "outfit": "shirt",
+        "color": "orange",
+        "hat": "headphones",
+        "hat_color": "#2d2d33"
+      },
+      "ages": {}
+    }
+  },
+  "chapters": [
+    {
+      "title": "The First Order",
+      "shots": [
+        {
+          "say": "He paid 10,000 bitcoin for two large pizzas.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "maya",
+              "age": "adult",
+              "x": 0.33,
+              "pose": "sit",
+              "face": "neutral"
+            },
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.67,
+              "pose": "explain",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "10,000 BTC FOR 2 PIZZAS",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "10,000"
+            }
+          ],
+          "camera": "close:leo",
+          "music": "tension"
+        },
+        {
+          "say": "Wait, ten thousand? That's worth millions now!",
+          "speaker": "maya",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "maya",
+              "age": "adult",
+              "x": 0.33,
+              "pose": "lean",
+              "face": "shocked",
+              "react": "shocked",
+              "at": "Wait"
+            },
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.67,
+              "pose": "sit",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "WORTH MILLIONS NOW",
+              "on": "maya",
+              "at": "millions"
+            }
+          ],
+          "camera": "close:maya"
+        },
+        {
+          "say": "Back on May 18, 2010, Laszlo posted an offer.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "maya",
+              "age": "adult",
+              "x": 0.33,
+              "pose": "sit",
+              "face": "thinking"
+            },
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.67,
+              "pose": "point_up",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "MAY 18, 2010",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "May"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "He wanted two large pizzas and offered 10,000 bitcoins.",
+          "speaker": "leo",
+          "set": "paper",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [],
+          "items": [],
+          "full": {
+            "kind": "document",
+            "title": "BITCOIN TALK FORUM",
+            "lines": [
+              "Laszlo: I'll pay 10,000 bitcoins",
+              "for a couple of large pizzas",
+              "so I have leftovers for tomorrow."
+            ],
+            "signature": "Laszlo"
+          },
+          "camera": "static"
+        },
+        {
+          "say": "Did anyone take him seriously right away?",
+          "speaker": "maya",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "maya",
+              "age": "adult",
+              "x": 0.33,
+              "pose": "laugh",
+              "face": "laugh",
+              "react": "laugh",
+              "at": "anyone"
+            },
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.67,
+              "pose": "sit",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ANYONE INTERESTED?",
+              "on": "maya",
+              "at": "seriously"
+            }
+          ],
+          "camera": "close:maya"
+        },
+        {
+          "say": "Not really! People just replied expressing amusement.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "maya",
+              "age": "adult",
+              "x": 0.33,
+              "pose": "sit",
+              "face": "neutral"
+            },
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.67,
+              "pose": "shrug",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "PURE AMUSEMENT",
+              "on": "leo",
+              "at": "amusement"
+            }
+          ],
+          "camera": "close:leo"
+        },
+        {
+          "say": "At the time, 10,000 bitcoins were worth about forty one dollars.",
+          "speaker": "leo",
+          "set": "paper",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [],
+          "items": [],
+          "full": {
+            "kind": "chart",
+            "title": "ARBITRAGE OPPORTUNITY",
+            "series": [
+              {
+                "name": "USD Value",
+                "values": [
+                  41
+                ],
+                "end_label": "$41 USD"
+              }
+            ],
+            "labels": [
+              "May 2010"
+            ]
+          },
+          "camera": "static"
+        },
+        {
+          "say": "Laszlo just wanted dinner without using traditional cash.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "maya",
+              "age": "adult",
+              "x": 0.33,
+              "pose": "sit",
+              "face": "neutral"
+            },
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.67,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "NO CASH NEEDED",
+              "on": "leo",
+              "at": "cash"
+            }
+          ],
+          "camera": "close:leo"
+        },
+        {
+          "say": "Finally, user Jercos agreed to order the pizzas for him.",
+          "speaker": "leo",
+          "set": "fast_food",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [],
+          "items": [],
+          "full": {
+            "kind": "document",
+            "title": "FLORIDA DELIVERY",
+            "lines": [
+              "Jercos: What kind of toppings?",
+              "Laszlo: Standard toppings are fine.",
+              "Jercos: I will work on it."
+            ],
+            "signature": "Jercos"
+          },
+          "camera": "static"
+        },
+        {
+          "say": "How did the delivery actually happen?",
+          "speaker": "maya",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "maya",
+              "age": "adult",
+              "x": 0.33,
+              "pose": "lean",
+              "face": "confused",
+              "react": "confused",
+              "at": "How"
+            },
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.67,
+              "pose": "sit",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "HOW DID IT HAPPEN?",
+              "on": "maya",
+              "at": "happen"
+            }
+          ],
+          "camera": "close:maya"
+        },
+        {
+          "say": "Jercos bought them with a credit card, and Laszlo sent the crypto first.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "maya",
+              "age": "adult",
+              "x": 0.33,
+              "pose": "sit",
+              "face": "neutral"
+            },
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.67,
+              "pose": "point",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "CREDIT CARD & CRYPTO",
+              "on": "leo",
+              "at": "crypto"
+            }
+          ],
+          "camera": "close:leo"
+        },
+        {
+          "say": "On May 22, the delivery driver arrived in Jacksonville.",
+          "speaker": "leo",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "maya",
+              "age": "adult",
+              "x": 0.33,
+              "pose": "sit",
+              "face": "neutral"
+            },
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.67,
+              "pose": "sit",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "PIZZA ARRIVES",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "May"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "What would you have done? Tell me in the comments.",
+          "text": "WHAT WOULD YOU DO?",
+          "sub": "COMMENT BELOW",
+          "type": "cta",
+          "speaker": "leo",
+          "button": false,
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "He had no idea what those coins would become.",
+    "hashtags": [
+      "bitcoin",
+      "crypto",
+      "history",
+      "money",
+      "pizza"
+    ],
+    "hook_text": "10,000 BITCOIN FOR PIZZA",
+    "yt_title": "The True Story of the 10,000 Bitcoin Pizza",
+    "next": "What happened to those exact 10,000 bitcoins"
+  },
+  "thumbnail": {
+    "text": "10,000 BTC PIZZA",
+    "who": "maya",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "The Bitcoin Pizza Deal",
+    "tags": [
+      "bitcoin",
+      "crypto history",
+      "laszlo hanyecz",
+      "bitcoin pizza",
+      "cryptocurrency",
+      "money talk",
+      "btc",
+      "finance history",
+      "crypto news",
+      "investing"
+    ]
+  },
+  "made_by": "tiktok-writer",
+  "show": "MONEY TALK",
+  "headline": "10,000 BITCOIN FOR PIZZA"
+}

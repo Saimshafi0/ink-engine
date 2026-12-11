@@ -576,6 +576,8 @@ def write_seo(data, flat, folder, total):
     desc = (seo.get("description") or title) + ("\n\nChapters:\n" + "\n".join(chs) if len(chs) >= 3 else "")
     if seo.get("sources"):
         desc += "\n\nSources:\n" + "\n".join(f"- {s}" for s in seo["sources"])
+    desc += ("\n\nTrue stories, researched from public sources and told as animated cartoons for education and "
+             "entertainment. Nothing in this video is financial advice.")
     with open(os.path.join(folder, "title.txt"), "w", encoding="utf-8") as fh:
         fh.write(title + "\n\nOther options:\n" + "\n".join(seo.get("titles") or []) + "\n")
     with open(os.path.join(folder, "description.txt"), "w", encoding="utf-8") as fh:
@@ -583,7 +585,7 @@ def write_seo(data, flat, folder, total):
     with open(os.path.join(folder, "tags.txt"), "w", encoding="utf-8") as fh:
         fh.write(", ".join(seo.get("tags") or []))
     if data.get("vertical"):
-        d2 = seo.get("description") or title
+        d2 = (seo.get("description") or title) + "\n\nTrue story, told for education and entertainment. Not financial advice."
         if "#shorts" not in d2.lower():
             d2 += "\n\n#shorts"
         with open(os.path.join(folder, "info.txt"), "w", encoding="utf-8") as fh:
@@ -626,7 +628,7 @@ def write_tiktok_txt(data, folder, total):
               "  - The video says nothing about TikTok/subscribe, so the SAME file can go on YouTube Shorts.", "",
               "=== SAME VIDEO ON YOUTUBE SHORTS ===",
               f"TITLE: {(tk.get('yt_title') or seo.get('title') or cap)[:95]}",
-              f"DESCRIPTION: {cap}\n\n#shorts {' '.join(tags[:3])}"]
+              f"DESCRIPTION: {cap}\n\nTrue story, told for education and entertainment. Not financial advice.\n\n#shorts {' '.join(tags[:3])}"]
     if tk.get("next"):
         lines += ["", f"NEXT PART IDEA: {tk['next']}"]
     with open(os.path.join(folder, "tiktok.txt"), "w", encoding="utf-8") as fh:

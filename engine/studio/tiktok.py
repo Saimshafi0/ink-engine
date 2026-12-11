@@ -53,8 +53,11 @@ COMMON = """TIKTOK RULES (finance niche, 9:16, cartoon):
   the same video is posted on several apps. (An end card asking for a comment is added automatically - do not write it.)
 - Characters stand near the centre (x 0.35-0.65). Nothing important in the bottom 25% or at the far right
   (app buttons cover it). Use close:<who> a lot - faces sell emotion.
-- Facts only from the research. If unsure, leave it out. No financial advice ("this is not advice" is NOT needed - just
-  never tell people to buy or sell anything)."""
+- Facts only from the research. If unsure, leave it out.
+- STORIES, NOT ADVICE (YouTube does not pay for "AI podcast hosts giving financial tips"): nobody - narrator, hosts,
+  characters - ever tells the viewer to buy, sell, invest in or avoid anything; no picks, no predictions, no
+  "guaranteed" returns. The hosts are cartoon storytellers reacting to a true story, never experts or advisers.
+- THE TAKE: only if it fits, the last 1-2 lines are an honest observation about people and money (not advice)."""
 
 FMT_RULES = {
     "story": """FORMAT: TRUE MONEY STORY of real people (biography moment, rise and fall, a big bet, a scam, a mistake).
@@ -121,7 +124,7 @@ LOOK fields: female, age kid|teen|adult|old, skin, hair, hair_color, glasses, fa
     return W._json(key, p, temp=0.85)
 
 
-def _write_part(key, topic, fmt, pl, part, parts, res, show, lang_rules="", own=None):
+def _write_part(key, topic, fmt, pl, part, parts, res, show, lang_rules="", own=None, variety=""):
     hosts = HOSTS if fmt in ("podcast",) else ({"leo": HOSTS["leo"]} if fmt == "explainer" else {})
     cast = dict(pl.get("cast") or {})
     p = f"""Write PART {part} of {parts} of the TikTok "{pl.get('series_title') or topic}" as a SHOT LIST (9:16 cartoon).
@@ -134,6 +137,7 @@ CAST (story people): {json.dumps({k: v.get('name') for k, v in cast.items()}, en
    "sentences into shots); add the visuals: " + own[:9000]) if own else
   ("FACTS: " + json.dumps({k: res.get(k) for k in ("timeline", "numbers", "quotes")}, ensure_ascii=False)[:9000])}
 {lang_rules}
+{variety}
 
 {COMMON}
 {FMT_RULES[fmt]}
@@ -183,9 +187,13 @@ def write_tiktok(key, topic, fmt="story", parts=1, out_dir=None, progress=None, 
     os.makedirs(out_dir, exist_ok=True)
     paths = []
     base = slug(pl.get("slug_en") or pl.get("series_title") or topic, 38) or time.strftime("%m%d-%H%M")
+    import random as _r
+    variety, st_name, hook_style = W.variety_note(out_dir)
+    desk = _r.choice(["podcast_studio", "podcast_warm"])          # not the same room every episode
+    music = _r.choice(["tension", "calm", "hope"]) if fmt == "story" else _r.choice(["calm", "hope"])
     for k in range(1, parts + 1):
         step(25 + int(70 * (k - 1) / parts), f"Writing part {k}/{parts}...")
-        js, hosts = _write_part(key, topic, fmt, pl, k, parts, res, show, lang_rules, own)
+        js, hosts = _write_part(key, topic, fmt, pl, k, parts, res, show, lang_rules, own, variety)
         cast = dict(pl.get("cast") or {})
         if ur:
             hosts = {k_: dict(v_, name={"leo": "Ali", "maya": "Sana"}[k_],
@@ -196,7 +204,7 @@ def write_tiktok(key, topic, fmt="story", parts=1, out_dir=None, progress=None, 
         cast.update(hosts)
         data = {"format": "studio", "platform": "tiktok", "vertical": True, "tiktok_format": fmt,
                 "title": js.get("title") or pl.get("series_title") or topic, "topic": topic, "part": k, "parts": parts,
-                "series": pl.get("series_title") or topic, "music": "tension" if fmt == "story" else "calm",
+                "series": pl.get("series_title") or topic, "music": music, "structure": st_name, "hook_style": hook_style,
                 "narrator": {"voice": voice, "kokoro": "bm_george", "speed": (1.05 if ur else 1.15),
                              "style": "gripping, warm, fast-paced storyteller"},
                 "lang": lang, "captions": bool(captions),
@@ -215,7 +223,7 @@ def write_tiktok(key, topic, fmt="story", parts=1, out_dir=None, progress=None, 
                     studio = (not sh.get("vo") and not sh.get("full") and sh.get("type") not in ("card", "cta")
                               and str(sh.get("set") or "podcast_studio").startswith("podcast"))
                     if studio:          # the desk shot: both hosts always there, in their seats
-                        sh["set"] = sh.get("set") or "podcast_studio"
+                        sh["set"] = desk
                         sh.setdefault("sign", pl.get("show_name") or show or "MONEY TALK")
                         cc = {c.get("who"): c for c in (sh.get("cast") or []) if isinstance(c, dict)}
                         sh["cast"] = [dict(cc.get("maya") or {}, who="maya", x=.33), dict(cc.get("leo") or {}, who="leo", x=.67)]
