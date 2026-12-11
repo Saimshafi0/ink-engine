@@ -68,19 +68,94 @@ VISUAL_RULES = """VISUAL RULES (this is what makes the video feel premium):
 - No gore. Respectful. Facts only from the research."""
 
 
-def _json(key, prompt, temp=0.8, search=False, tries=2):
+def _json(key, prompt, temp=0.8, search=False, tries=3):
+    """Ask Gemini for JSON. A broken answer is retried (cooler, stricter) instead of stopping the whole job."""
     last = None
-    for _ in range(tries):
-        txt = G.generate(key, prompt, temperature=temp, json_mode=not search, search=search)
+    for k in range(tries):
         try:
+            txt = G.generate(key, prompt, temperature=max(.2, temp - .25 * k), json_mode=not search, search=search)
             return SC.parse_json_text(txt)
+        except G.QuotaError:
+            raise
         except Exception as e:
             last = e
-            prompt += "\n\nIMPORTANT: reply with ONLY valid JSON."
-    raise G.GeminiError(f"Gemini JSON error: {last}")
+            if "IMPORTANT: reply with ONLY" not in prompt:
+                prompt += ("\n\nIMPORTANT: reply with ONLY ONE valid JSON object, nothing before or after it, "
+                           "no comments, no second object. Keep it shorter if needed so it is complete.")
+            time.sleep(1.5)
+    raise G.GeminiError(f"Gemini ka jawab 3 dafa bhi theek JSON nahi tha ({str(last)[:120]}). Thori der baad dobara try karein.")
 
 
-def plan(key, topic, minutes, res):
+LONG_URDU = """LANGUAGE: URDU (long video for a Pakistani audience). Every spoken "say" line is in URDU SCRIPT (اردو): natural,
+everyday Pakistani Urdu like a good Urdu storyteller on YouTube (not bookish, not Hindi). Common English words are fine but
+WRITE THEM IN URDU SCRIPT (اسٹاک، کمپنی، بزنس). Every number in "say" is written as Urdu WORDS, never digits.
+End sentences with ۔ or ؟. Every shot ALSO has "say_en": the same line in simple English (for the creator to read; it
+is NOT spoken). On-screen text (cards, big, tag, stamp, label, list items, document lines, headlines) is Urdu script,
+1-5 words; years on screen may be digits (1976); money as "800 ڈالر" (never "$800"); percent as "10 فیصد", never "%".
+Character names stay the real people."""
+
+
+def clean_plan(pl):
+    """Gemini sometimes answers in a slightly different shape (a list instead of a dict, a name instead of an
+    object). Bring everything back to the shape the engine expects, so nothing crashes later."""
+    if isinstance(pl, list):
+        pl = next((x for x in pl if isinstance(x, dict)), {})
+    if not isinstance(pl, dict):
+        pl = {}
+    cast = pl.get("cast") or {}
+    if isinstance(cast, list):
+        cast = {str((c.get("key") or c.get("name") or f"p{i}") if isinstance(c, dict) else c).split()[0].lower():
+                (c if isinstance(c, dict) else {"name": str(c)}) for i, c in enumerate(cast) if c}
+    if not isinstance(cast, dict):
+        cast = {}
+    fixed = {}
+    for k, v in cast.items():
+        if isinstance(v, str):
+            v = {"name": v}
+        if not isinstance(v, dict):
+            continue
+        if not isinstance(v.get("look"), dict):
+            v["look"] = {}
+        if not isinstance(v.get("ages"), dict):
+            v["ages"] = {}
+        v["ages"] = {a: o for a, o in v["ages"].items() if isinstance(o, dict)}
+        fixed[str(k).strip().lower().replace(" ", "_") or f"p{len(fixed)}"] = v
+    pl["cast"] = fixed
+    chs = []
+    for c in pl.get("chapters") or []:
+        if isinstance(c, str):
+            c = {"title": c, "beats": [c]}
+        if isinstance(c, dict):
+            chs.append(c)
+    pl["chapters"] = chs
+    for k in ("narrator", "thumbnail", "seo"):
+        if not isinstance(pl.get(k), dict):
+            pl[k] = {}
+    if not isinstance(pl.get("loops"), list):
+        pl["loops"] = []
+    return pl
+
+
+def clean_res(res):
+    if isinstance(res, dict):
+        return res
+    return {"notes": res}
+
+
+def topic_english(key, topic):
+    """A topic typed in Roman Urdu / English -> a clear English research topic + a short English file name."""
+    p = f"""The creator typed this video topic (it may be Roman Urdu, Urdu or English): "{topic}".
+Return ONLY JSON: {{"topic_en": "one clear English research topic with the real names", "slug_en": "3-6 English words"}}"""
+    try:
+        js = _json(key, p, temp=0.3)
+        if isinstance(js, dict) and js.get("topic_en"):
+            return js
+    except Exception:
+        pass
+    return {"topic_en": topic, "slug_en": topic}
+
+
+def plan(key, topic, minutes, res, lang_rules=""):
     words = int(minutes * WPM)
     n_ch = max(4, min(10, int(minutes / 1.6)))
     p = f"""You are the head writer + director of a premium animated YouTube channel (2D cartoon, documentary storytelling,
@@ -107,11 +182,14 @@ Return ONLY JSON:
  "ending": "how it comes back to the opening scene + last line",
  "thumbnail": {{"text": "2-4 WORDS", "who": "cast key", "face": "shocked|happy|smug"}},
  "seo": {{"description": "3 short paragraphs", "tags": ["15 tags"], "sources": ["real sources"]}}}}
-Make {n_ch} chapters whose "words" add up to ~{words}."""
+Make {n_ch} chapters whose "words" add up to ~{words}.
+{lang_rules}
+{('For URDU also return "title_en" (the English title) and "title_roman" (the same title in Roman Urdu); "title", '
+  '"titles" and the thumbnail text are in Urdu script; the seo description has an Urdu paragraph then an English one.') if lang_rules else ""}"""
     return _json(key, p, temp=0.85)
 
 
-def write_chapter(key, topic, pl, ch, ci, res, prev):
+def write_chapter(key, topic, pl, ch, ci, res, prev, lang_rules=""):
     want = int(ch.get("words") or 250)
     n = max(10, int(want / 8.5))
     first, last = ci == 0, ci == len(pl.get("chapters", [])) - 1
@@ -130,6 +208,7 @@ NARRATION: conversational, witty, concrete, present the facts like a story. Shor
 
 {schema_doc()}
 
+{lang_rules}
 Write about {want} spoken words in {n}-{n + 10} shots (5-12 words per shot!). Start with the chapter "card" shot.
 Return ONLY JSON: {{"title": "{ch.get('title', '')}", "sub": "{ch.get('sub', '')}", "shots": [SHOT, ...]}}"""
     js = _json(key, p, temp=0.85)
@@ -175,7 +254,7 @@ def check_and_fix(data):
             if len(w) > 18 and sh.get("type") != "card":
                 cut = _cut(w)
                 a = dict(sh, say=" ".join(w[:cut]))
-                b = dict(sh, say=" ".join(w[cut:]), items=[], camera=_other_cam(sh.get("camera")), transition=None)
+                b = dict(sh, say=" ".join(w[cut:]), say_en="", items=[], camera=_other_cam(sh.get("camera")), transition=None)
                 out += [a, b]
                 notes.append("split a long line")
                 continue
@@ -200,15 +279,23 @@ def _other_cam(c):
     return "pull" if c == "push" else "push"
 
 
-def write(key, topic, minutes=12, out_dir=None, progress=None):
+def write(key, topic, minutes=12, out_dir=None, progress=None, lang="en", voice=None):
     def step(p, m):
         if progress:
             progress(p, m)
     minutes = max(3.0, min(25.0, float(minutes)))
+    ur = lang == "ur"
+    lang_rules = LONG_URDU if ur else ""
+    typed = topic
+    fname = topic
+    if ur:
+        step(2, "Topic samajh raha hai (Roman Urdu / English)...")
+        te = topic_english(key, topic)
+        topic, fname = te.get("topic_en") or topic, te.get("slug_en") or topic
     step(3, "Research (Gemini + Google)...")
-    res = STY.research(key, topic)
+    res = clean_res(STY.research(key, topic))
     step(15, "Plan: chapters, cast, looks, voices...")
-    pl = plan(key, topic, minutes, res)
+    pl = clean_plan(plan(key, topic, minutes, res, lang_rules))
     chs = [c for c in (pl.get("chapters") or []) if isinstance(c, dict)]
     if len(chs) < 3:
         raise G.GeminiError("Gemini ne poora plan nahi diya. Dobara koshish karein.")
@@ -216,21 +303,31 @@ def write(key, topic, minutes=12, out_dir=None, progress=None):
     out, prev = [], []
     for ci, ch in enumerate(chs):
         step(20 + int(65 * ci / len(chs)), f"Chapter {ci + 1}/{len(chs)}: {ch.get('title', '')}")
-        js = write_chapter(key, topic, pl, ch, ci, res, prev)
-        shots = js.get("shots") or []
+        js = write_chapter(key, topic, pl, ch, ci, res, prev, lang_rules)
+        shots = [x for x in (js.get("shots") or []) if isinstance(x, dict)]
         out.append({"title": js.get("title") or ch.get("title", ""), "sub": js.get("sub") or ch.get("sub", ""), "shots": shots})
         prev = [s.get("say", "") for s in shots if isinstance(s, dict)][-3:]
         time.sleep(1.0)
     data = {"format": "studio", "title": pl.get("title") or topic, "topic": topic, "music": "calm",
-            "narrator": pl.get("narrator") or {"voice": "g:Charon", "kokoro": "bm_george"},
+            "narrator": pl.get("narrator") or {"voice": "g:Charon", "kokoro": "bm_george"},  # (dict, cleaned)
             "cast": pl.get("cast") or {}, "chapters": out, "thumbnail": pl.get("thumbnail") or {},
             "seo": dict(pl.get("seo") or {}, title=pl.get("title"), titles=pl.get("titles") or []), "made_by": "studio-writer"}
+    if ur:
+        data.update(lang="ur", typed_topic=typed, title_en=pl.get("title_en") or "", title_roman=pl.get("title_roman") or "")
+        data["seo"]["titles"] = [t for t in [pl.get("title_en"), pl.get("title_roman")] + list(pl.get("titles") or []) if t]
+        nar = dict(data["narrator"])
+        nar.update(voice=voice or "g:Charon", speed=1.05)
+        data["narrator"] = nar
+        for v_ in data["cast"].values():
+            if not str(v_.get("voice", "")).startswith("g:"):
+                v_["voice"] = "g:Iapetus" if v_.get("gender") != "female" else "g:Leda"
     step(88, "Checks: every line has its picture, speakers on screen...")
     notes = check_and_fix(data)
     data = B.normalize(data)
     out_dir = out_dir or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "studio-" + slug(data["title"], 46) + ".json")
+    path = os.path.join(out_dir, ("urdu-long-" + (slug(fname, 46) or time.strftime("%m%d-%H%M"))) if ur
+                        else "studio-" + slug(data["title"], 46)) + ".json"
     safe_write_json(path, data)
     nshots = sum(len(c["shots"]) for c in data["chapters"])
     step(100, f"Done: {nshots} shots, {len(data['cast'])} characters. {len(notes)} auto-fixes.")

@@ -125,7 +125,7 @@ def _gemini_tts(spoken, voice, speed):
     from . import gemini as G
     if not GEMINI_KEY:
         raise GeminiVoiceFailed("Gemini voice ke liye Settings mein Gemini key daalein.")
-    style = GEMINI_STYLE
+    style = URDU_STYLE if UR.search(spoken) else GEMINI_STYLE
     try:
         raw = G.speech(GEMINI_KEY, spoken, voice.split(":", 1)[1], style)
     except Exception as e:
@@ -156,6 +156,8 @@ def tts(text, voice="am_michael", speed=1.0):
         np.save(tmp, a)
         os.replace(tmp, path)
         return a
+    if UR.search(spoken):
+        raise GeminiVoiceFailed("Urdu awaaz sirf Gemini se banti hai: Settings mein Gemini key daalein (Kokoro Urdu nahi bolta).")
     try:
         k = kokoro()
         v = voice if voice in k.get_voices() else "am_michael"
@@ -175,13 +177,17 @@ def tts(text, voice="am_michael", speed=1.0):
 
 # ------------------------------------------------------------------
 SENT_RE = re.compile(r"(?<=[.!?])[\"')\]]*\s+(?=[A-Z0-9\"'(\[])")
+SENT_UR = re.compile(r"(?<=[.!?\u06d4\u061f])\s+")
+UR = re.compile(r"[\u0600-\u06FF]")
+URDU_STYLE = ("in natural, fluent Pakistani Urdu, like a warm, confident storyteller: clear pronunciation, "
+              "lively but relaxed pace, natural pauses")
 
 
 def split_sentences(text):
     text = re.sub(r"\s+", " ", (text or "").strip())
     if not text:
         return []
-    parts = [p.strip() for p in SENT_RE.split(text) if p.strip()]
+    parts = [p.strip() for p in (SENT_UR if UR.search(text) else SENT_RE).split(text) if p.strip()]
     out = []
     for p in parts:  # very long sentence -> split at ; or : or ,
         while len(p) > 260:
@@ -196,11 +202,11 @@ def split_sentences(text):
 
 def word_weight(w):
     s = speakable(w)
-    core = re.sub(r"[^A-Za-z0-9]", "", s)
+    core = re.sub(r"[\W_]", "", s)
     wt = len(core) * 1.0 + 2.2
     if re.search(r"[,;:]$", w):
         wt += 3.5
-    elif re.search(r"[.!?…][\"')]*$", w):
+    elif re.search(r"[.!?…\u06d4\u061f][\"')]*$", w):
         wt += 3.0
     elif w.endswith("—") or w.endswith("-"):
         wt += 3.0

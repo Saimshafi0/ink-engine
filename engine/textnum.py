@@ -55,7 +55,12 @@ def _dec(m):
     return num_words(int(a)) + " point " + " ".join(ONES[int(c)] for c in b)
 
 
+_UR = re.compile(r"[\u0600-\u06FF]")
+
+
 def speakable(text):
+    if _UR.search(text or ""):          # Urdu: Gemini reads Urdu numbers itself; never turn them into English words
+        return re.sub(r"\s+", " ", text).strip()
     t = " " + text + " "
     t = t.replace("—", ", ").replace("–", " to ").replace("…", "...")
     t = re.sub(r"\$(\d[\d,]*)(\.\d+)?\s*(million|billion|thousand|trillion)?", lambda m: num_words(int(m.group(1).replace(",", ""))) + (" point " + " ".join(ONES[int(c)] for c in m.group(2)[1:]) if m.group(2) else "") + (" " + m.group(3) if m.group(3) else "") + " dollars", t)

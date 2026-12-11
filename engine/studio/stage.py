@@ -370,6 +370,11 @@ def _bg_canvas(OW, OH, head, brand, accent):
         bw = 80 + 26 * len(brand)
         body.append(f'<rect x="{540 - bw / 2}" y="86" width="{bw}" height="64" rx="32" fill="{accent}"/>'
                     + P_._t(540, 119, brand.upper(), 36, "#ffffff", "Oswald", "700"))
+    if head and any("\u0600" <= ch <= "\u06ff" for ch in head):      # Urdu: one line, sized to fit
+        fs = max(70, min(130, int(1500 / max(6, len(head)))))
+        body.append(P_._t(540, 255, head, fs / .78, "#ffe135", "Bangers", "400",
+                          extra='stroke="#1c1a18" stroke-width="12" paint-order="stroke"'))
+        head = ""
     if head:
         lines = P_._wrap(head.upper(), 16)[:2]
         fs = 124 if max(len(l) for l in lines) <= 11 else 100

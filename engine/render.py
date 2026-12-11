@@ -929,7 +929,63 @@ def caption_groups(words, max_words=4, max_chars=22):
     return groups
 
 
+_URC = {}
+
+
+def _ur_word(t, col, size):
+    """One Urdu word, shaped right-to-left by resvg in Noto Nastaliq Urdu (PIL may lack the shaping library)."""
+    k = (t, col, size)
+    if k not in _URC:
+        from .studio import svg as SV
+        hexc = "#%02x%02x%02x" % tuple(col[:3])
+        w = int(size * (len(t) * .62 + 2))
+        h = int(size * 2.1)
+        body = (f'<text x="{w / 2}" y="{h * .58}" font-family="Noto Nastaliq Urdu" font-weight="700" font-size="{size}" '
+                f'text-anchor="middle" direction="rtl" fill="{hexc}" stroke="#1c1a18" stroke-width="{size * .16:.1f}" '
+                f'stroke-linejoin="round" paint-order="stroke">{SV.esc(t)}</text>')
+        im = SV.render(SV.doc(w, h, body), w, h, cache=False).convert("RGBA")
+        bb = im.getchannel("A").getbbox()
+        _URC[k] = im.crop((bb[0], 0, bb[2], h)) if bb else im
+        if len(_URC) > 600:
+            _URC.clear()
+    return _URC[k]
+
+
+def _caption_urdu(txts, active, width):
+    size = 84
+    while size > 46:
+        ims = [_ur_word(t, D.YELLOW if i == active else (255, 255, 255), size) for i, t in enumerate(txts)]
+        sp = size * .32
+        if sum(im.size[0] for im in ims) + sp * (len(ims) - 1) <= width * 1.9:
+            break
+        size -= 6
+    lines, line, lw = [], [], 0
+    for i, im in enumerate(ims):
+        if line and lw + im.size[0] > width:
+            lines.append(line)
+            line, lw = [], 0
+        line.append(im)
+        lw += im.size[0] + sp
+    if line:
+        lines.append(line)
+    lh = max(im.size[1] for im in ims)
+    CW = width + 120
+    img = Image.new("RGBA", (CW, int(len(lines) * lh * .82 + 20)), (0, 0, 0, 0))
+    y = 0
+    for line in lines:
+        tot = sum(im.size[0] for im in line) + sp * (len(line) - 1)
+        x = (CW + tot) / 2                      # right to left: the first word sits on the right
+        for im in line:
+            x -= im.size[0]
+            img.alpha_composite(im, (int(x), int(y)))
+            x -= sp
+        y += lh * .82
+    return img
+
+
 def caption_image(words, active, width=VW - 120):
+    if any("\u0600" <= ch <= "\u06ff" for w in words for ch in str(w.get("w", ""))):
+        return _caption_urdu([str(w["w"]).strip("\"") for w in words], active, width)
     txts = [w["w"].upper().strip("\"") for w in words]
     size = 108
     f = _cap_font(size)

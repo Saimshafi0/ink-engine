@@ -15,27 +15,94 @@ def read_json(path):
     return parse_json_text(txt)
 
 
+def _close_json(t):
+    """A JSON that was cut off in the middle (Gemini hit its length limit): cut back to the last complete value
+    and close every open bracket."""
+    stack, ins, esc, last_ok = [], False, False, 0
+    for i, ch in enumerate(t):
+        if ins:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                ins = False
+            continue
+        if ch == '"':
+            ins = True
+        elif ch in "{[":
+            stack.append("}" if ch == "{" else "]")
+        elif ch in "}]":
+            if stack:
+                stack.pop()
+            last_ok = i + 1
+        elif ch == ",":
+            last_ok = i
+    if not stack:
+        return t
+    cut = t[:last_ok].rstrip().rstrip(",")
+    st2, ins, esc = [], False, False
+    for ch in cut:
+        if ins:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                ins = False
+            continue
+        if ch == '"':
+            ins = True
+        elif ch in "{[":
+            st2.append("}" if ch == "{" else "]")
+        elif ch in "}]" and st2:
+            st2.pop()
+    return cut + "".join(reversed(st2))
+
+
 def parse_json_text(txt):
+    """Read JSON from a model or a paste, forgiving the usual problems: ```fences```, text before/after the JSON,
+    a list instead of an object, two objects one after the other, trailing commas, curly quotes, a cut-off end."""
     txt = (txt or "").strip().lstrip("\ufeff")
     m = re.search(r"```(?:json)?\s*(.*?)```", txt, re.S)
     if m:
         txt = m.group(1).strip()
-    if not txt.startswith("{"):
-        i = txt.find("{")
-        if i >= 0:
-            txt = txt[i:txt.rfind("}") + 1]
-    txt = re.sub(r",\s*([}\]])", r"\1", txt)  # trailing commas
-    tries = [txt,
-             # curly quotes INSIDE text (like “honeymoon”) -> plain apostrophes
-             txt.replace("\u201c", "'").replace("\u201d", "'").replace("\u2018", "'").replace("\u2019", "'"),
-             # whole JSON typed with curly quotes as delimiters
-             txt.replace("\u201c", '"').replace("\u201d", '"')]
+    starts = [i for i in (txt.find("{"), txt.find("[")) if i >= 0]
+    if starts:
+        txt = txt[min(starts):]
+    base = re.sub(r",\s*([}\]])", r"\1", txt)  # trailing commas
+    cands = [base,
+             base.replace("\u201c", "'").replace("\u201d", "'").replace("\u2018", "'").replace("\u2019", "'"),
+             base.replace("\u201c", '"').replace("\u201d", '"')]
+    dec = json.JSONDecoder()
     err = None
-    for t in tries:
+    for t in cands + [_close_json(c) for c in cands]:
         try:
-            return json.loads(t)
+            val, end = dec.raw_decode(t)
         except json.JSONDecodeError as e:
             err = err or e
+            continue
+        rest = t[end:].strip()
+        if rest[:1] in ("{", "["):                # several JSON values in a row: keep them all
+            vals = [val]
+            while rest[:1] in ("{", "["):
+                try:
+                    v2, e2 = dec.raw_decode(rest)
+                except json.JSONDecodeError:
+                    break
+                vals.append(v2)
+                rest = rest[e2:].lstrip().lstrip(",").lstrip()
+            if all(isinstance(v, dict) for v in vals):
+                merged = {}
+                for v in vals:
+                    for k, x in v.items():
+                        if k not in merged:
+                            merged[k] = x
+                        elif isinstance(merged[k], list) and isinstance(x, list):
+                            merged[k] = merged[k] + x
+                return merged
+            return vals
+        return val
     raise ScriptError(f"JSON theek nahi hai (line {err.lineno}, column {err.colno}): {err.msg}. "
                       "Poora JSON dobara copy karein - shayad aakhri hissa kat gaya. "
                       "Ya ChatGPT ko ye error bata kar theek JSON maangein.")

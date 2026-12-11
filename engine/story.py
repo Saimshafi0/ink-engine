@@ -108,16 +108,21 @@ HAT/HAIR: long_hair, blonde_hair, black_hair, red_hair, curly_hair, short_hair, 
 
 
 # ------------------------------------------------------------------ helpers
-def _json(key, prompt, temp=0.8, search=False, tries=2):
+def _json(key, prompt, temp=0.8, search=False, tries=3):
     last = None
-    for _ in range(tries):
-        txt = G.generate(key, prompt, temperature=temp, json_mode=not search, search=search)
+    for k in range(tries):
         try:
+            txt = G.generate(key, prompt, temperature=max(.2, temp - .25 * k), json_mode=not search, search=search)
             return SC.parse_json_text(txt)
+        except G.QuotaError:
+            raise
         except Exception as e:
             last = e
-            prompt += "\n\nIMPORTANT: your last answer was not valid JSON. Reply with ONLY valid JSON, nothing else."
-    raise G.GeminiError(f"Gemini ka jawab JSON nahi tha: {last}")
+            if "IMPORTANT: your last answer" not in prompt:
+                prompt += "\n\nIMPORTANT: your last answer was not valid JSON. Reply with ONLY ONE valid JSON object, nothing else."
+            import time as _t
+            _t.sleep(1.5)
+    raise G.GeminiError(f"Gemini ka jawab 3 dafa bhi theek JSON nahi tha ({str(last)[:120]}). Thori der baad dobara try karein.")
 
 
 def acts_for(minutes):

@@ -26,6 +26,9 @@ def _rnd(seed):
 
 # ------------------------------------------------------------------ small parts
 def _txt(x, y, t, size, fill=INK, font="Oswald", weight="700", anchor="middle", extra=""):
+    if any("\u0600" <= ch <= "\u06ff" for ch in str(t)):      # Urdu: Nastaliq, right to left, a bit smaller
+        font, weight, size = "Noto Nastaliq Urdu", "700", size * (.78 if size > 60 else .95)
+        extra = (extra + ' direction="rtl"').strip()
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{font}" font-weight="{weight}" font-size="{size:.1f}" fill="{fill}" '
             f'text-anchor="{anchor}" dominant-baseline="middle" {extra}>{esc(t)}</text>')
 

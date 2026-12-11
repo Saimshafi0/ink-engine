@@ -24,7 +24,16 @@ HOSTS = {
 
 BANNED = re.compile(r"\b(tik ?tok|youtube|you tube|subscribe|subscribed|subscribers?|follow(ing)? (me|us|for)|like and|"
                     r"smash (that|the)|hit the (like|bell)|notification|link in (the )?bio|my channel|this channel|our channel|"
-                    r"reels?|instagram|shorts)\b", re.I)
+                    r"reels?|instagram|shorts)\b|ٹک ٹاک|ٹِک ٹاک|یوٹیوب|یو ٹیوب|سبسکرائب|سبسکرایب|فالو کر|چینل|لائک کر", re.I)
+
+URDU_RULES = """LANGUAGE: URDU. Every spoken "say" line is in URDU SCRIPT (اردو), natural everyday Pakistani Urdu that a normal
+person speaks (not bookish, not Hindi). Common English money words are fine but WRITE THEM IN URDU SCRIPT
+(اسٹاک، کمپنی، ڈالر، بزنس). Write every number in "say" as Urdu WORDS (آٹھ سو ڈالر، انیس سو چھہتر), never digits.
+End sentences with ۔ or ؟. Lines stay short: 4-10 words.
+On-screen text ("big", "head", "tag", "stamp", "label", list items, document lines, newspaper headline) is also Urdu
+script, 1-4 words. Years on screen may be digits (1976). Money on screen as "800 ڈالر" / "15 ہزار ڈالر" (never "$800"); percent as "10 فیصد", never "%". Names of people stay the same people.
+Podcast hosts in Urdu are Ali (key "leo") and Sana (key "maya") - keep those keys.
+The caption, hook_text and hashtags in "tiktok" are in Urdu too (hashtags may mix Urdu and English)."""
 
 COMMON = """TIKTOK RULES (finance niche, 9:16, cartoon):
 - Second 0-1.5: the hook. One shocking, specific, TRUE line with a number or a twist ("He bought it for $5. It became $50 billion.").
@@ -71,7 +80,7 @@ explained with ONE concrete real example and real numbers.
 }
 
 
-def _scrub(data):
+def _scrub(data):  # noqa: C901
     """Drop any line that names a platform / asks to follow or subscribe. Returns how many were removed."""
     n = 0
     for ch in data.get("chapters") or []:
@@ -79,7 +88,7 @@ def _scrub(data):
         for sh in ch.get("shots") or []:
             say = str(sh.get("say") or "")
             if BANNED.search(say):
-                parts = [x for x in re.split(r"(?<=[.!?])\s+", say) if x and not BANNED.search(x)]
+                parts = [x for x in re.split(r"(?<=[.!?\u06d4\u061f])\s+", say) if x and not BANNED.search(x)]
                 n += 1
                 if not parts:
                     continue
@@ -92,9 +101,13 @@ def _scrub(data):
     return n
 
 
-def _plan(key, topic, fmt, parts, res, show):
+def _plan(key, topic, fmt, parts, res, show, lang_rules="", own=None):
+    src = (f"THE CREATOR'S OWN SCRIPT (keep its story, facts and order; do not add facts): {own[:9000]}" if own
+           else f"RESEARCH (only these facts): {json.dumps(res, ensure_ascii=False)[:14000]}")
     p = f"""You plan a TikTok series about money/finance in animated cartoon style. TOPIC: "{topic}". FORMAT: {fmt}. PARTS: {parts}.
-RESEARCH (only these facts): {json.dumps(res, ensure_ascii=False)[:14000]}
+{src}
+{lang_rules}
+Also return "slug_en": 3-6 English words for the file name.
 {COMMON}
 {FMT_RULES[fmt]}
 Each part is about 60 seconds and must work ALONE (someone who never saw part 1 still understands), but every part except the
@@ -108,7 +121,7 @@ LOOK fields: female, age kid|teen|adult|old, skin, hair, hair_color, glasses, fa
     return W._json(key, p, temp=0.85)
 
 
-def _write_part(key, topic, fmt, pl, part, parts, res, show):
+def _write_part(key, topic, fmt, pl, part, parts, res, show, lang_rules="", own=None):
     hosts = HOSTS if fmt in ("podcast",) else ({"leo": HOSTS["leo"]} if fmt == "explainer" else {})
     cast = dict(pl.get("cast") or {})
     p = f"""Write PART {part} of {parts} of the TikTok "{pl.get('series_title') or topic}" as a SHOT LIST (9:16 cartoon).
@@ -117,14 +130,17 @@ PLAN FOR THIS PART: {json.dumps((pl.get('parts') or [{}])[min(part - 1, len(pl.g
 ALL PARTS: {json.dumps([x.get('beats') for x in pl.get('parts') or []], ensure_ascii=False)[:3000]}
 CAST (story people): {json.dumps({k: v.get('name') for k, v in cast.items()}, ensure_ascii=False)}
 {"HOSTS: " + json.dumps({k: v['style'] for k, v in hosts.items()}) if hosts else ""}
-FACTS: {json.dumps({k: res.get(k) for k in ("timeline", "numbers", "quotes")}, ensure_ascii=False)[:9000]}
+{("THE CREATOR'S OWN SCRIPT - use its sentences as the spoken lines, word for word, in the same order (only split long "
+   "sentences into shots); add the visuals: " + own[:9000]) if own else
+  ("FACTS: " + json.dumps({k: res.get(k) for k in ("timeline", "numbers", "quotes")}, ensure_ascii=False)[:9000])}
+{lang_rules}
 
 {COMMON}
 {FMT_RULES[fmt]}
 {W.VISUAL_RULES}
 {W.schema_doc()}
 
-ONE MINUTE: 140-160 spoken words in total (55-65 seconds), 20-26 shots, 4-9 words per shot. {"End on the cliffhanger." if part < parts else "End on the strongest line of the whole series."}
+{"LENGTH: as long as the creator's script." if own else ""} ONE MINUTE: 140-160 spoken words in total (55-65 seconds), 20-26 shots, 4-9 words per shot. {"End on the cliffhanger." if part < parts else "End on the strongest line of the whole series."}
 Return ONLY JSON:
 {{"title": "under 60 chars", "chapters": [{{"title": "", "shots": [SHOT, ...]}}],
  "tiktok": {{"caption": "1-2 lines that make people watch to the end (no hashtags here)", "hashtags": ["3-5 hashtags, niche + broad"],
@@ -137,34 +153,56 @@ Return ONLY JSON:
     return js, hosts
 
 
-def write_tiktok(key, topic, fmt="story", parts=1, out_dir=None, progress=None, voice="g:Charon", show=None):
-    """Topic -> research -> plan the series -> one 9:16 script per part. Returns a list of paths."""
+def write_tiktok(key, topic, fmt="story", parts=1, out_dir=None, progress=None, voice="g:Charon", show=None,
+                 lang="en", voice2=None, own_text=None, captions=True):
+    """Topic -> research -> plan the series -> one 9:16 script per part. Returns a list of paths.
+    lang="ur": everything spoken and written in Urdu. own_text: the creator's own script (no research, 1 part)."""
     def step(p, m):
         if progress:
             progress(p, m)
     fmt = fmt if fmt in FORMATS else "story"
-    parts = max(1, min(5, int(parts or 1)))
-    step(4, "Research (facts + numbers)...")
-    res = STY.research(key, topic)
-    step(22, "Planning the series...")
-    pl = _plan(key, topic, fmt, parts, res, show)
+    ur = lang == "ur"
+    lang_rules = URDU_RULES if ur else ""
+    own = (own_text or "").strip() or None
+    parts = 1 if own else max(1, min(5, int(parts or 1)))
+    if own:
+        res = {}
+        topic = topic or own[:80]
+    else:
+        if ur:
+            step(2, "Topic samajh raha hai (Roman Urdu / English)...")
+            topic = W.topic_english(key, topic).get("topic_en") or topic
+        step(4, "Research (facts + numbers)...")
+        res = W.clean_res(STY.research(key, topic))
+    step(22, "Planning...")
+    pl = W.clean_plan(_plan(key, topic, fmt, parts, res, show, lang_rules, own))
+    if not isinstance(pl.get("parts"), list):
+        pl["parts"] = []
+    pl["parts"] = [x if isinstance(x, dict) else {"beats": [str(x)]} for x in pl["parts"]]
     out_dir = out_dir or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
     os.makedirs(out_dir, exist_ok=True)
     paths = []
-    base = slug(pl.get("series_title") or topic, 38)
+    base = slug(pl.get("slug_en") or pl.get("series_title") or topic, 38) or time.strftime("%m%d-%H%M")
     for k in range(1, parts + 1):
         step(25 + int(70 * (k - 1) / parts), f"Writing part {k}/{parts}...")
-        js, hosts = _write_part(key, topic, fmt, pl, k, parts, res, show)
+        js, hosts = _write_part(key, topic, fmt, pl, k, parts, res, show, lang_rules, own)
         cast = dict(pl.get("cast") or {})
+        if ur:
+            hosts = {k_: dict(v_, name={"leo": "Ali", "maya": "Sana"}[k_],
+                              voice=(voice if k_ == "leo" else (voice2 or "g:Aoede")), speed=1.05) for k_, v_ in hosts.items()}
+            for v_ in cast.values():
+                if not str(v_.get("voice", "")).startswith("g:"):
+                    v_["voice"] = "g:Iapetus" if v_.get("gender") != "female" else "g:Leda"
         cast.update(hosts)
         data = {"format": "studio", "platform": "tiktok", "vertical": True, "tiktok_format": fmt,
                 "title": js.get("title") or pl.get("series_title") or topic, "topic": topic, "part": k, "parts": parts,
                 "series": pl.get("series_title") or topic, "music": "tension" if fmt == "story" else "calm",
-                "narrator": {"voice": voice, "kokoro": "bm_george", "speed": 1.15,
+                "narrator": {"voice": voice, "kokoro": "bm_george", "speed": (1.05 if ur else 1.15),
                              "style": "gripping, warm, fast-paced storyteller"},
+                "lang": lang, "captions": bool(captions),
                 "cast": cast, "chapters": js.get("chapters"), "tiktok": js.get("tiktok") or {},
                 "thumbnail": js.get("thumbnail") or {}, "seo": js.get("seo") or {}, "made_by": "tiktok-writer",
-                "show": pl.get("show_name") or show or "MONEY TALK",
+                "show": pl.get("show_name") or show or ("پیسہ ٹاک" if ur else "MONEY TALK"),
                 "headline": (js.get("tiktok") or {}).get("hook_text") or ""}
         if fmt == "podcast":
             for ch in data["chapters"]:
@@ -184,7 +222,7 @@ def write_tiktok(key, topic, fmt="story", parts=1, out_dir=None, progress=None, 
         removed = _scrub(data)
         W.check_and_fix(data)
         data = B.normalize(data)
-        name = f"tiktok-{fmt}-{base}" + (f"-p{k}" if parts > 1 else "") + ".json"
+        name = ("urdu-" if ur else "tiktok-") + f"{fmt}-{base}" + (f"-p{k}" if parts > 1 else "") + ".json"
         path = os.path.join(out_dir, name)
         safe_write_json(path, data)
         paths.append(path)

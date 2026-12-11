@@ -1,0 +1,3687 @@
+{
+  "format": "studio",
+  "title": "ایپل کا وہ بانی جس نے اپنی قسمت آٹھ سو ڈالر میں بیچ دی",
+  "topic": "Why Ronald Wayne sold his 10% stake in Apple for $800",
+  "music": "calm",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "style": "Calm, analytical, witty, and deeply engaging storyteller.",
+    "speed": 1.05
+  },
+  "cast": {
+    "ronald_wayne": {
+      "name": "Ronald Wayne",
+      "look": {
+        "hair": "Thinning grey hair, balding on top",
+        "features": "Thoughtful eyes, thick-rimmed glasses, wearing a 70s short-sleeved button-down shirt",
+        "vibe": "The cautious adult in the room"
+      },
+      "ages": {
+        "adult": {
+          "label": "41 Years Old"
+        }
+      },
+      "gender": "male",
+      "voice": "g:Sadaltager",
+      "style": "Pragmatic, slightly tired, weary of risks.",
+      "kokoro": "am_michael"
+    },
+    "steve_jobs": {
+      "name": "Steve Jobs",
+      "look": {
+        "hair": "Long dark hair, thick beard",
+        "features": "Intense eyes, energetic posture, wearing a turtleneck or simple tee",
+        "vibe": "Aggressive visionary"
+      },
+      "ages": {
+        "young": {
+          "label": "21 Years Old"
+        }
+      },
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "High-pitched, persuasive, fast-talking.",
+      "kokoro": "am_adam"
+    },
+    "steve_wozniak": {
+      "name": "Steve Wozniak",
+      "look": {
+        "hair": "Shaggy dark hair and full beard",
+        "features": "Friendly face, rounder build, holding a soldering iron",
+        "vibe": "Pure technical genius"
+      },
+      "ages": {
+        "young": {
+          "label": "25 Years Old"
+        }
+      },
+      "gender": "male",
+      "voice": "g:Orus",
+      "style": "Gentle, excited about tech, humble.",
+      "kokoro": "am_eric"
+    }
+  },
+  "chapters": [
+    {
+      "title": "تین پارٹنرز اور ایک ٹائپ رائٹر",
+      "sub": "Mountain View, March 1976",
+      "shots": [
+        {
+          "say": "بارہ اپریل، انیس سو چھہتر۔ رونالڈ وین سان ہوزے کے ایک ٹھنڈے سرکاری دفتر میں داخل ہوتے ہیں۔",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "worried",
+              "do": "walk_to:0.8"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "12 اپریل 1976",
+              "at": "اپریل"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold",
+          "music": "tension"
+        },
+        {
+          "say": "ان کے ہاتھ میں ایک کاغذ ہے جو ایپل نامی ایک",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.8,
+              "pose": "hold",
+              "face": "neutral",
+              "hold": "paper"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "10 فیصد حصہ",
+              "on": "ronald_wayne",
+              "at": "فیصد"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "mood": "cold"
+        },
+        {
+          "say": "چھوٹی سی کمپنی کا دس فیصد حصہ چھوڑنے کے بارے میں ہے۔",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.8,
+              "pose": "hold",
+              "face": "neutral",
+              "hold": "paper"
+            }
+          ],
+          "items": [],
+          "camera": "two_shot",
+          "mood": "cold",
+          "say_en": "",
+          "transition": null
+        },
+        {
+          "say": "اس کے بدلے میں انہیں صرف آٹھ سو ڈالر کا ایک چیک ملتا ہے۔",
+          "speaker": "narrator",
+          "set": "table_top",
+          "full": {
+            "kind": "check",
+            "to": "Ronald Wayne",
+            "amount": "$800"
+          },
+          "items": [
+            {
+              "kind": "label",
+              "text": "800 ڈالر",
+              "at": "ڈالر"
+            }
+          ],
+          "camera": "static",
+          "sfx": [
+            "pop"
+          ],
+          "cast": []
+        },
+        {
+          "say": "آج اس کاغذ کی قیمت تین سو ارب ڈالر سے بھی زیادہ ہوتی۔",
+          "speaker": "narrator",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "chart",
+              "title": "ایپل کی قیمت",
+              "series": [
+                {
+                  "name": "1976",
+                  "values": [
+                    0
+                  ],
+                  "end_label": "800"
+                },
+                {
+                  "name": "2024",
+                  "values": [
+                    100
+                  ],
+                  "end_label": "300 ارب"
+                }
+              ]
+            }
+          ],
+          "camera": "push",
+          "mood": "normal",
+          "cast": []
+        },
+        {
+          "say": "انہوں نے ایسا کیوں کیا؟ دو گھنٹے پہلے وہ ایک ایسے قرض",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "thought",
+              "text": "15,000 ڈالر قرض؟",
+              "on": "ronald_wayne",
+              "at": "قرض"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "mood": "dark",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "say": "کے بارے میں سوچ رہے تھے جو زندگی تباہ کر سکتا تھا۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "sweating"
+            }
+          ],
+          "items": [],
+          "camera": "two_shot",
+          "mood": "dark",
+          "sfx": [
+            "tick"
+          ],
+          "say_en": "",
+          "transition": null
+        },
+        {
+          "say": "",
+          "type": "card",
+          "card": "تین پارٹنرز اور ایک ٹائپ رائٹر",
+          "sub": "Mountain View, March 1976",
+          "music": "calm",
+          "transition": "fade",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "مارچ کی اکتیس تاریخ، انیس سو چھہتر۔ رات کے آٹھ بج رہے ہیں۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "time": "night",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "thinking",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "31 مارچ 1976",
+              "at": "مارچ"
+            }
+          ],
+          "camera": "wide",
+          "light": "lamp"
+        },
+        {
+          "say": "رونالڈ وین اپنے ٹائپ رائٹر پر ایک معاہدہ ٹائپ کر رہے ہیں۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "time": "night",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "computer",
+              "x": 0.5,
+              "y": 0.7,
+              "at": "ٹائپ"
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "say": "وہ اپنی انگلیاں مہارت سے کیز پر چلا رہے",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "say": "ہیں، ایک ایک لفظ سوچ سمجھ کر لکھ رہے ہیں۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": [
+            "tick"
+          ],
+          "say_en": "",
+          "items": [],
+          "transition": null
+        },
+        {
+          "say": "اس کاغذ پر تین نام لکھے ہیں: اسٹیو جابز، اسٹیو وزنیاک، اور خود رونالڈ وین۔",
+          "speaker": "narrator",
+          "set": "table_top",
+          "full": {
+            "kind": "document",
+            "title": "شراکت داری کا معاہدہ",
+            "lines": [
+              "اسٹیو جابز",
+              "اسٹیو وزنیاک",
+              "رونالڈ وین"
+            ]
+          },
+          "camera": "static",
+          "cast": []
+        },
+        {
+          "say": "یہ معاہدہ کمپنی کی ملکیت کو تین حصوں میں تقسیم کرتا ہے۔",
+          "speaker": "narrator",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "list",
+              "title": "حصص کی تقسیم",
+              "items": [
+                "جابز: 45 فیصد",
+                "وزنیاک: 45 فیصد",
+                "وین: 10 فیصد"
+              ]
+            }
+          ],
+          "camera": "auto",
+          "cast": []
+        },
+        {
+          "say": "جابز اور وزنیاک جینیس تھے، لیکن وہ ابھی صرف لڑکے تھے۔",
+          "speaker": "narrator",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.3,
+              "pose": "explain",
+              "face": "excited"
+            },
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.6,
+              "pose": "sit",
+              "face": "happy",
+              "hold": "computer"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "جینیس لڑکے",
+              "on": "steve_jobs",
+              "at": "لڑکے"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "ان کے پاس بڑے آئیڈیاز تو تھے، مگر بزنس چلانے کا کوئی تجربہ نہیں تھا۔",
+          "speaker": "narrator",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.3,
+              "pose": "crossed",
+              "face": "thinking"
+            },
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.6,
+              "pose": "shrug",
+              "face": "confused"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "رونالڈ ان میں وہ 'بڑا' شخص تھا جس پر سب بھروسہ کر سکتے تھے۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "تجربہ کار",
+              "on": "ronald_wayne",
+              "at": "بڑا"
+            }
+          ],
+          "camera": "close:ronald_wayne"
+        },
+        {
+          "say": "رونالڈ کی عمر اکتالیس سال تھی، جبکہ جابز ابھی صرف اکیس سال کا تھا۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "stand",
+              "face": "neutral"
+            },
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.7,
+              "pose": "stand",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "41 سال",
+              "on": "ronald_wayne",
+              "at": "اکتالیس"
+            },
+            {
+              "kind": "tag",
+              "text": "21 سال",
+              "on": "steve_jobs",
+              "at": "اکیس"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "وزنیاک کی عمر پچیس سال تھی، وہ بھی رونالڈ سے بہت چھوٹا تھا۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.5,
+              "pose": "wave",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "25 سال",
+              "on": "steve_wozniak",
+              "at": "پچیس"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "میں یہاں ان دونوں کے درمیان کسی بھی جھگڑے کو ختم کرنے کے لیے موجود تھا۔",
+          "speaker": "ronald_wayne",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "music": "calm"
+        },
+        {
+          "say": "رونالڈ کا کام ان دو جذباتی نوجوانوں کو ایک ٹیم بنا کر رکھنا تھا۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "neutral"
+            },
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.2,
+              "pose": "angry",
+              "face": "angry",
+              "depth": "back"
+            },
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.8,
+              "pose": "scared",
+              "face": "worried",
+              "depth": "back"
+            }
+          ],
+          "camera": "wide"
+        },
+        {
+          "say": "اگلی صبح گیارہ بج کر پندرہ منٹ پر، ایک تاریخی لمحہ آیا۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "happy",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "11:15 صبح",
+              "at": "گیارہ"
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "تینوں پارٹنرز نے اس معاہدے پر اپنے دستخط کر دیے۔",
+          "speaker": "narrator",
+          "set": "table_top",
+          "full": {
+            "kind": "document",
+            "title": "ایپل کمپیوٹر کمپنی",
+            "lines": [
+              "اسٹیو جابز [دستخط]",
+              "اسٹیو وزنیاک [دستخط]",
+              "رونالڈ وین [دستخط]"
+            ],
+            "signature": "Ronald Wayne"
+          },
+          "camera": "static",
+          "sfx": [
+            "pop"
+          ],
+          "cast": []
+        },
+        {
+          "say": "ایپل کمپیوٹر کمپنی اب باقاعدہ طور پر وجود میں آ چکی تھی۔",
+          "speaker": "narrator",
+          "set": "office",
+          "items": [
+            {
+              "kind": "big",
+              "text": "ایپل کمپیوٹر کمپنی",
+              "at": "کمپنی"
+            }
+          ],
+          "camera": "pull",
+          "music": "hope",
+          "cast": []
+        },
+        {
+          "say": "رونالڈ خوش تھے، انہیں لگا کہ انہوں نے ایک اچھا آغاز کیا ہے۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "celebrate",
+              "face": "happy"
+            }
+          ],
+          "camera": "close:ronald_wayne"
+        },
+        {
+          "say": "لیکن جابز کا کام کرنے کا طریقہ رونالڈ کے لیے ایک طوفان ثابت ہونے والا تھا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.5,
+              "pose": "run",
+              "face": "excited",
+              "do": "walk_to:0.2"
+            }
+          ],
+          "camera": "wide",
+          "mood": "tension",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "جابز نے فورا ہی بہت بڑے آرڈرز اور قرضوں کی بات شروع کر دی۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.3,
+              "pose": "explain",
+              "face": "excited"
+            },
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "scared",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "بڑا آرڈر",
+              "at": "آرڈرز"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "رونالڈ کو یاد آیا کہ وہ پہلے بھی ایک بزنس میں ناکام ہو چکے تھے۔",
+          "speaker": "narrator",
+          "set": "black",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "ناکامی",
+              "at": "ناکام"
+            }
+          ],
+          "camera": "static",
+          "mood": "flashback"
+        },
+        {
+          "say": "وہ اپنی زندگی بھر کی جمع پونجی داؤ پر نہیں لگا سکتے تھے۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "money_stack",
+              "x": 0.5,
+              "y": 0.8,
+              "at": "پونجی"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "وہ جابز اور وزنیاک کی طرح بے خوف نہیں تھے۔",
+          "speaker": "narrator",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.3,
+              "pose": "flex",
+              "face": "smug"
+            },
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "scared",
+              "face": "worried"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "یہ دونوں طوفان کی طرح تیز تھے، اور میں اتنی رفتار کا عادی نہیں تھا۔",
+          "speaker": "ronald_wayne",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "unimpressed"
+            }
+          ],
+          "camera": "close:ronald_wayne"
+        },
+        {
+          "say": "اب رونالڈ کے سامنے ایک بہت بڑا فیصلہ تھا: ایپل میں رہنا یا سب کچھ چھوڑ دینا۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "list",
+              "title": "رونالڈ کا فیصلہ",
+              "items": [
+                "ایپل میں رہو",
+                "باہر نکل جاؤ"
+              ]
+            }
+          ],
+          "camera": "push",
+          "music": "tension"
+        }
+      ]
+    },
+    {
+      "title": "نیوٹن کا لوگو اور پہلا بڑا آرڈر",
+      "sub": "Mountain View, April 1976",
+      "shots": [
+        {
+          "type": "card",
+          "card": "نیوٹن کا لوگو اور پہلا بڑا آرڈر",
+          "sub": "ماؤنٹین ویو، اپریل ۱۹۷۶",
+          "say": "",
+          "music": "calm",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "رونالڈ وین صرف ایک قانونی پارٹنر نہیں تھے، وہ ایک باصلاحیت آرٹسٹ بھی تھے۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "camera": "close:ronald_wayne"
+        },
+        {
+          "say": "وہ صرف کاغذات نہیں لکھ رہے تھے بلکہ ایپل کی روح تخلیق کر رہے تھے۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "thinking"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "انہوں نے کالی سیاہی اور قلم اٹھایا اور ایپل کا پہلا لوگو بنانا شروع کیا۔",
+          "speaker": "narrator",
+          "set": "table_top",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "ink",
+              "x": 0.3,
+              "y": 0.5,
+              "anim": "pop"
+            },
+            {
+              "kind": "prop",
+              "name": "paper",
+              "x": 0.6,
+              "y": 0.5,
+              "anim": "slide_left"
+            }
+          ],
+          "camera": "static",
+          "cast": []
+        },
+        {
+          "say": "اس لوگو میں آئزک نیوٹن ایک بڑے سیب کے درخت کے نیچے بیٹھے غور کر رہے ہیں۔",
+          "speaker": "narrator",
+          "full": {
+            "kind": "document",
+            "title": "ایپل کمپیوٹر",
+            "lines": [
+              "نیوٹن... عقل کا سفر",
+              "ایک درخت، ایک سیب"
+            ],
+            "signature": "آر وین"
+          },
+          "camera": "static",
+          "sfx": [
+            "pop"
+          ],
+          "cast": []
+        },
+        {
+          "say": "رونالڈ کو نہیں معلوم تھا کہ یہ لوگو جلد ہی تاریخ کا حصہ بن جائے گا۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "present",
+              "face": "smug",
+              "hold": "paper"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "پہلا لوگو",
+              "on": "ronald_wayne",
+              "at": "لوگو"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "اسی دوران، نوجوان اسٹیو جابز مارکیٹ میں اپنی دھاک بٹھانے کی بھرپور کوشش کر رہے تھے۔",
+          "speaker": "narrator",
+          "set": "street",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "excited",
+              "do": "walk_to:0.8"
+            }
+          ],
+          "camera": "pan_right",
+          "music": "hope"
+        },
+        {
+          "say": "جابز نے بائٹ شاپ نامی ایک کمپیوٹر اسٹور کے ساتھ ایک بہت بڑی ڈیل فائنل کر لی۔",
+          "speaker": "narrator",
+          "set": "shop",
+          "sign": "بائٹ شاپ",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.4,
+              "pose": "explain",
+              "face": "smug"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "انہیں پچاس ایپل ون کمپیوٹرز کا آرڈر ملا، جو ایک بہت بڑی کامیابی تھی۔",
+          "speaker": "narrator",
+          "set": "shop",
+          "items": [
+            {
+              "kind": "big",
+              "text": "۵۰ کمپیوٹرز",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "پچاس"
+            }
+          ],
+          "camera": "static",
+          "sfx": [
+            "ding"
+          ],
+          "cast": []
+        },
+        {
+          "say": "اسٹیو وزنیاک اس آرڈر کو پورا کرنے کے لیے دن رات محنت میں جٹ گئے۔",
+          "speaker": "narrator",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "neutral",
+              "hold": "computer"
+            }
+          ],
+          "camera": "close:steve_wozniak"
+        },
+        {
+          "say": "لیکن پچاس کمپیوٹرز کو تیار کرنے کے لیے بہت زیادہ پیسوں کی ضرورت تھی۔",
+          "speaker": "narrator",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "list",
+              "title": "ضروری سامان",
+              "items": [
+                "سرکٹ بورڈز",
+                "چپس",
+                "مانیٹرز"
+              ]
+            }
+          ],
+          "camera": "static",
+          "cast": []
+        },
+        {
+          "say": "جابز نے پرزے خریدنے کے لیے پندرہ ہزار ڈالر کا سامان ادھار پر اٹھانے کا فیصلہ کیا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "۱۵،۰۰۰ ڈالر",
+              "on": "steve_jobs",
+              "at": "پندرہ"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "اس زمانے میں پندرہ ہزار ڈالر ایک بہت بڑی رقم اور ایک خطرناک قرض تھا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "items": [
+            {
+              "kind": "big",
+              "text": "بھاری قرضہ",
+              "on": {
+                "x": 0.5,
+                "y": 0.4
+              },
+              "at": "خطرناک"
+            }
+          ],
+          "camera": "static",
+          "mood": "danger",
+          "cast": []
+        },
+        {
+          "say": "اسٹیو جابز فورا رونالڈ کے پاس آئے تاکہ انہیں اس خوشخبری سے آگاہ کر سکیں۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.3,
+              "pose": "celebrate",
+              "face": "excited",
+              "do": "enter_left"
+            },
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "sit",
+              "face": "neutral"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "رون، ہمیں یہ کرنا ہی ہوگا۔ یہ ہماری کامیابی کا واحد راستہ ہے!",
+          "speaker": "steve_jobs",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.3,
+              "pose": "explain",
+              "face": "excited"
+            },
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "sit",
+              "face": "shocked"
+            }
+          ],
+          "camera": "close:steve_jobs",
+          "music": "tension"
+        },
+        {
+          "say": "لیکن جابز کا یہ جوش رونالڈ کے لیے ایک بہت بڑی ذہنی پریشانی بن گیا۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "sweating"
+            }
+          ],
+          "camera": "close:ronald_wayne"
+        },
+        {
+          "say": "رونالڈ کے ذہن میں بار بار وہ پندرہ ہزار ڈالر کا بھاری قرض گھوم رہا تھا۔",
+          "speaker": "narrator",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "big",
+              "text": "۱۵،۰۰۰ ڈالر قرض",
+              "on": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "at": "قرض"
+            }
+          ],
+          "camera": "static",
+          "fx": [
+            "shake"
+          ],
+          "cast": []
+        },
+        {
+          "say": "قانون کے مطابق، اگر کمپنی قرض نہ چکاتی تو رونالڈ کو اپنی جیب سے پیسے دینے پڑتے۔",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "full": {
+            "kind": "document",
+            "title": "قانونی ذمہ داری",
+            "lines": [
+              "تمام پارٹنر ذمہ دار ہیں",
+              "ذاتی اثاثے خطرے میں"
+            ]
+          },
+          "camera": "static",
+          "cast": []
+        },
+        {
+          "say": "رونالڈ ان تینوں میں واحد شخص تھے جن کے پاس اپنا ایک گھر اور بینک اکاؤنٹ تھا۔",
+          "speaker": "narrator",
+          "set": "suburb",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "house",
+              "x": 0.5,
+              "y": 0.5,
+              "anim": "grow"
+            },
+            {
+              "kind": "tag",
+              "text": "ذاتی گھر",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "گھر"
+            }
+          ],
+          "camera": "wide",
+          "cast": []
+        },
+        {
+          "say": "جابز اور وزنیاک تو نوجوان تھے، ان کے پاس کھونے کے لیے کچھ بھی نہیں تھا۔",
+          "speaker": "narrator",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.4,
+              "pose": "laugh",
+              "face": "happy"
+            },
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.6,
+              "pose": "explain",
+              "face": "happy"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "رونالڈ کو اپنا وہ پرانا ناکام بزنس یاد آیا جس نے انہیں مالی طور پر توڑ دیا تھا۔",
+          "speaker": "narrator",
+          "set": "black",
+          "items": [
+            {
+              "kind": "big",
+              "text": "پرانی ناکامی",
+              "on": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "at": "ناکام"
+            }
+          ],
+          "camera": "static",
+          "mood": "flashback",
+          "cast": []
+        },
+        {
+          "say": "وہ ان دونوں نوجوانوں کی تیز رفتار اور بڑے خطرات سے بری طرح خوفزدہ ہو گئے۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "worried"
+            }
+          ],
+          "camera": "close:ronald_wayne"
+        },
+        {
+          "say": "انہیں لگ رہا تھا کہ یہ پندرہ ہزار ڈالر کا",
+          "speaker": "narrator",
+          "set": "home_office",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "cash_stack",
+              "x": 0.5,
+              "y": 0.5,
+              "anim": "slide_right"
+            }
+          ],
+          "camera": "pull",
+          "cast": []
+        },
+        {
+          "say": "قرض ان کی ساری جمع پونجی ختم کر دے گا۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "items": [],
+          "camera": "push",
+          "cast": [],
+          "say_en": "",
+          "transition": null
+        },
+        {
+          "say": "رونالڈ کے لیے اب یہ فیصلہ کرنا مشکل تھا کہ وہ اس خطرناک سفر میں ساتھ رہیں۔",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "thinking"
+            }
+          ],
+          "camera": "static"
+        },
+        {
+          "say": "ایپل کمپنی کا مستقبل اب رونالڈ کے ایک فیصلے پر ٹکا ہوا تھا۔",
+          "speaker": "narrator",
+          "set": "black",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "serious"
+            }
+          ],
+          "camera": "push",
+          "transition": "fade",
+          "sfx": [
+            "riser"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "لاس ویگاس کا بھوت",
+      "sub": "Wayne's Apartment, April 6, 1976",
+      "shots": [
+        {
+          "type": "card",
+          "card": "لاس ویگاس کا بھوت",
+          "sub": "رونالڈ کا گھر، چھ اپریل، انیس سو چھہتر",
+          "say": "",
+          "say_en": "",
+          "music": "tension",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "رونالڈ وین اپنی زندگی میں پہلے بھی ایک بار ناکامی کا کڑوا گھونٹ پی چکے تھے۔",
+          "say_en": "Ronald Wayne had already tasted the bitterness of failure once before in his life.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "thinking",
+              "face": "sad"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "mood": "normal"
+        },
+        {
+          "say": "کئی سال پہلے، لاس ویگاس میں ان کی اپنی ایک کمپنی ہوا کرتی تھی۔",
+          "say_en": "Years ago, in Las Vegas, he used to have his own company.",
+          "speaker": "narrator",
+          "set": "city_night",
+          "sign": "LAS VEGAS",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.2,
+              "pose": "stand",
+              "face": "neutral",
+              "depth": "back"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "لاس ویگاس",
+              "at": "ویگاس",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              }
+            }
+          ],
+          "camera": "wide",
+          "mood": "flashback"
+        },
+        {
+          "say": "وہ سلاٹ مشینیں بنانے کا بزنس کرتے تھے، جو بری طرح ناکام ہو گیا تھا۔",
+          "say_en": "He ran a slot machine business, which failed miserably.",
+          "speaker": "narrator",
+          "set": "factory_floor",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "slot_machine",
+              "x": 0.5,
+              "y": 0.6,
+              "size": 0.3,
+              "at": "مشینیں"
+            },
+            {
+              "kind": "stamp",
+              "text": "ناکام",
+              "at": "ناکام"
+            }
+          ],
+          "camera": "auto",
+          "mood": "flashback",
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "اس ناکامی نے رونالڈ کو مالی طور پر توڑ کر رکھ دیا تھا۔",
+          "say_en": "That failure had broken Ronald financially.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "worried"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "mood": "flashback",
+          "music": "sad"
+        },
+        {
+          "say": "اب ایپل کمپنی کے ساتھ بھی انہیں ویسا ہی خطرہ نظر آ رہا تھا۔",
+          "say_en": "Now, he saw a similar danger with the Apple company.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "hold",
+              "hold": "contract",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ایپل",
+              "at": "ایپل",
+              "on": {
+                "x": 0.6,
+                "y": 0.4
+              }
+            }
+          ],
+          "camera": "static",
+          "transition": "fade"
+        },
+        {
+          "say": "اس زمانے میں ایپل ایک 'جنرل پارٹنرشپ' کے طور پر رجسٹرڈ تھی۔",
+          "say_en": "In those days, Apple was registered as a 'general partnership.'",
+          "speaker": "narrator",
+          "set": "explainer",
+          "full": {
+            "kind": "document",
+            "title": "پارٹنرشپ معاہدہ",
+            "lines": [
+              "اسٹیو جابز: 45 فیصد",
+              "اسٹیو وزنیاک: 45 فیصد",
+              "رونالڈ وین: 10 فیصد"
+            ]
+          },
+          "camera": "static",
+          "cast": []
+        },
+        {
+          "say": "قانونی طور پر اس کا مطلب بہت ہی زیادہ خوفناک تھا۔",
+          "say_en": "Legally, this meant something very terrifying.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "thinking",
+              "face": "scared"
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "riser"
+          ]
+        },
+        {
+          "say": "اگر کمپنی قرض نہ چکا پاتی، تو قرض خواہ پارٹنرز کے ذاتی اثاثے چھین سکتے تھے۔",
+          "say_en": "If the company couldn't pay its debts, creditors could seize the partners' personal assets.",
+          "speaker": "narrator",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "list",
+              "title": "ذاتی اثاثے خطرے میں",
+              "items": [
+                "گھر",
+                "بینک اکاؤنٹ",
+                "گاڑی"
+              ]
+            }
+          ],
+          "camera": "auto",
+          "cast": []
+        },
+        {
+          "say": "اسٹیو جابز اور اسٹیو وزنیاک اس وقت بالکل نوجوان اور مفلس تھے۔",
+          "say_en": "Steve Jobs and Steve Wozniak were completely young and broke at that time.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.3,
+              "pose": "stand",
+              "face": "happy"
+            },
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.7,
+              "pose": "sit",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "اکیس سال",
+              "at": "جابز",
+              "on": "steve_jobs"
+            },
+            {
+              "kind": "tag",
+              "text": "پچیس سال",
+              "at": "وزنیاک",
+              "on": "steve_wozniak"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "ان کے پاس کھونے کے لیے کچھ نہیں تھا، نہ گھر تھا نہ کوئی بینک بیلنس۔",
+          "say_en": "They had nothing to lose, no house and no bank balance.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.3,
+              "pose": "shrug",
+              "face": "smug"
+            },
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.7,
+              "pose": "shrug",
+              "face": "laugh"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "صفر اثاثے",
+              "at": "کچھ"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "لیکن رونالڈ وین کی کہانی ان دونوں سے بالکل مختلف تھی۔",
+          "say_en": "But Ronald Wayne's story was completely different from those two.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "اکتالیس سال",
+              "at": "رونالڈ",
+              "on": "ronald_wayne"
+            }
+          ],
+          "camera": "close:ronald_wayne"
+        },
+        {
+          "say": "رونالڈ کے پاس ایک اپنا خوبصورت گھر اور ایک اچھا بینک اکاؤنٹ تھا۔",
+          "say_en": "Ronald had a beautiful house of his own and a good bank account.",
+          "speaker": "narrator",
+          "set": "suburb",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "house",
+              "x": 0.7,
+              "y": 0.6,
+              "size": 0.3,
+              "at": "گھر"
+            },
+            {
+              "kind": "prop",
+              "name": "money_stack",
+              "x": 0.3,
+              "y": 0.7,
+              "size": 0.2,
+              "at": "اکاؤنٹ"
+            }
+          ],
+          "camera": "wide",
+          "cast": []
+        },
+        {
+          "speaker": "ronald_wayne",
+          "say": "میں نے وہ برے دن دیکھے تھے جب آپ کے پاس ایک پائی نہیں بچتی۔",
+          "say_en": "I had seen those bad days when you're left without a single penny.",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "sad"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "music": "sad"
+        },
+        {
+          "speaker": "ronald_wayne",
+          "say": "میں اپنی عمر کے اس حصے میں دوبارہ وہ خطرہ نہیں مول لے سکتا تھا۔",
+          "say_en": "I couldn't take that risk again at this stage of my life.",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "worried"
+            }
+          ],
+          "camera": "static"
+        },
+        {
+          "say": "جابز نے بائٹ شاپ کے آرڈر کے لیے پندرہ ہزار ڈالر کا قرض لے لیا تھا۔",
+          "say_en": "Jobs had taken out a fifteen thousand dollar loan for the Byte Shop order.",
+          "speaker": "narrator",
+          "set": "table_top",
+          "full": {
+            "kind": "check",
+            "to": "Byte Shop",
+            "amount": "15,000 ڈالر"
+          },
+          "sfx": [
+            "ding"
+          ],
+          "camera": "static",
+          "cast": []
+        },
+        {
+          "say": "رونالڈ کو ڈر تھا کہ اگر ایپل فیل ہوئی، تو یہ سارا قرض انہیں بھرنا پڑے گا۔",
+          "say_en": "Ronald feared that if Apple failed, he would have to pay off this entire debt.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "15,000 ڈالر قرض",
+              "at": "قرض"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "رونالڈ کی نظر میں اسٹیو جابز اور وزنیاک ایک 'طوفان' کی طرح تھے۔",
+          "say_en": "In Ronald's eyes, Steve Jobs and Wozniak were like a 'whirlwind.'",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.4,
+              "pose": "run",
+              "face": "excited",
+              "at": "طوفان"
+            },
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.6,
+              "pose": "run",
+              "face": "excited",
+              "at": "طوفان"
+            }
+          ],
+          "fx": [
+            "smoke"
+          ],
+          "camera": "wide",
+          "music": "tension"
+        },
+        {
+          "say": "ان کا جوش اور کام کرنے کی رفتار اتنی تیز تھی کہ رونالڈ گھبرا گئے تھے۔",
+          "say_en": "Their enthusiasm and pace of work were so fast that Ronald got nervous.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.2,
+              "pose": "scared",
+              "face": "worried"
+            },
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.6,
+              "pose": "explain",
+              "face": "excited",
+              "do": "walk_to:0.8",
+              "at": "تیز"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "طوفانی رفتار",
+              "at": "تیز",
+              "on": "steve_jobs"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "speaker": "ronald_wayne",
+          "say": "وہ دونوں بہت تیز تھے، اور میں بوڑھا ہو",
+          "say_en": "They were both very fast, and I was getting old. I couldn't keep up with them.",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "unimpressed"
+            }
+          ],
+          "camera": "close:ronald_wayne"
+        },
+        {
+          "speaker": "ronald_wayne",
+          "say": "رہا تھا۔ میں ان کا مقابلہ نہیں کر سکتا تھا۔",
+          "say_en": "",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "unimpressed"
+            }
+          ],
+          "camera": "two_shot",
+          "items": [],
+          "transition": null
+        },
+        {
+          "say": "انہیں ڈر تھا کہ یہ لڑکے کمپنی کو کسی بڑے قانونی مسئلے میں پھنسا دیں گے۔",
+          "say_en": "He feared these boys would get the company into some major legal trouble.",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "gavel",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.2,
+              "at": "قانونی"
+            }
+          ],
+          "camera": "auto",
+          "mood": "danger",
+          "cast": []
+        },
+        {
+          "say": "اپریل کی اس اداس شام، رونالڈ نے ایک بہت بڑا فیصلہ کرنے کا سوچا۔",
+          "say_en": "On that gloomy April evening, Ronald thought about making a huge decision.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "10 اپریل 1976",
+              "at": "اپریل"
+            }
+          ],
+          "camera": "pull",
+          "light": "lamp"
+        },
+        {
+          "say": "وہ ایپل کمپنی کے مستقبل سے زیادہ اپنی جمع پونجی بچانا چاہتے تھے۔",
+          "say_en": "He wanted to save his life savings more than the future of Apple.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "money_stack",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.3,
+              "at": "پونجی"
+            }
+          ],
+          "camera": "static",
+          "cast": []
+        },
+        {
+          "say": "انہیں لگ رہا تھا کہ اگر وہ اب پیچھے نہ ہٹے، تو بہت دیر ہو جائے گی۔",
+          "say_en": "He felt that if he didn't back out now, it would be too late.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "walk",
+              "do": "walk_to:0.1",
+              "at": "ہٹے"
+            }
+          ],
+          "camera": "pan_left",
+          "sfx": [
+            "footsteps"
+          ]
+        },
+        {
+          "say": "کیا وہ ایپل کا دس فیصد حصہ محض چند سو ڈالر میں چھوڑنے والے تھے؟",
+          "say_en": "Was he about to leave Apple's ten percent stake for just a few hundred dollars?",
+          "speaker": "narrator",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "10 فیصد حصہ",
+              "at": "فیصد"
+            },
+            {
+              "kind": "price",
+              "text": "800 ڈالر",
+              "at": "ڈالر",
+              "up": false
+            }
+          ],
+          "camera": "auto",
+          "music": "danger",
+          "cast": []
+        },
+        {
+          "say": "رونالڈ وین کے اس فیصلے نے تاریخ کا رخ ہمیشہ کے لیے بدل دیا۔",
+          "say_en": "Ronald Wayne's decision changed the course of history forever.",
+          "speaker": "narrator",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "hold",
+              "hold": "paper",
+              "face": "neutral"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "transition": "flash"
+        }
+      ]
+    },
+    {
+      "title": "فیصلہ کن گھڑی",
+      "sub": "Atari, Sunnyvale, April 8, 1976",
+      "shots": [
+        {
+          "type": "card",
+          "card": "فیصلہ کن گھڑی",
+          "sub": "اٹاری، سنی ویل، آٹھ اپریل، انیس سو چھہتر",
+          "say": "",
+          "say_en": "",
+          "music": "tension",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "رونالڈ اٹاری کمپنی میں کام کرتے تھے، جہاں جابز بھی کبھی کام کرتے تھے۔",
+          "say_en": "Ronald worked at Atari, where Jobs also used to work.",
+          "set": "office",
+          "sign": "ATARI",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "neutral",
+              "do": "none",
+              "behind": true
+            }
+          ],
+          "camera": "wide",
+          "light": "window",
+          "speaker": "narrator"
+        },
+        {
+          "say": "وہ ایک تجربہ کار انجنیئر اور ڈیزائنر کے طور پر مشہور تھے۔",
+          "say_en": "He was famous as an experienced engineer and designer.",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "thinking",
+              "hold": "paper"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "تجربہ کار",
+              "on": "ronald_wayne",
+              "at": "تجربہ"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "speaker": "narrator"
+        },
+        {
+          "say": "وزنیاک نے بعد میں کہا کہ رونالڈ وہ واحد",
+          "say_en": "Wozniak later said Ronald was the only person who knew how to start a company.",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.3,
+              "pose": "point",
+              "face": "happy"
+            },
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "stand",
+              "face": "neutral",
+              "depth": "back"
+            }
+          ],
+          "camera": "two_shot",
+          "speaker": "narrator"
+        },
+        {
+          "say": "شخص تھے جو جانتے تھے کہ کمپنی کیسے بنتی ہے۔",
+          "say_en": "",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.3,
+              "pose": "point",
+              "face": "happy"
+            },
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "stand",
+              "face": "neutral",
+              "depth": "back"
+            }
+          ],
+          "camera": "push",
+          "speaker": "narrator",
+          "items": [],
+          "transition": null
+        },
+        {
+          "speaker": "steve_wozniak",
+          "say": "رون کمرے میں موجود واحد تجربہ کار انسان تھے۔",
+          "say_en": "Ron was the only adult in the room.",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "تجربہ کار بزرگ",
+              "at": "واحد",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              }
+            }
+          ],
+          "camera": "close:steve_wozniak"
+        },
+        {
+          "say": "جابز اور وزنیاک جوانی کے جوش میں اڑ رہے تھے، لیکن رونالڈ حقیقت پسند تھے۔",
+          "say_en": "Jobs and Wozniak were flying in youthful passion, but Ronald was a realist.",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.2,
+              "pose": "celebrate",
+              "face": "excited"
+            },
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.5,
+              "pose": "clap",
+              "face": "happy"
+            },
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.8,
+              "pose": "crossed",
+              "face": "neutral"
+            }
+          ],
+          "camera": "wide",
+          "speaker": "narrator"
+        },
+        {
+          "say": "آٹھ اپریل انیس سو چھہتر کی صبح رونالڈ کافی پریشان تھے۔",
+          "say_en": "On the morning of April 8, 1976, Ronald was quite worried.",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "thinking",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "8 اپریل 1976",
+              "at": "آٹھ"
+            }
+          ],
+          "camera": "push",
+          "speaker": "narrator"
+        },
+        {
+          "say": "انہوں نے دیکھا کہ جابز کتنی تیزی سے بڑے فیصلے کر رہے تھے۔",
+          "say_en": "He saw how quickly Jobs was making big decisions.",
+          "set": "office",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.3,
+              "pose": "explain",
+              "face": "intense",
+              "hold": "telephone"
+            },
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "look",
+              "face": "sweating",
+              "at": "دیکھا"
+            }
+          ],
+          "camera": "two_shot",
+          "speaker": "narrator"
+        },
+        {
+          "say": "جابز نے پندرہ ہزار ڈالر کا قرض لینے کا معاہدہ کر لیا تھا۔",
+          "say_en": "Jobs had contracted to take a loan of fifteen thousand dollars.",
+          "set": "table_top",
+          "full": {
+            "kind": "document",
+            "title": "قرض کا معاہدہ",
+            "lines": [
+              "رقم: 15,000 ڈالر",
+              "ذمہ دار: ایپل پارٹنرز"
+            ],
+            "signature": "Steve Jobs"
+          },
+          "items": [
+            {
+              "kind": "big",
+              "text": "15,000 ڈالر",
+              "at": "پندرہ",
+              "on": {
+                "x": 0.5,
+                "y": 0.5
+              }
+            }
+          ],
+          "sfx": "whoosh",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "رونالڈ کو ڈر تھا کہ اگر کمپنی ناکام ہوئی تو قرض ان کے سر آئے گا۔",
+          "say_en": "Ronald feared that if the company failed, the debt would fall on him.",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "thought",
+              "text": "میرا گھر؟ میری کار؟",
+              "on": "ronald_wayne",
+              "at": "قرض"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "speaker": "narrator"
+        },
+        {
+          "say": "ان کے پاس اثاثے تھے، جبکہ جابز اور وزنیاک کے پاس کھونے کو کچھ نہ تھا۔",
+          "say_en": "He had assets, while Jobs and Wozniak had nothing to lose.",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "list",
+              "title": "ذاتی اثاثے",
+              "items": [
+                "رونالڈ: گھر، بینک بیلنس",
+                "جابز: زیرو",
+                "وزنیاک: زیرو"
+              ],
+              "highlight": "1"
+            }
+          ],
+          "camera": "static",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "لیکن دس اپریل کو، رونالڈ نے اپنا ذہن بنا لیا تھا۔",
+          "say_en": "But on April 10, Ronald had made up his mind.",
+          "set": "home_office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "neutral",
+              "do": "turn"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "10 اپریل",
+              "at": "دس"
+            }
+          ],
+          "camera": "static",
+          "speaker": "narrator"
+        },
+        {
+          "say": "وہ اس 'فنانشل خطرے' سے ہر صورت نکلنا چاہتے تھے۔",
+          "say_en": "He wanted to get out of this 'financial risk' at any cost.",
+          "set": "home_office",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "مالی خطرہ",
+              "at": "خطرے",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              }
+            },
+            {
+              "kind": "prop",
+              "name": "bomb",
+              "x": 0.5,
+              "y": 0.6,
+              "anim": "pop"
+            }
+          ],
+          "camera": "push",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "ان کا دس فیصد حصہ اب ان کے لیے بوجھ بن گیا تھا۔",
+          "say_en": "His ten percent stake had now become a burden to him.",
+          "set": "paper",
+          "full": {
+            "kind": "document",
+            "title": "ایپل حصص",
+            "lines": [
+              "اسٹیو جابز: 45 فیصد",
+              "اسٹیو وزنیاک: 45 فیصد",
+              "رونالڈ وین: 10 فیصد"
+            ]
+          },
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "بوجھ",
+              "at": "بوجھ"
+            }
+          ],
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "بارہ اپریل کی صبح، وہ سانتا کلارا کاؤنٹی کورٹ ہاؤس کی طرف روانہ ہوئے۔",
+          "say_en": "On the morning of April 12, he headed towards the Santa Clara County Courthouse.",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "neutral",
+              "in": "car"
+            }
+          ],
+          "camera": "pan_right",
+          "sfx": "whoosh",
+          "speaker": "narrator"
+        },
+        {
+          "say": "وہاں پہنچ کر انہوں نے اپنی دستبرداری کے کاغذات جمع کروائے۔",
+          "say_en": "Arriving there, he submitted his withdrawal papers.",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "give",
+              "face": "neutral",
+              "hold": "document"
+            }
+          ],
+          "camera": "two_shot",
+          "speaker": "narrator"
+        },
+        {
+          "say": "انہوں نے اس دستاویز پر دستخط کیے جس نے ان کی زندگی بدل دی۔",
+          "say_en": "He signed the document that changed his life.",
+          "set": "table_top",
+          "full": {
+            "kind": "document",
+            "title": "دستبرداری کا خط",
+            "lines": [
+              "میں ایپل کمپنی سے الگ ہوتا ہوں۔",
+              "تاریخ: 12 اپریل 1976"
+            ],
+            "signature": "Ronald Wayne"
+          },
+          "sfx": "tick",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "اس دستخط کے بدلے انہیں آٹھ سو ڈالر کا چیک دیا گیا۔",
+          "say_en": "In exchange for this signature, he was given a check for eight hundred dollars.",
+          "set": "courtroom",
+          "items": [
+            {
+              "kind": "check",
+              "to": "Ronald Wayne",
+              "amount": "$800",
+              "at": "آٹھ"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "sfx": "ding",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "صرف آٹھ سو ڈالر، اس دس فیصد حصے کے لیے جس کی قیمت آج اربوں میں ہے۔",
+          "say_en": "Only eight hundred dollars, for a ten percent stake worth billions today.",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "chart",
+              "title": "10 فیصد کی قیمت",
+              "series": [
+                {
+                  "name": "1976",
+                  "values": [
+                    800
+                  ],
+                  "end_label": "800 ڈالر"
+                },
+                {
+                  "name": "2024",
+                  "values": [
+                    300000000000
+                  ],
+                  "end_label": "300 ارب ڈالر"
+                }
+              ]
+            }
+          ],
+          "camera": "static",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "speaker": "ronald_wayne",
+          "say": "میں ان دونوں کے طوفانی جذبے کا مقابلہ نہیں کر سکتا تھا۔",
+          "say_en": "I couldn't compete with the whirlwind energy of those two.",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "neutral"
+            }
+          ],
+          "camera": "close:ronald_wayne"
+        },
+        {
+          "say": "رونالڈ واپس اٹاری میں اپنے پرانے کام پر لوٹ گئے۔",
+          "say_en": "Ronald returned to his old job at Atari.",
+          "set": "office",
+          "sign": "ATARI",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "camera": "pull",
+          "speaker": "narrator"
+        },
+        {
+          "say": "انہیں سکون تھا کہ اب وہ کسی قرض کے ذمہ دار نہیں تھے۔",
+          "say_en": "He was relieved that he was no longer responsible for any debt.",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "neutral",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "سکون",
+              "at": "سکون",
+              "on": "ronald_wayne"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "speaker": "narrator"
+        },
+        {
+          "say": "لیکن تاریخ گواہ ہے کہ یہ دنیا کا سب سے مہنگا سکون ثابت ہوا۔",
+          "say_en": "But history is witness that this proved to be the world's most expensive peace.",
+          "set": "black",
+          "items": [
+            {
+              "kind": "big",
+              "text": "سب سے مہنگا فیصلہ",
+              "at": "مہنگا"
+            }
+          ],
+          "camera": "static",
+          "music": "sad",
+          "speaker": "narrator",
+          "cast": []
+        }
+      ]
+    },
+    {
+      "title": "آٹھ سو ڈالر کی قیمت",
+      "sub": "County Clerk's Office, April 12, 1976",
+      "shots": [
+        {
+          "say": "",
+          "type": "card",
+          "card": "آٹھ سو ڈالر کی قیمت",
+          "sub": "کاؤنٹی کلرک آفس، بارہ اپریل انیس سو چھہتر",
+          "music": "tension",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "بارہ اپریل انیس سو چھہتر کی صبح، رونالڈ وین سانتا کلارا کاؤنٹی کے کلرک کے سامنے کھڑے تھے۔",
+          "speaker": "narrator",
+          "set": {
+            "kind": "exterior",
+            "sky": "day",
+            "buildings": [
+              "bank:COURTHOUSE"
+            ],
+            "ground": "plaza",
+            "near": [
+              "tree",
+              "car"
+            ]
+          },
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "serious",
+              "do": "walk_to:0.4"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "بارہ اپریل ١٩٧٦",
+              "at": "اپریل"
+            }
+          ],
+          "camera": "wide",
+          "say_en": "On the morning of April 12, 1976, Ronald Wayne stood before the Santa Clara County Clerk."
+        },
+        {
+          "say": "ان کے ہاتھ میں ایک قانونی کاغذ تھا جس کا نام 'اسٹیٹمنٹ آف ودڈرال' تھا۔",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "hold",
+              "face": "neutral",
+              "hold": "document"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "واپسی کی دستاویز",
+              "on": "ronald_wayne",
+              "at": "کاغذ"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "say_en": "In his hand was a legal paper named the 'Statement of Withdrawal'."
+        },
+        {
+          "say": "یہ وہ لمحہ تھا جب رونالڈ نے باضابطہ طور پر ایپل کمپنی سے علیحدگی اختیار کر لی۔",
+          "speaker": "narrator",
+          "full": {
+            "kind": "document",
+            "title": "STATEMENT OF WITHDRAWAL",
+            "lines": [
+              "Apple Computer Company",
+              "Partner: Ronald Wayne",
+              "Effective: April 12, 1976"
+            ],
+            "signature": "Ronald Wayne"
+          },
+          "camera": "static",
+          "sfx": [
+            "tick"
+          ],
+          "say_en": "This was the moment when Ronald officially separated from the Apple Company.",
+          "cast": []
+        },
+        {
+          "say": "انہوں نے اپنے دستخط کیے اور اپنا دس فیصد حصہ ہمیشہ کے لیے چھوڑ دیا۔",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "serious",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "١٠ فیصد حصہ",
+              "at": "فیصد"
+            }
+          ],
+          "camera": "push",
+          "say_en": "He signed his name and gave up his ten percent share forever."
+        },
+        {
+          "say": "اب وہ ایپل کے پارٹنر نہیں رہے تھے، بلکہ صرف ایک تماشائی بن گئے تھے۔",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "thinking"
+            }
+          ],
+          "camera": "auto",
+          "say_en": "He was no longer an Apple partner, but had become just a spectator."
+        },
+        {
+          "say": "کلرک نے انہیں ایک کاغذ تھمایا، جو ان کی ملکیت کی قیمت تھی۔",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.6,
+              "pose": "hold",
+              "face": "neutral",
+              "hold": "check"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "check",
+              "x": 0.5,
+              "y": 0.5,
+              "at": "کاغذ",
+              "anim": "pop"
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": [
+            "ding"
+          ],
+          "say_en": "The clerk handed him a paper, which was the price of his ownership."
+        },
+        {
+          "say": "یہ صرف آٹھ سو ڈالر کا ایک معمولی سا چیک تھا۔",
+          "speaker": "narrator",
+          "full": {
+            "kind": "check",
+            "to": "Ronald Wayne",
+            "amount": "800.00"
+          },
+          "camera": "static",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "٨٠٠ ڈالر",
+              "at": "آٹھ"
+            }
+          ],
+          "say_en": "It was just a modest check for eight hundred dollars.",
+          "cast": []
+        },
+        {
+          "say": "اس وقت رونالڈ کے لیے یہ آٹھ سو ڈالر کسی بڑی دولت سے کم نہیں تھے۔",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "look",
+              "face": "happy",
+              "hold": "check"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "say_en": "At that time, these eight hundred dollars were nothing less than a fortune to Ronald."
+        },
+        {
+          "say": "رونالڈ نے ایک گہری سانس لی، جیسے ان کے کندھوں سے کوئی پہاڑ ہٹ گیا ہو۔",
+          "speaker": "narrator",
+          "set": {
+            "kind": "exterior",
+            "sky": "day",
+            "buildings": [
+              "bank:COURTHOUSE"
+            ],
+            "ground": "plaza"
+          },
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "happy"
+            }
+          ],
+          "camera": "pull",
+          "music": "calm",
+          "say_en": "Ronald took a deep breath, as if a mountain had been removed from his shoulders."
+        },
+        {
+          "say": "مجھے اس وقت سکون محسوس ہو رہا تھا، میں قرض کے خوف سے آزاد ہو گیا تھا۔",
+          "speaker": "ronald_wayne",
+          "set": {
+            "kind": "exterior",
+            "sky": "day",
+            "buildings": [
+              "bank:COURTHOUSE"
+            ],
+            "ground": "plaza"
+          },
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "happy"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "say_en": "I felt a sense of relief at that time; I was free from the fear of debt."
+        },
+        {
+          "say": "باہر نکلتے ہوئے انہیں پندرہ ہزار ڈالر کے اس قرض کا کوئی ڈر نہیں رہا تھا۔",
+          "speaker": "narrator",
+          "set": {
+            "kind": "exterior",
+            "sky": "day",
+            "buildings": [
+              "bank:COURTHOUSE"
+            ],
+            "ground": "plaza"
+          },
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "neutral",
+              "do": "exit_right"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "١٥٠٠٠ ڈالر قرض",
+              "at": "پندرہ",
+              "up": false
+            }
+          ],
+          "camera": "wide",
+          "say_en": "As he stepped out, he no longer had any fear of that fifteen-thousand-dollar debt."
+        },
+        {
+          "say": "انہیں لگا کہ انہوں نے اپنی زندگی بھر کی جمع پونجی بچا لی ہے۔",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "point",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "house",
+              "x": 0.7,
+              "y": 0.6,
+              "at": "بچا"
+            }
+          ],
+          "camera": "auto",
+          "say_en": "He felt that he had saved his life's savings."
+        },
+        {
+          "say": "اگلے دن وہ واپس اٹاری کمپنی میں اپنی پرانی نوکری پر موجود تھے۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "اٹاری کمپنی",
+              "at": "اٹاری"
+            }
+          ],
+          "camera": "wide",
+          "transition": "fade",
+          "say_en": "The next day, he was back at his old job at the Atari company."
+        },
+        {
+          "say": "وہ اپنے ڈرائینگ بورڈ پر بیٹھے کام کر رہے تھے، جیسے کچھ ہوا ہی نہ ہو۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "document",
+              "x": 0.5,
+              "y": 0.7,
+              "at": "ڈرائینگ"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "say_en": "He was sitting at his drawing board working, as if nothing had happened."
+        },
+        {
+          "say": "وقت گزرتا گیا اور ایک سال بعد انہیں ایپل سے ایک اور پیغام ملا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "١٩٧٧",
+              "at": "سال"
+            }
+          ],
+          "camera": "static",
+          "sfx": [
+            "tick"
+          ],
+          "say_en": "Time passed, and a year later he received another message from Apple.",
+          "cast": []
+        },
+        {
+          "say": "ایپل نے انہیں پندرہ سو ڈالر مزید ادا کرنے کی پیشکش کی۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "hold",
+              "face": "surprised",
+              "hold": "check"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "١٥٠٠ ڈالر",
+              "on": "ronald_wayne",
+              "at": "پندرہ"
+            }
+          ],
+          "camera": "push",
+          "say_en": "Apple offered to pay him an additional fifteen hundred dollars."
+        },
+        {
+          "say": "یہ رقم اس لیے تھی تاکہ وہ مستقبل میں کسی بھی دعوے سے دستبردار ہو جائیں۔",
+          "speaker": "narrator",
+          "full": {
+            "kind": "document",
+            "title": "WAIVER OF CLAIMS",
+            "lines": [
+              "Payment: $1,500",
+              "I waive all future claims to Apple Inc."
+            ],
+            "signature": "Ronald Wayne"
+          },
+          "camera": "static",
+          "say_en": "This amount was so that he would waive any future claims.",
+          "cast": []
+        },
+        {
+          "say": "اس طرح رونالڈ وین کو اپنے دس فیصد حصے کے بدلے کل تیئیس سو ڈالر ملے۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "present",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "list",
+              "title": "کل ادائیگی",
+              "items": [
+                "٨٠٠ ڈالر (پہلی)",
+                "١٥٠٠ ڈالر (دوسری)",
+                "ٹوٹل: ٢٣٠٠ ڈالر"
+              ],
+              "at": "تیئیس"
+            }
+          ],
+          "camera": "auto",
+          "say_en": "In this way, Ronald Wayne received a total of twenty-three hundred dollars in exchange for his ten percent share."
+        },
+        {
+          "say": "دوسری طرف اسٹیو جابز اور اسٹیو ووزنیاک اب مکمل جنون میں کام کر رہے تھے۔",
+          "speaker": "narrator",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.3,
+              "pose": "explain",
+              "face": "excited"
+            },
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.7,
+              "pose": "sit",
+              "face": "thinking",
+              "behind": true
+            }
+          ],
+          "camera": "two_shot",
+          "say_en": "On the other hand, Steve Jobs and Steve Wozniak were now working in a complete frenzy."
+        },
+        {
+          "say": "رونالڈ کو اب بھی یہی لگا کہ انہوں نے ایک عقلمندانہ فیصلہ کیا ہے۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "smug"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "say_en": "Ronald still felt that he had made a wise decision."
+        },
+        {
+          "say": "انہیں اپنی چھوٹی سی رقم اور پرسکون نوکری پر پورا بھروسہ تھا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "happy",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "محفوظ نوکری",
+              "at": "نوکری"
+            }
+          ],
+          "camera": "auto",
+          "say_en": "He had full confidence in his small sum of money and peaceful job."
+        },
+        {
+          "say": "وہ ان نوجوانوں کے طوفانی جذبے کا مقابلہ نہیں کرنا چاہتے تھے۔",
+          "speaker": "narrator",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.4,
+              "pose": "run",
+              "face": "excited",
+              "do": "walk_to:0.6"
+            }
+          ],
+          "camera": "push",
+          "say_en": "He did not want to compete with the stormy passion of those young men."
+        },
+        {
+          "say": "دنیا کی تاریخ کا یہ سب سے سستا سودا اب مکمل ہو چکا تھا۔",
+          "speaker": "narrator",
+          "full": {
+            "kind": "check",
+            "to": "Ronald Wayne",
+            "amount": "1,500.00"
+          },
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "مکمل",
+              "at": "مکمل"
+            }
+          ],
+          "camera": "static",
+          "say_en": "This cheapest deal in world history was now complete.",
+          "cast": []
+        },
+        {
+          "say": "لیکن اس وقت رونالڈ وین بہت خوش تھے کہ ان کا گھر محفوظ ہے۔",
+          "speaker": "narrator",
+          "set": "suburb",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "wave",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "house",
+              "x": 0.2,
+              "y": 0.6,
+              "at": "گھر"
+            }
+          ],
+          "camera": "wide",
+          "say_en": "But at that time, Ronald Wayne was very happy that his house was safe."
+        },
+        {
+          "say": "اسٹیو جابز کو اب کوئی روکنے والا نہیں تھا، وہ اب مکمل کنٹرول میں تھے۔",
+          "speaker": "narrator",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "١٠٠ فیصد کنٹرول",
+              "at": "کنٹرول"
+            }
+          ],
+          "camera": "close:steve_jobs",
+          "say_en": "There was no one to stop Steve Jobs now; he was in complete control."
+        },
+        {
+          "say": "ووزنیاک اپنی نئی ایجادات میں مگن تھے اور رونالڈ اب ان کا حصہ نہیں تھے۔",
+          "speaker": "narrator",
+          "set": "garage",
+          "cast": [
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "thinking",
+              "behind": true,
+              "hold": "computer"
+            }
+          ],
+          "camera": "auto",
+          "say_en": "Wozniak was engrossed in his new inventions, and Ronald was no longer part of them."
+        },
+        {
+          "say": "آٹھ سو ڈالر کی یہ رسید آج بھی تاریخ کا ایک حیرت انگیز حصہ ہے۔",
+          "speaker": "narrator",
+          "full": {
+            "kind": "document",
+            "title": "RECEIPT",
+            "lines": [
+              "Amount: $800",
+              "Paid to: Ronald Wayne",
+              "For: 10% Apple Equity"
+            ]
+          },
+          "camera": "static",
+          "say_en": "This receipt for eight hundred dollars remains an amazing part of history today.",
+          "cast": []
+        },
+        {
+          "say": "رونالڈ وین اپنی قسمت بیچ کر ایک پرسکون زندگی کی طرف لوٹ گئے۔",
+          "speaker": "narrator",
+          "set": {
+            "kind": "exterior",
+            "sky": "dusk",
+            "buildings": [
+              "house"
+            ],
+            "ground": "road"
+          },
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "neutral",
+              "do": "walk_to:0.9"
+            }
+          ],
+          "camera": "pull",
+          "music": "sad",
+          "say_en": "Ronald Wayne returned to a peaceful life after selling his destiny."
+        }
+      ]
+    },
+    {
+      "title": "تین سو ارب ڈالر کا سایہ",
+      "sub": "Present Day",
+      "shots": [
+        {
+          "say": "",
+          "type": "card",
+          "card": "تین سو ارب ڈالر کا سایہ",
+          "sub": "آج کا دور",
+          "say_en": "",
+          "music": "calm",
+          "transition": "fade",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "آج ایپل ایک ایسی کمپنی بن چکی ہے جس کی مالیت کا تصور کرنا بھی مشکل ہے۔",
+          "say_en": "Today Apple has become a company whose value is hard to even imagine.",
+          "set": "city_night",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ایپل ان کارپوریٹڈ",
+              "at": "ایپل"
+            }
+          ],
+          "camera": "wide",
+          "mood": "normal",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "یہ صرف ایک ٹیک کمپنی نہیں، بلکہ دنیا کی سب سے قیمتی کمپنی ہے۔",
+          "say_en": "It's not just a tech company, but the most valuable company in the world.",
+          "set": "stock_exchange",
+          "items": [
+            {
+              "kind": "chart",
+              "title": "ایپل کی مالیت",
+              "series": [
+                {
+                  "name": "Value",
+                  "values": [
+                    10,
+                    50,
+                    200,
+                    3000
+                  ],
+                  "end_label": "3 ٹریلین"
+                }
+              ],
+              "labels": [
+                "1980",
+                "2000",
+                "2010",
+                "2024"
+              ]
+            }
+          ],
+          "camera": "static",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "اگر رونالڈ وین نے اپریل انیس سو چھہتر میں وہ کاغذات دستخط نہ کیے ہوتے۔",
+          "say_en": "If Ronald Wayne hadn't signed those papers in April 1976.",
+          "set": "table_top",
+          "full": {
+            "kind": "document",
+            "title": "پارٹنرشپ معاہدہ",
+            "lines": [
+              "اسٹیو جابز: 45 فیصد",
+              "اسٹیو ووزنیاک: 45 فیصد",
+              "رونالڈ وین: 10 فیصد"
+            ],
+            "signature": "رونالڈ وین"
+          },
+          "camera": "push",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "تو آج ان کے پاس کمپنی کا دس فیصد حصہ ہوتا۔",
+          "say_en": "Then today he would have had a ten percent share of the company.",
+          "set": "office",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "10 فیصد حصہ",
+              "at": "دس",
+              "x": 0.5,
+              "y": 0.4
+            }
+          ],
+          "camera": "auto",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "اور اس دس فیصد حصے کی قیمت آج تین سو ارب ڈالر سے زیادہ ہوتی۔",
+          "say_en": "And the price of that ten percent share would be over three hundred billion dollars today.",
+          "set": "white",
+          "items": [
+            {
+              "kind": "big",
+              "text": "300,000,000,000 ڈالر",
+              "at": "تین"
+            }
+          ],
+          "camera": "static",
+          "sfx": [
+            "ding"
+          ],
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "اتنی بڑی رقم کہ جس سے کوئی بھی انسان دنیا کا امیر ترین شخص بن سکتا ہے۔",
+          "say_en": "Such a huge amount that any human could become the richest person in the world.",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "crown",
+              "x": 0.5,
+              "y": 0.2,
+              "anim": "fall"
+            },
+            {
+              "kind": "prop",
+              "name": "money_stack",
+              "x": 0.5,
+              "y": 0.6,
+              "anim": "grow"
+            }
+          ],
+          "camera": "auto",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "لیکن حیرت کی بات یہ ہے کہ رونالڈ وین کو کوئی پچھتاوا نہیں ہے۔",
+          "say_en": "But the surprising thing is that Ronald Wayne has no regrets.",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "neutral"
+            }
+          ],
+          "set": "living_room",
+          "camera": "close:ronald_wayne",
+          "speaker": "narrator"
+        },
+        {
+          "speaker": "ronald_wayne",
+          "say": "میں نے اس وقت اپنے حالات کے مطابق بہترین فیصلہ کیا تھا۔",
+          "say_en": "I made the best decision according to my circumstances at the time.",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "thinking"
+            }
+          ],
+          "set": "living_room",
+          "camera": "two_shot"
+        },
+        {
+          "speaker": "ronald_wayne",
+          "say": "میں ان دونوں جنات، جابز اور ووزنیاک کے سائے میں نہیں رہ سکتا تھا۔",
+          "say_en": "I couldn't live in the shadow of those two giants, Jobs and Wozniak.",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.2,
+              "pose": "shrug",
+              "face": "neutral"
+            },
+            {
+              "who": "steve_jobs",
+              "age": "young",
+              "x": 0.6,
+              "pose": "stand",
+              "face": "serious",
+              "depth": "back"
+            },
+            {
+              "who": "steve_wozniak",
+              "age": "young",
+              "x": 0.8,
+              "pose": "stand",
+              "face": "happy",
+              "depth": "back"
+            }
+          ],
+          "set": "office",
+          "camera": "wide",
+          "mood": "flashback"
+        },
+        {
+          "say": "رونالڈ اب نیواڈا میں ایک بہت سادہ زندگی گزار رہے ہیں۔",
+          "say_en": "Ronald is now living a very simple life in Nevada.",
+          "set": "suburb",
+          "sign": "نیواڈا",
+          "camera": "wide",
+          "mood": "normal",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "وہ وہاں ایک چھوٹی سی دکان چلاتے ہیں جہاں وہ ڈاک کے ٹکٹ اور پرانے سکے بیچتے ہیں۔",
+          "say_en": "He runs a small shop there where he sells postage stamps and old coins.",
+          "set": "shop",
+          "sign": "ٹکٹ اور سکے",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.5,
+              "pose": "hold",
+              "hold": "coin",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "coins",
+              "x": 0.4,
+              "y": 0.7,
+              "anim": "pop"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "speaker": "narrator"
+        },
+        {
+          "say": "ان کی زندگی میں وہ چمک دھمک نہیں ہے جو سیلیکون ویلی کے ارب پتیوں کی ہوتی ہے۔",
+          "say_en": "His life doesn't have the glitz and glamour of Silicon Valley billionaires.",
+          "set": "living_room",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "neutral"
+            }
+          ],
+          "camera": "pull",
+          "speaker": "narrator"
+        },
+        {
+          "say": "لیکن وہ کہتے ہیں کہ انہیں اپنا ذہنی سکون کسی بھی دولت سے زیادہ عزیز ہے۔",
+          "say_en": "But he says his peace of mind is dearer to him than any wealth.",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ذہنی سکون",
+              "on": "ronald_wayne"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "speaker": "narrator"
+        },
+        {
+          "say": "ان کا ماننا ہے کہ اگر وہ ایپل میں",
+          "say_en": "He believes that if he had stayed at Apple, he might have been the richest man in the world.",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "gold_coin",
+              "x": 0.3,
+              "y": 0.5,
+              "anim": "grow"
+            },
+            {
+              "kind": "prop",
+              "name": "apple",
+              "x": 0.7,
+              "y": 0.5,
+              "anim": "pop"
+            }
+          ],
+          "camera": "auto",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "رہتے، تو شاید وہ دنیا کے امیر ترین انسان ہوتے۔",
+          "say_en": "",
+          "set": "explainer",
+          "items": [],
+          "camera": "push",
+          "speaker": "narrator",
+          "cast": [],
+          "transition": null
+        },
+        {
+          "say": "لیکن شاید وہ اس ذہنی دباؤ اور اسٹریس کو",
+          "say_en": "But maybe he wouldn't have been able to handle that pressure and stress and wouldn't be alive now.",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.5,
+              "pose": "think",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ذہنی دباؤ",
+              "at": "دباؤ"
+            }
+          ],
+          "camera": "push",
+          "speaker": "narrator"
+        },
+        {
+          "say": "برداشت نہ کر پاتے اور اب تک زندہ نہ ہوتے۔",
+          "say_en": "",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.5,
+              "pose": "think",
+              "face": "worried"
+            }
+          ],
+          "items": [],
+          "camera": "pull",
+          "speaker": "narrator",
+          "transition": null
+        },
+        {
+          "say": "رونالڈ وین کی کہانی ہمیں ایک بہت بڑا سبق دیتی ہے۔",
+          "say_en": "Ronald Wayne's story gives us a very big lesson.",
+          "set": "white",
+          "items": [
+            {
+              "kind": "list",
+              "title": "سبق",
+              "items": [
+                "پیسہ ہی سب کچھ نہیں",
+                "اپنے فیصلے پر قائم رہنا",
+                "ذہنی سکون کی اہمیت"
+              ]
+            }
+          ],
+          "camera": "static",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "کامیابی کا مطلب ہر انسان کے لیے مختلف ہو سکتا ہے۔",
+          "say_en": "Success can mean something different for every person.",
+          "set": "park",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "happy"
+            }
+          ],
+          "camera": "wide",
+          "speaker": "narrator"
+        },
+        {
+          "say": "کچھ کے لیے یہ بینک بیلنس ہے، اور کچھ کے لیے پرسکون نیند۔",
+          "say_en": "For some it's a bank balance, and for others it's peaceful sleep.",
+          "set": "bedroom",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "cash_stack",
+              "x": 0.2,
+              "y": 0.7,
+              "anim": "slide_left"
+            },
+            {
+              "kind": "prop",
+              "name": "clock",
+              "x": 0.8,
+              "y": 0.7,
+              "anim": "slide_right"
+            }
+          ],
+          "camera": "auto",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "آج کی تاریخ میں رونالڈ کا نام ہمیشہ اس شخص کے طور پر یاد رکھا جائے گا۔",
+          "say_en": "In history, Ronald's name will always be remembered as the man.",
+          "set": "paper",
+          "items": [
+            {
+              "kind": "newspaper",
+              "title": "تاریخ",
+              "headline": "ایپل کا گمشدہ بانی"
+            }
+          ],
+          "camera": "push",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "جس نے اپنی قسمت صرف آٹھ سو ڈالر کے بدلے بیچ دی تھی۔",
+          "say_en": "Who sold his fortune for only eight hundred dollars.",
+          "set": "table_top",
+          "full": {
+            "kind": "check",
+            "to": "Ronald Wayne",
+            "amount": "$800"
+          },
+          "camera": "static",
+          "sfx": [
+            "pop"
+          ],
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "لیکن وہ خود کو ہارا ہوا نہیں بلکہ ایک کامیاب انسان سمجھتے ہیں۔",
+          "say_en": "But he considers himself not a loser but a successful person.",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.5,
+              "pose": "celebrate",
+              "face": "happy"
+            }
+          ],
+          "set": "living_room",
+          "camera": "two_shot",
+          "speaker": "narrator"
+        },
+        {
+          "say": "کیونکہ انہوں نے وہی کیا جو ان کے دل نے کہا تھا۔",
+          "say_en": "Because he did what his heart told him.",
+          "cast": [
+            {
+              "who": "ronald_wayne",
+              "age": "old",
+              "x": 0.5,
+              "pose": "hold",
+              "hold": "book",
+              "face": "neutral"
+            }
+          ],
+          "camera": "close:ronald_wayne",
+          "speaker": "narrator"
+        },
+        {
+          "say": "اب آخر میں آپ سے ایک سوال ہے۔",
+          "say_en": "Now at the end, a question for you.",
+          "set": "explainer",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "idea",
+              "x": 0.5,
+              "y": 0.3,
+              "anim": "pop"
+            }
+          ],
+          "camera": "auto",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "کیا آپ آٹھ سو ڈالر کے بدلے اپنی ذہنی سکون کا سودا کرتے؟",
+          "say_en": "Would you trade your peace of mind for eight hundred dollars?",
+          "set": "black",
+          "items": [
+            {
+              "kind": "big",
+              "text": "800 ڈالر بمقابلہ سکون؟",
+              "at": "آٹھ"
+            }
+          ],
+          "camera": "static",
+          "music": "tension",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "شاید آج یہ رقم بہت کم لگے، لیکن پچھتر کے دور میں یہ ایک بڑا فیصلہ تھا۔",
+          "say_en": "Maybe today this amount seems very small, but in the 70s it was a big decision.",
+          "set": "home_office",
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "1976"
+            }
+          ],
+          "camera": "wide",
+          "mood": "flashback",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "ویڈیو کا اختتام وہیں ہوتا ہے جہاں سے یہ سب شروع ہوا تھا۔",
+          "say_en": "The video ends right where it all began.",
+          "set": "table_top",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "apple",
+              "x": 0.5,
+              "y": 0.5
+            }
+          ],
+          "camera": "push",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "میز پر پڑا ہوا آٹھ سو ڈالر کا وہ چیک اور ہاتھ سے بنا ہوا نیوٹن والا لوگو۔",
+          "say_en": "That eight hundred dollar check lying on the table and the hand-drawn Newton logo.",
+          "set": "table_top",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "document",
+              "x": 0.3,
+              "y": 0.5,
+              "at": "لوگو"
+            },
+            {
+              "kind": "prop",
+              "name": "cash",
+              "x": 0.7,
+              "y": 0.5,
+              "at": "چیک"
+            }
+          ],
+          "camera": "static",
+          "speaker": "narrator",
+          "cast": []
+        },
+        {
+          "say": "کیا آپ اس کاغذ پر دستخط کرتے؟",
+          "say_en": "Would you have signed the paper?",
+          "set": "black",
+          "items": [
+            {
+              "kind": "big",
+              "text": "کیا آپ دستخط کرتے؟",
+              "at": "دستخط"
+            }
+          ],
+          "camera": "static",
+          "transition": "fade",
+          "music": "silence",
+          "speaker": "narrator",
+          "cast": []
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "text": "300 ارب ڈالر کی غلطی؟",
+    "who": "ronald_wayne",
+    "face": "shocked"
+  },
+  "seo": {
+    "description": "رونالڈ وین کی کہانی، جنہوں نے ایپل کمپنی کا دس فیصد حصہ صرف آٹھ سو ڈالر میں بیچ دیا۔ جانیے کیوں انہوں نے اسٹیو جابز کا ساتھ چھوڑا اور کیا انہیں آج اس بات کا پچھتاوا ہے؟\n\nThe incredible true story of Ronald Wayne, the third founder of Apple who sold his 10% stake for just $800. Discover why he feared the financial risk and how he feels about missing out on a $300 billion fortune.",
+    "tags": [
+      "Apple",
+      "Ronald Wayne",
+      "Steve Jobs",
+      "Steve Wozniak",
+      "Business History",
+      "Tech Documentary",
+      "Urdu Documentary",
+      "Apple Founders",
+      "Success Stories",
+      "Financial Decisions",
+      "Startup Culture",
+      "Silicon Valley",
+      "History in Urdu",
+      "Investment Mistakes",
+      "Apple Logo History"
+    ],
+    "sources": [
+      "Adventures of an Apple Founder - Ronald Wayne (2011)",
+      "Steve Jobs - Walter Isaacson (2011)",
+      "iWoz - Steve Wozniak (2006)"
+    ],
+    "title": "ایپل کا وہ بانی جس نے اپنی قسمت آٹھ سو ڈالر میں بیچ دی",
+    "titles": [
+      "The Apple Founder Who Sold His Fortune for $800",
+      "Apple ka woh baani jis ne apni qismat 800 dollar mein bech di",
+      "رونالڈ وین: تین سو ارب ڈالر کی غلطی؟",
+      "ایپل کے تیسرے بانی کی کہانی",
+      "صرف آٹھ سو ڈالر میں دس فیصد ایپل",
+      "اسٹیو جابز کا وہ پارٹنر جو پیچھے رہ گیا"
+    ]
+  },
+  "made_by": "studio-writer",
+  "lang": "ur",
+  "typed_topic": "Ronald Wayne ne Apple ka 10% sirf $800 mein kyun becha",
+  "title_en": "The Apple Founder Who Sold His Fortune for $800",
+  "title_roman": "Apple ka woh baani jis ne apni qismat 800 dollar mein bech di",
+  "tiktok": {}
+}

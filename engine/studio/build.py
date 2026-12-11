@@ -50,15 +50,22 @@ def load(path):
 
 def normalize(data):
     data["format"] = "studio"
-    cast = data.get("cast") or {}
-    if isinstance(cast, list):
-        cast = {str(c.get("key") or c.get("name", f"p{i}")).split()[0].lower(): c for i, c in enumerate(cast) if isinstance(c, dict)}
+    from .writer import clean_plan
+    fixed = clean_plan({"cast": data.get("cast") or {}, "narrator": data.get("narrator"), "thumbnail": data.get("thumbnail"),
+                        "seo": data.get("seo")})
+    cast = fixed["cast"]
     data["cast"] = cast
+    data["narrator"] = fixed["narrator"] or {"voice": "g:Charon", "kokoro": "bm_george"}
+    data["thumbnail"], data["seo"] = fixed["thumbnail"], fixed["seo"]
+    if not isinstance(data.get("tiktok"), dict):
+        data["tiktok"] = {}
     chapters = data.get("chapters") or []
     if not chapters and data.get("shots"):
         chapters = [{"title": "", "shots": data["shots"]}]
     out = []
     for ch in chapters:
+        if not isinstance(ch, dict):
+            continue
         shots = []
         for sh in ch.get("shots") or []:
             if not isinstance(sh, dict):
@@ -81,7 +88,14 @@ def normalize(data):
             if tiktok:
                 # no platform words at all (the same file is posted on TikTok AND YouTube Shorts)
                 part, parts = int(data.get("part") or 1), int(data.get("parts") or 1)
-                if parts > part:
+                if str(data.get("lang")) == "ur":
+                    if parts > part:
+                        cta = {"say": data.get("cta_say") or "اگلا حصہ چاہیے؟ کمنٹ میں لکھیں۔",
+                               "text": data.get("cta_text") or f"حصہ {part + 1}؟", "sub": data.get("cta_sub") or "کمنٹ کریں"}
+                    else:
+                        cta = {"say": data.get("cta_say") or "آپ ہوتے تو کیا کرتے؟ کمنٹ میں بتائیں۔",
+                               "text": data.get("cta_text") or "آپ کیا کرتے؟", "sub": data.get("cta_sub") or "کمنٹ میں بتائیں"}
+                elif parts > part:
                     nxt = part + 1
                     cta = {"say": data.get("cta_say") or f"Part {nxt} is next. Comment {nxt} if you want it.",
                            "text": data.get("cta_text") or f"PART {nxt}?", "sub": data.get("cta_sub") or f'COMMENT "{nxt}"'}
@@ -365,12 +379,12 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
                 env = R.mouth_envelope(audio, t0, n)
                 env = [float(x) for x in env]
             rel = [(R._norm_word(w["w"]), round(w["s"] - t0, 3)) for w in f.get("words", [])]
-            key = hashlib.sha1((json.dumps(sh, sort_keys=True) + json.dumps(rel) + f"st4{n}{OW}x{OH}{tiktok}" + json.dumps(extra, sort_keys=True, default=str) +
+            key = hashlib.sha1((json.dumps(sh, sort_keys=True) + json.dumps(rel) + f"st4{n}{OW}x{OH}{tiktok}{data.get('captions')}" + json.dumps(extra, sort_keys=True, default=str) +
                                 json.dumps(data["cast"], sort_keys=True)).encode()).hexdigest()[:12]
             t_ = (dict(idx=i, shot=sh, frames=n, W=OW, H=OH, out=os.path.join(work, f"s_{i:04d}_{key}.mp4"), reuse=True,
                               words=rel, cast=data["cast"], env=env, seed=i * 7 + 1, set_seed=(f["chapter"] * 31 + 7),
                               t0=t0, stopfile=pr.stop, gemini_key=settings.get("gemini_key"),
-                              groups=([g for g in groups if g[-1]["e"] + .7 >= t0 and g[0]["s"] - .1 <= f["f1"] / FPS]
+                              groups=([] if data.get("captions") is False else [g for g in groups if g[-1]["e"] + .7 >= t0 and g[0]["s"] - .1 <= f["f1"] / FPS]
                                       if vert and sh.get("type") not in ("card", "cta") and (not sh.get("full") or extra) else []),
                               cap_y=(.7 if tiktok else .74), cap_x=(.48 if tiktok else .5), cap_w=(860 if tiktok else 940),
                               accent=data.get("accent") or "#ff4f6d"))

@@ -1,0 +1,662 @@
+{
+ "lang": "ur",
+ "captions": false,
+ "format": "studio",
+ "platform": "tiktok",
+ "vertical": true,
+ "tiktok_format": "podcast",
+ "show": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+ "title": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 \u062f\u0633 \u0641\u06cc\u0635\u062f\u060c \u0635\u0631\u0641 \u0622\u0679\u06be \u0633\u0648 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba",
+ "part": 1,
+ "parts": 1,
+ "music": "calm",
+ "headline": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 10 \u0641\u06cc\u0635\u062f",
+ "narrator": {
+  "voice": "g:Charon",
+  "kokoro": "bm_george",
+  "speed": 1.05
+ },
+ "cast": {
+  "maya": {
+   "name": "Sana",
+   "gender": "female",
+   "voice": "g:Aoede",
+   "kokoro": "af_heart",
+   "speed": 1.05,
+   "style": "sharp, curious, a little sarcastic; asks what the viewer is thinking",
+   "look": {
+    "female": true,
+    "skin": "tan",
+    "hair": "ponytail",
+    "hair_color": "dark_brown",
+    "outfit": "hoodie",
+    "color": "teal",
+    "hat": "headphones",
+    "hat_color": "#2d2d33"
+   }
+  },
+  "leo": {
+   "name": "Ali",
+   "gender": "male",
+   "voice": "g:Charon",
+   "kokoro": "am_puck",
+   "speed": 1.05,
+   "style": "upbeat money nerd who tells the story with energy and real numbers",
+   "look": {
+    "skin": "light",
+    "hair": "curly",
+    "hair_color": "brown",
+    "glasses": "round",
+    "facial": "beard",
+    "outfit": "shirt",
+    "color": "orange",
+    "hat": "headphones",
+    "hat_color": "#2d2d33"
+   }
+  },
+  "wayne": {
+   "name": "Ronald Wayne",
+   "gender": "male",
+   "voice": "g:Iapetus",
+   "kokoro": "am_michael",
+   "look": {
+    "skin": "light",
+    "hair": "balding",
+    "hair_color": "brown",
+    "facial": "beard",
+    "glasses": "square",
+    "outfit": "suit",
+    "color": "brown",
+    "tie": "mustard"
+   },
+   "ages": {
+    "old": {
+     "hair_color": "white",
+     "facial": "beard",
+     "outfit": "sweater",
+     "color": "grey"
+    }
+   }
+  },
+  "jobs": {
+   "name": "Steve Jobs",
+   "gender": "male",
+   "voice": "g:Orus",
+   "kokoro": "am_eric",
+   "look": {
+    "skin": "light",
+    "hair": "long",
+    "hair_color": "black",
+    "facial": "beard",
+    "outfit": "shirt",
+    "color": "white",
+    "color2": "denim"
+   }
+  },
+  "woz": {
+   "name": "Steve Wozniak",
+   "gender": "male",
+   "voice": "g:Achird",
+   "kokoro": "am_fenrir",
+   "look": {
+    "skin": "light",
+    "hair": "curly",
+    "hair_color": "dark_brown",
+    "facial": "beard",
+    "build": "heavy",
+    "outfit": "tshirt",
+    "color": "blue"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "title": "Wayne",
+   "shots": [
+    {
+     "say": "\u0627\u0646\u06cc\u0633 \u0633\u0648 \u0686\u06be\u06c1\u062a\u0631 \u0645\u06cc\u06ba \u0627\u06cc\u06a9 \u0622\u062f\u0645\u06cc \u06a9\u06d2 \u067e\u0627\u0633 \u0627\u06cc\u067e\u0644 \u06a9\u0627 \u062f\u0633 \u0641\u06cc\u0635\u062f \u062a\u06be\u0627\u06d4",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "point_up"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 10 \u0641\u06cc\u0635\u062f"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "\u062a\u0648 \u0622\u062c \u0648\u06c1 \u0627\u0631\u0628 \u067e\u062a\u06cc \u06c1\u0648\u06af\u0627\u06d4",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "smug"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "\u0627\u0633 \u0646\u06d2 \u0628\u0627\u0631\u06c1 \u062f\u0646 \u0628\u0639\u062f \u0628\u06cc\u0686 \u062f\u06cc\u0627\u06d4 \u0635\u0631\u0641 \u0622\u0679\u06be \u0633\u0648 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba\u06d4",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "smug",
+       "pose": "explain"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$800",
+       "at": "\u0622\u0679\u06be"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "\u0622\u0679\u06be \u0633\u0648\u061f \u06cc\u06c1 \u06a9\u0648\u0646 \u06a9\u0631\u062a\u0627 \u06c1\u06d2\u061f",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "shocked",
+       "pose": "shrug"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain",
+       "react": "laugh"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "\u0627\u0633 \u06a9\u0627 \u0646\u0627\u0645 \u062a\u06be\u0627 \u0631\u0648\u0646\u0627\u0644\u0688 \u0648\u06cc\u0646\u06d4",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "point_left"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "\u062c\u0627\u0628\u0632 \u0627\u0648\u0631 \u0648\u0648\u0632\u0646\u06cc\u0627\u06a9 \u06a9\u06d2 \u067e\u0627\u0633 \u0628\u0633 \u0627\u06cc\u06a9 \u06af\u06cc\u0631\u0627\u062c \u0627\u0648\u0631 \u0627\u06cc\u06a9 \u06a9\u0645\u067e\u06cc\u0648\u0679\u0631 \u062a\u06be\u0627\u06d4",
+     "speaker": "leo",
+     "set": "garage",
+     "cast": [
+      {
+       "who": "jobs",
+       "x": 0.3,
+       "pose": "explain",
+       "face": "excited"
+      },
+      {
+       "who": "woz",
+       "x": 0.52,
+       "pose": "crossed",
+       "face": "happy"
+      },
+      {
+       "who": "wayne",
+       "x": 0.76,
+       "face": "thinking"
+      }
+     ],
+     "items": [
+      {
+       "kind": "calendar",
+       "text": "1976",
+       "on": {
+        "x": 0.5,
+        "y": 0.2
+       }
+      }
+     ],
+     "camera": "auto",
+     "vo": true,
+     "head": "\u0627\u067e\u0631\u06cc\u0644 1976"
+    },
+    {
+     "say": "\u0648\u06cc\u0646 \u0627\u06a9\u062a\u0627\u0644\u06cc\u0633 \u0633\u0627\u0644 \u06a9\u06d2 \u062a\u06be\u06d2\u06d4 \u06a9\u0646\u0679\u0631\u06cc\u06a9\u0679 \u0627\u0646\u06c1\u0648\u06ba \u0646\u06d2 \u06c1\u06cc \u0644\u06a9\u06be\u0627\u06d4",
+     "speaker": "leo",
+     "set": "garage",
+     "cast": [
+      {
+       "who": "wayne",
+       "x": 0.5,
+       "pose": "present",
+       "face": "smug",
+       "hold": "contract"
+      }
+     ],
+     "items": [
+      {
+       "kind": "tag",
+       "text": "\u0639\u0645\u0631 41",
+       "at": "\u0627\u06a9\u062a\u0627\u0644\u06cc\u0633",
+       "on": "wayne"
+      }
+     ],
+     "camera": "close:wayne",
+     "vo": true
+    },
+    {
+     "say": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 \u067e\u06c1\u0644\u0627 \u0644\u0648\u06af\u0648 \u0628\u06be\u06cc \u0627\u0646\u06c1\u0648\u06ba \u0646\u06d2 \u06c1\u06cc \u0628\u0646\u0627\u06cc\u0627\u06d4",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "document",
+      "title": "APPLE COMPUTER CO.",
+      "lines": [
+       "Partnership agreement",
+       "Jobs 45%  Wozniak 45%",
+       "Wayne 10%"
+      ],
+      "signature": "R. Wayne"
+     },
+     "head": "\u0633\u0628 \u06a9\u0686\u06be \u0627\u0646\u06c1\u0648\u06ba \u0646\u06d2 \u0644\u06a9\u06be\u0627"
+    },
+    {
+     "say": "\u062a\u0648 \u067e\u06be\u0631 \u0628\u06cc\u0686\u0627 \u06a9\u06cc\u0648\u06ba\u061f",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "thinking",
+       "pose": "think"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "\u0688\u0631\u06d4 \u06c1\u0631 \u067e\u0627\u0631\u0679\u0646\u0631 \u0642\u0631\u0636 \u06a9\u0627 \u0630\u0627\u062a\u06cc \u0637\u0648\u0631 \u067e\u0631 \u0630\u0645\u06c1 \u062f\u0627\u0631 \u062a\u06be\u0627\u06d4",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "worried",
+       "pose": "explain"
+      }
+     ],
+     "items": [
+      {
+       "kind": "stamp",
+       "text": "\u0630\u0627\u062a\u06cc \u0630\u0645\u06c1 \u062f\u0627\u0631\u06cc",
+       "at": "\u0630\u0645\u06c1"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "\u062c\u0627\u0628\u0632 \u0646\u06d2 \u067e\u0631\u0632\u0648\u06ba \u06a9\u06d2 \u0644\u06cc\u06d2 \u067e\u0646\u062f\u0631\u06c1 \u06c1\u0632\u0627\u0631 \u0688\u0627\u0644\u0631 \u0627\u062f\u06be\u0627\u0631 \u0644\u06cc\u06d2 \u062a\u06be\u06d2\u06d4",
+     "speaker": "leo",
+     "set": "garage",
+     "cast": [
+      {
+       "who": "jobs",
+       "x": 0.38,
+       "pose": "give",
+       "face": "excited",
+       "hold": "money"
+      },
+      {
+       "who": "wayne",
+       "x": 0.7,
+       "face": "worried",
+       "react": "scared",
+       "at": "\u067e\u0646\u062f\u0631\u06c1"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$15,000",
+       "at": "\u067e\u0646\u062f\u0631\u06c1",
+       "on": {
+        "x": 0.5,
+        "y": 0.25
+       }
+      }
+     ],
+     "camera": "auto",
+     "vo": true,
+     "head": "15 \u06c1\u0632\u0627\u0631 \u0688\u0627\u0644\u0631 \u0642\u0631\u0636"
+    },
+    {
+     "say": "\u0627\u0646 \u06a9\u06d2 \u067e\u0627\u0633 \u06a9\u06be\u0648\u0646\u06d2 \u06a9\u0648 \u06a9\u0686\u06be \u0646\u06c1\u06cc\u06ba \u062a\u06be\u0627\u06d4 \u0645\u06cc\u0631\u06d2 \u067e\u0627\u0633 \u06af\u06be\u0631 \u062a\u06be\u0627\u06d4",
+     "speaker": "wayne",
+     "set": "garage",
+     "cast": [
+      {
+       "who": "wayne",
+       "x": 0.5,
+       "face": "worried",
+       "pose": "shrug"
+      }
+     ],
+     "items": [],
+     "camera": "close:wayne",
+     "vo": false
+    },
+    {
+     "say": "\u0628\u0627\u0631\u06c1 \u062f\u0646 \u0628\u0639\u062f \u0648\u06c1 \u0646\u06a9\u0644 \u06af\u0626\u06d2\u06d4 \u0622\u0679\u06be \u0633\u0648 \u0688\u0627\u0644\u0631 \u0644\u06d2 \u06a9\u0631\u06d4",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "check",
+      "to": "Ronald Wayne",
+      "amount": "$800"
+     },
+     "head": "\u0628\u0627\u0631\u06c1 \u062f\u0646 \u0628\u0639\u062f"
+    },
+    {
+     "say": "\u0627\u0648\u0631 \u0627\u06cc\u067e\u0644... \u0627\u06cc\u067e\u0644 \u0628\u0646 \u06af\u06cc\u0627\u06d4",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "unimpressed"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "laugh",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "\u0622\u062c \u0648\u06c1 \u062f\u0633 \u0641\u06cc\u0635\u062f\u061f \u06a9\u0627\u063a\u0630 \u067e\u0631 \u0633\u06cc\u0646\u06a9\u0691\u0648\u06ba \u0627\u0631\u0628 \u0688\u0627\u0644\u0631\u06d4",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "excited",
+       "pose": "point_up"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "\u0633\u06cc\u0646\u06a9\u0691\u0648\u06ba \u0627\u0631\u0628 \u0688\u0627\u0644\u0631"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "\u0645\u06cc\u06ba \u062a\u0648 \u06a9\u0628\u06be\u06cc \u0633\u0648 \u0646\u06c1 \u067e\u0627\u062a\u06cc\u06d4",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "sad",
+       "pose": "facepalm"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "\u0627\u0648\u0631 \u0633\u0646\u0648\u06d4 \u06a9\u0646\u0679\u0631\u06cc\u06a9\u0679 \u0627\u0646 \u06a9\u06d2 \u067e\u0627\u0633 \u06c1\u06cc \u0631\u06c1\u0627\u06d4",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "smug",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:leo"
+    },
+    {
+     "say": "\u0628\u0639\u062f \u0645\u06cc\u06ba \u0648\u06c1 \u06a9\u0627\u063a\u0630\u0627\u062a \u067e\u0627\u0646\u0686 \u0633\u0648 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba \u0628\u06cc\u0686 \u062f\u06cc\u06d2\u06d4",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "document",
+      "title": "\u0627\u0635\u0644 \u06a9\u0646\u0679\u0631\u06cc\u06a9\u0679",
+      "lines": [
+       "\u0648\u06cc\u0646 \u0646\u06d2 \u0628\u06cc\u0686\u0627",
+       "500 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba"
+      ],
+      "signature": "R. Wayne"
+     },
+     "head": "500 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba \u0628\u06cc\u0686\u0627"
+    },
+    {
+     "say": "\u062f\u0648 \u06c1\u0632\u0627\u0631 \u06af\u06cc\u0627\u0631\u06c1 \u0645\u06cc\u06ba \u0648\u06c1\u06cc \u06a9\u0627\u063a\u0630\u0627\u062a \u067e\u0646\u062f\u0631\u06c1 \u0644\u0627\u06a9\u06be \u0646\u0648\u06d2 \u06c1\u0632\u0627\u0631 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba \u0628\u06a9\u06d2\u06d4",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "newspaper",
+      "title": "\u0631\u0648\u0632\u0646\u0627\u0645\u06c1 \u062e\u0628\u0631\u06cc\u06ba",
+      "headline": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 \u06a9\u0646\u0679\u0631\u06cc\u06a9\u0679 1.59 \u0645\u0644\u06cc\u0646 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba \u0646\u06cc\u0644\u0627\u0645"
+     },
+     "head": "2011 \u0646\u06cc\u0644\u0627\u0645\u06cc"
+    },
+    {
+     "say": "\u06cc\u0639\u0646\u06cc \u0627\u06cc\u06a9 \u06c1\u06cc \u06a9\u0627\u063a\u0630 \u067e\u0631 \u062f\u0648 \u0628\u0627\u0631 \u0646\u0642\u0635\u0627\u0646\u061f",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "shocked",
+       "pose": "shrug"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "smug",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "\u0627\u0648\u0631 \u0648\u06c1 \u06a9\u06c1\u062a\u06d2 \u06c1\u06cc\u06ba \u0627\u0646\u06c1\u06cc\u06ba \u06a9\u0648\u0626\u06cc \u067e\u0686\u06be\u062a\u0627\u0648\u0627 \u0646\u06c1\u06cc\u06ba\u06d4",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "neutral",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:leo"
+    },
+    {
+     "say": "\u0645\u06cc\u0631\u06d2 \u067e\u0627\u0633 \u062c\u0648 \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u062a\u06be\u06cc\u06ba\u060c \u0627\u0646 \u06a9\u06d2 \u062d\u0633\u0627\u0628 \u0633\u06d2 \u0641\u06cc\u0635\u0644\u06c1 \u0679\u06be\u06cc\u06a9 \u062a\u06be\u0627\u06d4",
+     "speaker": "wayne",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "wayne",
+       "x": 0.5,
+       "age": "old",
+       "face": "happy",
+       "pose": "shrug"
+      }
+     ],
+     "items": [],
+     "camera": "close:wayne",
+     "vo": false
+    },
+    {
+     "say": "\u0633\u0686 \u0628\u062a\u0627\u0626\u06cc\u06ba... \u0622\u067e \u0631\u06a9 \u062c\u0627\u062a\u06d2\u061f",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "thinking",
+       "pose": "point"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    }
+   ]
+  }
+ ],
+ "cta_text": "\u0622\u067e \u0631\u06a9 \u062c\u0627\u062a\u06d2\u061f",
+ "cta_sub": "\u06a9\u0645\u0646\u0679 \u0645\u06cc\u06ba \u0628\u062a\u0627\u0626\u06cc\u06ba",
+ "cta_say": "\u06a9\u0645\u0646\u0679 \u0645\u06cc\u06ba \u0628\u062a\u0627\u0626\u06cc\u06ba\u06d4",
+ "thumbnail": {
+  "text": "\u0635\u0631\u0641 $800",
+  "who": "wayne",
+  "face": "shocked"
+ },
+ "tiktok": {
+  "caption": "1976 \u0645\u06cc\u06ba \u0627\u0633 \u06a9\u06d2 \u067e\u0627\u0633 \u0627\u06cc\u067e\u0644 \u06a9\u0627 \u062f\u0633 \u0641\u06cc\u0635\u062f \u062a\u06be\u0627\u06d4 \u0628\u0627\u0631\u06c1 \u062f\u0646 \u0628\u0639\u062f \u0622\u0679\u06be \u0633\u0648 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba \u0628\u06cc\u0686 \u062f\u06cc\u0627... \u067e\u06be\u0631 \u0627\u0648\u0631 \u0628\u0631\u0627 \u06c1\u0648\u0627",
+  "hashtags": [
+   "#\u0627\u06cc\u067e\u0644",
+   "#\u067e\u06cc\u0633\u06c1",
+   "#apple",
+   "#urdu",
+   "#business"
+  ],
+  "hook_text": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 10 \u0641\u06cc\u0635\u062f",
+  "yt_title": "He Sold 10% of Apple for $800 (Then Lost Again)",
+  "next": "The Apple co-founder nobody talks about"
+ },
+ "seo": {
+  "title": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 \u062f\u0633 \u0641\u06cc\u0635\u062f\u060c \u0635\u0631\u0641 \u0622\u0679\u06be \u0633\u0648 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba",
+  "tags": [
+   "ronald wayne",
+   "apple",
+   "steve jobs",
+   "money story"
+  ]
+ },
+ "made_by": "sample"
+}
