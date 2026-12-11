@@ -31,7 +31,13 @@ COMMON = """TIKTOK RULES (finance niche, 9:16, cartoon):
   The first shot also shows the hook as on-screen text: an item {"kind": "big", "text": "3-6 WORDS"}.
 - No intro, no greeting, no "in this video", no "let me tell you". Start inside the action.
 - Every 2-3 seconds something new on screen (new shot, a number popping, a reaction, a chart).
-- Short spoken lines: 4-10 words per shot. Simple English a 14-year-old understands. Money numbers always on screen.
+- Short spoken lines: 4-9 words per shot. Simple English a 14-year-old understands. Money numbers always on screen.
+- PHONE LAYOUT (the engine builds it from your shots):
+  * a shot with ONE person and camera close:<who>  -> that person fills the phone screen.
+  * a podcast desk shot with camera "two_shot"      -> split screen, both hosts stacked (use it for quick back-and-forth).
+  * any scene with 2+ people, a wide camera, or a "full" chart/document -> a clean picture in the middle with a big
+    headline above it: give these shots "head": "1-4 WORDS" (e.g. "2008 CRASH", "THE BET", "$2.2M CHECK").
+  Mix the three: never more than 3 shots in a row with the same layout.
 - An open question in the first 5 seconds that is only answered near the end.
 - Around 60% one twist line.
 - Never say or show: TikTok, YouTube, subscribe, follow, like, channel, link in bio, "part of a series on..." -
@@ -49,7 +55,8 @@ FMT_RULES = {
     "podcast": """FORMAT: CARTOON PODCAST CLIP. Two hosts at a podcast desk: "leo" (tells the story / explains) and "maya" (reacts,
 asks the viewer's questions, makes the joke). NO narrator lines - every line is spoken by "leo" or "maya".
 - Every talking shot: "set": "podcast_studio", "sign": SHOW NAME, cast: [{"who": "maya", "x": 0.33}, {"who": "leo", "x": 0.67}]
-  (both always in the cast, even in close-ups), camera mostly close:<speaker>, every 3-4 lines a two_shot.
+  (both always in the cast), camera close:<speaker> most of the time, sometimes close:<listener> for a reaction
+  (react face on a word), and "two_shot" for fast banter.
 - Listeners REACT (react + at on a word: shocked, laughing, skeptical...).
 - Every 3-4 lines a CUTAWAY while the host keeps talking: "vo": true, "full": a chart / list / document / newspaper / check,
   OR a story scene in another set with the real people acting (the host's voice continues over it).
@@ -90,7 +97,7 @@ def _plan(key, topic, fmt, parts, res, show):
 RESEARCH (only these facts): {json.dumps(res, ensure_ascii=False)[:14000]}
 {COMMON}
 {FMT_RULES[fmt]}
-Each part is 60-80 seconds and must work ALONE (someone who never saw part 1 still understands), but every part except the
+Each part is about 60 seconds and must work ALONE (someone who never saw part 1 still understands), but every part except the
 last ends on a cliffhanger that makes people want the next part.
 Return ONLY JSON:
 {{"series_title": "", "show_name": "{show or 'MONEY TALK'}",
@@ -117,7 +124,7 @@ FACTS: {json.dumps({k: res.get(k) for k in ("timeline", "numbers", "quotes")}, e
 {W.VISUAL_RULES}
 {W.schema_doc()}
 
-150-190 spoken words, 18-28 shots, 4-10 words per shot. {"End on the cliffhanger." if part < parts else "End on the strongest line of the whole series."}
+ONE MINUTE: 140-160 spoken words in total (55-65 seconds), 20-26 shots, 4-9 words per shot. {"End on the cliffhanger." if part < parts else "End on the strongest line of the whole series."}
 Return ONLY JSON:
 {{"title": "under 60 chars", "chapters": [{{"title": "", "shots": [SHOT, ...]}}],
  "tiktok": {{"caption": "1-2 lines that make people watch to the end (no hashtags here)", "hashtags": ["3-5 hashtags, niche + broad"],
@@ -156,7 +163,9 @@ def write_tiktok(key, topic, fmt="story", parts=1, out_dir=None, progress=None, 
                 "narrator": {"voice": voice, "kokoro": "bm_george", "speed": 1.15,
                              "style": "gripping, warm, fast-paced storyteller"},
                 "cast": cast, "chapters": js.get("chapters"), "tiktok": js.get("tiktok") or {},
-                "thumbnail": js.get("thumbnail") or {}, "seo": js.get("seo") or {}, "made_by": "tiktok-writer"}
+                "thumbnail": js.get("thumbnail") or {}, "seo": js.get("seo") or {}, "made_by": "tiktok-writer",
+                "show": pl.get("show_name") or show or "MONEY TALK",
+                "headline": (js.get("tiktok") or {}).get("hook_text") or ""}
         if fmt == "podcast":
             for ch in data["chapters"]:
                 for sh in ch.get("shots") or []:

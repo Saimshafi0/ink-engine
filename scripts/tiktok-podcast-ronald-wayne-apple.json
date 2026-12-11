@@ -1,0 +1,659 @@
+{
+ "format": "studio",
+ "platform": "tiktok",
+ "vertical": true,
+ "tiktok_format": "podcast",
+ "show": "MONEY TALK",
+ "title": "He Sold 10% of Apple for $800",
+ "part": 1,
+ "parts": 1,
+ "music": "calm",
+ "headline": "10% OF APPLE",
+ "narrator": {
+  "voice": "g:Charon",
+  "kokoro": "bm_george"
+ },
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "gender": "female",
+   "voice": "g:Kore",
+   "kokoro": "af_heart",
+   "speed": 1.12,
+   "style": "sharp, curious, a little sarcastic; asks what the viewer is thinking",
+   "look": {
+    "female": true,
+    "skin": "tan",
+    "hair": "ponytail",
+    "hair_color": "dark_brown",
+    "outfit": "hoodie",
+    "color": "teal",
+    "hat": "headphones",
+    "hat_color": "#2d2d33"
+   }
+  },
+  "leo": {
+   "name": "Leo",
+   "gender": "male",
+   "voice": "g:Puck",
+   "kokoro": "am_puck",
+   "speed": 1.12,
+   "style": "upbeat money nerd who tells the story with energy and real numbers",
+   "look": {
+    "skin": "light",
+    "hair": "curly",
+    "hair_color": "brown",
+    "glasses": "round",
+    "facial": "beard",
+    "outfit": "shirt",
+    "color": "orange",
+    "hat": "headphones",
+    "hat_color": "#2d2d33"
+   }
+  },
+  "wayne": {
+   "name": "Ronald Wayne",
+   "gender": "male",
+   "voice": "g:Iapetus",
+   "kokoro": "am_michael",
+   "look": {
+    "skin": "light",
+    "hair": "balding",
+    "hair_color": "brown",
+    "facial": "beard",
+    "glasses": "square",
+    "outfit": "suit",
+    "color": "brown",
+    "tie": "mustard"
+   },
+   "ages": {
+    "old": {
+     "hair_color": "white",
+     "facial": "beard",
+     "outfit": "sweater",
+     "color": "grey"
+    }
+   }
+  },
+  "jobs": {
+   "name": "Steve Jobs",
+   "gender": "male",
+   "voice": "g:Orus",
+   "kokoro": "am_eric",
+   "look": {
+    "skin": "light",
+    "hair": "long",
+    "hair_color": "black",
+    "facial": "beard",
+    "outfit": "shirt",
+    "color": "white",
+    "color2": "denim"
+   }
+  },
+  "woz": {
+   "name": "Steve Wozniak",
+   "gender": "male",
+   "voice": "g:Achird",
+   "kokoro": "am_fenrir",
+   "look": {
+    "skin": "light",
+    "hair": "curly",
+    "hair_color": "dark_brown",
+    "facial": "beard",
+    "build": "heavy",
+    "outfit": "tshirt",
+    "color": "blue"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "title": "Wayne",
+   "shots": [
+    {
+     "say": "In 1976, one man owned ten percent of Apple.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "point_up"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "10% OF APPLE"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "So he's a billionaire now.",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "smug"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "He sold it twelve days later. For eight hundred dollars.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "smug",
+       "pose": "explain"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$800",
+       "at": "eight"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "Eight hundred? Who does that?",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "shocked",
+       "pose": "shrug"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain",
+       "react": "laugh"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "His name? Ronald Wayne.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "point_left"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "Jobs and Wozniak had a garage and a computer.",
+     "speaker": "leo",
+     "set": "garage",
+     "cast": [
+      {
+       "who": "jobs",
+       "x": 0.3,
+       "pose": "explain",
+       "face": "excited"
+      },
+      {
+       "who": "woz",
+       "x": 0.52,
+       "pose": "crossed",
+       "face": "happy"
+      },
+      {
+       "who": "wayne",
+       "x": 0.76,
+       "face": "thinking"
+      }
+     ],
+     "items": [
+      {
+       "kind": "calendar",
+       "text": "1976",
+       "on": {
+        "x": 0.5,
+        "y": 0.2
+       }
+      }
+     ],
+     "camera": "auto",
+     "vo": true,
+     "head": "APRIL 1976"
+    },
+    {
+     "say": "Wayne was forty-one. He wrote their contract.",
+     "speaker": "leo",
+     "set": "garage",
+     "cast": [
+      {
+       "who": "wayne",
+       "x": 0.5,
+       "pose": "present",
+       "face": "smug",
+       "hold": "contract"
+      }
+     ],
+     "items": [
+      {
+       "kind": "tag",
+       "text": "AGE 41",
+       "at": "forty",
+       "on": "wayne"
+      }
+     ],
+     "camera": "close:wayne",
+     "vo": true
+    },
+    {
+     "say": "He even drew Apple's first logo.",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "document",
+      "title": "APPLE COMPUTER CO.",
+      "lines": [
+       "Partnership agreement",
+       "Jobs 45%  Wozniak 45%",
+       "Wayne 10%"
+      ],
+      "signature": "R. Wayne"
+     },
+     "head": "HE WROTE IT"
+    },
+    {
+     "say": "Then why sell?",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "thinking",
+       "pose": "think"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "Fear. Partners were personally on the hook for debts.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "worried",
+       "pose": "explain"
+      }
+     ],
+     "items": [
+      {
+       "kind": "stamp",
+       "text": "PERSONALLY LIABLE",
+       "at": "hook"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "Jobs just borrowed fifteen thousand dollars for parts.",
+     "speaker": "leo",
+     "set": "garage",
+     "cast": [
+      {
+       "who": "jobs",
+       "x": 0.38,
+       "pose": "give",
+       "face": "excited",
+       "hold": "money"
+      },
+      {
+       "who": "wayne",
+       "x": 0.7,
+       "face": "worried",
+       "react": "scared",
+       "at": "fifteen"
+      }
+     ],
+     "items": [
+      {
+       "kind": "price",
+       "text": "$15,000",
+       "at": "fifteen",
+       "on": {
+        "x": 0.5,
+        "y": 0.25
+       }
+      }
+     ],
+     "camera": "auto",
+     "vo": true,
+     "head": "$15,000 LOAN"
+    },
+    {
+     "say": "They have nothing to lose. I have a house.",
+     "speaker": "wayne",
+     "set": "garage",
+     "cast": [
+      {
+       "who": "wayne",
+       "x": 0.5,
+       "face": "worried",
+       "pose": "shrug"
+      }
+     ],
+     "items": [],
+     "camera": "close:wayne",
+     "vo": false
+    },
+    {
+     "say": "Twelve days in, he cashed out. Eight hundred dollars.",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "check",
+      "to": "Ronald Wayne",
+      "amount": "$800"
+     },
+     "head": "12 DAYS LATER"
+    },
+    {
+     "say": "And Apple became... Apple.",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "unimpressed"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "laugh",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "Ten percent today? Hundreds of billions, on paper.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "excited",
+       "pose": "point_up"
+      }
+     ],
+     "items": [
+      {
+       "kind": "big",
+       "text": "$100s OF BILLIONS"
+      }
+     ],
+     "camera": "close:leo"
+    },
+    {
+     "say": "I'd never sleep again.",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "sad",
+       "pose": "facepalm"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    },
+    {
+     "say": "It gets worse. He kept the contract.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "smug",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:leo"
+    },
+    {
+     "say": "Later, he sold those papers for five hundred dollars.",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "document",
+      "title": "THE ORIGINAL CONTRACT",
+      "lines": [
+       "Sold by Wayne",
+       "for $500"
+      ],
+      "signature": "R. Wayne"
+     },
+     "head": "SOLD FOR $500"
+    },
+    {
+     "say": "In 2011, they sold for $1.59 million.",
+     "speaker": "leo",
+     "vo": true,
+     "cast": [],
+     "items": [],
+     "full": {
+      "kind": "newspaper",
+      "title": "THE DAILY NEWS",
+      "headline": "APPLE CONTRACT SELLS FOR $1.59 MILLION"
+     },
+     "head": "2011 AUCTION"
+    },
+    {
+     "say": "He lost twice? On the same paper?",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "shocked",
+       "pose": "shrug"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "smug",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "two_shot"
+    },
+    {
+     "say": "He says he has no regrets.",
+     "speaker": "leo",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "neutral"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "neutral",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:leo"
+    },
+    {
+     "say": "I made the best decision with the information I had.",
+     "speaker": "wayne",
+     "set": "living_room",
+     "cast": [
+      {
+       "who": "wayne",
+       "x": 0.5,
+       "age": "old",
+       "face": "happy",
+       "pose": "shrug"
+      }
+     ],
+     "items": [],
+     "camera": "close:wayne",
+     "vo": false
+    },
+    {
+     "say": "Honestly... would you have stayed?",
+     "speaker": "maya",
+     "set": "podcast_studio",
+     "sign": "MONEY TALK",
+     "cast": [
+      {
+       "who": "maya",
+       "x": 0.33,
+       "face": "thinking",
+       "pose": "point"
+      },
+      {
+       "who": "leo",
+       "x": 0.67,
+       "face": "happy",
+       "pose": "explain"
+      }
+     ],
+     "items": [],
+     "camera": "close:maya"
+    }
+   ]
+  }
+ ],
+ "cta_text": "WOULD YOU HAVE STAYED?",
+ "cta_sub": "COMMENT BELOW",
+ "cta_say": "Tell me in the comments.",
+ "thumbnail": {
+  "text": "SOLD FOR $800",
+  "who": "wayne",
+  "face": "shocked"
+ },
+ "tiktok": {
+  "caption": "He owned 10% of Apple in 1976. He sold it 12 days later for $800. Then it got worse...",
+  "hashtags": [
+   "#apple",
+   "#stevejobs",
+   "#money",
+   "#finance",
+   "#business"
+  ],
+  "hook_text": "10% OF APPLE",
+  "yt_title": "He Sold 10% of Apple for $800 (Then Lost Again)",
+  "next": "The Apple co-founder nobody talks about"
+ },
+ "seo": {
+  "title": "He Sold 10% of Apple for $800",
+  "tags": [
+   "ronald wayne",
+   "apple",
+   "steve jobs",
+   "money story"
+  ]
+ },
+ "made_by": "sample"
+}

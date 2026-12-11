@@ -22,7 +22,7 @@ SHOT = {"say": "spoken line", "speaker": "narrator" | cast key,
         "camera": "auto|wide|push|pull|pan_left|pan_right|crash|tilt_up|tilt_down|static|close:<who>",
         "mood", "fx", "light", "sfx", "music", "transition"}
 """
-import os, json, re, time, shutil, hashlib, traceback
+import subprocess, os, json, re, time, shutil, hashlib, traceback
 import numpy as np
 from .. import voice as V
 from .. import audio as A
@@ -114,6 +114,44 @@ def normalize(data):
     return data
 
 
+PODCAST_CLOSE = ("close", "closeup", "close_up", "face")
+
+
+def direct_vertical(sh, data, seen, first):
+    """Decide how a shot is laid out on a phone screen. Returns (shot, extra task fields)."""
+    if sh.get("type") in ("card", "cta"):
+        return sh, {}
+    cast = [c for c in (sh.get("cast") or []) if isinstance(c, dict) and c.get("who")]
+    cam = str(sh.get("camera") or "auto").lower()
+    cam_kind, _, cam_who = cam.partition(":")
+    setname = sh.get("set") if isinstance(sh.get("set"), str) else ""
+    podcast = str(setname or "").startswith("podcast") and not sh.get("full") and not sh.get("vo")
+    sp = sh.get("speaker") or "narrator"
+    names = {k: (v.get("name") or k) for k, v in (data.get("cast") or {}).items()}
+    brand = str(data.get("show") or data.get("brand") or "")
+    if podcast and cast:
+        hosts = [c["who"] for c in sorted(cast, key=lambda c: float(c.get("x", .5)))]
+        if len(hosts) >= 2 and cam_kind in ("two_shot", "wide", "auto", "medium", "establishing", "static", "pull"):
+            return sh, dict(layout="split", pair=(hosts[0], hosts[1]), cap_y=.5)
+        who = cam_who if cam_who in hosts else (sp if sp in hosts else hosts[0])
+        one = dict(next(c for c in cast if c["who"] == who), x=.5)
+        sh2 = dict(sh, cast=[one], camera="close:" + who)
+        ex = dict(layout="single", cap_y=.72)
+        if who not in seen:
+            seen.add(who)
+            ex["tag"] = names.get(who, who)
+        return sh2, ex
+    wide = cam_kind in ("wide", "establishing", "full")
+    if sh.get("full") or len(cast) >= 2 or wide or not cast:
+        head = sh.get("head") or (data.get("headline") if first else "") or ""
+        if not head:
+            for it in sh.get("items") or []:
+                if isinstance(it, dict) and it.get("kind") in ("calendar",) and it.get("text"):
+                    head = str(it["text"])
+        return sh, dict(layout="panel", head=head or data.get("headline") or "", brand=brand, cap_y=.7)
+    return sh, dict(layout="single", cap_y=.72)
+
+
 def flat_shots(data):
     out = []
     for ci, ch in enumerate(data["chapters"]):
@@ -178,6 +216,8 @@ def make_audio(data, flat, settings, log=print, progress=None):
         voice, style, fallback = _voice_for(data, sp, gem, age)
         V.GEMINI_STYLE = style
         gap_before = .25 if prev_sp is not None and prev_sp != sp else .12
+        if data.get("tiktok_format") == "podcast" or data.get("snappy"):
+            gap_before = .08            # podcast clips: people answer fast, no dead air
         if prev_sp is not None:
             pieces.append(np.zeros(int(gap_before * V.SR), np.float32))
             t += gap_before
@@ -308,8 +348,16 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
         os.makedirs(work, exist_ok=True)
         groups = R.caption_groups([dict(w=w["w"], s=w["s"], e=w["e"]) for w in words], max_words=3, max_chars=16) if vert else []
         tasks = []
+        seen_hosts, first_done = set(), False
+        if not data.get("headline"):
+            data["headline"] = (data.get("tiktok") or {}).get("hook_text") or (data.get("thumbnail") or {}).get("text") or ""
         for i, f in enumerate(flat):
             sh = f["shot"]
+            extra = {}
+            if vert:
+                sh, extra = direct_vertical(sh, data, seen_hosts, not first_done)
+                if sh.get("type") not in ("card", "cta"):
+                    first_done = True
             n = f["f1"] - f["f0"]
             t0 = f["f0"] / FPS
             env = None
@@ -317,14 +365,17 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
                 env = R.mouth_envelope(audio, t0, n)
                 env = [float(x) for x in env]
             rel = [(R._norm_word(w["w"]), round(w["s"] - t0, 3)) for w in f.get("words", [])]
-            key = hashlib.sha1((json.dumps(sh, sort_keys=True) + json.dumps(rel) + f"st3{n}{OW}x{OH}{tiktok}" +
+            key = hashlib.sha1((json.dumps(sh, sort_keys=True) + json.dumps(rel) + f"st4{n}{OW}x{OH}{tiktok}" + json.dumps(extra, sort_keys=True, default=str) +
                                 json.dumps(data["cast"], sort_keys=True)).encode()).hexdigest()[:12]
-            tasks.append(dict(idx=i, shot=sh, frames=n, W=OW, H=OH, out=os.path.join(work, f"s_{i:04d}_{key}.mp4"), reuse=True,
+            t_ = (dict(idx=i, shot=sh, frames=n, W=OW, H=OH, out=os.path.join(work, f"s_{i:04d}_{key}.mp4"), reuse=True,
                               words=rel, cast=data["cast"], env=env, seed=i * 7 + 1, set_seed=(f["chapter"] * 31 + 7),
                               t0=t0, stopfile=pr.stop, gemini_key=settings.get("gemini_key"),
                               groups=([g for g in groups if g[-1]["e"] + .7 >= t0 and g[0]["s"] - .1 <= f["f1"] / FPS]
-                                      if vert and sh.get("type") not in ("card", "cta") and not sh.get("full") else []),
-                              cap_y=(.7 if tiktok else .74), cap_x=(.47 if tiktok else .5), cap_w=(840 if tiktok else 960)))
+                                      if vert and sh.get("type") not in ("card", "cta") and (not sh.get("full") or extra) else []),
+                              cap_y=(.7 if tiktok else .74), cap_x=(.48 if tiktok else .5), cap_w=(860 if tiktok else 940),
+                              accent=data.get("accent") or "#ff4f6d"))
+            t_.update(extra)
+            tasks.append(t_)
         pr.set(4, 0, f"{len(tasks)} shots")
         res = run_pool(tasks, progress=lambda fr: pr.set(4, fr, f"{int(fr * len(tasks))}/{len(tasks)} shots"))
         segs = [res[i] for i in range(len(tasks))]
@@ -337,6 +388,8 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
                 evs.append((t0 + .05 + k * .3, kind))
             if sh.get("type") == "card" or (i and flat[i - 1]["chapter"] != f["chapter"]):
                 evs.append((max(0.0, t0 - .1), "whoosh"))
+            elif vert and i and tasks[i].get("layout") != tasks[i - 1].get("layout"):
+                evs.append((max(0.0, t0 - .08), "whoosh"))       # a soft swoosh when the picture style changes
             last_pop = -9.0
             for (te, kind) in R.segment_events(tasks[i]["out"]):
                 if t0 + te - last_pop > .6:          # a few soft pops, never a wall of sound
@@ -349,9 +402,18 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
                                     "sad": "sad"}.get(str(sh.get("mood") or ""), None)
             moods.append((f["f0"] / FPS, f["f1"] / FPS, A.norm_music(m or data.get("music", "calm"))))
         amb = [(f["f0"] / FPS, f["f1"] / FPS, str(f["shot"]["ambience"])) for f in flat if f["shot"].get("ambience")]
-        mixd = A.mix(audio, sorted(evs), music_db=(-26.0 if vert else -25.0), seed=3, moods=moods, ambience=amb if not vert else [])
+        mdb = float(data.get("music_db") or (-31.0 if data.get("tiktok_format") == "podcast" else (-26.0 if vert else -25.0)))
+        mixd = A.mix(audio, sorted(evs), music_db=mdb, seed=3, moods=moods, ambience=amb if not vert else [])
         wav = os.path.join(work, "audio.wav")
         A.write_wav(wav, mixd)
+        if vert:
+            # phone loudness: clean low end, gentle compression, -14 LUFS like the big channels
+            w2 = os.path.join(work, "audio_ln.wav")
+            r_ = subprocess.run([R.ffmpeg_bin(), "-v", "error", "-y", "-i", wav, "-af",
+                                 "highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=8:release=120:makeup=2,"
+                                 "loudnorm=I=-14:TP=-1.5:LRA=8", "-ar", str(V.SR), w2], capture_output=True)
+            if r_.returncode == 0 and os.path.exists(w2):
+                wav = w2
         pr.set(6)
         mp4 = os.path.join(folder, "short.mp4" if vert else "video.mp4")
         R.concat(segs, wav, mp4, work)

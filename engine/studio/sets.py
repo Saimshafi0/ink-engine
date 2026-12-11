@@ -233,14 +233,20 @@ def _chairs(gy, n=6, color="#c4453a"):
 PODCAST_TOP = 175
 
 
-def _podcast_desk(cx, gy, w=1500):
+def _podcast_desk(cx, gy, w=1500, show=""):
     top = gy - PODCAST_TOP
     x = cx - w / 2
-    return (f'<path d="M{x},{top + 30} L{x + w},{top + 30} L{x + w - 60},{gy + 40} L{x + 60},{gy + 40} Z" fill="#3a2f2a" stroke="{INK}" stroke-width="6"/>'
+    logo = ""
+    if show:
+        fs = _fit(show.upper(), 440, 60)
+        logo = (f'<rect x="{cx - 250}" y="{top + 122}" width="500" height="86" rx="16" fill="#1d1e27" stroke="{INK}" stroke-width="5"/>'
+                + _txt(cx, top + 178, show.upper(), fs, "#ff8fbf", "Bangers", "400"))
+    return (f'<path d="M{x},{top + 30} L{x + w},{top + 30} L{x + w - 40},{gy + 330} L{x + 40},{gy + 330} Z" fill="#3a2f2a" stroke="{INK}" stroke-width="6"/>'
             f'<rect x="{x + 60}" y="{top + 90}" width="{w - 120}" height="14" fill="#ff4fa0" opacity=".8"/>'
+            f'<rect x="{x + 60}" y="{top + 300}" width="{w - 120}" height="8" fill="#3fd0ff" opacity=".5"/>'
             f'<rect x="{x - 20}" y="{top}" width="{w + 40}" height="34" rx="8" fill="#5c4a3e" stroke="{INK}" stroke-width="6"/>'
-            f'<rect x="{cx - 70}" y="{top - 40}" width="140" height="44" rx="6" fill="#2b2b30" stroke="{INK}" stroke-width="5"/>'
-            + "".join(f'<circle cx="{cx - 45 + q * 30}" cy="{top - 18}" r="7" fill="{c_}"/>' for q, c_ in enumerate(["#5ad16a", "#ffd23a", "#ff4f4f", "#4ac0ff"])))
+            f'<rect x="{cx + 330}" y="{top - 40}" width="140" height="44" rx="6" fill="#2b2b30" stroke="{INK}" stroke-width="5"/>'
+            + "".join(f'<circle cx="{cx + 355 + q * 30}" cy="{top - 18}" r="7" fill="{c_}"/>' for q, c_ in enumerate(["#5ad16a", "#ffd23a", "#ff4f4f", "#4ac0ff"])))
 
 
 def mic_svg(face=1):
@@ -421,9 +427,10 @@ PRESETS = {
     "boardroom": {"kind": "interior", "wall": "wood", "wall_color": "#8a5a36", "floor": "carpet", "window": "day", "decor": ["frame", "chart"], "furniture": "table"},
     "newsroom": {"kind": "interior", "wall": "plain", "wall_color": "#e9c95a", "floor": "wood", "window": "day", "decor": ["sign:CITY DESK", "clock"], "furniture": "desk"},
     "courtroom": {"kind": "interior", "wall": "wood", "wall_color": "#8a5a36", "floor": "wood", "window": "none", "decor": ["flag", "clock"], "furniture": "podium"},
-    "podcast_studio": {"kind": "interior", "wall": "foam", "wall_color": "#2b2f3d", "floor": "carpet", "window": "none", "decor": ["neon:", "plant", "shelf_glow"], "furniture": "podcast_desk"},
+    "podcast_studio": {"kind": "interior", "wall": "foam", "wall_color": "#2b2f3d", "floor": "carpet", "window": "none", "decor": ["tubes", "neon:", "plant", "shelf_glow"], "furniture": "podcast_desk"},
     "podcast_warm": {"kind": "interior", "wall": "brick", "wall_color": "#8a4a3a", "floor": "wood", "window": "none", "decor": ["neon:", "bookshelf", "plant"], "furniture": "podcast_desk"},
     "explainer": {"kind": "interior", "wall": "plain", "wall_color": "#f3e6c9", "floor": "wood", "window": "none", "decor": ["chart", "plant"], "furniture": "none"},
+    "garage": {"kind": "interior", "wall": "brick", "wall_color": "#b49a7c", "floor": "concrete", "window": "day", "decor": ["shelves:jars", "poster:APPLE I"], "furniture": "table"},
     "stage": {"kind": "interior", "wall": "curtain", "wall_color": "#7a2626", "floor": "wood", "window": "none", "decor": [], "furniture": "table_red"},
     "hearing": {"kind": "interior", "wall": "wood", "wall_color": "#6e4a32", "floor": "carpet", "window": "none", "decor": ["sign:"], "furniture": "desk"},
     "hospital": {"kind": "interior", "wall": "plain", "wall_color": "#e3efe9", "floor": "tile", "window": "day", "decor": ["clock"], "furniture": "bed"},
@@ -497,6 +504,7 @@ def build(spec, sign=None, time=None, seed=1):
     s = norm(spec)
     if sign:
         s["sign"] = sign
+    s["_show"] = s.get("sign") or ""
     if time:
         s["window"] = time if s.get("kind") == "interior" and s.get("window", "day") != "none" else s.get("window")
         s["sky"] = time if s.get("kind") == "exterior" else s.get("sky")
@@ -628,9 +636,18 @@ def _interior(s, seed):
             t = (big_sign or arg or "ON AIR").upper()
             big_sign = None
             fs = _fit(t, 760, 110)
-            far.append(f'<rect x="560" y="120" width="800" height="170" rx="30" fill="#1a1c26" stroke="{INK}" stroke-width="6"/>'
-                       + _txt(960, 238, t, fs, "#ff4fa0", "Bangers", "400", extra='stroke="#ff4fa0" stroke-width="10" stroke-opacity=".35"')
-                       + _txt(960, 238, t, fs, "#ffd6ec", "Bangers", "400"))
+            nx = 470                      # left of centre: never behind a close-up head
+            far.append(f'<rect x="{nx - 400}" y="120" width="800" height="170" rx="30" fill="#1a1c26" stroke="{INK}" stroke-width="6"/>'
+                       + _txt(nx, 238, t, fs, "#ff4fa0", "Bangers", "400", extra='stroke="#ff4fa0" stroke-width="10" stroke-opacity=".35"')
+                       + _txt(nx, 238, t, fs, "#ffd6ec", "Bangers", "400"))
+        elif name == "tubes":             # neon light tubes + soft glows: colour behind the hosts' heads
+            for tx, col in ((760, "#ff4fa0"), (1160, "#3fd0ff"), (1560, "#ffb84a")):
+                far.append(f'<ellipse cx="{tx}" cy="420" rx="150" ry="300" fill="{col}" opacity=".10"/>'
+                           f'<rect x="{tx - 9}" y="170" width="18" height="460" rx="9" fill="{col}"/>'
+                           f'<rect x="{tx - 4}" y="180" width="8" height="440" rx="4" fill="#ffffff" opacity=".6"/>')
+            for q in range(9):
+                bx, by = 620 + q * 90, 470 + (q % 3) * 60
+                far.append(f'<circle cx="{bx}" cy="{by}" r="{14 + (q % 4) * 5}" fill="{("#ff4fa0", "#3fd0ff", "#ffe135")[q % 3]}" opacity=".18"/>')
         elif name == "plant":
             px_ = 1760 if win in ("none", None) else 120
             far.append(f'<rect x="{px_ - 50}" y="{gy - 150}" width="100" height="130" rx="10" fill="#c96f4a" stroke="{INK}" stroke-width="5"/>'
@@ -698,7 +715,7 @@ def _interior(s, seed):
     elif fur == "bed":
         mid.append(_bed(W * .62, gy + 10))
     elif fur == "podcast_desk":
-        mid.append(_podcast_desk(W * .5, gy))
+        mid.append(_podcast_desk(W * .5, gy, show=s.get("_show") or ""))
     elif fur == "register":
         mid.append(_register(W * .7, gy))
     near = []

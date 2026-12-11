@@ -79,12 +79,14 @@ class Actor:
             y1 = min(y1, self.cut_y + 60)
         return (x - w / 2, self.gy - h - 10, x + w / 2, y1)
 
-    def head_box(self):
+    def head_box(self, tight=False):
         x = self.target_x if self.target_x is not None else self.x
         hx = x + (self.head_local[0] - 150) * self.s
         hy = self.gy - (420 - self.head_local[1]) * self.s
         r = self.r_local * self.s
         b = [hx - r * 1.5, hy - r * 1.6, hx + r * 1.5, hy + r * 3.3]
+        if tight:                                   # phone close-up: the face rules, a waving hand may leave the frame
+            return (hx - r * 1.9, hy - r * 1.7, hx + r * 1.9, hy + r * 3.0)
         poses = [self.pose] + ([D.norm_pose(self.react_pose)] if self.react_pose else [])
         for pz in poses:
             for k_, (lx_, ly_) in CH.anchors(self.look, pz, self.flip)["hands"].items():
@@ -153,7 +155,10 @@ class Item:
         self.spec = spec
         self.kind = str(spec.get("kind") or ("prop" if spec.get("name") else "label")).lower()
         self.order = order
-        t = _word_t(spec.get("at") or (spec.get("name") if self.kind == "prop" else None) or spec.get("text"), words, None)
+        if self.kind == "big" and not spec.get("at"):
+            t = .2                                   # a headline is there from the start
+        else:
+            t = _word_t(spec.get("at") or (spec.get("name") if self.kind == "prop" else None) or spec.get("text"), words, None)
         if t is None:
             t = min(.35 + .45 * order, max(.3, dur * .55))
         self.t0 = max(0.0, t - .1)
@@ -211,6 +216,10 @@ class Item:
         # keep inside the stage (for a 9:16 short: inside the tall centre window, stacked above the people)
         if self.spec.get("_vert") and a is None and k not in ("speech", "thought"):
             self.cx = SW / 2 + (self.cx - SW / 2) * .25
+            if actors and k not in ("calendar",):       # free text sits ABOVE the heads on a phone, never on a face
+                top = min(b.head_box(tight=True)[1] for b in actors.values())
+                if self.cy + self.h / 2 > top - 8:
+                    self.cy = top - 8 - self.h / 2
         if self.spec.get("_vert"):
             half = SW * VWF / 2
             lo, hi = SW / 2 - half + self.w / 2 + 12, SW / 2 + half - self.w / 2 - 12
@@ -287,7 +296,7 @@ def camera_path(cam, actors, items, dur, speaker, extra=()):
     if cam in ("close", "closeup", "close_up", "face"):
         a = actors.get(who) or actors.get(speaker) or (next(iter(actors.values())) if actors else None)
         if a:
-            hb = a.head_box()
+            hb = a.head_box(tight=VWF < .7)
             mine = [it.box() for it in items]          # nothing on screen is ever cut, even in a close-up
             base = union([hb] + mine)
     elif cam in ("two_shot", "medium", "auto", "follow", "push", "pull", "pan_left", "pan_right", "static", "whip", "crash", "tilt_up", "tilt_down"):
@@ -295,20 +304,20 @@ def camera_path(cam, actors, items, dur, speaker, extra=()):
     elif cam in ("wide", "establishing", "full"):
         base = (0, 0, SW, SH)
     protect = base
-    z_fit = fit_zoom(base, (.08 if cam in ("close", "closeup", "close_up", "face") else .1) * (.45 if VWF < .8 else 1))
+    z_fit = fit_zoom(base, (.08 if cam in ("close", "closeup", "close_up", "face") else .1) * (.45 if VWF < .7 else 1), 3.6)
     if cam in ("wide", "establishing", "full"):
         z_fit = 1.0
-    if VWF < .8:      # tall frame: fill it with the people, not the empty floor and ceiling
-        z_fit = min(z_fit, 2.7 if cam in ("close", "closeup", "close_up", "face") else 2.0)
+    if VWF < .7:      # tall frame: fill it with the people, not the empty floor and ceiling
+        z_fit = min(z_fit, (3.3 if VWF > .5 else 2.7) if cam in ("close", "closeup", "close_up", "face") else 2.0)
     else:
-        z_fit = min(z_fit, 2.0 if cam in ("close", "closeup", "close_up", "face") else 1.45)
+        z_fit = min(z_fit, 2.0 if cam in ("close", "closeup", "close_up", "face") else (1.8 if VWF < .9 else 1.45))
     cx0, cy0 = (base[0] + base[2]) / 2, (base[1] + base[3]) / 2
-    if VWF < .8 and actors:
+    if VWF < .7 and actors:
         # tall frame: keep the face in the upper part, so the captions (lower third) never sit on a face
         a = (actors.get(who) or actors.get(speaker)) if cam in ("close", "closeup", "close_up", "face") else None
-        heads = [a.head_box()] if a else [b.head_box() for b in actors.values()]
-        hy = sum((h[1] + h[3]) / 2 for h in heads) / len(heads)
-        want = hy + SH / z_fit * .1
+        al = [a] if a else list(actors.values())
+        hy = sum(b.gy - (420 - b.head_local[1]) * b.s for b in al) / len(al)      # real head centre
+        want = hy + SH / z_fit * .1                                               # head at ~40% of the height
         if want > cy0:
             cy0 = want
 
@@ -333,10 +342,192 @@ def camera_path(cam, actors, items, dur, speaker, extra=()):
         elif cam == "static":
             z = z_fit
         # zoom never so far that the protected box would not fit
-        z = min(z, fit_zoom(protect, .02, 3.0))
+        z = min(z, fit_zoom(protect, .02, 3.6))
         cx, cy = clamp_center(cx, cy, z, protect)
         return cx, cy, z
     return at
+
+
+# ------------------------------------------------------------------ 9:16 director (shorts / TikTok)
+# Layouts made FOR a phone screen, never a 16:9 picture squeezed into it:
+#   single : the person who talks fills the frame (podcast close-up, story close-up)
+#   split  : two people stacked (top / bottom) like a real podcast clip; the one talking is lit, the other dimmed
+#   panel  : a scene / chart / document as a clean 3:2 picture in the middle, a big headline above, captions below
+HEAD_BG = "#15161d"
+
+
+def _bg_canvas(OW, OH, head, brand, accent):
+    """Dark phone background with a soft glow, a small brand pill and the headline (for the panel layout)."""
+    from . import props as P_
+    k = OW / 1080.0
+    body = [f'<defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#2a2d3d"/>'
+            f'<stop offset="1" stop-color="{HEAD_BG}"/></radialGradient></defs>',
+            f'<rect width="1080" height="1920" fill="url(#g)"/>']
+    for q in range(0, 1920, 60):
+        body.append(f'<line x1="0" y1="{q}" x2="1080" y2="{q}" stroke="#ffffff" stroke-opacity=".025" stroke-width="2"/>')
+    if brand:
+        bw = 60 + 22 * len(brand)
+        bw = 80 + 26 * len(brand)
+        body.append(f'<rect x="{540 - bw / 2}" y="86" width="{bw}" height="64" rx="32" fill="{accent}"/>'
+                    + P_._t(540, 119, brand.upper(), 36, "#ffffff", "Oswald", "700"))
+    if head:
+        lines = P_._wrap(head.upper(), 16)[:2]
+        fs = 124 if max(len(l) for l in lines) <= 11 else 100
+        y = 270 if len(lines) == 1 else 218
+        for l in lines:
+            body.append(P_._t(540, y, l, fs, "#ffe135", "Bangers", "400",
+                              extra='stroke="#1c1a18" stroke-width="12" paint-order="stroke"'))
+            y += fs * 1.02
+    im = V.render(V.doc(1080, 1920, "".join(body)), OW, OH, cache=True).convert("RGB")
+    return im
+
+
+def _round_mask(w, h, r):
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], r, fill=255)
+    return m
+
+
+def _name_tag(name, OW, accent):
+    from . import props as P_
+    k = OW / 1080.0
+    w = 70 + 30 * len(name)
+    sv = V.doc(w, 80, f'<rect x="4" y="4" width="{w - 8}" height="72" rx="14" fill="#15161d" stroke="{accent}" stroke-width="6"/>'
+               + P_._t(w / 2, 42, name.upper(), 44, "#ffffff", "Oswald", "700"))
+    return V.render(sv, int(w * k)).convert("RGBA")
+
+
+class _Composer:
+    """Looks like proc.stdin to the scene renderer: each inner frame is put on the phone canvas, then captions."""
+    def __init__(self, real, task, OW, OH, place, bg=None, other=None, dim=None, tag=None):
+        self.real, self.task, self.OW, self.OH = real, task, OW, OH
+        self.place = place               # (x, y, w, h) where the inner frame goes
+        self.bg, self.other, self.dim, self.tag = bg, other, dim, tag
+        self.i = 0
+        self.cache = {}
+        self.mask = _round_mask(place[2], place[3], int(34 * OW / 1080)) if bg is not None else None
+
+    def write(self, b):
+        x, y, w, h = self.place
+        inner = Image.frombytes("RGB", (w, h), b)
+        if self.bg is not None:
+            fr = self.bg.copy()
+            sh = Image.new("RGBA", (w + 24, h + 24), (0, 0, 0, 0))
+            fr.paste(Image.new("RGB", (w + 16, h + 16), (255, 255, 255)), (x - 8, y - 8),
+                     _round_mask(w + 16, h + 16, int(40 * self.OW / 1080)))
+            fr.paste(inner, (x, y), self.mask)
+        elif self.other is not None:                 # split: the top half comes from the other stream
+            fr = Image.new("RGB", (self.OW, self.OH))
+            top = self.other.read(w * h * 3)
+            top = Image.frombytes("RGB", (w, h), top) if len(top) == w * h * 3 else Image.new("RGB", (w, h))
+            if self.dim == "top":
+                top = Image.blend(top, Image.new("RGB", top.size), .35)
+            if self.dim == "bottom":
+                inner = Image.blend(inner, Image.new("RGB", inner.size), .35)
+            fr.paste(top, (0, 0))
+            fr.paste(inner, (0, self.OH - h))
+            bar = int(10 * self.OW / 1080)
+            ImageDraw.Draw(fr).rectangle([0, h - bar // 2, self.OW, h + bar // 2], fill=(21, 22, 29))
+        else:
+            fr = inner if (w, h) == (self.OW, self.OH) else inner.resize((self.OW, self.OH))
+        if self.tag is not None and self.i < 75:
+            a = min(1.0, self.i / 6.0)
+            t = self.tag if a >= 1 else self.tag.copy()
+            if a < 1:
+                t.putalpha(t.getchannel("A").point(lambda v: int(v * a)))
+            fr.paste(t, (int(48 * self.OW / 1080), int(self.OH * .555)), t)
+        g = self.task.get("groups") or []
+        if g:
+            fr = R._caption_on(fr, g, self.task.get("t0", 0) + self.i / FPS, self.cache, self.task.get("cap_y", .7),
+                               .5, self.task.get("cap_w", 940))
+        self.real.stdin.write(fr.tobytes())
+        self.i += 1
+
+
+class _ProcLike:
+    def __init__(self, stdin):
+        self.stdin = stdin
+
+
+def _render_layout(task):
+    global VWF
+    out = task["out"]
+    OW, OH = task["W"], task["H"]
+    n = task["frames"]
+    shot = task["shot"]
+    lay = task["layout"]
+    k = OW / 1080.0
+    accent = task.get("accent") or "#ff4f6d"
+    cmd = [R.ffmpeg_bin(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(FPS),
+           "-i", "-", "-c:v", "libx264", "-preset", task.get("preset", "veryfast"), "-crf", str(task.get("crf", 19)),
+           "-pix_fmt", "yuv420p", "-threads", "2", "-g", "60", out + ".tmp.mp4"]
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    words = task.get("words") or []
+    dur = n / FPS
+    tmp_top = out + ".top.mp4"
+    dec = None
+    try:
+        inner_task = dict(task, groups=[], layout=None)
+        if lay == "panel":
+            iw, ih = int(1048 * k) // 2 * 2, int(786 * k) // 2 * 2          # 4:3 picture
+            place = (int((OW - iw) / 2), int(OH * .2), iw, ih)
+            bg = _bg_canvas(OW, OH, task.get("head") or "", task.get("brand") or "", accent)
+            comp = _Composer(proc, task, OW, OH, place, bg=bg)
+            VWF = (iw / ih) / (SW / SH)
+            kind = "full" if shot.get("full") else "scene"
+            events = _render_scene(_ProcLike(comp), shot, inner_task, n, iw, ih, words, dur, task.get("gemini_key"), ih / SH, 2.1, kind)
+        elif lay == "split":
+            hw, hh = OW, (OH // 2) // 2 * 2
+            a, b = task["pair"]
+            sp = shot.get("speaker")
+            top_shot = dict(shot, cast=[c for c in shot.get("cast") or [] if c.get("who") == a][:1] or [{"who": a}], items=[],
+                            camera="close:" + a)
+            top_shot["cast"] = [dict(top_shot["cast"][0], x=.5)]
+            bot_shot = dict(shot, cast=[c for c in shot.get("cast") or [] if c.get("who") == b][:1] or [{"who": b}],
+                            camera="close:" + b)
+            bot_shot["cast"] = [dict(bot_shot["cast"][0], x=.5)]
+            render_shot(dict(inner_task, shot=top_shot, W=hw, H=hh, out=tmp_top, reuse=False, layout=None, groups=[]))
+            dec = subprocess.Popen([R.ffmpeg_bin(), "-v", "error", "-i", tmp_top, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                   stdout=subprocess.PIPE)
+            dim = "top" if sp == b else ("bottom" if sp == a else None)
+            comp = _Composer(proc, task, OW, OH, (0, OH - hh, hw, hh), other=dec.stdout, dim=dim)
+            VWF = (hw / hh) / (SW / SH)
+            events = _render_scene(_ProcLike(comp), bot_shot, inner_task, n, hw, hh, words, dur, task.get("gemini_key"), hh / SH, 3.4, "scene")
+        else:   # single
+            VWF = (OW / OH) / (SW / SH)
+            tag = _name_tag(task["tag"], OW, accent) if task.get("tag") else None
+            comp = _Composer(proc, task, OW, OH, (0, 0, OW, OH), tag=tag)
+            events = _render_scene(_ProcLike(comp), shot, inner_task, n, OW, OH, words, dur, task.get("gemini_key"), OH / SH, 2.8, "scene")
+        proc.stdin.close()
+        err = proc.stderr.read()
+        proc.wait()
+        if proc.returncode != 0:
+            raise RuntimeError("ffmpeg: " + err.decode(errors="ignore")[-300:])
+        os.replace(out + ".tmp.mp4", out)
+        with open(out + ".ev.json", "w") as f:
+            json.dump(events or [], f)
+    except BaseException:
+        try:
+            proc.stdin.close()
+        except Exception:
+            pass
+        proc.kill()
+        proc.wait()
+        raise
+    finally:
+        if dec is not None:
+            try:
+                dec.stdout.close()
+                dec.kill()
+                dec.wait()
+            except Exception:
+                pass
+        for f_ in (tmp_top, tmp_top + ".ev.json"):
+            try:
+                os.remove(f_)
+            except Exception:
+                pass
+    return task["idx"], out
 
 
 # ------------------------------------------------------------------ the shot
@@ -344,6 +535,8 @@ def render_shot(task):
     out = task["out"]
     if os.path.exists(out) and os.path.getsize(out) > 1000 and task.get("reuse"):
         return task["idx"], out
+    if task.get("layout") in ("panel", "split", "single"):
+        return _render_layout(task)
     OW, OH = task["W"], task["H"]
     n = task["frames"]
     shot = task["shot"]
@@ -353,7 +546,7 @@ def render_shot(task):
     global VWF
     VWF = (OW / OH) / (SW / SH)
     pxu = OH / SH                            # output px per stage unit at zoom 1
-    zmax = 2.1
+    zmax = 3.4 if .5 < VWF < .7 else 2.1
     kind = str(shot.get("type") or ("card" if shot.get("card") else ("full" if shot.get("full") else "scene"))).lower()
     cmd = [R.ffmpeg_bin(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(FPS),
            "-i", "-", "-c:v", "libx264", "-preset", task.get("preset", "veryfast"), "-crf", str(task.get("crf", 19)),
@@ -424,7 +617,7 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
     specs = [c for c in (shot.get("cast") or []) if isinstance(c, dict)][:5]
     nact = len(specs)
     slots = {1: [.5], 2: [.33, .67], 3: [.24, .5, .76], 4: [.18, .4, .62, .84], 5: [.14, .32, .5, .68, .86]}.get(nact, [.5])
-    vert = VWF < .8
+    vert = VWF < .7
 
     def vx(v):                               # 9:16: everything moves towards the centre so it fits the tall frame
         return .5 + (float(v) - .5) * .38 if vert else float(v)

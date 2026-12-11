@@ -271,6 +271,8 @@ STYLE OF THIS SHORT: {style_line}
 LENGTH: about {seconds} seconds = {words - 10}-{words + 10} spoken words, {max(10, int(words / 7))}-{int(words / 5)} shots (this overrides the numbers above).
 {("USE THIS HOOK AS THE FIRST LINE: " + hook) if hook else ""}
 The first shot also shows the hook as on-screen text: an item {{"kind": "big", "text": "3-6 WORDS"}}.
+PHONE LAYOUT: one person + camera close:<who> fills the screen; scenes with 2+ people, wide shots and "full" charts are shown
+as a clean picture with a big headline above: give those shots "head": "1-4 WORDS". Never 3+ shots in a row with the same layout.
 
 {VISUAL_RULES}
 

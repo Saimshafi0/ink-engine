@@ -1,0 +1,1621 @@
+{
+ "title": "Why Do We Love Things We Build Badly?",
+ "thumbnail_text": "I BUILT TRASH?!",
+ "voice": "g:Sadaltager",
+ "speed": 1.2,
+ "more_visuals": true,
+ "topic": "The IKEA effect",
+ "thumbnails": [
+  {
+   "text": "I BUILT TRASH?!",
+   "title": "Why You Love Things You Build Badly",
+   "image": "A stick figure sitting on the living room floor weeping tears of pure joy while hugging a horribly crooked, collapsing bookshelf with missing screws, while another stick figure in the background holds their head in utter disbelief and agony next to an empty flat-pack cardboard box.",
+   "ai_prompt": "A stick figure sitting on the living room floor weeping tears of pure joy while hugging a horribly crooked, collapsing bookshelf with missing screws, while another stick figure in the background holds their head in utter disbelief and agony next to an empty flat-pack cardboard box."
+  },
+  {
+   "text": "THE 63% TRICK",
+   "title": "The Psychology Trick IKEA Uses on You",
+   "image": "Split screen comparison: on the left, a flawless factory-made chair with a '$5' price tag; on the right, an amateur stick figure proudly presenting a bent, backwards wooden chair with a giant red '$50' stamp and floating pink hearts.",
+   "ai_prompt": "Split screen comparison: on the left, a flawless factory-made chair with a '$5' price tag; on the right, an amateur stick figure proudly presenting a bent, backwards wooden chair with a giant red '$50' stamp and floating pink hearts."
+  },
+  {
+   "text": "WHY WE OVERPAY",
+   "title": "How Companies Make You Work for Free",
+   "image": "A sweaty stick figure turning a giant comical hex key with veins popping on their forehead, while a shadowy corporate executive smiles and collects an overflowing bag of cash from their back pocket.",
+   "ai_prompt": "A sweaty stick figure turning a giant comical hex key with veins popping on their forehead, while a shadowy corporate executive smiles and collects an overflowing bag of cash from their back pocket."
+  }
+ ],
+ "seo": {
+  "titles": [
+   "Why You Love Things You Build Badly",
+   "The Psychology Trick IKEA Uses to Make You Overpay",
+   "How Companies Trick You Into Working for Free",
+   "The IKEA Effect Explained: Why Sweat Feels Like Value",
+   "Why We Pay More for Things We Have to Build"
+  ],
+  "best_title": "Why You Love Things You Build Badly",
+  "description_hook": "Why do we fall in love with crooked bookshelves and lopsided paper cranes? Here is the secret psychology behind the IKEA effect and how brands trick you into doing their work.",
+  "paragraphs": [
+   "In 2011, behavioral researchers Michael Norton, Daniel Mochon, and Dan Ariely proved something shocking: when people build something with their own hands—even a plain cardboard storage box or a mangled paper frog—they value it up to 63% more than identical pre-built items. They dubbed this cognitive bias the 'IKEA effect.'",
+   "From Ernest Dichter's famous fresh-egg intervention for Betty Crocker cake mixes in the 1950s to Build-A-Bear workshops and HelloFresh meal kits, companies have mastered the art of outsourcing manual labor to customers while charging a premium for the privilege.",
+   "Explore the strange history and science of effort justification, starting with a Swedish designer who sawed the legs off a coffee table in 1956, and find out why human beings can't help falling in love with their own sweat."
+  ],
+  "sources": [
+   "Norton, Mochon, & Ariely (2012) - The IKEA Effect: When Labor Leads to Love (Journal of Consumer Psychology)",
+   "Ingvar Kamprad and Bertil Torekull (1998) - Leading by Design: The IKEA Story",
+   "Ernest Dichter (1960) - The Strategy of Desire",
+   "Festinger & Carlsmith (1959) - Cognitive Consequences of Forced Compliance",
+   "Laura Shapiro (2004) - Something from the Oven: Reinventing Dinner in 1950s America"
+  ],
+  "tags": [
+   "ikea effect",
+   "behavioral economics",
+   "dan ariely",
+   "psychology explained",
+   "consumer psychology",
+   "ikea history",
+   "effort justification",
+   "cognitive bias",
+   "build a bear",
+   "betty crocker egg",
+   "flat pack furniture",
+   "history explainer",
+   "stick figure animation",
+   "marketing psychology",
+   "why we buy",
+   "consumer behavior",
+   "back then explained"
+  ],
+  "hashtags": [
+   "#psychology",
+   "#ikeaeffect"
+  ],
+  "pinned_comment": "Be honest: what is the most lopsided, hideous thing in your home right now that you refuse to throw away simply because you assembled it yourself?"
+ },
+ "scenes": [
+  {
+   "chapter": "Sawing Off Legs",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "sweating",
+       "face": "worried",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "car",
+      "desk"
+     ],
+     "label": "GILLIS LUNDGREN",
+     "say": "Älmhult, Sweden, 1956: Gillis Lundgren is hacking the wooden legs off a brand-new table in the gravel behind his station wagon."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "angry",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "desk"
+     ],
+     "say": "He was IKEA's fourth employee, and the stylish three-legged Lövet table refused to fit in his trunk."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "dig",
+       "face": "angry",
+       "hold": "tool",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "desk"
+     ],
+     "say": "Instead of renting a trailer, he performed battlefield surgery on the merchandise right there in the parking lot."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "carry",
+       "face": "neutral",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "car",
+      "box"
+     ],
+     "say": "He shoved the amputated legs underneath the tabletop, slammed the hatch, and realized he had just eliminated dead space."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "excited",
+       "wear": "blue"
+      },
+      {
+       "pose": "think",
+       "face": "shocked",
+       "wear": "rich"
+      }
+     ],
+     "label": "INGVAR KAMPRAD",
+     "props": [
+      "cloud"
+     ],
+     "say": "When he showed founder Ingvar Kamprad, they realized their entire shipping budget had basically just been paying freight companies to transport air."
+    },
+    {
+     "type": "timeline",
+     "title": "IKEA TIMELINE",
+     "points": [
+      [
+       "1943",
+       "money"
+      ],
+      [
+       "1956",
+       "box"
+      ]
+     ],
+     "say": "Kamprad had launched IKEA in 1943 at age seventeen using reward money his father gave him for passing high school."
+    },
+    {
+     "type": "diagram",
+     "title": "FLAT-PACK REVOLUTION",
+     "steps": [
+      [
+       "box",
+       "Flat Boxes"
+      ],
+      [
+       "truck",
+       "Dense Shipping"
+      ],
+      [
+       "coins",
+       "Cut Costs 80%"
+      ]
+     ],
+     "say": "Crushing wardrobes and bookcases into flat cardboard sandwiches collapsed their warehouse and trucking costs by eighty percent."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "unimpressed"
+      }
+     ],
+     "props": [
+      "box"
+     ],
+     "say": "It also let IKEA charge full price while outsourcing the final hour of assembly line labor to your living room rug.",
+     "auto_visual": true,
+     "text": "GOOD LUCK"
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "confused",
+       "face": "thinking",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "question"
+     ],
+     "say": "This is how a butchered side table sparked a psychological trap so potent that behavioral economists still study it today."
+    }
+   ],
+   "say": "Älmhult, Sweden, 1956: Gillis Lundgren is hacking the wooden legs off a brand-new table in the gravel behind his station wagon. He was IKEA's fourth employee, and the stylish three-legged Lövet table refused to fit in his trunk. Instead of renting a trailer, he performed battlefield surgery on the merchandise right there in the parking lot. He shoved the amputated legs underneath the tabletop, slammed the hatch, and realized he had just eliminated dead space. When he showed founder Ingvar Kamprad, they realized their entire shipping budget had basically just been paying freight companies to transport air. Kamprad had launched IKEA in 1943 at age seventeen using reward money his father gave him for passing high school. Crushing wardrobes and bookcases into flat cardboard sandwiches collapsed their warehouse and trucking costs by eighty percent. It also let IKEA charge full price while outsourcing the final hour of assembly line labor to your living room rug. This is how a butchered side table sparked a psychological trap so potent that behavioral economists still study it today."
+  },
+  {
+   "chapter": "The Sixty-Three Percent",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "present",
+       "face": "smug",
+       "wear": "white"
+      }
+     ],
+     "label": "DAN ARIELY",
+     "props": [
+      "box"
+     ],
+     "say": "In 2011, behavioral researchers Michael Norton, Daniel Mochon, and Dan Ariely tested this flat-pack curse in a lab."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "sweating",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "box",
+      "paper"
+     ],
+     "say": "They handed Harvard students an unassembled cardboard IKEA Kassett storage box and told them to fold it."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "stand",
+       "face": "unimpressed",
+       "wear": "green"
+      }
+     ],
+     "props": [
+      "box"
+     ],
+     "say": "A second group was given an identical box that had already been pre-assembled by the experimenters."
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "PRE-BUILT",
+      "prop": "box",
+      "mark": "x"
+     },
+     "right": {
+      "title": "SELF-BUILT",
+      "prop": "box",
+      "mark": "tick"
+     },
+     "say": "Both groups were then invited to bid real money in an auction to buy the cardboard box."
+    },
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "trade",
+       "face": "neutral",
+       "wear": "green"
+      }
+     ],
+     "props": [
+      "coin"
+     ],
+     "say": "The non-builders who just inspected the pre-made box valued it at forty-eight cents."
+    },
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "excited",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "coins"
+     ],
+     "say": "The people who creased the cardboard themselves bid seventy-eight cents."
+    },
+    {
+     "type": "big",
+     "text": "+63% FOR SWEAT.",
+     "say": "A staggering sixty-three percent price hike, purely because their own fingertips touched the cardboard seams."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "facepalm",
+       "face": "laugh",
+       "hold": "coins"
+      }
+     ],
+     "props": [
+      "paper",
+      "coin"
+     ],
+     "say": "Paying sixty-three percent extra for the privilege of cardboard paper cuts is peak economic rationalism.",
+     "auto_visual": true
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "think",
+       "face": "thinking",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "question"
+     ],
+     "say": "Which begs the question: does this labor bias only work on functional furniture, or does sweat justify absolute trash?"
+    }
+   ],
+   "say": "In 2011, behavioral researchers Michael Norton, Daniel Mochon, and Dan Ariely tested this flat-pack curse in a lab. They handed Harvard students an unassembled cardboard IKEA Kassett storage box and told them to fold it. A second group was given an identical box that had already been pre-assembled by the experimenters. Both groups were then invited to bid real money in an auction to buy the cardboard box. The non-builders who just inspected the pre-made box valued it at forty-eight cents. The people who creased the cardboard themselves bid seventy-eight cents. A staggering sixty-three percent price hike, purely because their own fingertips touched the cardboard seams. Paying sixty-three percent extra for the privilege of cardboard paper cuts is peak economic rationalism. Which begs the question: does this labor bias only work on functional furniture, or does sweat justify absolute trash?"
+  },
+  {
+   "chapter": "The Origami Delusion",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "give",
+       "face": "neutral",
+       "hold": "paper",
+       "wear": "white"
+      },
+      {
+       "pose": "sit",
+       "face": "worried",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "paper"
+     ],
+     "say": "To find out, Ariely handed complete novices square paper and instructions to fold origami cranes and frogs."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "disgusted",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "bird"
+     ],
+     "text": "CRUMPLED CRANE",
+     "say": "Most subjects had terrible fine motor skills, producing lopsided, crumpled paper monstrosities."
+    },
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "unimpressed",
+       "wear": "green"
+      }
+     ],
+     "props": [
+      "coin",
+      "bird"
+     ],
+     "text": "$0.05",
+     "say": "Impartial passersby were asked to bid on them, and valued the mangled cranes at five cents."
+    },
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "present",
+       "face": "smug",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "coins",
+      "bird"
+     ],
+     "text": "$0.23",
+     "say": "The amateur creators who actually folded them? Their average valuation was twenty-three cents—nearly five times higher."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "neutral"
+      }
+     ],
+     "props": [
+      "bird",
+      "swan"
+     ],
+     "say": "And honestly? To a mother crane, every crumpled napkin looks like a majestic swan.",
+     "auto_visual": true
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "present",
+       "face": "happy",
+       "wear": "rich"
+      }
+     ],
+     "props": [
+      "bird",
+      "star"
+     ],
+     "label": "ORIGAMI MASTER",
+     "say": "Now here's where it turns into delusion: Ariely showed outside buyers museum-grade origami folded by master artists."
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "AMATEUR TRASH",
+      "prop": "bird",
+      "mark": "tick"
+     },
+     "right": {
+      "title": "MASTER ART",
+      "prop": "star",
+      "mark": "tick"
+     },
+     "say": "Outside buyers evaluated the professional master origami at twenty-seven cents."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "smug",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "bird"
+     ],
+     "say": "The amateurs genuinely believed their squashed paper mutants were practically on par with museum artwork."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "scared",
+       "face": "shocked",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "cross"
+     ],
+     "say": "Personal sweat literally blinded their eyes. But what happens if someone forces you to do all that work, and robs you of the finished result?"
+    }
+   ],
+   "say": "To find out, Ariely handed complete novices square paper and instructions to fold origami cranes and frogs. Most subjects had terrible fine motor skills, producing lopsided, crumpled paper monstrosities. Impartial passersby were asked to bid on them, and valued the mangled cranes at five cents. The amateur creators who actually folded them? Their average valuation was twenty-three cents—nearly five times higher. And honestly? To a mother crane, every crumpled napkin looks like a majestic swan. Now here's where it turns into delusion: Ariely showed outside buyers museum-grade origami folded by master artists. Outside buyers evaluated the professional master origami at twenty-seven cents. The amateurs genuinely believed their squashed paper mutants were practically on par with museum artwork. Personal sweat literally blinded their eyes. But what happens if someone forces you to do all that work, and robs you of the finished result?"
+  },
+  {
+   "chapter": "The Egg Lie",
+   "shots": [
+    {
+     "type": "timeline",
+     "title": "INSTANT CAKE REVOLUTION",
+     "points": [
+      [
+       "1933",
+       "contract"
+      ],
+      [
+       "1950",
+       "bowl"
+      ],
+      [
+       "1954",
+       "chart_up"
+      ]
+     ],
+     "say": "To understand why we worship our own sweat, we have to travel back to 1933."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "present",
+       "face": "smug",
+       "wear": "robe",
+       "hold": "bottle"
+      }
+     ],
+     "props": [
+      "water",
+      "bowl"
+     ],
+     "text": "JUST ADD WATER",
+     "say": "A company named P. Duff and Sons patented the first complete cake mix with powdered eggs, meaning bakers just poured water.",
+     "ai": "1930s baker presenting a simple box mix with water bowl"
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "confused",
+       "wear": "blue",
+       "hat": "short_hair"
+      }
+     ],
+     "props": [
+      "chart_down",
+      "desk"
+     ],
+     "label": "GENERAL MILLS",
+     "say": "Fast forward to the 1950s: General Mills launched Betty Crocker instant mixes, but sales abruptly slammed into a brick wall."
+    },
+    {
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "thinking",
+       "wear": "rich",
+       "beard": true
+      }
+     ],
+     "props": [
+      "book",
+      "office_desk"
+     ],
+     "label": "ERNEST DICHTER",
+     "say": "Enter psychoanalyst Ernest Dichter, who ran focus groups to diagnose the slump.",
+     "ai": "Psychoanalyst Ernest Dichter explaining psychological theory at his desk"
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "facepalm",
+       "face": "worried",
+       "hat": "long_hair",
+       "wear": "pink"
+      }
+     ],
+     "props": [
+      "bread"
+     ],
+     "think": "cross",
+     "say": "He claimed mid-century housewives felt unconscious guilt because feeding their families zero-effort cake felt like fraud."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "excited",
+       "hat": "long_hair",
+       "wear": "pink"
+      }
+     ],
+     "props": [
+      "bowl"
+     ],
+     "say": "His prescription? Remove the dried egg powder and force the baker to physically crack a fresh egg into the bowl."
+    },
+    {
+     "type": "me",
+     "pose": "smug",
+     "face": "laugh",
+     "say": "Because nothing absolves domestic guilt quite like cracking an egg and whispering, 'I am a chef.'"
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "happy",
+       "hat": "long_hair",
+       "wear": "pink"
+      }
+     ],
+     "props": [
+      "chart_up"
+     ],
+     "say": "Historian Laura Shapiro later pointed out that powdered eggs tasted rubbery, but framing the egg as emotional effort made sales skyrocket."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "think",
+       "face": "confused"
+      }
+     ],
+     "props": [
+      "drop"
+     ],
+     "say": "Why does human psychology require us to justify every drop of effort we waste?",
+     "auto_visual": true
+    }
+   ],
+   "say": "To understand why we worship our own sweat, we have to travel back to 1933. A company named P. Duff and Sons patented the first complete cake mix with powdered eggs, meaning bakers just poured water. Fast forward to the 1950s: General Mills launched Betty Crocker instant mixes, but sales abruptly slammed into a brick wall. Enter psychoanalyst Ernest Dichter, who ran focus groups to diagnose the slump. He claimed mid-century housewives felt unconscious guilt because feeding their families zero-effort cake felt like fraud. His prescription? Remove the dried egg powder and force the baker to physically crack a fresh egg into the bowl. Because nothing absolves domestic guilt quite like cracking an egg and whispering, 'I am a chef.' Historian Laura Shapiro later pointed out that powdered eggs tasted rubbery, but framing the egg as emotional effort made sales skyrocket. Why does human psychology require us to justify every drop of effort we waste?"
+  },
+  {
+   "chapter": "Turning Wooden Spools",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "sleepy",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "stick",
+      "desk"
+     ],
+     "label": "STANFORD 1959",
+     "say": "To answer that, psychologists Leon Festinger and James Carlsmith set up the most mind-numbing experiment imaginable in 1959.",
+     "ai": "A bored student turning wooden spools at a wooden table in a lab"
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "lean",
+       "face": "disgusted",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "clock",
+      "stick"
+     ],
+     "say": "They made Stanford undergrads sit alone for an entire hour, repeatedly turning wooden spools ninety degrees on a pegboard."
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "pose": "give",
+       "face": "smug",
+       "wear": "white"
+      },
+      {
+       "pose": "look",
+       "face": "thinking",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "money"
+     ],
+     "say": "After sixty minutes of soul-crushing boredom, researchers paid students either one single dollar or twenty dollars to lie to the next volunteer."
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "PAID $20",
+      "prop": "money",
+      "mark": "x"
+     },
+     "right": {
+      "title": "PAID $1",
+      "prop": "coin",
+      "mark": "tick"
+     },
+     "say": "They had to tell the newcomer that the spool task was actually an absolute blast."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "neutral",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "money"
+     ],
+     "say": "The students who pocketed twenty dollars admitted in private that the task was awful; the fat cash justified the little white lie."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "happy",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "coin",
+      "stick"
+     ],
+     "say": "But the poor souls paid just one dollar couldn't rationalize selling their dignity for pocket change, so their brains convinced them they genuinely enjoyed turning spools."
+    },
+    {
+     "type": "me",
+     "pose": "crossed",
+     "face": "smug",
+     "text": "CHECK YOUR WAGES",
+     "say": "If you ever catch yourself saying, 'I actually love spreadsheets,' check how little you are being paid."
+    },
+    {
+     "type": "me",
+     "pose": "explain",
+     "face": "thinking",
+     "say": "Can this effort justification survive if your hard work gets completely undone?"
+    }
+   ],
+   "say": "To answer that, psychologists Leon Festinger and James Carlsmith set up the most mind-numbing experiment imaginable in 1959. They made Stanford undergrads sit alone for an entire hour, repeatedly turning wooden spools ninety degrees on a pegboard. After sixty minutes of soul-crushing boredom, researchers paid students either one single dollar or twenty dollars to lie to the next volunteer. They had to tell the newcomer that the spool task was actually an absolute blast. The students who pocketed twenty dollars admitted in private that the task was awful; the fat cash justified the little white lie. But the poor souls paid just one dollar couldn't rationalize selling their dignity for pocket change, so their brains convinced them they genuinely enjoyed turning spools. If you ever catch yourself saying, 'I actually love spreadsheets,' check how little you are being paid. Can this effort justification survive if your hard work gets completely undone?"
+  },
+  {
+   "chapter": "The Cruel Bionicle",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "excited",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "toy",
+      "desk"
+     ],
+     "label": "HARVARD LAB",
+     "say": "Dan Ariely decided to push this psychological trap to its breaking point using forty-piece Lego Bionicle warriors.",
+     "ai": "A Harvard student assembling a plastic robot warrior on an office desk"
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "happy",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "toy",
+      "money"
+     ],
+     "text": "MEANINGFUL CONDITION",
+     "say": "In the normal group, students assembled a warrior, parked it proudly on the table, and watched their little army grow."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "shocked",
+       "wear": "red"
+      },
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "toy",
+      "debris"
+     ],
+     "label": "SISYPHUS CONDITION",
+     "say": "In the second group—cruelly titled the Sisyphus condition—the exact second a student finished, the experimenter took the warrior apart.",
+     "ai": "Scientist taking apart a finished plastic robot warrior right in front of a shocked student"
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "give",
+       "face": "unimpressed",
+       "wear": "white"
+      },
+      {
+       "pose": "sit",
+       "face": "sad",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "box",
+      "debris"
+     ],
+     "say": "The researcher dumped the loose pieces back into the box right before their eyes and asked them to build it again."
+    },
+    {
+     "type": "me",
+     "pose": "facepalm",
+     "face": "sad",
+     "say": "Nothing tests human dignity quite like watching a Harvard PhD tear your plastic warrior limb from limb."
+    },
+    {
+     "type": "draw",
+     "bg": "white",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "unimpressed",
+       "wear": "red"
+      }
+     ],
+     "props": [
+      "chart_down",
+      "toy"
+     ],
+     "text": "0% VALUE GAIN",
+     "say": "When labor was systematically dismantled, the IKEA effect vanished completely, collapsing valuation to zero percent increase."
+    },
+    {
+     "type": "me",
+     "pose": "think",
+     "face": "confused",
+     "say": "What if you simply don't get the chance to snap in that very last brick?"
+    }
+   ],
+   "say": "Dan Ariely decided to push this psychological trap to its breaking point using forty-piece Lego Bionicle warriors. In the normal group, students assembled a warrior, parked it proudly on the table, and watched their little army grow. In the second group—cruelly titled the Sisyphus condition—the exact second a student finished, the experimenter took the warrior apart. The researcher dumped the loose pieces back into the box right before their eyes and asked them to build it again. Nothing tests human dignity quite like watching a Harvard PhD tear your plastic warrior limb from limb. When labor was systematically dismantled, the IKEA effect vanished completely, collapsing valuation to zero percent increase. What if you simply don't get the chance to snap in that very last brick?"
+  },
+  {
+   "chapter": "Stitching the Heart",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "walk",
+       "face": "happy",
+       "hat": "short_hair",
+       "wear": "purple"
+      },
+      {
+       "pose": "point",
+       "face": "excited",
+       "hat": "long_hair",
+       "wear": "pink"
+      }
+     ],
+     "props": [
+      "bear"
+     ],
+     "say": "In 1997, retail veteran Maxine Clark walked into a toy shop with ten-year-old Katie Burkhardt, who suggested making plush toys at home."
+    },
+    {
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "pose": "crossed",
+       "face": "laugh",
+       "wear": "rich"
+      },
+      {
+       "pose": "explain",
+       "face": "worried",
+       "hat": "short_hair",
+       "wear": "purple"
+      }
+     ],
+     "props": [
+      "bear"
+     ],
+     "say": "Industry executives mocked Clark's pitch, insisting shoppers only wanted pre-assembled plush toys shipped cheaply from overseas factories."
+    },
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "present",
+       "face": "smug",
+       "hat": "short_hair",
+       "wear": "purple"
+      }
+     ],
+     "props": [
+      "bear",
+      "sign"
+     ],
+     "label": "SAINT LOUIS GALLERIA",
+     "say": "Clark launched Build-A-Bear anyway at the Saint Louis Galleria, charging up to triple normal prices for completely empty bear pelts."
+    },
+    {
+     "type": "me",
+     "pose": "laugh",
+     "face": "laugh",
+     "say": "Paying thirty bucks to operate a mechanical foot pump at the mall is peak commercial genius."
+    },
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "hold",
+       "face": "excited",
+       "hat": "long_hair",
+       "wear": "pink"
+      }
+     ],
+     "props": [
+      "heart",
+      "bear"
+     ],
+     "say": "The linchpin was the Heart Ceremony: children rub a satin heart against their chest, make a wish, and insert it themselves."
+    },
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "give",
+       "face": "happy",
+       "wear": "blue"
+      },
+      {
+       "pose": "celebrate",
+       "face": "happy",
+       "hat": "long_hair",
+       "wear": "pink"
+      }
+     ],
+     "props": [
+      "money",
+      "bear"
+     ],
+     "say": "Parents gladly paid forty dollars for materials worth pennies, purely because their child had bonded through theatrical manual labor."
+    },
+    {
+     "type": "me",
+     "pose": "think",
+     "face": "thinking",
+     "say": "Is this irrational love for personal effort unique to humans, or are animals just as gullible?"
+    }
+   ],
+   "say": "In 1997, retail veteran Maxine Clark walked into a toy shop with ten-year-old Katie Burkhardt, who suggested making plush toys at home. Industry executives mocked Clark's pitch, insisting shoppers only wanted pre-assembled plush toys shipped cheaply from overseas factories. Clark launched Build-A-Bear anyway at the Saint Louis Galleria, charging up to triple normal prices for completely empty bear pelts. Paying thirty bucks to operate a mechanical foot pump at the mall is peak commercial genius. The linchpin was the Heart Ceremony: children rub a satin heart against their chest, make a wish, and insert it themselves. Parents gladly paid forty dollars for materials worth pennies, purely because their child had bonded through theatrical manual labor. Is this irrational love for personal effort unique to humans, or are animals just as gullible?"
+  },
+  {
+   "chapter": "The Twenty-Peck Pigeon",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [
+      {
+       "pose": "lean",
+       "face": "neutral",
+       "wear": "white"
+      }
+     ],
+     "props": [
+      "bird",
+      "lantern"
+     ],
+     "label": "KENTUCKY 1996",
+     "say": "In 1996, researchers in Kentucky trained pigeons to peck lighted target buttons to earn standard food pellets."
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "1 PECK",
+      "prop": "seedling",
+      "mark": "x"
+     },
+     "right": {
+      "title": "20 PECKS",
+      "prop": "grain_bag",
+      "mark": "tick"
+     },
+     "say": "In one setup, pigeons pecked once and received food; in another, they had to deliver twenty rapid-fire pecks."
+    },
+    {
+     "type": "draw",
+     "bg": "lab",
+     "people": [],
+     "props": [
+      "bird",
+      "grain",
+      "sign"
+     ],
+     "text": "PREFERS 20 PECKS",
+     "say": "When given a totally free choice, the pigeons consistently preferred the food associated with the grueling twenty-peck workload."
+    },
+    {
+     "type": "me",
+     "pose": "shrug",
+     "face": "smug",
+     "say": "Even pigeons will walk right past free grain just to brag to their friends about their grit."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "look",
+       "face": "thinking",
+       "wear": "green"
+      },
+      {
+       "pose": "point",
+       "face": "neutral",
+       "hat": "long_hair",
+       "wear": "blue"
+      }
+     ],
+     "props": [
+      "bird",
+      "tree"
+     ],
+     "label": "OXFORD 2002",
+     "say": "Biologists Alex Kacelnik and Melissa Marsh replicated this in 2002 using twelve European starlings in Oxford."
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [],
+     "props": [
+      "bird",
+      "berries"
+     ],
+     "say": "The starlings preferred foraging patches that required harder flight toil, proving state-dependent valuation is hardwired into animal biology."
+    },
+    {
+     "type": "me",
+     "pose": "confused",
+     "face": "confused",
+     "say": "At what age does this irrational pride in mediocre craftsmanship start infecting human children?"
+    }
+   ],
+   "say": "In 1996, researchers in Kentucky trained pigeons to peck lighted target buttons to earn standard food pellets. In one setup, pigeons pecked once and received food; in another, they had to deliver twenty rapid-fire pecks. When given a totally free choice, the pigeons consistently preferred the food associated with the grueling twenty-peck workload. Even pigeons will walk right past free grain just to brag to their friends about their grit. Biologists Alex Kacelnik and Melissa Marsh replicated this in 2002 using twelve European starlings in Oxford. The starlings preferred foraging patches that required harder flight toil, proving state-dependent valuation is hardwired into animal biology. At what age does this irrational pride in mediocre craftsmanship start infecting human children?"
+  },
+  {
+   "chapter": "The Three-Year-Old Jeweler",
+   "shots": [
+    {
+     "type": "map",
+     "region": "Britain",
+     "label": "BRISTOL, 2014",
+     "say": "In 2014, developmental psychologists Patricia Kanngiesser and Bruce Hood tested preschool kids in Bristol."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "sit",
+       "face": "happy",
+       "wear": "blue",
+       "hold": "beads"
+      }
+     ],
+     "props": [
+      "beads",
+      "necklace"
+     ],
+     "text": "AGE 3-4",
+     "say": "Three- and four-year-old toddlers were asked to string plastic beads onto thread to make simple necklaces."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "trade",
+       "face": "neutral",
+       "hat": "long_hair",
+       "wear": "white"
+      },
+      {
+       "pose": "crossed",
+       "face": "angry",
+       "wear": "blue",
+       "hold": "necklace"
+      }
+     ],
+     "props": [
+      "necklace",
+      "coin"
+     ],
+     "say": "When researchers offered trades, kids demanded far higher value to surrender beads they strung themselves compared to identical factory ones."
+    },
+    {
+     "type": "me",
+     "pose": "shrug",
+     "face": "laugh",
+     "text": "TINY HEDGE FUND",
+     "say": "A toddler guarding a bent string of beads will defend it with the ferocity of a seasoned hedge fund manager."
+    },
+    {
+     "type": "map",
+     "region": "Europe",
+     "label": "VIENNA",
+     "say": "And adults are no different. Researchers in Vienna found consumers willingly pay over 100% more for self-designed items."
+    },
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "present",
+       "face": "smug",
+       "wear": "green",
+       "hold": "phone"
+      }
+     ],
+     "props": [
+      "phone",
+      "money_bag"
+     ],
+     "text": "+100% MARKUP",
+     "say": "Shoppers splurged on custom phone covers, not because of aesthetic superiority, but from pure self-affirmation."
+    },
+    {
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "pose": "think",
+       "face": "confused",
+       "wear": "rich"
+      }
+     ],
+     "props": [
+      "desk",
+      "computer"
+     ],
+     "say": "What happens when this exact cognitive defect infects corporate boardroom meetings?"
+    }
+   ],
+   "say": "In 2014, developmental psychologists Patricia Kanngiesser and Bruce Hood tested preschool kids in Bristol. Three- and four-year-old toddlers were asked to string plastic beads onto thread to make simple necklaces. When researchers offered trades, kids demanded far higher value to surrender beads they strung themselves compared to identical factory ones. A toddler guarding a bent string of beads will defend it with the ferocity of a seasoned hedge fund manager. And adults are no different. Researchers in Vienna found consumers willingly pay over 100% more for self-designed items. Shoppers splurged on custom phone covers, not because of aesthetic superiority, but from pure self-affirmation. What happens when this exact cognitive defect infects corporate boardroom meetings?"
+  },
+  {
+   "chapter": "Domestic Allen Warfare",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "blue"
+      },
+      {
+       "pose": "scared",
+       "face": "sweating",
+       "hat": "long_hair",
+       "wear": "pink"
+      }
+     ],
+     "props": [
+      "rubble",
+      "book"
+     ],
+     "say": "A 2015 CivicScience survey revealed seventeen percent of couples have had a serious argument while building flat-pack furniture."
+    },
+    {
+     "type": "diagram",
+     "title": "IKEA DISCORD",
+     "steps": [
+      [
+       "book",
+       "Pictorial manual"
+      ],
+      [
+       "tool",
+       "Confusing parts"
+      ],
+      [
+       "fire",
+       "Competence stress"
+      ]
+     ],
+     "say": "Psychologists call it 'IKEA-induced domestic discord,' because deciphering pictorial instructions exposes competence flaws under stress."
+    },
+    {
+     "type": "timeline",
+     "title": "HEX KEY HISTORY",
+     "points": [
+      [
+       "1910",
+       "key"
+      ],
+      [
+       "1960",
+       "tool"
+      ]
+     ],
+     "say": "The standardized hex key or Allen wrench was patented by William G. Allen in 1910 and adopted by IKEA in the 1960s."
+    },
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "carry",
+       "face": "neutral",
+       "wear": "yellow",
+       "hold": "key"
+      }
+     ],
+     "props": [
+      "key",
+      "box"
+     ],
+     "text": "300,000,000 KEYS",
+     "say": "IKEA now packs over three hundred million hex keys every single year, transforming a tiny tool into a weapon of marital debate."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "point",
+       "face": "angry",
+       "wear": "blue",
+       "hold": "key"
+      },
+      {
+       "pose": "hips",
+       "face": "angry",
+       "hat": "long_hair",
+       "wear": "pink"
+      }
+     ],
+     "props": [
+      "key"
+     ],
+     "say": "Nothing says 'I love you forever' quite like pointing an Allen wrench at your spouse's chest in frustration."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "happy",
+       "wear": "blue"
+      },
+      {
+       "pose": "celebrate",
+       "face": "happy",
+       "hat": "long_hair",
+       "wear": "pink"
+      }
+     ],
+     "props": [
+      "bed",
+      "heart"
+     ],
+     "say": "Yet despite the screaming matches, finishing the shelf together leaves couples feeling oddly proud of their battered plywood altar."
+    },
+    {
+     "type": "me",
+     "pose": "explain",
+     "face": "thinking",
+     "text": "MONETIZING SWEAT",
+     "say": "How are modern food apps and Swedish stores turning this exhaustion into billions of dollars?"
+    }
+   ],
+   "say": "A 2015 CivicScience survey revealed seventeen percent of couples have had a serious argument while building flat-pack furniture. Psychologists call it 'IKEA-induced domestic discord,' because deciphering pictorial instructions exposes competence flaws under stress. The standardized hex key or Allen wrench was patented by William G. Allen in 1910 and adopted by IKEA in the 1960s. IKEA now packs over three hundred million hex keys every single year, transforming a tiny tool into a weapon of marital debate. Nothing says 'I love you forever' quite like pointing an Allen wrench at your spouse's chest in frustration. Yet despite the screaming matches, finishing the shelf together leaves couples feeling oddly proud of their battered plywood altar. How are modern food apps and Swedish stores turning this exhaustion into billions of dollars?"
+  },
+  {
+   "chapter": "The Meatball Reward",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "carry",
+       "face": "happy",
+       "hold": "box"
+      }
+     ],
+     "props": [
+      "box",
+      "onion"
+     ],
+     "text": "MEAL KITS",
+     "say": "Meal kit pioneers like Blue Apron and HelloFresh built multi-billion-dollar empires by shipping raw, chopped ingredients right to your door."
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "pose": "stand",
+       "face": "smug",
+       "hold": "pot"
+      }
+     ],
+     "props": [
+      "pot",
+      "coin"
+     ],
+     "text": "$12 PER PORTION",
+     "say": "Subscribers happily pay ten to twelve dollars per portion—often more than grocery store prices—just to do twenty percent of the cooking."
+    },
+    {
+     "type": "me",
+     "pose": "shrug",
+     "face": "unimpressed",
+     "say": "Paying twelve dollars a plate to peel your own tiny shallots is corporate co-creation at its finest."
+    },
+    {
+     "type": "diagram",
+     "title": "THE EGG EFFECT",
+     "steps": [
+      [
+       "pot",
+       "Sear Chicken"
+      ],
+      [
+       "pot",
+       "Stir Sauce"
+      ],
+      [
+       "crown",
+       "Artisan Chef"
+      ]
+     ],
+     "say": "Stirring the pot and searing the chicken triggers the Betty Crocker egg effect, convincing you that you cooked an artisan dinner."
+    },
+    {
+     "type": "draw",
+     "bg": "market",
+     "people": [
+      {
+       "pose": "carry",
+       "face": "sweating",
+       "hold": "box"
+      }
+     ],
+     "props": [
+      "meat",
+      "sign"
+     ],
+     "text": "1 BILLION MEATBALLS",
+     "say": "Meanwhile, IKEA sells over one billion Swedish meatballs annually in low-cost cafeterias parked at the exit of their giant retail mazes."
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "pose": "celebrate",
+       "face": "excited",
+       "hold": "meat"
+      }
+     ],
+     "props": [
+      "box"
+     ],
+     "text": "SWEET REWARD",
+     "say": "The cheap meatball acts as positive reinforcement, anchoring your brain right after you physically hauled heavy flat boxes through a labyrinth."
+    },
+    {
+     "type": "compare",
+     "left": {
+      "title": "1979 LAUNCH",
+      "prop": "desk",
+      "mark": "tick"
+     },
+     "right": {
+      "title": "EVERY 5 SECONDS",
+      "prop": "clock",
+      "mark": "tick"
+     },
+     "say": "Gillis Lundgren's 1979 Billy Bookcase now sells one unit every five seconds, adding billions of hours of free customer labor to IKEA's balance sheet."
+    },
+    {
+     "type": "me",
+     "pose": "think",
+     "face": "thinking",
+     "text": "REAL ESTATE?",
+     "say": "Does this labor bias actually trick people into blowing their life savings on real estate?"
+    }
+   ],
+   "say": "Meal kit pioneers like Blue Apron and HelloFresh built multi-billion-dollar empires by shipping raw, chopped ingredients right to your door. Subscribers happily pay ten to twelve dollars per portion—often more than grocery store prices—just to do twenty percent of the cooking. Paying twelve dollars a plate to peel your own tiny shallots is corporate co-creation at its finest. Stirring the pot and searing the chicken triggers the Betty Crocker egg effect, convincing you that you cooked an artisan dinner. Meanwhile, IKEA sells over one billion Swedish meatballs annually in low-cost cafeterias parked at the exit of their giant retail mazes. The cheap meatball acts as positive reinforcement, anchoring your brain right after you physically hauled heavy flat boxes through a labyrinth. Gillis Lundgren's 1979 Billy Bookcase now sells one unit every five seconds, adding billions of hours of free customer labor to IKEA's balance sheet. Does this labor bias actually trick people into blowing their life savings on real estate?"
+  },
+  {
+   "chapter": "The Sweat Tax",
+   "shots": [
+    {
+     "type": "draw",
+     "bg": "city",
+     "people": [
+      {
+       "pose": "point_up",
+       "face": "smug",
+       "wear": "rich",
+       "hold": "house"
+      }
+     ],
+     "props": [
+      "house",
+      "money"
+     ],
+     "text": "+10% OVERPRICED",
+     "say": "A 2015 London study found amateur DIY home renovators regularly overprice their homes by up to ten percent upon resale."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "explain",
+       "face": "confused"
+      }
+     ],
+     "props": [
+      "wall_fence",
+      "tool"
+     ],
+     "cross": true,
+     "text": "UNEVEN GROUT",
+     "say": "A homeowner who tiled their own bathroom backsplash sees their sweat, whereas the buyer only sees uneven grout."
+    },
+    {
+     "type": "draw",
+     "bg": "cabin",
+     "people": [
+      {
+       "pose": "flex",
+       "face": "happy"
+      }
+     ],
+     "props": [
+      "desk"
+     ],
+     "text": "12° SLANT",
+     "say": "That kitchen cabinet door might hang at a twelve-degree slant, but to you, it is a triumph of human engineering."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "give",
+       "face": "neutral",
+       "wear": "robe",
+       "hold": "book"
+      },
+      {
+       "pose": "trade",
+       "face": "happy",
+       "wear": "robe"
+      }
+     ],
+     "props": [
+      "book"
+     ],
+     "text": "1737",
+     "say": "Benjamin Franklin documented this back in 1737, borrowing a rare book from a rival to force him to invest effort in Franklin."
+    },
+    {
+     "type": "draw",
+     "bg": "office_tower",
+     "people": [
+      {
+       "pose": "crossed",
+       "face": "smug",
+       "wear": "robe"
+      }
+     ],
+     "props": [
+      "scroll"
+     ],
+     "text": "EFFORT = LOVE",
+     "say": "Franklin realized people don't love you because of what you did for them; they love you because of the favors they did for you."
+    },
+    {
+     "type": "big",
+     "text": "SWEAT EQUITY.",
+     "say": "The IKEA effect is human vanity disguised as sweat equity: we do not fall in love with objects, we fall in love with our own labor."
+    },
+    {
+     "type": "draw",
+     "bg": "corridor",
+     "people": [
+      {
+       "pose": "look",
+       "face": "worried"
+      }
+     ],
+     "props": [
+      "table",
+      "tool"
+     ],
+     "text": "HALLWAY TABLE",
+     "say": "Next time you look at that slightly wobbly coffee table in your hallway—the one you spent three hours building with a cursed little L-shaped wrench—"
+    },
+    {
+     "type": "draw",
+     "bg": "grass",
+     "people": [
+      {
+       "pose": "stand",
+       "face": "determined",
+       "hold": "axe"
+      }
+     ],
+     "props": [
+      "car",
+      "table"
+     ],
+     "text": "1956",
+     "say": "remember Gillis Lundgren standing over his car trunk with a saw in 1956."
+    },
+    {
+     "type": "draw",
+     "bg": "room",
+     "people": [
+      {
+       "pose": "shrug",
+       "face": "unimpressed"
+      }
+     ],
+     "props": [
+      "table"
+     ],
+     "text": "SANITY TAX",
+     "say": "You don't love that table because it's good. You love it because it took a little piece of your sanity with it."
+    },
+    {
+     "type": "me",
+     "pose": "explain",
+     "face": "thinking",
+     "text": "DROP IT BELOW",
+     "say": "What is the single worst, most lopsided thing in your house right now that you refuse to throw away just because you built it yourself? Drop it in the comments."
+    }
+   ],
+   "say": "A 2015 London study found amateur DIY home renovators regularly overprice their homes by up to ten percent upon resale. A homeowner who tiled their own bathroom backsplash sees their sweat, whereas the buyer only sees uneven grout. That kitchen cabinet door might hang at a twelve-degree slant, but to you, it is a triumph of human engineering. Benjamin Franklin documented this back in 1737, borrowing a rare book from a rival to force him to invest effort in Franklin. Franklin realized people don't love you because of what you did for them; they love you because of the favors they did for you. The IKEA effect is human vanity disguised as sweat equity: we do not fall in love with objects, we fall in love with our own labor. Next time you look at that slightly wobbly coffee table in your hallway—the one you spent three hours building with a cursed little L-shaped wrench— remember Gillis Lundgren standing over his car trunk with a saw in 1956. You don't love that table because it's good. You love it because it took a little piece of your sanity with it. What is the single worst, most lopsided thing in your house right now that you refuse to throw away just because you built it yourself? Drop it in the comments."
+  }
+ ],
+ "made_by": "gemini-writer"
+}
