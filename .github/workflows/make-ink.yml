@@ -71,6 +71,9 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GC_TTS_KEY: ${{ secrets.GC_TTS_KEY }}
+          AZURE_TTS_KEY: ${{ secrets.AZURE_TTS_KEY }}
+          AZURE_TTS_REGION: ${{ secrets.AZURE_TTS_REGION }}
           INK_OPTS: ${{ inputs.opts }}
         run: |
           case "$KIND" in video|qshorts|story|studio) ;; *) echo "bad kind"; exit 1;; esac

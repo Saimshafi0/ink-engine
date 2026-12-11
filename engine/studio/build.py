@@ -192,8 +192,12 @@ def _voice_for(data, speaker, gemini_ok, age=""):
     if age in ("kid", "child", "teen") and speaker != "narrator":
         v = c.get("kid_voice") or v
         kok = c.get("kid_kokoro") or kok
+    ur = str(data.get("lang")) == "ur"
+    prov = str(data.get("voice_provider") or "")
+    if ur and prov in ("gc", "az") and v.startswith("g:"):
+        v = prov + ":" + v[2:]                   # Urdu on Google Cloud / Azure free voices
     if v.startswith("g:") and not gemini_ok:
-        v = kok
+        v = ("gc:" + v[2:]) if ur else kok       # Urdu: Kokoro can't, the free cloud voices can
     style = c.get("style") or ("calm, warm documentary storyteller" if speaker == "narrator" else "natural, in character")
     if age in ("kid", "child"):
         style += ", sounding like an excited young kid"
@@ -205,6 +209,7 @@ def make_audio(data, flat, settings, log=print, progress=None):
     speed = float(data.get("speed", settings.get("speed") or 1.0))
     gem = bool(settings.get("gemini_key"))
     V.GEMINI_KEY = settings.get("gemini_key") or V.GEMINI_KEY
+    V.set_keys(settings)
     pieces, words, t = [], [], 0.0
     spans = []
     i = 0
@@ -240,6 +245,16 @@ def make_audio(data, flat, settings, log=print, progress=None):
             spd = float(who.get("speed") or speed)
             a, ws = V.narrate([" ".join(texts)], voice, spd, gap=.16, chunk_gaps=[0.0])
         except V.GeminiVoiceFailed as e:
+            if str(data.get("lang")) == "ur":
+                done = sum(1 for f_ in flat[:i] if f_["shot"].get("say"))
+                total_ = sum(1 for f_ in flat if f_["shot"].get("say"))
+                if isinstance(e, V.GeminiQuota):
+                    raise RuntimeError(
+                        f"Gemini awaaz ki aaj ki FREE LIMIT khatam ho gayi ({done}/{total_} lines ki awaaz ban chuki, save hai). "
+                        "Limit roz Pakistan time ~12-1 baje din ko reset hoti hai: tab dobara Make dabao, wahin se aage banegi. "
+                        "FREE hal: Settings mein Google Cloud (10 lakh characters/mahina) ya Azure (5 lakh) ki key daalo - "
+                        "phir Gemini khatam hote hi awaaz khud wahan se banegi. Detail: " + str(e)[:200])
+                raise RuntimeError(f"Gemini Urdu awaaz nahi bani: {str(e)[:160]}")
             log(f"NOTE: Gemini voice for '{sp}' failed ({str(e)[:80]}). Using Kokoro {fallback}.")
             gem = False
             a, ws = V.narrate([" ".join(texts)], fallback, spd, gap=.16, chunk_gaps=[0.0])

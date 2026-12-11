@@ -134,7 +134,8 @@ def push_secrets(token, login, settings):
     import hashlib as _h
     out = []
     pairs = [("CF_ACCOUNT_ID", settings.get("cf_account")), ("CF_API_TOKEN", settings.get("cf_token")),
-             ("GEMINI_API_KEY", settings.get("gemini_key"))]
+             ("GEMINI_API_KEY", settings.get("gemini_key")), ("GC_TTS_KEY", settings.get("gc_tts_key")),
+             ("AZURE_TTS_KEY", settings.get("azure_key")), ("AZURE_TTS_REGION", settings.get("azure_region"))]
     for name, val in pairs:
         val = (val or "").strip()
         if not val:

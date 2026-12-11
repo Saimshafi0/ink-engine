@@ -298,6 +298,7 @@ def make_short(script_path, settings=None, out_name=None, log=print):
         if settings.get("voice") and settings.get("voice_override"):
             voice = settings["voice"]
         V.GEMINI_KEY = settings.get("gemini_key") or V.GEMINI_KEY
+        V.set_keys(settings)
         if data.get("voice_style"):
             V.GEMINI_STYLE = data["voice_style"]
         pr.set(1)

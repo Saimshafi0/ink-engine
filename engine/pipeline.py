@@ -321,6 +321,7 @@ def make_video(script_path, preview=False, mode="A", settings=None, out_name=Non
         if settings.get("voice"):
             voice = settings["voice"] if settings.get("voice_override") else voice
         V.GEMINI_KEY = settings.get("gemini_key") or V.GEMINI_KEY
+        V.set_keys(settings)
         if data.get("voice_style"):
             V.GEMINI_STYLE = data["voice_style"]
         pr.set(1, 0)

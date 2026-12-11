@@ -1,0 +1,432 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "story",
+  "title": "اسٹیو جابز کی ایپل سے روانگی",
+  "topic": "The history of Steve Jobs being fired from Apple Inc. in 1985",
+  "part": 1,
+  "parts": 1,
+  "series": "اسٹیو جابز کی واپسی",
+  "music": "tension",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.05,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "lang": "ur",
+  "captions": false,
+  "voice_provider": "g",
+  "cast": {
+    "jobs": {
+      "name": "Steve Jobs",
+      "look": {
+        "gender": "male",
+        "age": "adult",
+        "skin": "fair",
+        "hair": "short",
+        "hair_color": "black",
+        "glasses": "round",
+        "build": "slim",
+        "outfit": "suit",
+        "color": "black",
+        "color2": "white"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "Intense and visionary",
+      "kokoro": "am_michael"
+    },
+    "sculley": {
+      "name": "John Sculley",
+      "look": {
+        "gender": "male",
+        "age": "adult",
+        "skin": "fair",
+        "hair": "short",
+        "hair_color": "brown",
+        "build": "average",
+        "outfit": "suit",
+        "color": "navy",
+        "tie": "red"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "Corporate and firm",
+      "kokoro": "am_adam"
+    },
+    "markkula": {
+      "name": "Mike Markkula",
+      "look": {
+        "gender": "male",
+        "age": "old",
+        "skin": "fair",
+        "hair": "short",
+        "hair_color": "grey",
+        "build": "average",
+        "outfit": "suit",
+        "color": "grey"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Orus",
+      "style": "Calm and professional",
+      "kokoro": "am_eric"
+    }
+  },
+  "chapters": [
+    {
+      "title": "تیس سالہ بانی فارغ",
+      "shots": [
+        {
+          "say": "تیس سال کی عمر میں اسٹیو جابز کو اپنی ہی کمپنی سے نکال دیا گیا۔",
+          "speaker": "narrator",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "ali",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "shocked",
+              "look": {}
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "تیس سالہ بانی فارغ",
+              "at": "عمر"
+            }
+          ],
+          "camera": "close:ali",
+          "music": "tension"
+        },
+        {
+          "say": "ایپل کا مالک اپنی ہی کمپنی سے کیسے ہارا؟",
+          "speaker": "narrator",
+          "set": "podcast_studio",
+          "cast": [
+            {
+              "who": "ali",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "look",
+              "look": {}
+            },
+            {
+              "who": "sana",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "confused",
+              "look": {}
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": "whoosh"
+        },
+        {
+          "say": "انیس سو پچاسی میں ایپل کو سترہ اعشاریہ دو ملین ڈالر کا نقصان ہوا۔",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "cast": [],
+          "full": {
+            "kind": "chart",
+            "title": "نقصان",
+            "series": [
+              {
+                "name": "ایپل",
+                "values": [
+                  50,
+                  30,
+                  -17.2
+                ],
+                "end_label": "17.2- ملین ڈالر"
+              }
+            ],
+            "labels": [
+              "1983",
+              "1984",
+              "1985"
+            ]
+          },
+          "items": [
+            {
+              "kind": "tag",
+              "text": "بڑا نقصان",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              }
+            }
+          ],
+          "camera": "wide",
+          "mood": "dark"
+        },
+        {
+          "say": "یا میں رہوں گا یا اسٹیو جابز۔",
+          "speaker": "sculley",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "sculley",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "angry",
+              "face": "angry",
+              "do": "point"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "جان سکلی",
+              "on": "sculley"
+            }
+          ],
+          "camera": "close:sculley",
+          "sfx": "hit"
+        },
+        {
+          "say": "جابز نے اپنے باس کو ہٹانے کا ایک خفیہ منصوبہ بنایا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "خفیہ پلان",
+              "on": "jobs"
+            }
+          ],
+          "camera": "push",
+          "music": "danger"
+        },
+        {
+          "say": "میرا خیال ہے تم اس کمپنی کے لیے غلط ہو۔",
+          "speaker": "jobs",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "explain",
+              "face": "angry"
+            },
+            {
+              "who": "sculley",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "crossed",
+              "face": "unimpressed"
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": "door"
+        },
+        {
+          "say": "نو بورڈ ممبرز نے ایک بڑا فیصلہ کرنا تھا۔",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "markkula",
+              "age": "old",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "نو ممبرز",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              }
+            }
+          ],
+          "camera": "wide"
+        },
+        {
+          "say": "میں نے جان سکلی کا ساتھ دینے کا فیصلہ کیا ہے۔",
+          "speaker": "markkula",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "markkula",
+              "age": "old",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "camera": "close:markkula",
+          "sfx": "ding"
+        },
+        {
+          "say": "مجھے لگتا ہے مجھے نکال دیا گیا ہے۔",
+          "speaker": "jobs",
+          "set": "office",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "sad"
+            }
+          ],
+          "camera": "close:jobs",
+          "music": "sad"
+        },
+        {
+          "say": "انہیں ایک چھوٹے اور دور دراز دفتر میں بھیج دیا گیا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "wall": "plain",
+          "furniture": "desk",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "unimpressed"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "سائبیریا دفتر",
+              "on": {
+                "x": 0.5,
+                "y": 0.1
+              }
+            }
+          ],
+          "camera": "pull"
+        },
+        {
+          "say": "جابز نے اپنے سارے شیئرز ستر ملین ڈالر میں بیچ دیے۔",
+          "speaker": "narrator",
+          "set": "stock_exchange",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "give",
+              "hold": "stock_certificate"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "70 ملین ڈالر",
+              "on": "jobs",
+              "at": "ستر"
+            }
+          ],
+          "camera": "wide",
+          "sfx": "cash"
+        },
+        {
+          "say": "کیا اسٹیو جابز اس ہار کے بعد دوبارہ کھڑے ہو پائیں گے؟",
+          "speaker": "narrator",
+          "set": "podcast_studio",
+          "cast": [
+            {
+              "who": "sana",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "thinking",
+              "face": "thinking",
+              "look": {}
+            }
+          ],
+          "camera": "close:sana",
+          "music": "tension"
+        },
+        {
+          "say": "اسٹیو جابز نے اپنا استعفیٰ ہاتھ سے لکھ کر ایپل کو بھیج دیا۔",
+          "speaker": "narrator",
+          "set": "paper",
+          "full": {
+            "kind": "document",
+            "title": "استعفیٰ",
+            "lines": [
+              "میں ایپل کمپنی چھوڑ رہا ہوں",
+              "یہ میرا استعفیٰ ہے"
+            ],
+            "signature": "اسٹیو جابز"
+          },
+          "camera": "static",
+          "sfx": "whoosh",
+          "cast": []
+        },
+        {
+          "say": "آپ ہوتے تو کیا کرتے؟ کمنٹ میں بتائیں۔",
+          "text": "آپ کیا کرتے؟",
+          "sub": "کمنٹ میں بتائیں",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "جب اسٹیو جابز کو اپنی ہی بنائی ہوئی کمپنی سے نکال دیا گیا! 🍎📉",
+    "hashtags": [
+      "SteveJobs",
+      "AppleHistory",
+      "BusinessStory",
+      "UrduPodcast",
+      "MoneyTalk"
+    ],
+    "hook_text": "تیس سالہ بانی فارغ",
+    "yt_title": "Steve Jobs Fired from Apple in 1985 (Urdu Story)",
+    "next": "نیکسٹ کمپنی کا قیام اور جابز کی واپسی"
+  },
+  "thumbnail": {
+    "text": "اپنی کمپنی سے نکال دیا",
+    "who": "jobs",
+    "face": "sad"
+  },
+  "seo": {
+    "title": "Steve Jobs 1985 Apple Firing Story in Urdu",
+    "tags": [
+      "Steve Jobs",
+      "Apple 1985",
+      "John Sculley",
+      "Business History Urdu",
+      "Money Talk",
+      "Apple Loss",
+      "Entrepreneurship",
+      "Success Story",
+      "Urdu Finance",
+      "NeXT Computer"
+    ]
+  },
+  "made_by": "tiktok-writer",
+  "show": "MONEY TALK",
+  "headline": "تیس سالہ بانی فارغ"
+}

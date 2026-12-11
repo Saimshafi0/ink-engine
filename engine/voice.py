@@ -51,6 +51,32 @@ class GeminiVoiceFailed(Exception):
     pass
 
 
+class GeminiQuota(GeminiVoiceFailed):
+    pass
+
+
+# Free backups for Gemini's tiny daily voice limit (official free tiers, no tricks):
+#   gc:<Name>  Google Cloud Text-to-Speech, Chirp 3 HD - the SAME 30 voices as Gemini (Charon, Puck, Aoede...),
+#              Urdu = ur-IN, 1 million characters free every month (needs billing ON in the Google Cloud project)
+#   az:<Name>  Microsoft Azure Speech - Pakistani Urdu voices ur-PK-AsadNeural / ur-PK-UzmaNeural,
+#              0.5 million characters free every month (F0 tier)
+GC_KEY = os.environ.get("GC_TTS_KEY") or None
+AZ_KEY = os.environ.get("AZURE_TTS_KEY") or None
+AZ_REGION = os.environ.get("AZURE_TTS_REGION") or None
+def set_keys(settings):
+    """Voice keys from settings.json (PC) or the encrypted cloud secrets (env)."""
+    global GEMINI_KEY, GC_KEY, AZ_KEY, AZ_REGION
+    settings = settings or {}
+    GEMINI_KEY = settings.get("gemini_key") or GEMINI_KEY
+    GC_KEY = settings.get("gc_tts_key") or GC_KEY
+    AZ_KEY = settings.get("azure_key") or AZ_KEY
+    AZ_REGION = settings.get("azure_region") or AZ_REGION
+
+
+FEMALE_VOICES = {"achernar", "aoede", "autonoe", "callirrhoe", "despina", "erinome", "gacrux", "kore", "laomedeia",
+                 "leda", "pulcherrima", "sulafat", "vindemiatrix", "zephyr"}
+
+
 EDGE = {"am_": "en-US-AndrewNeural", "bm_": "en-GB-RyanNeural", "af_": "en-US-AvaNeural", "bf_": "en-GB-SoniaNeural"}
 
 
@@ -121,18 +147,164 @@ def _atempo(a, speed):
         return a
 
 
+def _disk(kind, name, spoken):
+    cdir = os.path.join(ROOT, "cache", "tts")
+    h = hashlib.sha1(f"{kind}|{name}|{spoken}".encode("utf-8")).hexdigest()[:24]
+    return os.path.join(cdir, h + ".npy")
+
+
+def _load(cf):
+    if os.path.exists(cf):
+        try:
+            return np.load(cf)
+        except Exception:
+            return None
+    return None
+
+
+def _keep(cf, a):
+    try:
+        os.makedirs(os.path.dirname(cf), exist_ok=True)
+        np.save(cf, a.astype(np.float32))
+    except Exception:
+        pass
+
+
+def _pcm16(b):
+    if b[:4] == b"RIFF":                       # a WAV file: skip to the "data" chunk
+        i = b.find(b"data")
+        b = b[i + 8:] if i >= 0 else b[44:]
+    return np.frombuffer(b[: len(b) // 2 * 2], dtype="<i2").astype(np.float32) / 32768.0
+
+
+def _gc_tts(spoken, name):
+    """Google Cloud Text-to-Speech (Chirp 3 HD). Uses its own key, or the Gemini key if that project has it on."""
+    from . import net
+    import base64
+    key = GC_KEY or GEMINI_KEY
+    if not key:
+        raise GeminiVoiceFailed("Google Cloud awaaz ke liye key nahi.")
+    ur = bool(UR.search(spoken))
+    lang = "ur-IN" if ur else "en-US"
+    nm = name if "-" in name else f"{lang}-Chirp3-HD-{name[:1].upper() + name[1:].lower()}"
+    cf = _disk("gc", nm, spoken)
+    a = _load(cf)
+    if a is not None:
+        return a
+    body = json.dumps({"input": {"text": spoken}, "voice": {"languageCode": lang, "name": nm},
+                       "audioConfig": {"audioEncoding": "LINEAR16", "sampleRateHertz": SR}}).encode()
+    st, _, b = net.request("https://texttospeech.googleapis.com/v1/text:synthesize", "POST",
+                           {"Content-Type": "application/json", "X-Goog-Api-Key": key}, body, timeout=90, retries=2)
+    if st == 429:
+        raise GeminiQuota("Google Cloud awaaz ki limit khatam (429).")
+    if st != 200:
+        msg = b.decode("utf-8", "ignore")[:300]
+        if st == 403:
+            raise GeminiVoiceFailed("Google Cloud TTS band hai: Google Cloud project mein billing ON karein aur "
+                                    "'Cloud Text-to-Speech API' enable karein (har mahine 10 lakh characters free). " + msg[:120])
+        raise GeminiVoiceFailed(f"Google Cloud awaaz error {st}: {msg[:160]}")
+    a = _pcm16(base64.b64decode(json.loads(b.decode())["audioContent"]))
+    if len(a) < SR * .2:
+        raise GeminiVoiceFailed("Google Cloud ne khaali awaaz di.")
+    _keep(cf, a)
+    return a
+
+
+def _az_tts(spoken, name):
+    """Microsoft Azure Speech (neural). Pakistani Urdu: ur-PK-AsadNeural (male) / ur-PK-UzmaNeural (female)."""
+    from . import net
+    from xml.sax.saxutils import escape
+    if not (AZ_KEY and AZ_REGION):
+        raise GeminiVoiceFailed("Azure awaaz ke liye key + region nahi.")
+    ur = bool(UR.search(spoken))
+    female = name.lower() in FEMALE_VOICES or "uzma" in name.lower()
+    if "-" in name and "Neural" in name:
+        nm = name
+    elif ur:
+        nm = "ur-PK-UzmaNeural" if female else "ur-PK-AsadNeural"
+    else:
+        nm = "en-US-JennyNeural" if female else "en-US-GuyNeural"
+    lang = "-".join(nm.split("-")[:2])
+    cf = _disk("az", nm, spoken)
+    a = _load(cf)
+    if a is not None:
+        return a
+    ssml = (f"<speak version='1.0' xml:lang='{lang}'><voice name='{nm}'>{escape(spoken)}</voice></speak>").encode("utf-8")
+    st, _, b = net.request(f"https://{AZ_REGION.strip().lower()}.tts.speech.microsoft.com/cognitiveservices/v1", "POST",
+                           {"Ocp-Apim-Subscription-Key": AZ_KEY, "Content-Type": "application/ssml+xml",
+                            "X-Microsoft-OutputFormat": "raw-24khz-16bit-mono-pcm"}, ssml, timeout=90, retries=2)
+    if st == 429:
+        raise GeminiQuota("Azure awaaz ki limit khatam (429).")
+    if st != 200:
+        raise GeminiVoiceFailed(f"Azure awaaz error {st} (key / region check karein): {b.decode('utf-8', 'ignore')[:120]}")
+    a = _pcm16(b)
+    if SR != 24000:
+        a = np.interp(np.linspace(0, len(a), int(len(a) * SR / 24000), endpoint=False), np.arange(len(a)), a).astype(np.float32)
+    if len(a) < SR * .2:
+        raise GeminiVoiceFailed("Azure ne khaali awaaz di.")
+    _keep(cf, a)
+    return a
+
+
+def _cloud_voice(spoken, voice, speed):
+    """g:/gc:/az: voices. When one is out of free quota, the next one takes over (for Urdu, which Kokoro can't speak)."""
+    kind, name = str(voice).split(":", 1)
+    order = {"g": ["g", "gc", "az"], "gc": ["gc", "az", "g"], "az": ["az", "gc", "g"]}[kind]
+    if kind == "g" and not UR.search(spoken):
+        order = ["g"]                         # English keeps the old path (Kokoro takes over in build)
+    errs, quota = [], False
+    for k in order:
+        try:
+            if k == "g":
+                if not GEMINI_KEY:
+                    raise GeminiVoiceFailed("Gemini key nahi.")
+                return _gemini_tts(spoken, "g:" + name, speed)
+            if k == "gc":
+                if not (GC_KEY or GEMINI_KEY):
+                    raise GeminiVoiceFailed("Google Cloud key nahi (Settings).")
+                return _gc_tts(spoken, name)
+            if k == "az":
+                return _az_tts(spoken, name)
+        except GeminiQuota as e:
+            quota = True
+            errs.append(f"{k}: {str(e)[:90]}")
+        except GeminiVoiceFailed as e:
+            errs.append(f"{k}: {str(e)[:90]}")
+        except Exception as e:                       # network trouble etc: try the next service
+            errs.append(f"{k}: {type(e).__name__}: {str(e)[:80]}")
+    msg = " | ".join(errs)
+    raise (GeminiQuota if quota else GeminiVoiceFailed)(msg)
+
+
 def _gemini_tts(spoken, voice, speed):
     from . import gemini as G
     if not GEMINI_KEY:
         raise GeminiVoiceFailed("Gemini voice ke liye Settings mein Gemini key daalein.")
     style = URDU_STYLE if UR.search(spoken) else GEMINI_STYLE
+    # every finished Gemini line is kept on disk: when the daily limit stops a video, the next run starts where it stopped
+    import hashlib
+    cdir = os.path.join(ROOT, "cache", "tts")
+    h = hashlib.sha1(f"{voice}|{style}|{spoken}".encode("utf-8")).hexdigest()[:24]
+    cf = os.path.join(cdir, h + ".npy")
+    if os.path.exists(cf):
+        try:
+            return np.load(cf)
+        except Exception:
+            pass
     try:
         raw = G.speech(GEMINI_KEY, spoken, voice.split(":", 1)[1], style)
+    except G.QuotaError as e:
+        raise GeminiQuota(str(e))
     except Exception as e:
         raise GeminiVoiceFailed(str(e))
     a = np.frombuffer(raw[: len(raw) // 2 * 2], dtype="<i2").astype(np.float32) / 32768.0
     if len(a) < SR * .2:
         raise GeminiVoiceFailed("Gemini ne khaali awaaz di.")
+    try:
+        os.makedirs(cdir, exist_ok=True)
+        np.save(cf, a.astype(np.float32))
+    except Exception:
+        pass
     return a
 
 
@@ -148,8 +320,8 @@ def tts(text, voice="am_michael", speed=1.0):
         except Exception:
             pass
     a = None
-    if str(voice).startswith("g:"):
-        a = _trim(_gemini_tts(spoken, voice, speed))
+    if str(voice).startswith(("g:", "gc:", "az:")):
+        a = _trim(_cloud_voice(spoken, voice, speed))
         if abs(float(speed) - 1.0) > .02:
             a = _atempo(a, float(speed))        # exact speed, same voice and pitch
         tmp = path + ".tmp.npy"

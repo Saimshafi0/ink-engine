@@ -314,6 +314,7 @@ def write(key, topic, minutes=12, out_dir=None, progress=None, lang="en", voice=
             "seo": dict(pl.get("seo") or {}, title=pl.get("title"), titles=pl.get("titles") or []), "made_by": "studio-writer"}
     if ur:
         data.update(lang="ur", typed_topic=typed, title_en=pl.get("title_en") or "", title_roman=pl.get("title_roman") or "")
+        data["voice_provider"] = str(voice).split(":")[0] if str(voice or "").startswith(("gc:", "az:")) else "g"
         data["seo"]["titles"] = [t for t in [pl.get("title_en"), pl.get("title_roman")] + list(pl.get("titles") or []) if t]
         nar = dict(data["narrator"])
         nar.update(voice=voice or "g:Charon", speed=1.05)
