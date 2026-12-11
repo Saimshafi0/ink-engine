@@ -1,0 +1,532 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "story",
+  "title": "اسٹیو جابز کی ایپل سے برطرفی - حصہ اول",
+  "topic": "Steve Jobs fired from Apple",
+  "part": 1,
+  "parts": 1,
+  "series": "اسٹیو جابز کی ایپل سے برطرفی",
+  "music": "tension",
+  "narrator": {
+    "voice": "gc:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.05,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "lang": "ur",
+  "captions": false,
+  "voice_provider": "gc",
+  "cast": {
+    "jobs": {
+      "name": "اسٹیو جابز",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "light",
+        "hair": "short",
+        "hair_color": "brown",
+        "glasses": false,
+        "facial": "beard",
+        "build": "slim",
+        "outfit": "turtleneck",
+        "color": "black",
+        "color2": "blue",
+        "tie": false,
+        "hat": false
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Algenib",
+      "style": "animated",
+      "kokoro": "am_michael"
+    },
+    "sculley": {
+      "name": "جان سکلی",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "light",
+        "hair": "short",
+        "hair_color": "grey",
+        "glasses": true,
+        "facial": "clean",
+        "build": "average",
+        "outfit": "suit",
+        "color": "grey",
+        "color2": "white",
+        "tie": true,
+        "hat": false
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "animated",
+      "kokoro": "am_adam"
+    },
+    "markkula": {
+      "name": "مائیک مارکولا",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "light",
+        "hair": "short",
+        "hair_color": "grey",
+        "glasses": false,
+        "facial": "clean",
+        "build": "average",
+        "outfit": "suit",
+        "color": "blue",
+        "color2": "white",
+        "tie": true,
+        "hat": false
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "animated",
+      "kokoro": "am_eric"
+    }
+  },
+  "chapters": [
+    {
+      "title": "ایپل کی اندرونی جنگ",
+      "shots": [
+        {
+          "say": "کیا ایپل کے بانی کو اپنی ہی کمپنی سے نکال دیا گیا تھا؟",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "shocked",
+              "at": "بانی"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "اسٹیو جابز کی برطرفی",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "بانی"
+            }
+          ],
+          "camera": "close:jobs",
+          "mood": "normal",
+          "fx": [],
+          "light": "lamp",
+          "sfx": [
+            "boom"
+          ],
+          "music": "tension",
+          "transition": "fade"
+        },
+        {
+          "say": "انیس سو پچاسی کے مئی میں ایپل کے اندر جنگ شروع ہوئی۔",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "stand",
+              "face": "angry",
+              "at": "جنگ"
+            },
+            {
+              "who": "sculley",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "stand",
+              "face": "angry",
+              "at": "شروع"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "1985",
+              "on": {
+                "x": 0.5,
+                "y": 0.15
+              },
+              "at": "مئی"
+            }
+          ],
+          "camera": "wide",
+          "mood": "tension",
+          "fx": [],
+          "light": "window",
+          "sfx": [
+            "riser"
+          ],
+          "music": "tension",
+          "transition": "fade"
+        },
+        {
+          "say": "جان سکلی نے اسٹیو جابز کو ان کے عہدے سے ہٹانے کی کوشش کی۔",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sculley",
+              "age": "adult",
+              "x": 0.6,
+              "pose": "explain",
+              "face": "smug",
+              "at": "جان"
+            },
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "crossed",
+              "face": "angry",
+              "at": "جابز"
+            }
+          ],
+          "camera": "close:sculley",
+          "mood": "normal",
+          "fx": [],
+          "light": "window",
+          "sfx": [],
+          "music": "tension",
+          "transition": "fade"
+        },
+        {
+          "say": "اسٹیو جابز نے کہا کہ بورڈ کو میرے اور جان میں سے کسی ایک کو چننا ہوگا۔",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "angry",
+              "at": "بورڈ"
+            }
+          ],
+          "camera": "close:jobs",
+          "mood": "normal",
+          "fx": [],
+          "light": "window",
+          "sfx": [],
+          "music": "tension",
+          "transition": "fade"
+        },
+        {
+          "say": "بورڈ میرا ساتھ دے گا۔ تمہارے پاس کوئی چارہ نہیں۔",
+          "speaker": "sculley",
+          "set": "boardroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sculley",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "smug",
+              "at": "بورڈ"
+            }
+          ],
+          "camera": "close:sculley",
+          "mood": "normal",
+          "fx": [],
+          "light": "window",
+          "sfx": [],
+          "music": "tension",
+          "transition": "fade"
+        },
+        {
+          "say": "جابز نے گھر پر خفیہ میٹنگ کی تاکہ سکلی کو ہٹایا جا سکے۔",
+          "speaker": "narrator",
+          "set": "living_room",
+          "time": "night",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "thinking",
+              "at": "گھر"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "Woodside",
+              "on": {
+                "x": 0.5,
+                "y": 0.15
+              },
+              "at": "میٹنگ"
+            }
+          ],
+          "camera": "wide",
+          "mood": "night",
+          "fx": [],
+          "light": "lamp",
+          "sfx": [],
+          "music": "tension",
+          "transition": "fade"
+        },
+        {
+          "say": "مائیک مارکولا نے سمجھوتہ کرانے کی کوشش کی مگر بات نہ بنی۔",
+          "speaker": "narrator",
+          "set": "office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "markkula",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "worried",
+              "at": "مائیک"
+            }
+          ],
+          "camera": "close:markkula",
+          "mood": "normal",
+          "fx": [],
+          "light": "window",
+          "sfx": [],
+          "music": "tension",
+          "transition": "fade"
+        },
+        {
+          "say": "مئی انیس سو پچاسی میں جابز سے تمام اختیارات چھین لیے گئے۔",
+          "speaker": "narrator",
+          "set": "campus",
+          "time": "day",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "sad",
+              "at": "اختیارات"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "Bandley 3",
+              "on": {
+                "x": 0.5,
+                "y": 0.15
+              },
+              "at": "مئی"
+            }
+          ],
+          "camera": "wide",
+          "mood": "normal",
+          "fx": [],
+          "light": "window",
+          "sfx": [],
+          "music": "sad",
+          "transition": "fade"
+        },
+        {
+          "say": "گرمیوں میں وہ اکیلے ایک خالی عمارت میں بیٹھنے لگے۔",
+          "speaker": "narrator",
+          "set": "office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "sad",
+              "at": "اکیلے"
+            }
+          ],
+          "camera": "close:jobs",
+          "mood": "normal",
+          "fx": [],
+          "light": "window",
+          "sfx": [],
+          "music": "sad",
+          "transition": "fade"
+        },
+        {
+          "say": "جابز کے پاس کمپنی کے گیارہ فیصد حصص تھے۔",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "neutral",
+              "at": "کمپنی"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "11 فیصد",
+              "on": {
+                "x": 0.5,
+                "y": 0.15
+              },
+              "at": "حصص"
+            }
+          ],
+          "camera": "wide",
+          "mood": "normal",
+          "fx": [],
+          "light": "window",
+          "sfx": [],
+          "music": "calm",
+          "transition": "fade"
+        },
+        {
+          "say": "ستمبر انیس سو پچاسی کو انہوں نے استعفیٰ دے دیا۔",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "give",
+              "face": "sad",
+              "at": "استعفیٰ"
+            }
+          ],
+          "items": [
+            {
+              "kind": "document",
+              "title": "Resignation",
+              "lines": [
+                "Apple Inc",
+                "Steve Jobs"
+              ],
+              "signature": "Steve Jobs"
+            },
+            {
+              "kind": "label",
+              "text": "12 ستمبر 1985",
+              "on": {
+                "x": 0.5,
+                "y": 0.15
+              },
+              "at": "ستمبر"
+            }
+          ],
+          "camera": "close:jobs",
+          "mood": "normal",
+          "fx": [],
+          "light": "window",
+          "sfx": [
+            "door"
+          ],
+          "music": "sad",
+          "transition": "fade"
+        },
+        {
+          "say": "استعفے کے اگلے دن ایپل نے ان پر عدالت میں مقدمہ کر دیا۔",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "jobs",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "shocked",
+              "at": "عدالت"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "مقدمہ",
+              "on": {
+                "x": 0.5,
+                "y": 0.15
+              },
+              "at": "مقدمہ"
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "fx": [],
+          "light": "spot",
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger",
+          "transition": "fade"
+        },
+        {
+          "say": "آپ ہوتے تو کیا کرتے؟ کمنٹ میں بتائیں۔",
+          "text": "آپ کیا کرتے؟",
+          "sub": "کمنٹ میں بتائیں",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "کیا ایپل کے بانی کو اپنی ہی کمپنی سے نکال دیا گیا تھا؟ جانئے اسٹیو جابز کی برطرفی کی کہانی۔",
+    "hashtags": [
+      "#SteveJobs",
+      "#Apple",
+      "#BusinessHistory",
+      "#Urdu",
+      "#Tech"
+    ],
+    "hook_text": "اسٹیو جابز کی برطرفی",
+    "yt_title": "کیا اسٹیو جابز کو ایپل سے نکال دیا گیا تھا؟",
+    "next": "حصہ دوم میں دیکھیے کہ جابز نے نیو کمپنی کیسے بنائی۔"
+  },
+  "thumbnail": {
+    "text": "اسٹیو جابز کی برطرفی",
+    "who": "jobs",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "Steve Jobs Apple Ouster Urdu Story",
+    "tags": [
+      "Steve Jobs",
+      "Apple",
+      "John Sculley",
+      "NeXT",
+      "Tech History",
+      "Urdu Podcast",
+      "Business Story",
+      "Money Talk",
+      "Apple Board",
+      "Steve Jobs Resignation"
+    ]
+  },
+  "made_by": "tiktok-writer",
+  "show": "منی ٹاک",
+  "headline": "اسٹیو جابز کی برطرفی"
+}
