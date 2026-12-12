@@ -17,7 +17,7 @@ permissions:
 jobs:
   make:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 355
     steps:
       - name: Get the engine
         uses: actions/checkout@v4
@@ -63,6 +63,7 @@ jobs:
           key: ink-models-v1
 
       - name: Make the video (voice, pictures, music, captions, thumbnails)
+        timeout-minutes: 325
         env:
           KIND: ${{ inputs.kind }}
           SCRIPT: ${{ inputs.script }}
