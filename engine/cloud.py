@@ -215,3 +215,12 @@ def download(token, login, run_id, dest):
             with z.open(m) as src, open(target, "wb") as out:
                 shutil.copyfileobj(src, out)
     return dest
+
+
+def recent_results(token, login, days=30):
+    """Successful cloud runs that still have a 'result' to download: [(run_id, created_at)]."""
+    st, js = _req(token, "GET", f"/repos/{login}/{REPO}/actions/workflows/{WORKFLOW}/runs?status=success&per_page=30")
+    out = []
+    for r in js.get("workflow_runs") or []:
+        out.append((r["id"], r.get("created_at", "")))
+    return out

@@ -30,7 +30,7 @@ def load_settings():
     # cloud: non-secret options from the app (voice, AI thumbnails...)
     try:
         opts = json.loads(os.environ.get("INK_OPTS") or "{}")
-        for k in ("voice", "voice_override", "ai_thumbs", "shorts", "resolution"):
+        for k in ("voice", "voice_override", "ai_thumbs", "shorts", "resolution", "music_level", "sound_level"):
             if k in opts and opts[k] not in ("", None):
                 s[k] = opts[k]
     except Exception:

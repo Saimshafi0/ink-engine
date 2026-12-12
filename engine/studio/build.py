@@ -433,12 +433,13 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
         flat = timeline(flat, words, total)
         res_ = str(settings.get("resolution") or data.get("resolution") or "1080").lower()
         big = res_ in ("4k", "2160", "2160p", "uhd")
+        small = res_ in ("720", "720p", "hd")
         vert = bool(data.get("vertical"))
         tiktok = str(data.get("platform") or "").lower() == "tiktok"
         if vert:
-            OW, OH = (2160, 3840) if big else (1080, 1920)
+            OW, OH = (2160, 3840) if big else ((720, 1280) if small else (1080, 1920))
         else:
-            OW, OH = (3840, 2160) if big else (1920, 1080)
+            OW, OH = (3840, 2160) if big else ((1280, 720) if small else (1920, 1080))
         # finished shots are kept in cache/ (also on the cloud), so a re-run after any error only draws what is missing
         work = os.path.join(SC_ROOT, "cache", "studio", slug(name, 60))
         os.makedirs(work, exist_ok=True)
@@ -507,16 +508,24 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
                 if any(k in nm for k in keys):
                     return kind
             return None
-        amb = [(f["f0"] / FPS, f["f1"] / FPS, _auto_amb(f["shot"])) for f in flat]
-        amb = [a_ for a_ in amb if a_[2]]
+        snd = str(settings.get("sound_level") or data.get("sound_level") or "low").lower()     # off | low | normal
+        mus = str(settings.get("music_level") or data.get("music_level") or "low").lower()     # off | low | normal
+        amb = [(f["f0"] / FPS, f["f1"] / FPS, (_auto_amb(f["shot"]) if snd == "normal" else f["shot"].get("ambience")))
+               for f in flat]
+        amb = [a_ for a_ in amb if a_[2]] if snd != "off" else []
+        if snd == "off":
+            evs = [e_ for e_ in evs if False]
+        A.AMB_DB, A.SFX_GAIN = (30.0, .3) if snd == "normal" else (36.0, .18)
         try:
             from .. import music2 as M2
             A.STYLE = data.get("music_style") or M2.auto_style(" ".join(str(data.get(k) or "") for k in ("title", "topic", "series")),
                                                               podcast=data.get("format") == "podcast" or data.get("tiktok_format") == "podcast")
         except Exception:
             A.STYLE = "modern"
-        mdb = float(data.get("music_db") or (-28.0 if (data.get("tiktok_format") == "podcast" or data.get("format") == "podcast") else (-24.0 if vert else -23.0)))
-        mixd = A.mix(audio, sorted(evs), music_db=mdb, seed=3, moods=moods, ambience=amb if not vert else [])
+        talky = data.get("tiktok_format") == "podcast" or data.get("format") == "podcast" or data.get("talk_format")
+        mdb = float(data.get("music_db") or (-30.0 if talky else (-25.0 if vert else -26.0)))
+        mdb += {"low": -4.0, "normal": 0.0}.get(mus, -4.0)
+        mixd = A.mix(audio, sorted(evs), music_db=mdb, seed=3, moods=moods, ambience=amb if not vert else [], music=mus != "off")
         wav = os.path.join(work, "audio.wav")
         A.write_wav(wav, mixd)
         if vert:

@@ -205,7 +205,7 @@ def mix(voice24, events, music_db=-24.0, target_lufs=-14.0, seed=1, music=True, 
         m = music_track(n / SR + 0.5, moods, seed) if story else make_music(n / SR + 0.5, seed=seed)
         m = _fit(m, n)
         if story:
-            music_db = music_db + 3.0          # story beds are quieter by nature
+            music_db = music_db + 1.0          # story beds are a little quieter by nature
         ml = lufs(m)
         gain = 10 ** ((vl + music_db - ml) / 20) if np.isfinite(ml) and np.isfinite(vl) else 0.05
         # gentle ducking: slightly louder in long pauses
@@ -214,7 +214,7 @@ def mix(voice24, events, music_db=-24.0, target_lufs=-14.0, seed=1, music=True, 
         if len(env) > k:
             env = np.convolve(env, np.ones(k) / k, mode="same")
         duck = np.ones(n, np.float32)
-        duck[:len(env)] = np.where(env > 0.01, 1.0, 1.6)
+        duck[:len(env)] = np.where(env > 0.01, 1.0, 1.25)
         duck = np.convolve(duck, np.ones(int(.4 * SR)) / int(.4 * SR), mode="same").astype(np.float32)
         duck = _fit(duck, n)
         out += m * gain * duck
@@ -222,12 +222,12 @@ def mix(voice24, events, music_db=-24.0, target_lufs=-14.0, seed=1, music=True, 
         am = _fit(ambience_track(n / SR, ambience), n)
         al = lufs(am) if np.abs(am).max() > 0 else float("-inf")
         if np.isfinite(al) and np.isfinite(vl):
-            out += am * 10 ** ((vl - 22 - al) / 20)
+            out += am * 10 ** ((vl - AMB_DB - al) / 20)
     sounds = {}
     for t, kind in events:
         if kind not in sounds:
             sounds[kind] = sfx(kind)
-        s = sounds[kind] * (10 ** ((vl + 2 - lufs(np.tile(sounds[kind], 8))) / 20) if len(v) > SR else 0.3) * 0.35
+        s = sounds[kind] * (10 ** ((vl + 2 - lufs(np.tile(sounds[kind], 8))) / 20) if len(v) > SR else 0.3) * SFX_GAIN
         i = int(t * SR)
         if 0 <= i < n:
             e = min(n, i + len(s))
@@ -262,6 +262,8 @@ SFX_ALIAS = {"metal_creak": "creak", "ship_creak": "creak", "groan": "creak", "h
              "dog_whine": "whistle", "build": "riser", "rise": "riser", "sting": "hit", "stinger": "hit",
              "water_rush": "water", "flood": "water", "rushing_water": "water"}
 MUSIC_KINDS = ("calm", "tension", "danger", "sad", "silence", "hope", "epic", "upbeat", "mystery")
+AMB_DB = 34.0             # background place sounds (crowd, wind...) this many dB under the voice
+SFX_GAIN = 0.22           # whoosh / pop / ding level
 STYLE = "modern"          # set by the builder: modern | oriental | lofi | epic (engine/music2.py)
 MUSIC_ALIAS = {"rising_tension": "tension", "suspense": "tension", "dark": "tension", "panic": "danger", "action": "danger",
                "climax": "danger", "chase": "danger", "aftermath": "sad", "grief": "sad", "loss": "sad", "quiet": "silence",
