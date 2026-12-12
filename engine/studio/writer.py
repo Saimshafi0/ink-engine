@@ -429,7 +429,7 @@ def write(key, topic, minutes=12, out_dir=None, progress=None, lang="en", voice=
             "structure": st_name, "hook_style": hook_style}
     if ur:
         data.update(lang="ur", typed_topic=typed, title_en=pl.get("title_en") or "", title_roman=pl.get("title_roman") or "")
-        data["voice_provider"] = str(voice).split(":")[0] if str(voice or "").startswith(("gc:", "az:")) else "g"
+        data["voice_provider"] = str(voice).split(":")[0] if str(voice or "").startswith(("gc:", "az:", "ms:")) else "g"
         data["seo"]["titles"] = [t for t in [pl.get("title_en"), pl.get("title_roman")] + list(pl.get("titles") or []) if t]
         if pl.get("title_en"):
             data["seo"]["title"] = pl["title_en"]
@@ -437,7 +437,7 @@ def write(key, topic, minutes=12, out_dir=None, progress=None, lang="en", voice=
         nar.update(voice=voice or "g:Charon", speed=1.05)
         data["narrator"] = nar
         for v_ in data["cast"].values():
-            if not str(v_.get("voice", "")).startswith(("g:", "gc:", "az:")):
+            if not str(v_.get("voice", "")).startswith(("g:", "gc:", "az:", "ms:")):
                 v_["voice"] = "g:Iapetus" if v_.get("gender") != "female" else "g:Leda"
     if talk:
         hk = list(talk)

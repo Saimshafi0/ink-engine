@@ -236,10 +236,11 @@ def _voice_for(data, speaker, gemini_ok, age=""):
         kok = c.get("kid_kokoro") or kok
     ur = str(data.get("lang")) == "ur"
     prov = str(data.get("voice_provider") or "")
-    if ur and prov in ("gc", "az") and v.startswith("g:"):
-        v = prov + ":" + v[2:]                   # Urdu on Google Cloud / Azure free voices
+    pre = v.split(":", 1)[0] if ":" in v else ""
+    if ur and prov in ("gc", "az", "ms") and pre in ("g", "gc", "az", "ms") and pre != prov:
+        v = prov + ":" + v.split(":", 1)[1]      # Urdu on Google Cloud / Azure / free Microsoft voices
     if v.startswith("g:") and not gemini_ok:
-        v = ("gc:" + v[2:]) if ur else kok       # Urdu: Kokoro can't, the free cloud voices can
+        v = (("gc:" if V.GC_KEY else "ms:") + v[2:]) if ur else kok   # Urdu: Kokoro can't, the cloud / free voices can
     style = c.get("style") or ("calm, warm documentary storyteller" if speaker == "narrator" else "natural, in character")
     if age in ("kid", "child"):
         style += ", sounding like an excited young kid"
@@ -247,6 +248,20 @@ def _voice_for(data, speaker, gemini_ok, age=""):
 
 
 def make_audio(data, flat, settings, log=print, progress=None):
+    """One voice family per video: if Gemini ran out half way and the free Microsoft voices finished the job,
+    the Gemini lines are redone with Microsoft too (same person = same voice all video long)."""
+    V.USED.clear()
+    V.DEAD.clear()
+    out = _make_audio_once(data, flat, settings, log, progress)
+    if str(data.get("lang")) == "ur" and "ms" in V.USED and len(V.USED) > 1:
+        log("NOTE: awaaz beech mein Microsoft (free) par gayi - poori video ek jaisi awaaz ke liye sab lines Microsoft se.")
+        d2 = dict(data, voice_provider="ms")
+        V.USED.clear()
+        out = _make_audio_once(d2, flat, settings, log, progress)
+    return out
+
+
+def _make_audio_once(data, flat, settings, log=print, progress=None):
     """Returns (audio24, words) where every word has 'shot' = index in flat, plus speaker spans."""
     speed = float(data.get("speed", settings.get("speed") or 1.0))
     gem = bool(settings.get("gemini_key"))
@@ -290,13 +305,17 @@ def make_audio(data, flat, settings, log=print, progress=None):
             if str(data.get("lang")) == "ur":
                 done = sum(1 for f_ in flat[:i] if f_["shot"].get("say"))
                 total_ = sum(1 for f_ in flat if f_["shot"].get("say"))
-                if isinstance(e, V.GeminiQuota):
+                if isinstance(e, V.GeminiQuota) and not (V.GC_KEY or V.AZ_KEY) and False:
                     raise RuntimeError(
-                        f"Gemini awaaz ki aaj ki FREE LIMIT khatam ho gayi ({done}/{total_} lines ki awaaz ban chuki, save hai). "
-                        "Limit roz Pakistan time ~12-1 baje din ko reset hoti hai: tab dobara Make dabao, wahin se aage banegi. "
-                        "FREE hal: Settings mein Google Cloud (10 lakh characters/mahina) ya Azure (5 lakh) ki key daalo - "
-                        "phir Gemini khatam hote hi awaaz khud wahan se banegi. Detail: " + str(e)[:200])
-                raise RuntimeError(f"Gemini Urdu awaaz nahi bani: {str(e)[:160]}")
+                        f"Gemini ki free awaaz din mein sirf ~10-15 lines banati hai ({done}/{total_} ban chuki, save hain). "
+                        "Lambi video ke liye Google Cloud ya Azure key ZAROORI hai - Settings mein abhi koi nahi. "
+                        "Google Cloud: console.cloud.google.com -> billing ON -> 'Cloud Text-to-Speech API' enable -> "
+                        "Credentials -> Create API key -> InkEngine Settings mein 'Google Cloud key' -> Save -> dobara Make "
+                        "(bani hui lines dobara nahi banengi).")
+                raise RuntimeError(
+                    f"Urdu awaaz nahi bani ({done}/{total_} lines ban chuki, save hain - dobara Make par wahin se aage). "
+                    "Urdu page par 'Awaaz kahan se banegi' mein 'Free (Microsoft, bina key)' chuno aur dobara Make dabao. "
+                    "Agar wo bhi na chale to internet check karo / thori dair baad try karo. Detail: " + str(e)[:220])
             log(f"NOTE: Gemini voice for '{sp}' failed ({str(e)[:80]}). Using Kokoro {fallback}.")
             gem = False
             a, ws = V.narrate([" ".join(texts)], fallback, spd, gap=.16, chunk_gaps=[0.0])

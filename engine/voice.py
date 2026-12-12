@@ -1,5 +1,5 @@
 """Voice: Kokoro (offline) with edge-tts fallback, cached, with word timings."""
-import os, re, hashlib, io, json, subprocess, tempfile, threading
+import os, re, hashlib, io, json, subprocess, tempfile, threading, time
 import numpy as np
 from .textnum import speakable
 from .ff import ffmpeg
@@ -181,9 +181,9 @@ def _gc_tts(spoken, name):
     """Google Cloud Text-to-Speech (Chirp 3 HD). Uses its own key, or the Gemini key if that project has it on."""
     from . import net
     import base64
-    key = GC_KEY or GEMINI_KEY
-    if not key:
-        raise GeminiVoiceFailed("Google Cloud awaaz ke liye key nahi.")
+    key = GC_KEY
+    if not key:          # a Gemini (AI Studio) key is refused here (401), so don't even try
+        raise GeminiVoiceFailed("Google Cloud ki key Settings mein nahi.")
     ur = bool(UR.search(spoken))
     lang = "ur-IN" if ur else "en-US"
     nm = name if "-" in name else f"{lang}-Chirp3-HD-{name[:1].upper() + name[1:].lower()}"
@@ -199,6 +199,9 @@ def _gc_tts(spoken, name):
         raise GeminiQuota("Google Cloud awaaz ki limit khatam (429).")
     if st != 200:
         msg = b.decode("utf-8", "ignore")[:300]
+        if st == 401:
+            raise GeminiVoiceFailed("Google Cloud ne key nahi maani (401): ye Gemini / AI Studio wali key hai. Google Cloud Console "
+                                    "(console.cloud.google.com) -> APIs & Services -> Credentials -> Create API key se NAYI key banao.")
         if st == 403:
             raise GeminiVoiceFailed("Google Cloud TTS band hai: Google Cloud project mein billing ON karein aur "
                                     "'Cloud Text-to-Speech API' enable karein (har mahine 10 lakh characters free). " + msg[:120])
@@ -246,27 +249,106 @@ def _az_tts(spoken, name):
     return a
 
 
+MS_UR = {"male": ["ur-PK-AsadNeural", "ur-IN-SalmanNeural"], "female": ["ur-PK-UzmaNeural", "ur-IN-GulNeural"]}
+MS_FUN = {"puck", "fenrir", "zephyr", "laomedeia"}      # playful voices -> the second (different) Urdu voice
+
+
+def _ms_voice(name, ur):
+    n = name.lower()
+    if "neural" in n:
+        return name
+    fem = n in FEMALE_VOICES or "uzma" in n or "gul" in n
+    if not ur:
+        return "en-US-AvaMultilingualNeural" if fem else ("en-US-BrianMultilingualNeural" if n in MS_FUN else "en-US-AndrewMultilingualNeural")
+    lst = MS_UR["female" if fem else "male"]
+    return lst[1] if n in MS_FUN else lst[0]
+
+
+def _ms_tts(spoken, name, speed=1.0):
+    """Microsoft Edge 'Read aloud' neural voices through edge-tts: free, no key, no card. Urdu: Asad / Uzma (Pakistan),
+    Salman / Gul. Unofficial service - Microsoft can change or stop it any day; the paid/official routes stay as backup."""
+    import asyncio
+    import edge_tts
+    ur = bool(UR.search(spoken))
+    vn = _ms_voice(name, ur)
+    cf = _disk("ms", vn + f"{speed:.2f}", spoken)
+    a = _load(cf)
+    if a is not None:
+        return a
+    rate = f"{int(round((speed - 1) * 100)):+d}%"
+    pitch = "+6Hz" if name.lower() in MS_FUN else "+0Hz"
+
+    async def go():
+        out = b""
+        async for ch in edge_tts.Communicate(spoken, vn, rate=rate, pitch=pitch).stream():
+            if ch["type"] == "audio":
+                out += ch["data"]
+        return out
+    last = None
+    for _ in range(3):
+        try:
+            mp3 = asyncio.run(go())
+            if mp3:
+                break
+        except Exception as e:
+            last = e
+            time.sleep(2)
+    else:
+        raise GeminiVoiceFailed(f"Microsoft (free) awaaz nahi bani: {str(last)[:100]}")
+    with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as f:
+        f.write(mp3)
+        nm = f.name
+    try:
+        raw = subprocess.run([ffmpeg(), "-v", "error", "-i", nm, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                             capture_output=True, check=True).stdout
+    finally:
+        os.remove(nm)
+    a = _trim(np.frombuffer(raw, dtype=np.float32).copy())
+    if len(a) < SR * .2:
+        raise GeminiVoiceFailed("Microsoft ne khaali awaaz di.")
+    _keep(cf, a)
+    return a
+
+
+USED = set()          # which services spoke in this video (build checks: one voice family per video)
+DEAD = set()          # services out of quota in this run: don't knock on that door again for every line
+
+
 def _cloud_voice(spoken, voice, speed):
     """g:/gc:/az: voices. When one is out of free quota, the next one takes over (for Urdu, which Kokoro can't speak)."""
     kind, name = str(voice).split(":", 1)
-    order = {"g": ["g", "gc", "az"], "gc": ["gc", "az", "g"], "az": ["az", "gc", "g"]}[kind]
-    if not UR.search(spoken):                 # English: the studio voices first, Kokoro (offline) takes over in build
-        order = [k for k in order if k == "g" or (k == "gc" and GC_KEY) or (k == "az" and AZ_KEY)] or ["g"]
+    order = {"g": ["g", "gc", "az", "ms"], "gc": ["gc", "az", "g", "ms"], "az": ["az", "gc", "g", "ms"],
+             "ms": ["ms", "gc", "az", "g"]}.get(kind, ["g", "gc", "az", "ms"])
+    order = [k for k in order if k in ("g", "ms") or (k == "gc" and GC_KEY) or (k == "az" and AZ_KEY and AZ_REGION)]
+    if not UR.search(spoken) and kind != "ms":  # English: studio voices first, Kokoro (offline) takes over in build
+        order = [k for k in order if k != "ms"] or ["g"]
     errs, quota = [], False
+    order = [k for k in order if k not in DEAD] or order
     for k in order:
         try:
             if k == "g":
                 if not GEMINI_KEY:
                     raise GeminiVoiceFailed("Gemini key nahi.")
-                return _gemini_tts(spoken, "g:" + name, speed)
+                a_ = _gemini_tts(spoken, "g:" + name, speed)
+                USED.add("g")
+                return a_
             if k == "gc":
                 if not (GC_KEY or GEMINI_KEY):
                     raise GeminiVoiceFailed("Google Cloud key nahi (Settings).")
-                return _gc_tts(spoken, name)
+                a_ = _gc_tts(spoken, name)
+                USED.add("gc")
+                return a_
             if k == "az":
-                return _az_tts(spoken, name)
+                a_ = _az_tts(spoken, name)
+                USED.add("az")
+                return a_
+            if k == "ms":
+                a_ = _ms_tts(spoken, name)             # speed is applied after (atempo), like the others
+                USED.add("ms")
+                return a_
         except GeminiQuota as e:
             quota = True
+            DEAD.add(k)
             errs.append(f"{k}: {str(e)[:90]}")
         except GeminiVoiceFailed as e:
             errs.append(f"{k}: {str(e)[:90]}")
@@ -320,7 +402,7 @@ def tts(text, voice="am_michael", speed=1.0):
         except Exception:
             pass
     a = None
-    if str(voice).startswith(("g:", "gc:", "az:")):
+    if str(voice).startswith(("g:", "gc:", "az:", "ms:")):
         a = _trim(_cloud_voice(spoken, voice, speed))
         if abs(float(speed) - 1.0) > .02:
             a = _atempo(a, float(speed))        # exact speed, same voice and pitch
@@ -329,7 +411,7 @@ def tts(text, voice="am_michael", speed=1.0):
         os.replace(tmp, path)
         return a
     if UR.search(spoken):
-        raise GeminiVoiceFailed("Urdu awaaz sirf Gemini se banti hai: Settings mein Gemini key daalein (Kokoro Urdu nahi bolta).")
+        return tts(text, "ms:" + str(voice).split(":")[-1], speed)          # Urdu: Kokoro can't, the free Microsoft voices can
     try:
         k = kokoro()
         v = voice if voice in k.get_voices() else "am_michael"

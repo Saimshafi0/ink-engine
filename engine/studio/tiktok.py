@@ -202,7 +202,7 @@ def write_tiktok(key, topic, fmt="story", parts=1, out_dir=None, progress=None, 
             hosts = {k_: dict(v_, name={"leo": "Ali", "maya": "Sana"}[k_],
                               voice=(voice if k_ == "leo" else (voice2 or "g:Aoede")), speed=1.05) for k_, v_ in hosts.items()}
             for v_ in cast.values():
-                if not str(v_.get("voice", "")).startswith("g:"):
+                if not str(v_.get("voice", "")).startswith(("g:", "gc:", "az:", "ms:")):
                     v_["voice"] = "g:Iapetus" if v_.get("gender") != "female" else "g:Leda"
         cast.update(hosts)
         data = {"format": "studio", "platform": "tiktok", "vertical": True, "tiktok_format": fmt,
@@ -211,7 +211,7 @@ def write_tiktok(key, topic, fmt="story", parts=1, out_dir=None, progress=None, 
                 "narrator": {"voice": voice, "kokoro": "bm_george", "speed": (1.05 if ur else 1.15),
                              "style": "gripping, warm, fast-paced storyteller"},
                 "lang": lang, "captions": bool(captions),
-                "voice_provider": (str(voice).split(":")[0] if str(voice).startswith(("gc:", "az:")) else "g"),
+                "voice_provider": (str(voice).split(":")[0] if str(voice).startswith(("gc:", "az:", "ms:")) else "g"),
                 "cast": cast, "chapters": js.get("chapters"), "tiktok": js.get("tiktok") or {},
                 "thumbnail": js.get("thumbnail") or {}, "seo": js.get("seo") or {}, "made_by": "tiktok-writer",
                 "show": pl.get("show_name") or show or ("PAISA TALK" if ur else "MONEY TALK"),
