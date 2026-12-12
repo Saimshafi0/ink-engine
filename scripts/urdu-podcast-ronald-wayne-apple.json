@@ -5,12 +5,12 @@
  "platform": "tiktok",
  "vertical": true,
  "tiktok_format": "podcast",
- "show": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
- "title": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 \u062f\u0633 \u0641\u06cc\u0635\u062f\u060c \u0635\u0631\u0641 \u0622\u0679\u06be \u0633\u0648 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba",
+ "show": "PAISA TALK",
+ "title": "Apple ka 10%, sirf $800 mein",
  "part": 1,
  "parts": 1,
  "music": "calm",
- "headline": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 10 \u0641\u06cc\u0635\u062f",
+ "headline": "APPLE KA 10%",
  "narrator": {
   "voice": "g:Charon",
   "kokoro": "bm_george",
@@ -114,10 +114,10 @@
    "title": "Wayne",
    "shots": [
     {
-     "say": "\u0627\u0646\u06cc\u0633 \u0633\u0648 \u0686\u06be\u06c1\u062a\u0631 \u0645\u06cc\u06ba \u0627\u06cc\u06a9 \u0622\u062f\u0645\u06cc \u06a9\u06d2 \u067e\u0627\u0633 \u0627\u06cc\u067e\u0644 \u06a9\u0627 \u062f\u0633 \u0641\u06cc\u0635\u062f \u062a\u06be\u0627\u06d4",
+     "say": "انیس سو چھہتر میں ایک آدمی کے پاس ایپل کا دس فیصد تھا۔",
      "speaker": "leo",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -134,16 +134,16 @@
      "items": [
       {
        "kind": "big",
-       "text": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 10 \u0641\u06cc\u0635\u062f"
+       "text": "APPLE KA 10%"
       }
      ],
      "camera": "close:leo"
     },
     {
-     "say": "\u062a\u0648 \u0622\u062c \u0648\u06c1 \u0627\u0631\u0628 \u067e\u062a\u06cc \u06c1\u0648\u06af\u0627\u06d4",
+     "say": "تو آج وہ ارب پتی ہوگا۔",
      "speaker": "maya",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -161,10 +161,10 @@
      "camera": "close:maya"
     },
     {
-     "say": "\u0627\u0633 \u0646\u06d2 \u0628\u0627\u0631\u06c1 \u062f\u0646 \u0628\u0639\u062f \u0628\u06cc\u0686 \u062f\u06cc\u0627\u06d4 \u0635\u0631\u0641 \u0622\u0679\u06be \u0633\u0648 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba\u06d4",
+     "say": "اس نے بارہ دن بعد بیچ دیا۔ صرف آٹھ سو ڈالر میں۔",
      "speaker": "leo",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -182,16 +182,16 @@
       {
        "kind": "price",
        "text": "$800",
-       "at": "\u0622\u0679\u06be"
+       "at": "آٹھ"
       }
      ],
      "camera": "close:leo"
     },
     {
-     "say": "\u0622\u0679\u06be \u0633\u0648\u061f \u06cc\u06c1 \u06a9\u0648\u0646 \u06a9\u0631\u062a\u0627 \u06c1\u06d2\u061f",
+     "say": "آٹھ سو؟ یہ کون کرتا ہے؟",
      "speaker": "maya",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -211,10 +211,10 @@
      "camera": "close:maya"
     },
     {
-     "say": "\u0627\u0633 \u06a9\u0627 \u0646\u0627\u0645 \u062a\u06be\u0627 \u0631\u0648\u0646\u0627\u0644\u0688 \u0648\u06cc\u0646\u06d4",
+     "say": "اس کا نام تھا رونالڈ وین۔",
      "speaker": "leo",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -232,7 +232,7 @@
      "camera": "two_shot"
     },
     {
-     "say": "\u062c\u0627\u0628\u0632 \u0627\u0648\u0631 \u0648\u0648\u0632\u0646\u06cc\u0627\u06a9 \u06a9\u06d2 \u067e\u0627\u0633 \u0628\u0633 \u0627\u06cc\u06a9 \u06af\u06cc\u0631\u0627\u062c \u0627\u0648\u0631 \u0627\u06cc\u06a9 \u06a9\u0645\u067e\u06cc\u0648\u0679\u0631 \u062a\u06be\u0627\u06d4",
+     "say": "جابز اور ووزنیاک کے پاس بس ایک گیراج اور ایک کمپیوٹر تھا۔",
      "speaker": "leo",
      "set": "garage",
      "cast": [
@@ -266,10 +266,10 @@
      ],
      "camera": "auto",
      "vo": true,
-     "head": "\u0627\u067e\u0631\u06cc\u0644 1976"
+     "head": "APRIL 1976"
     },
     {
-     "say": "\u0648\u06cc\u0646 \u0627\u06a9\u062a\u0627\u0644\u06cc\u0633 \u0633\u0627\u0644 \u06a9\u06d2 \u062a\u06be\u06d2\u06d4 \u06a9\u0646\u0679\u0631\u06cc\u06a9\u0679 \u0627\u0646\u06c1\u0648\u06ba \u0646\u06d2 \u06c1\u06cc \u0644\u06a9\u06be\u0627\u06d4",
+     "say": "وین اکتالیس سال کے تھے۔ کنٹریکٹ انہوں نے ہی لکھا۔",
      "speaker": "leo",
      "set": "garage",
      "cast": [
@@ -284,8 +284,8 @@
      "items": [
       {
        "kind": "tag",
-       "text": "\u0639\u0645\u0631 41",
-       "at": "\u0627\u06a9\u062a\u0627\u0644\u06cc\u0633",
+       "text": "UMAR 41",
+       "at": "اکتالیس",
        "on": "wayne"
       }
      ],
@@ -293,7 +293,7 @@
      "vo": true
     },
     {
-     "say": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 \u067e\u06c1\u0644\u0627 \u0644\u0648\u06af\u0648 \u0628\u06be\u06cc \u0627\u0646\u06c1\u0648\u06ba \u0646\u06d2 \u06c1\u06cc \u0628\u0646\u0627\u06cc\u0627\u06d4",
+     "say": "ایپل کا پہلا لوگو بھی انہوں نے ہی بنایا۔",
      "speaker": "leo",
      "vo": true,
      "cast": [],
@@ -308,13 +308,13 @@
       ],
       "signature": "R. Wayne"
      },
-     "head": "\u0633\u0628 \u06a9\u0686\u06be \u0627\u0646\u06c1\u0648\u06ba \u0646\u06d2 \u0644\u06a9\u06be\u0627"
+     "head": "Sab kuch Wayne ne likha"
     },
     {
-     "say": "\u062a\u0648 \u067e\u06be\u0631 \u0628\u06cc\u0686\u0627 \u06a9\u06cc\u0648\u06ba\u061f",
+     "say": "تو پھر بیچا کیوں؟",
      "speaker": "maya",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -333,10 +333,10 @@
      "camera": "close:maya"
     },
     {
-     "say": "\u0688\u0631\u06d4 \u06c1\u0631 \u067e\u0627\u0631\u0679\u0646\u0631 \u0642\u0631\u0636 \u06a9\u0627 \u0630\u0627\u062a\u06cc \u0637\u0648\u0631 \u067e\u0631 \u0630\u0645\u06c1 \u062f\u0627\u0631 \u062a\u06be\u0627\u06d4",
+     "say": "ڈر۔ ہر پارٹنر قرض کا ذاتی طور پر ذمہ دار تھا۔",
      "speaker": "leo",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -353,14 +353,14 @@
      "items": [
       {
        "kind": "stamp",
-       "text": "\u0630\u0627\u062a\u06cc \u0630\u0645\u06c1 \u062f\u0627\u0631\u06cc",
-       "at": "\u0630\u0645\u06c1"
+       "text": "ZAATI ZIMMEDARI",
+       "at": "ذمہ"
       }
      ],
      "camera": "close:leo"
     },
     {
-     "say": "\u062c\u0627\u0628\u0632 \u0646\u06d2 \u067e\u0631\u0632\u0648\u06ba \u06a9\u06d2 \u0644\u06cc\u06d2 \u067e\u0646\u062f\u0631\u06c1 \u06c1\u0632\u0627\u0631 \u0688\u0627\u0644\u0631 \u0627\u062f\u06be\u0627\u0631 \u0644\u06cc\u06d2 \u062a\u06be\u06d2\u06d4",
+     "say": "جابز نے پرزوں کے لیے پندرہ ہزار ڈالر ادھار لیے تھے۔",
      "speaker": "leo",
      "set": "garage",
      "cast": [
@@ -376,14 +376,14 @@
        "x": 0.7,
        "face": "worried",
        "react": "scared",
-       "at": "\u067e\u0646\u062f\u0631\u06c1"
+       "at": "پندرہ"
       }
      ],
      "items": [
       {
        "kind": "price",
        "text": "$15,000",
-       "at": "\u067e\u0646\u062f\u0631\u06c1",
+       "at": "پندرہ",
        "on": {
         "x": 0.5,
         "y": 0.25
@@ -392,10 +392,10 @@
      ],
      "camera": "auto",
      "vo": true,
-     "head": "15 \u06c1\u0632\u0627\u0631 \u0688\u0627\u0644\u0631 \u0642\u0631\u0636"
+     "head": "$15,000 QARZ"
     },
     {
-     "say": "\u0627\u0646 \u06a9\u06d2 \u067e\u0627\u0633 \u06a9\u06be\u0648\u0646\u06d2 \u06a9\u0648 \u06a9\u0686\u06be \u0646\u06c1\u06cc\u06ba \u062a\u06be\u0627\u06d4 \u0645\u06cc\u0631\u06d2 \u067e\u0627\u0633 \u06af\u06be\u0631 \u062a\u06be\u0627\u06d4",
+     "say": "ان کے پاس کھونے کو کچھ نہیں تھا۔ میرے پاس گھر تھا۔",
      "speaker": "wayne",
      "set": "garage",
      "cast": [
@@ -411,7 +411,7 @@
      "vo": false
     },
     {
-     "say": "\u0628\u0627\u0631\u06c1 \u062f\u0646 \u0628\u0639\u062f \u0648\u06c1 \u0646\u06a9\u0644 \u06af\u0626\u06d2\u06d4 \u0622\u0679\u06be \u0633\u0648 \u0688\u0627\u0644\u0631 \u0644\u06d2 \u06a9\u0631\u06d4",
+     "say": "بارہ دن بعد وہ نکل گئے۔ آٹھ سو ڈالر لے کر۔",
      "speaker": "leo",
      "vo": true,
      "cast": [],
@@ -421,13 +421,13 @@
       "to": "Ronald Wayne",
       "amount": "$800"
      },
-     "head": "\u0628\u0627\u0631\u06c1 \u062f\u0646 \u0628\u0639\u062f"
+     "head": "12 DIN BAAD"
     },
     {
-     "say": "\u0627\u0648\u0631 \u0627\u06cc\u067e\u0644... \u0627\u06cc\u067e\u0644 \u0628\u0646 \u06af\u06cc\u0627\u06d4",
+     "say": "اور ایپل... ایپل بن گیا۔",
      "speaker": "maya",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -445,10 +445,10 @@
      "camera": "two_shot"
     },
     {
-     "say": "\u0622\u062c \u0648\u06c1 \u062f\u0633 \u0641\u06cc\u0635\u062f\u061f \u06a9\u0627\u063a\u0630 \u067e\u0631 \u0633\u06cc\u0646\u06a9\u0691\u0648\u06ba \u0627\u0631\u0628 \u0688\u0627\u0644\u0631\u06d4",
+     "say": "آج وہ دس فیصد؟ کاغذ پر سینکڑوں ارب ڈالر۔",
      "speaker": "leo",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -465,16 +465,16 @@
      "items": [
       {
        "kind": "big",
-       "text": "\u0633\u06cc\u0646\u06a9\u0691\u0648\u06ba \u0627\u0631\u0628 \u0688\u0627\u0644\u0631"
+       "text": "SAIKRON ARAB $"
       }
      ],
      "camera": "close:leo"
     },
     {
-     "say": "\u0645\u06cc\u06ba \u062a\u0648 \u06a9\u0628\u06be\u06cc \u0633\u0648 \u0646\u06c1 \u067e\u0627\u062a\u06cc\u06d4",
+     "say": "میں تو کبھی سو نہ پاتی۔",
      "speaker": "maya",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -493,10 +493,10 @@
      "camera": "close:maya"
     },
     {
-     "say": "\u0627\u0648\u0631 \u0633\u0646\u0648\u06d4 \u06a9\u0646\u0679\u0631\u06cc\u06a9\u0679 \u0627\u0646 \u06a9\u06d2 \u067e\u0627\u0633 \u06c1\u06cc \u0631\u06c1\u0627\u06d4",
+     "say": "اور سنو۔ کنٹریکٹ ان کے پاس ہی رہا۔",
      "speaker": "leo",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -514,40 +514,40 @@
      "camera": "close:leo"
     },
     {
-     "say": "\u0628\u0639\u062f \u0645\u06cc\u06ba \u0648\u06c1 \u06a9\u0627\u063a\u0630\u0627\u062a \u067e\u0627\u0646\u0686 \u0633\u0648 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba \u0628\u06cc\u0686 \u062f\u06cc\u06d2\u06d4",
+     "say": "بعد میں وہ کاغذات پانچ سو ڈالر میں بیچ دیے۔",
      "speaker": "leo",
      "vo": true,
      "cast": [],
      "items": [],
      "full": {
       "kind": "document",
-      "title": "\u0627\u0635\u0644 \u06a9\u0646\u0679\u0631\u06cc\u06a9\u0679",
+      "title": "ASAL CONTRACT",
       "lines": [
-       "\u0648\u06cc\u0646 \u0646\u06d2 \u0628\u06cc\u0686\u0627",
-       "500 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba"
+       "Wayne ne becha",
+       "Sirf $500 mein"
       ],
       "signature": "R. Wayne"
      },
-     "head": "500 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba \u0628\u06cc\u0686\u0627"
+     "head": "$500 MEIN BECHA"
     },
     {
-     "say": "\u062f\u0648 \u06c1\u0632\u0627\u0631 \u06af\u06cc\u0627\u0631\u06c1 \u0645\u06cc\u06ba \u0648\u06c1\u06cc \u06a9\u0627\u063a\u0630\u0627\u062a \u067e\u0646\u062f\u0631\u06c1 \u0644\u0627\u06a9\u06be \u0646\u0648\u06d2 \u06c1\u0632\u0627\u0631 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba \u0628\u06a9\u06d2\u06d4",
+     "say": "دو ہزار گیارہ میں وہی کاغذات پندرہ لاکھ نوے ہزار ڈالر میں بکے۔",
      "speaker": "leo",
      "vo": true,
      "cast": [],
      "items": [],
      "full": {
       "kind": "newspaper",
-      "title": "\u0631\u0648\u0632\u0646\u0627\u0645\u06c1 \u062e\u0628\u0631\u06cc\u06ba",
-      "headline": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 \u06a9\u0646\u0679\u0631\u06cc\u06a9\u0679 1.59 \u0645\u0644\u06cc\u0646 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba \u0646\u06cc\u0644\u0627\u0645"
+      "title": "DAILY NEWS",
+      "headline": "Apple contract $1.59 million mein neelam"
      },
-     "head": "2011 \u0646\u06cc\u0644\u0627\u0645\u06cc"
+     "head": "2011 NEELAMI"
     },
     {
-     "say": "\u06cc\u0639\u0646\u06cc \u0627\u06cc\u06a9 \u06c1\u06cc \u06a9\u0627\u063a\u0630 \u067e\u0631 \u062f\u0648 \u0628\u0627\u0631 \u0646\u0642\u0635\u0627\u0646\u061f",
+     "say": "یعنی ایک ہی کاغذ پر دو بار نقصان؟",
      "speaker": "maya",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -566,10 +566,10 @@
      "camera": "two_shot"
     },
     {
-     "say": "\u0627\u0648\u0631 \u0648\u06c1 \u06a9\u06c1\u062a\u06d2 \u06c1\u06cc\u06ba \u0627\u0646\u06c1\u06cc\u06ba \u06a9\u0648\u0626\u06cc \u067e\u0686\u06be\u062a\u0627\u0648\u0627 \u0646\u06c1\u06cc\u06ba\u06d4",
+     "say": "اور وہ کہتے ہیں انہیں کوئی پچھتاوا نہیں۔",
      "speaker": "leo",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -587,7 +587,7 @@
      "camera": "close:leo"
     },
     {
-     "say": "\u0645\u06cc\u0631\u06d2 \u067e\u0627\u0633 \u062c\u0648 \u0645\u0639\u0644\u0648\u0645\u0627\u062a \u062a\u06be\u06cc\u06ba\u060c \u0627\u0646 \u06a9\u06d2 \u062d\u0633\u0627\u0628 \u0633\u06d2 \u0641\u06cc\u0635\u0644\u06c1 \u0679\u06be\u06cc\u06a9 \u062a\u06be\u0627\u06d4",
+     "say": "میرے پاس جو معلومات تھیں، ان کے حساب سے فیصلہ ٹھیک تھا۔",
      "speaker": "wayne",
      "set": "living_room",
      "cast": [
@@ -604,10 +604,10 @@
      "vo": false
     },
     {
-     "say": "\u0633\u0686 \u0628\u062a\u0627\u0626\u06cc\u06ba... \u0622\u067e \u0631\u06a9 \u062c\u0627\u062a\u06d2\u061f",
+     "say": "سچ بتائیں... آپ رک جاتے؟",
      "speaker": "maya",
      "set": "podcast_studio",
-     "sign": "\u067e\u06cc\u0633\u06c1 \u0679\u0627\u06a9",
+     "sign": "PAISA TALK",
      "cast": [
       {
        "who": "maya",
@@ -628,29 +628,27 @@
    ]
   }
  ],
- "cta_text": "\u0622\u067e \u0631\u06a9 \u062c\u0627\u062a\u06d2\u061f",
- "cta_sub": "\u06a9\u0645\u0646\u0679 \u0645\u06cc\u06ba \u0628\u062a\u0627\u0626\u06cc\u06ba",
- "cta_say": "\u06a9\u0645\u0646\u0679 \u0645\u06cc\u06ba \u0628\u062a\u0627\u0626\u06cc\u06ba\u06d4",
+ "cta_text": "Aap ruk jate?",
+ "cta_sub": "Comment mein batayein",
+ "cta_say": "کمنٹ میں بتائیں۔",
  "thumbnail": {
-  "text": "\u0635\u0631\u0641 $800",
+  "text": "SIRF $800",
   "who": "wayne",
   "face": "shocked"
  },
  "tiktok": {
-  "caption": "1976 \u0645\u06cc\u06ba \u0627\u0633 \u06a9\u06d2 \u067e\u0627\u0633 \u0627\u06cc\u067e\u0644 \u06a9\u0627 \u062f\u0633 \u0641\u06cc\u0635\u062f \u062a\u06be\u0627\u06d4 \u0628\u0627\u0631\u06c1 \u062f\u0646 \u0628\u0639\u062f \u0622\u0679\u06be \u0633\u0648 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba \u0628\u06cc\u0686 \u062f\u06cc\u0627... \u067e\u06be\u0631 \u0627\u0648\u0631 \u0628\u0631\u0627 \u06c1\u0648\u0627",
+  "caption": "1976 mein uske paas Apple ka 10% tha. 12 din baad sirf $800 mein bech diya... phir aur bura hua",
   "hashtags": [
-   "#\u0627\u06cc\u067e\u0644",
-   "#\u067e\u06cc\u0633\u06c1",
    "#apple",
-   "#urdu",
-   "#business"
+   "#money",
+   "#urdu"
   ],
-  "hook_text": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 10 \u0641\u06cc\u0635\u062f",
+  "hook_text": "APPLE KA 10%",
   "yt_title": "He Sold 10% of Apple for $800 (Then Lost Again)",
   "next": "The Apple co-founder nobody talks about"
  },
  "seo": {
-  "title": "\u0627\u06cc\u067e\u0644 \u06a9\u0627 \u062f\u0633 \u0641\u06cc\u0635\u062f\u060c \u0635\u0631\u0641 \u0622\u0679\u06be \u0633\u0648 \u0688\u0627\u0644\u0631 \u0645\u06cc\u06ba",
+  "title": "Apple ka 10%, sirf $800 mein",
   "tags": [
    "ronald wayne",
    "apple",

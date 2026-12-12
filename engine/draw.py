@@ -246,7 +246,8 @@ def pose_facing(pose):
     return (1 if best > 0 else -1) if abs(best) >= 1.0 else 0
 
 
-FACE_ALIAS.update({"skeptical": "unimpressed", "sceptical": "unimpressed", "doubtful": "unimpressed", "laughing": "laugh",
+FACE_ALIAS.update({"evil": "angry", "menacing": "angry", "villain": "smug", "wild": "angry", "fierce": "angry",
+                   "greedy": "smug", "cunning": "smug", "proud_king": "smug", "skeptical": "unimpressed", "sceptical": "unimpressed", "doubtful": "unimpressed", "laughing": "laugh",
                    "serious": "neutral", "curious": "thinking", "surprised": "shocked", "amazed": "shocked", "proud": "smug",
                    "nervous": "worried", "annoyed": "unimpressed", "joyful": "happy", "smile": "happy", "smiling": "happy"})
 POSE_ALIAS.update({"hands_up": "shrug", "talk": "explain", "talking": "explain", "gesture": "explain", "arms_crossed": "crossed",

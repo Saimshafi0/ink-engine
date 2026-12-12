@@ -26,14 +26,17 @@ BANNED = re.compile(r"\b(tik ?tok|youtube|you tube|subscribe|subscribed|subscrib
                     r"smash (that|the)|hit the (like|bell)|notification|link in (the )?bio|my channel|this channel|our channel|"
                     r"reels?|instagram|shorts)\b|ٹک ٹاک|ٹِک ٹاک|یوٹیوب|یو ٹیوب|سبسکرائب|سبسکرایب|فالو کر|چینل|لائک کر", re.I)
 
-URDU_RULES = """LANGUAGE: URDU. Every spoken "say" line is in URDU SCRIPT (اردو), natural everyday Pakistani Urdu that a normal
-person speaks (not bookish, not Hindi). Common English money words are fine but WRITE THEM IN URDU SCRIPT
-(اسٹاک، کمپنی، ڈالر، بزنس). Write every number in "say" as Urdu WORDS (آٹھ سو ڈالر، انیس سو چھہتر), never digits.
+URDU_RULES = """LANGUAGE: URDU. Every spoken "say" line is written in URDU SCRIPT (اردو) (the voice engine needs it), but the
+language is the casual Urdu-English mix young Pakistanis speak: lots of everyday English words (business, profit, deal,
+actually, basically, smart, level), never pure / bookish Urdu, never Hindi words. English words are WRITTEN IN URDU SCRIPT
+(اسٹاک، کمپنی، ڈالر، بزنس، ایکچوئلی). Write every number in "say" as Urdu WORDS (آٹھ سو ڈالر، انیس سو چھہتر), never digits.
 End sentences with ۔ or ؟. Lines stay short: 4-10 words.
-On-screen text ("big", "head", "tag", "stamp", "label", list items, document lines, newspaper headline) is also Urdu
-script, 1-4 words. Years on screen may be digits (1976). Money on screen as "800 ڈالر" / "15 ہزار ڈالر" (never "$800"); percent as "10 فیصد", never "%". Names of people stay the same people.
+ON-SCREEN TEXT IS NEVER URDU SCRIPT (most viewers cannot read it). "big", "head", "tag", "stamp", "label", "price",
+list items, document lines, newspaper headline, signs: ROMAN URDU (Urdu in English letters: "Sirf 800 dollar",
+"Apple ka 10%", "Bari ghalti") or simple ENGLISH. 1-4 words. Numbers as digits ("$800", "10%", "1976").
+Names of people stay the same people.
 Podcast hosts in Urdu are Ali (key "leo") and Sana (key "maya") - keep those keys.
-The caption, hook_text and hashtags in "tiktok" are in Urdu too (hashtags may mix Urdu and English)."""
+The caption and hook_text in "tiktok" are ROMAN URDU (English letters), hashtags in English."""
 
 COMMON = """TIKTOK RULES (finance niche, 9:16, cartoon):
 - Second 0-1.5: the hook. One shocking, specific, TRUE line with a number or a twist ("He bought it for $5. It became $50 billion.").
@@ -211,7 +214,7 @@ def write_tiktok(key, topic, fmt="story", parts=1, out_dir=None, progress=None, 
                 "voice_provider": (str(voice).split(":")[0] if str(voice).startswith(("gc:", "az:")) else "g"),
                 "cast": cast, "chapters": js.get("chapters"), "tiktok": js.get("tiktok") or {},
                 "thumbnail": js.get("thumbnail") or {}, "seo": js.get("seo") or {}, "made_by": "tiktok-writer",
-                "show": pl.get("show_name") or show or ("پیسہ ٹاک" if ur else "MONEY TALK"),
+                "show": pl.get("show_name") or show or ("PAISA TALK" if ur else "MONEY TALK"),
                 "headline": (js.get("tiktok") or {}).get("hook_text") or ""}
         if fmt == "podcast":
             for ch in data["chapters"]:

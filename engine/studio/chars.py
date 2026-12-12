@@ -132,8 +132,16 @@ def svg(look, state=None, uid="c"):
         pants = second or shade(main, .92)
     elif outfit in ("dress", "robe"):
         pants = skin
+    elif outfit in ("kaftan", "sultan", "toga"):
+        pants = shade(main, .75)
+    elif outfit in ("armor", "knight"):
+        pants = "#7c8592"
+    elif outfit in ("tribal", "wild", "fur"):
+        pants = shade(main, .8)
     elif outfit in ("overalls",):
         pants = main
+    elif outfit in ("kurta", "shalwar_kameez", "kameez"):
+        pants = second or ("#efe9dc" if main not in ("#f7f5ef", "#f4f1ea") else main)
     else:
         pants = second or ("#3b4256" if outfit not in ("uniform",) else shade(main, .85))
     shoe = "#2a2523" if age != "kid" else "#8a4b2f"
@@ -167,11 +175,13 @@ def svg(look, state=None, uid="c"):
     hw = r * .82 * bw           # hip half-width
     if L.get("female"):
         tw *= .92
-    long_body = outfit in ("coat", "dress", "robe")
+    long_body = outfit in ("coat", "dress", "robe", "lab_coat", "cloak", "villain", "kurta", "shalwar_kameez", "kameez")
     bottom = hip_y + r * (1.15 if long_body else .3)
+    if outfit in ("kaftan", "sultan", "toga") and not sit:      # robes down to the ankles
+        bottom = hip_y + (feet - hip_y) * .82
     if outfit == "dress":
         hw2 = hw * 1.45
-    elif outfit in ("coat", "robe"):
+    elif outfit in ("coat", "robe", "kaftan", "sultan", "toga", "cloak", "villain", "lab_coat", "tribal", "wild", "kurta", "shalwar_kameez", "kameez"):
         hw2 = hw * 1.15
     else:
         hw2 = hw
@@ -228,12 +238,68 @@ def svg(look, state=None, uid="c"):
     elif outfit == "dress":
         g.append(f'<path d="M{sh_x - r * .3:.1f},{sh_y - 2:.1f} Q{sh_x:.1f},{sh_y + r * .32:.1f} {sh_x + r * .3:.1f},{sh_y - 2:.1f}" fill="{skin}" stroke="{INK}" stroke-width="{ow * .7}"/>')
         g.append(f'<rect x="{hip_x - hw * 1.2:.1f}" y="{hip_y - r * .2:.1f}" width="{hw * 2.4:.1f}" height="{r * .14:.1f}" fill="{shade(main, .75)}"/>')
+    elif outfit in ("kurta", "shalwar_kameez", "kameez"):
+        g.append(f'<path d="M{sh_x - r * .26:.1f},{sh_y - 2:.1f} Q{sh_x:.1f},{sh_y + r * .16:.1f} {sh_x + r * .26:.1f},{sh_y - 2:.1f}" fill="{shade(main, .8)}" stroke="{INK}" stroke-width="{ow * .6}"/>')
+        g.append(f'<rect x="{sh_x - r * .07:.1f}" y="{sh_y:.1f}" width="{r * .14:.1f}" height="{r * .75:.1f}" fill="{shade(main, .88)}" stroke="{INK}" stroke-width="{ow * .5}"/>')
+        for q in range(3):
+            g.append(f'<circle cx="{sh_x:.1f}" cy="{sh_y + r * (.18 + q * .2):.1f}" r="{r * .035:.1f}" fill="{second or "#e0b43a"}"/>')
+        for k in (-1, 1):
+            g.append(f'<line x1="{hip_x + k * hw2 * .98:.1f}" y1="{hip_y:.1f}" x2="{hip_x + k * hw2 * .98:.1f}" y2="{bottom:.1f}" stroke="{shade(main, .7)}" stroke-width="{ow * .6}"/>')
     elif outfit in ("coat", "robe"):
         g.append(f'<path d="M{sh_x - r * .32:.1f},{sh_y - 2:.1f} L{sh_x - r * .02:.1f},{sh_y + r * .7:.1f} L{sh_x + r * .32:.1f},{sh_y - 2:.1f} Z" fill="{shade(main, .7)}" stroke="{INK}" stroke-width="{ow * .6}"/>')
         g.append(f'<line x1="{sh_x:.1f}" y1="{sh_y + r * .7:.1f}" x2="{hip_x:.1f}" y2="{bottom:.1f}" stroke="{shade(main, .6)}" stroke-width="{ow * .8}"/>')
         g.append(f'<rect x="{hip_x - hw2 - 5:.1f}" y="{hip_y - r * .15:.1f}" width="{hw2 * 2 + 10:.1f}" height="{r * .14:.1f}" fill="{shade(main, .6)}"/>')
         for q in range(3):
             g.append(f'<circle cx="{sh_x + r * .12:.1f}" cy="{sh_y + r * (.85 + q * .3):.1f}" r="{r * .045:.1f}" fill="{shade(main, .5)}"/>')
+    elif outfit in ("kaftan", "sultan"):
+        gold = "#e0b43a"
+        # long open robe with a gold border, a wide sash, and (sultan) a fur collar and a jewel
+        g.append(f'<rect x="{sh_x - r * .16:.1f}" y="{sh_y:.1f}" width="{r * .32:.1f}" height="{bottom - sh_y:.1f}" fill="{second or shade(main, 1.35)}"/>')
+        for k in (-1, 1):
+            g.append(f'<line x1="{sh_x + k * r * .16:.1f}" y1="{sh_y:.1f}" x2="{sh_x + k * r * .16:.1f}" y2="{bottom:.1f}" stroke="{gold}" stroke-width="{r * .08:.1f}"/>')
+        g.append(f'<rect x="{hip_x - hw2 - 5:.1f}" y="{hip_y - r * .3:.1f}" width="{hw2 * 2 + 10:.1f}" height="{r * .28:.1f}" fill="{gold if outfit == "sultan" else "#c4453a"}" stroke="{INK}" stroke-width="{ow * .5}"/>')
+        for q in range(4):
+            g.append(f'<path d="M{sh_x - tw:.1f},{sh_y + r * (.6 + q * .45):.1f} q{r * .3:.1f},{r * .12:.1f} {r * .6:.1f},0" fill="none" stroke="{shade(main, .7)}" stroke-width="{ow * .5}"/>')
+        if outfit == "sultan":
+            g.append(f'<path d="M{sh_x - tw:.1f},{sh_y + r * .3:.1f} Q{sh_x:.1f},{sh_y + r * .75:.1f} {sh_x + tw:.1f},{sh_y + r * .3:.1f} L{sh_x + tw:.1f},{sh_y - 4:.1f} L{sh_x - tw:.1f},{sh_y - 4:.1f} Z" fill="#f3ead6" stroke="{INK}" stroke-width="{ow * .6}"/>')
+            g.append(f'<circle cx="{sh_x:.1f}" cy="{hip_y - r * .16:.1f}" r="{r * .12:.1f}" fill="#2f8f5a" stroke="{INK}" stroke-width="{ow * .5}"/>')
+    elif outfit in ("armor", "knight"):
+        steel = "#aeb6c2"
+        g.append(f'<rect x="{sh_x - tw - 6:.1f}" y="{sh_y - 6:.1f}" width="{tw * 2 + 12:.1f}" height="{bottom - sh_y + 12:.1f}" fill="{steel}"/>')
+        for q in range(5):
+            yy = sh_y + r * (.35 + q * .38)
+            g.append(f'<path d="M{sh_x - tw - 6:.1f},{yy:.1f} Q{sh_x:.1f},{yy + r * .16:.1f} {sh_x + tw + 6:.1f},{yy:.1f}" fill="none" stroke="#6c7480" stroke-width="{ow * .7}"/>')
+        g.append(f'<path d="M{sh_x:.1f},{sh_y + r * .2:.1f} L{sh_x:.1f},{bottom:.1f}" stroke="#ffffff" stroke-opacity=".5" stroke-width="{r * .08:.1f}"/>')
+        g.append(f'<rect x="{hip_x - hw2 - 5:.1f}" y="{hip_y - r * .2:.1f}" width="{hw2 * 2 + 10:.1f}" height="{r * .2:.1f}" fill="#6b4a2e"/>')
+    elif outfit in ("soldier", "tunic", "janissary"):
+        g.append(f'<path d="M{sh_x - tw:.1f},{sh_y:.1f} L{hip_x + hw2:.1f},{hip_y:.1f}" stroke="#6b4a2e" stroke-width="{r * .22:.1f}"/>')
+        g.append(f'<rect x="{hip_x - hw2 - 5:.1f}" y="{hip_y - r * .2:.1f}" width="{hw2 * 2 + 10:.1f}" height="{r * .22:.1f}" fill="#6b4a2e"/>')
+        g.append(f'<circle cx="{hip_x:.1f}" cy="{hip_y - r * .09:.1f}" r="{r * .1:.1f}" fill="#e0b43a" stroke="{INK}" stroke-width="{ow * .5}"/>')
+        for q in range(3):
+            g.append(f'<circle cx="{sh_x + r * .05:.1f}" cy="{sh_y + r * (.4 + q * .3):.1f}" r="{r * .05:.1f}" fill="#e0b43a"/>')
+    elif outfit in ("tribal", "wild", "fur"):
+        g.append(f'<path d="M{sh_x - tw - 6:.1f},{sh_y + r * .5:.1f} L{sh_x + tw + 6:.1f},{sh_y - 6:.1f} L{sh_x + tw + 6:.1f},{bottom:.1f} '
+                 + "".join(f"L{sh_x + tw + 6 - (q + .5) * (tw * 2 + 12) / 6:.1f},{bottom + (r * .25 if q % 2 == 0 else 0):.1f} " for q in range(6))
+                 + f'L{sh_x - tw - 6:.1f},{bottom:.1f} Z" fill="{shade(main, .85)}" stroke="{INK}" stroke-width="{ow * .6}"/>')
+        for q in range(6):
+            g.append(f'<path d="M{sh_x - tw + q * tw * .35:.1f},{sh_y + r * (.6 + (q % 3) * .4):.1f} l{r * .12:.1f},{r * .2:.1f}" stroke="{shade(main, .55)}" stroke-width="{ow * .6}"/>')
+        g.append(f'<path d="M{sh_x - tw:.1f},{sh_y + r * .1:.1f} L{sh_x + tw:.1f},{hip_y:.1f}" stroke="#7a5230" stroke-width="{r * .1:.1f}"/>')
+        for q in range(3):
+            g.append(f'<path d="M{sh_x - tw * .3 + q * r * .22:.1f},{sh_y + r * .2:.1f} l{r * .05:.1f},{r * .22:.1f} l{r * .05:.1f},-{r * .22:.1f}" fill="#f3ead6" stroke="{INK}" stroke-width="{ow * .4}"/>')
+    elif outfit == "toga":
+        g.append(f'<path d="M{sh_x - tw - 6:.1f},{sh_y - 6:.1f} L{sh_x + tw * .2:.1f},{sh_y - 6:.1f} L{hip_x + hw2 + 6:.1f},{bottom:.1f} L{hip_x - hw2 - 6:.1f},{bottom:.1f} Z" fill="{second or "#c4453a"}" opacity=".9"/>')
+        for q in range(3):
+            g.append(f'<path d="M{sh_x - tw + q * r * .25:.1f},{sh_y + r * .1:.1f} L{hip_x + hw2 - r * .2 + q * r * .1:.1f},{bottom:.1f}" stroke="{shade(second or "#c4453a", .7)}" stroke-width="{ow * .5}"/>')
+    elif outfit in ("cloak", "villain"):
+        dark = main if outfit == "cloak" else "#2a2333"
+        g.append(f'<rect x="{sh_x - tw - 6:.1f}" y="{sh_y - 6:.1f}" width="{tw * 2 + 12:.1f}" height="{bottom - sh_y + 12:.1f}" fill="{dark}"/>')
+        g.append(f'<rect x="{sh_x - r * .14:.1f}" y="{sh_y:.1f}" width="{r * .28:.1f}" height="{bottom - sh_y:.1f}" fill="{shade(dark, 1.5)}"/>')
+        if outfit == "villain":
+            g.append(f'<path d="M{sh_x - tw:.1f},{sh_y + r * .1:.1f} L{sh_x - tw * .4:.1f},{sh_y - r * .5:.1f} L{sh_x:.1f},{sh_y + r * .2:.1f} L{sh_x + tw * .4:.1f},{sh_y - r * .5:.1f} L{sh_x + tw:.1f},{sh_y + r * .1:.1f}" fill="#8a1f2b" stroke="{INK}" stroke-width="{ow * .6}"/>')
+    elif outfit in ("lab_coat", "doctor"):
+        g.append(f'<rect x="{sh_x - tw - 6:.1f}" y="{sh_y - 6:.1f}" width="{tw * 2 + 12:.1f}" height="{bottom - sh_y + 12:.1f}" fill="#f6f6f2"/>')
+        g.append(f'<path d="M{sh_x - r * .3:.1f},{sh_y - 2:.1f} L{sh_x:.1f},{sh_y + r * .8:.1f} L{sh_x + r * .3:.1f},{sh_y - 2:.1f} Z" fill="{second or "#4a78b5"}"/>')
+        g.append(f'<rect x="{sh_x + tw * .35:.1f}" y="{sh_y + r * .55:.1f}" width="{r * .3:.1f}" height="{r * .25:.1f}" fill="none" stroke="{INK}" stroke-width="{ow * .5}"/>')
     elif outfit == "apron":
         g.append(f'<path d="M{sh_x - r * .3:.1f},{sh_y + r * .2:.1f} L{sh_x + r * .3:.1f},{sh_y + r * .2:.1f} L{hip_x + hw * .75:.1f},{bottom + 2:.1f} '
                  f'L{hip_x - hw * .75:.1f},{bottom + 2:.1f} Z" fill="#f6f4ee" stroke="{INK}" stroke-width="{ow * .6}"/>')
@@ -409,7 +475,7 @@ def _face(hx, hy, r, face, st, L, skin, ow, s):
 def _hair(hx, hy, r, st, c, ow, L):
     o = []
     hat = str(L.get("hat", "none")).lower()
-    if hat in ("headphones", "headset"):
+    if hat in ("headphones", "headset", "headband", "bandana_head", "tribal"):
         hat = "none"
     if st in ("bald", "none") or (hat not in ("none", "") and st not in ("long", "bob", "ponytail")):
         if st == "bald":
@@ -547,6 +613,36 @@ def _hat(hx, hy, r, kind, ow, hc):
     elif kind == "top_hat":
         o.append(f'<ellipse cx="{hx:.1f}" cy="{top:.1f}" rx="{r * 1.25:.1f}" ry="{r * .18:.1f}" fill="#2a2a2e" {st_}/>')
         o.append(f'<rect x="{hx - r * .7:.1f}" y="{top - r * 1.3:.1f}" width="{r * 1.4:.1f}" height="{r * 1.3:.1f}" fill="#2a2a2e" {st_}/>')
+    elif kind in ("fez", "tarboosh"):
+        c = hc or "#b5262b"
+        o.append(f'<path d="M{hx - r * .62:.1f},{top + r * .08:.1f} L{hx - r * .48:.1f},{hy - r * 1.55:.1f} L{hx + r * .48:.1f},{hy - r * 1.55:.1f} L{hx + r * .62:.1f},{top + r * .08:.1f} Z" fill="{c}" {st_}/>')
+        o.append(f'<path d="M{hx + r * .1:.1f},{hy - r * 1.55:.1f} Q{hx + r * .7:.1f},{hy - r * 1.45:.1f} {hx + r * .62:.1f},{hy - r * .85:.1f}" fill="none" stroke="#1c1a18" stroke-width="{r * .1:.1f}"/>')
+    elif kind in ("sultan", "royal_turban", "sultan_turban"):
+        c = hc or "#f3ead6"
+        o.append(f'<ellipse cx="{hx:.1f}" cy="{hy - r * 1.05:.1f}" rx="{r * 1.2:.1f}" ry="{r * .95:.1f}" fill="{c}" {st_}/>')
+        for q in range(3):
+            o.append(f'<path d="M{hx - r * 1.1:.1f},{hy - r * (.7 + q * .35):.1f} Q{hx:.1f},{hy - r * (.45 + q * .35):.1f} {hx + r * 1.1:.1f},{hy - r * (.95 + q * .3):.1f}" fill="none" stroke="{shade(c, .8)}" stroke-width="{ow * .7}"/>')
+        o.append(f'<circle cx="{hx:.1f}" cy="{hy - r * 1.0:.1f}" r="{r * .2:.1f}" fill="#c4262b" stroke="#e0b43a" stroke-width="{ow}"/>')
+        o.append(f'<path d="M{hx:.1f},{hy - r * 1.2:.1f} Q{hx + r * .3:.1f},{hy - r * 2.2:.1f} {hx + r * .7:.1f},{hy - r * 2.5:.1f} Q{hx + r * .2:.1f},{hy - r * 1.8:.1f} {hx + r * .1:.1f},{hy - r * 1.2:.1f}" fill="#f6f6f2" {st_}/>')
+    elif kind in ("conical", "helmet_ancient", "spartan", "warrior"):
+        c = hc or "#aeb6c2"
+        o.append(f'<path d="M{hx - r * 1.05:.1f},{top + r * .25:.1f} Q{hx - r * 1.0:.1f},{hy - r * 1.3:.1f} {hx:.1f},{hy - r * 1.75:.1f} Q{hx + r * 1.0:.1f},{hy - r * 1.3:.1f} {hx + r * 1.05:.1f},{top + r * .25:.1f} Z" fill="{c}" {st_}/>')
+        o.append(f'<rect x="{hx - r * 1.08:.1f}" y="{top + r * .05:.1f}" width="{r * 2.16:.1f}" height="{r * .2:.1f}" fill="{shade(c, .75)}" {st_}/>')
+        o.append(f'<rect x="{hx - r * .06:.1f}" y="{top + r * .2:.1f}" width="{r * .12:.1f}" height="{r * .55:.1f}" fill="{shade(c, .75)}"/>')
+    elif kind in ("hood", "hooded"):
+        c = hc or "#3a3346"
+        o.append(f'<path d="M{hx - r * 1.25:.1f},{hy + r * .9:.1f} Q{hx - r * 1.4:.1f},{hy - r * 1.5:.1f} {hx:.1f},{hy - r * 1.45:.1f} Q{hx + r * 1.4:.1f},{hy - r * 1.5:.1f} {hx + r * 1.25:.1f},{hy + r * .9:.1f} '
+                 f'L{hx + r * .9:.1f},{hy + r * .7:.1f} Q{hx + r * 1.0:.1f},{hy - r * 1.0:.1f} {hx:.1f},{hy - r * 1.05:.1f} Q{hx - r * 1.0:.1f},{hy - r * 1.0:.1f} {hx - r * .9:.1f},{hy + r * .7:.1f} Z" fill="{c}" {st_}/>')
+    elif kind in ("headband", "bandana_head", "tribal"):
+        c = hc or "#c4453a"
+        o.append(f'<path d="M{hx - r * 1.02:.1f},{hy - r * .45:.1f} Q{hx:.1f},{hy - r * .75:.1f} {hx + r * 1.02:.1f},{hy - r * .45:.1f} L{hx + r * 1.0:.1f},{hy - r * .25:.1f} Q{hx:.1f},{hy - r * .55:.1f} {hx - r * 1.0:.1f},{hy - r * .25:.1f} Z" fill="{c}" {st_}/>')
+        if kind == "tribal":
+            o.append(f'<path d="M{hx + r * .5:.1f},{hy - r * .6:.1f} Q{hx + r * .9:.1f},{hy - r * 1.6:.1f} {hx + r * .7:.1f},{hy - r * 2.0:.1f} Q{hx + r * .6:.1f},{hy - r * 1.3:.1f} {hx + r * .35:.1f},{hy - r * .6:.1f}" fill="#e0b43a" {st_}/>')
+    elif kind in ("keffiyeh", "ghutra"):
+        c = hc or "#f6f6f2"
+        o.append(f'<path d="M{hx - r * 1.15:.1f},{hy + r * 1.1:.1f} Q{hx - r * 1.3:.1f},{hy - r * 1.4:.1f} {hx:.1f},{hy - r * 1.35:.1f} Q{hx + r * 1.3:.1f},{hy - r * 1.4:.1f} {hx + r * 1.15:.1f},{hy + r * 1.1:.1f} '
+                 f'L{hx + r * .95:.1f},{hy - r * .4:.1f} Q{hx:.1f},{hy - r * .9:.1f} {hx - r * .95:.1f},{hy - r * .4:.1f} Z" fill="{c}" {st_}/>')
+        o.append(f'<ellipse cx="{hx:.1f}" cy="{hy - r * .72:.1f}" rx="{r * 1.0:.1f}" ry="{r * .16:.1f}" fill="#1c1a18"/>')
     elif kind in ("turban", "pagri"):
         c = hc or "#f2efe6"
         o.append(f'<path d="M{hx - r * 1.08:.1f},{top + r * .2:.1f} Q{hx - r * 1.1:.1f},{top - r * .9:.1f} {hx:.1f},{top - r * .95:.1f} Q{hx + r * 1.1:.1f},{top - r * .9:.1f} {hx + r * 1.08:.1f},{top + r * .2:.1f} Z" fill="{c}" {st_}/>')

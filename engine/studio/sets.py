@@ -12,8 +12,9 @@ A set is either a preset name ("office", "drive_thru", "candy_shop" ...) or a sp
    "factory:TEXT", "bank:TEXT", "school:TEXT", "fastfood:TEXT", "diner:TEXT", "warehouse", "church", "store:TEXT"], "ground": "road|grass|snow|sand|plaza|dirt",
    "near": ["lamp", "tree", "bush", "fence", "car", "hydrant"]}
 """
-import math, random
+import math, random, re
 from .svg import INK, esc, shade
+from . import sets_more as SM
 
 VB = (-160, -90, 2240, 1260)
 GY = 880          # ground line (feet) in stage units for most sets
@@ -431,7 +432,7 @@ PRESETS = {
     "newsroom": {"kind": "interior", "wall": "plain", "wall_color": "#e9c95a", "floor": "wood", "window": "day", "decor": ["sign:CITY DESK", "clock"], "furniture": "desk"},
     "courtroom": {"kind": "interior", "wall": "wood", "wall_color": "#8a5a36", "floor": "wood", "window": "none", "decor": ["flag", "clock"], "furniture": "podium"},
     "podcast_studio": {"kind": "interior", "wall": "foam", "wall_color": "#2b2f3d", "floor": "carpet", "window": "none", "decor": ["tubes", "neon:", "plant", "shelf_glow"], "furniture": "podcast_desk"},
-    "podcast_warm": {"kind": "interior", "wall": "brick", "wall_color": "#8a4a3a", "floor": "wood", "window": "none", "decor": ["neon:", "bookshelf", "plant"], "furniture": "podcast_desk"},
+    "podcast_warm": {"kind": "interior", "wall": "brick", "wall_color": "#8a4a3a", "floor": "wood", "window": "none", "decor": ["bookshelf", "neon:", "plant"], "furniture": "podcast_desk"},
     "explainer": {"kind": "interior", "wall": "plain", "wall_color": "#f3e6c9", "floor": "wood", "window": "none", "decor": ["chart", "plant"], "furniture": "none"},
     "garage": {"kind": "interior", "wall": "brick", "wall_color": "#b49a7c", "floor": "concrete", "window": "day", "decor": ["shelves:jars", "poster:APPLE I"], "furniture": "table"},
     "stage": {"kind": "interior", "wall": "curtain", "wall_color": "#7a2626", "floor": "wood", "window": "none", "decor": [], "furniture": "table_red"},
@@ -477,6 +478,12 @@ ALIASES = {"podcast": "podcast_studio", "studio_podcast": "podcast_studio", "pod
            "desk": "table_top", "documents": "paper"}
 
 
+PRESETS.update(SM.PRESETS)
+ALIASES.update(SM.ALIASES)
+for _k in SM.PRESETS:
+    ALIASES.pop(_k, None)
+
+
 def norm(spec):
     """Turn a set name / spec into a full spec dict."""
     if isinstance(spec, dict):
@@ -485,14 +492,21 @@ def norm(spec):
         out.update({k: v for k, v in spec.items() if v not in (None, "")})
         out.setdefault("kind", "interior")
         return out
-    name = str(spec or "white").lower().strip().replace(" ", "_").replace("-", "_")
+    raw = str(spec or "white")
+    gen = raw.lower().startswith("gen:")
+    name = (raw.split(":", 1)[1] if gen else raw).lower().strip().replace(" ", "_").replace("-", "_")
     name = ALIASES.get(name, name)
     if name in PRESETS:
         return dict(PRESETS[name])
     for k in PRESETS:          # "candy shop interior" -> candy_shop
         if k in name:
             return dict(PRESETS[k])
-    return dict(PRESETS["office"]) if "office" in name else dict(PRESETS["white"])
+    for w in sorted(re.split(r"[_,./]+", name), key=len, reverse=True):     # "old_chicago_bar" -> diner ...
+        if len(w) > 3 and (w in ALIASES or w in PRESETS):
+            return dict(PRESETS[ALIASES.get(w, w)])
+    if "office" in name:
+        return dict(PRESETS["office"])
+    return dict(PRESETS["explainer"] if gen else PRESETS["white"])
 
 
 def ground_y(spec):
@@ -504,6 +518,12 @@ def ground_y(spec):
 
 def build(spec, sign=None, time=None, seed=1):
     """Return dict(far, mid, near) SVG bodies (stage units) for a set."""
+    from . import genart as GA
+    d = GA.scene_desc(spec)
+    if d:
+        body = GA.scene_body(d)
+        if body:                     # a place Gemini drew once for this topic (cached in assets/genart/scenes)
+            return dict(far=body, mid="", near="", ground=GY)
     s = norm(spec)
     if sign:
         s["sign"] = sign
@@ -583,6 +603,8 @@ def _interior(s, seed):
                         far.append(f'<line x1="{xx + 6 + l * 27}" y1="{yy + 12}" x2="{xx + 6 + l * 27}" y2="{yy + 108}" stroke="{shade(wc, .75)}" stroke-width="3"/>')
                     else:
                         far.append(f'<line x1="{xx + 12}" y1="{yy + 6 + l * 27}" x2="{xx + 108}" y2="{yy + 6 + l * 27}" stroke="{shade(wc, .8)}" stroke-width="3"/>')
+    elif wall in ("palace", "stone", "glass"):
+        far.append(SM.wall(wall, x0, y0, w, gy, wc) or "")
     elif wall == "curtain":
         for q in range(int(w / 110) + 1):
             far.append(f'<rect x="{x0 + q * 110}" y="{y0}" width="55" height="{gy - y0}" fill="{shade(wc, .85)}"/>')
@@ -669,6 +691,10 @@ def _interior(s, seed):
             far.append(f'<rect x="{xl}" y="150" width="380" height="270" fill="#fbf8f0" stroke="{INK}" stroke-width="5"/>'
                        f'<polyline points="{xl + 30},390 {xl + 120},340 {xl + 200},360 {xl + 270},260 {xl + 350},190" fill="none" stroke="#3f8a5a" stroke-width="8"/>')
             xl += 420
+        else:
+            v = SM.decor(name, arg if name != "logo" else (arg or s.get("_show") or ""), gy, seed)
+            if v:
+                far.append(v)
     if big_sign:
         far.append(_sign(560, 70, 800, 110, big_sign, "#c4453a", "#ffffff"))
     # floor
@@ -721,6 +747,10 @@ def _interior(s, seed):
         mid.append(_podcast_desk(W * .5, gy, show=s.get("_show") or ""))
     elif fur == "register":
         mid.append(_register(W * .7, gy))
+    else:
+        v = SM.furniture(fur, W, gy, s.get("_show") or "")
+        if v:
+            mid.append(v)
     near = []
     if wall == "curtain":
         for k, xx in ((1, x0), (-1, x0 + w)):
@@ -765,6 +795,8 @@ def _exterior(s, seed):
         for q in range(16):
             xx = x0 + q * w / 15
             far.append(f'<circle cx="{xx:.1f}" cy="{gy - 210:.1f}" r="{r.uniform(80, 120):.1f}" fill="#7fb582" opacity=".9"/>')
+    elif fs in ("istanbul", "mountains", "medieval", "palms"):
+        far.append(SM.far(fs, gy, x0, w, sky, seed))
     elif fs == "sea":
         far.append(f'<rect x="{x0}" y="{gy - 260}" width="{w}" height="260" fill="#5f9fcc"/>')
         for q in range(12):
@@ -824,6 +856,10 @@ def _exterior(s, seed):
             mid.append(f'<rect x="{cx - 200}" y="{gy - 380}" width="400" height="380" fill="#efe6d4" stroke="{INK}" stroke-width="6"/>'
                        f'<rect x="{cx - 60}" y="{gy - 640}" width="120" height="260" fill="#efe6d4" stroke="{INK}" stroke-width="6"/>'
                        f'<path d="M{cx - 80},{gy - 640} L{cx},{gy - 780} L{cx + 80},{gy - 640} Z" fill="#5a4a42" stroke="{INK}" stroke-width="6"/>')
+        else:
+            v = SM.building(name, cx, gy, text, seed + i, n)
+            if v:
+                mid.append(v)
     near = []
     for i, nm in enumerate(s.get("near") or []):
         nm = str(nm).lower()
@@ -841,4 +877,14 @@ def _exterior(s, seed):
             near.append(car(x + (200 if side < 0 else -200), gy + 200, r.choice(["#9fb7c9", "#c4453a", "#e8c33c"]), 1.1, side > 0))
         elif nm == "hydrant":
             near.append(f'<rect x="{x - 30}" y="{gy + 60}" width="60" height="110" rx="14" fill="#c4453a" stroke="{INK}" stroke-width="5"/>')
+        elif nm in ("camel", "horse", "elephant", "ox", "dog"):
+            from . import props_more as PM
+            sc = 2.6
+            ax = x + (260 if side < 0 else -260)
+            flip = -1 if side > 0 else 1
+            near.append(f'<g transform="translate({ax:.1f},{gy + 190}) scale({sc * flip},{sc}) translate(-100,-182)">{PM.ANIMALS[nm](0)}</g>')
+        else:
+            v = SM.near(nm, x + (150 if side < 0 else -150), gy, side, seed + i)
+            if v:
+                near.append(v)
     return dict(far="".join(far), mid="".join(mid), near="".join(near), ground=gy)

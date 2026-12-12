@@ -223,7 +223,7 @@ def _az_tts(spoken, name):
     elif ur:
         nm = "ur-PK-UzmaNeural" if female else "ur-PK-AsadNeural"
     else:
-        nm = "en-US-JennyNeural" if female else "en-US-GuyNeural"
+        nm = "en-US-AvaMultilingualNeural" if female else "en-US-AndrewMultilingualNeural"
     lang = "-".join(nm.split("-")[:2])
     cf = _disk("az", nm, spoken)
     a = _load(cf)
@@ -250,8 +250,8 @@ def _cloud_voice(spoken, voice, speed):
     """g:/gc:/az: voices. When one is out of free quota, the next one takes over (for Urdu, which Kokoro can't speak)."""
     kind, name = str(voice).split(":", 1)
     order = {"g": ["g", "gc", "az"], "gc": ["gc", "az", "g"], "az": ["az", "gc", "g"]}[kind]
-    if kind == "g" and not UR.search(spoken):
-        order = ["g"]                         # English keeps the old path (Kokoro takes over in build)
+    if not UR.search(spoken):                 # English: the studio voices first, Kokoro (offline) takes over in build
+        order = [k for k in order if k == "g" or (k == "gc" and GC_KEY) or (k == "az" and AZ_KEY)] or ["g"]
     errs, quota = [], False
     for k in order:
         try:

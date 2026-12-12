@@ -48,6 +48,47 @@ def load(path):
     return normalize(data)
 
 
+_URS = re.compile("[\u0600-\u06ff]")
+
+
+def roman_guard(data):
+    """Urdu videos: nothing in Urdu script may appear ON SCREEN (viewers read Roman Urdu / English).
+    Last safety net after the writer rules: Urdu-script signs/headlines fall back, such text items are dropped."""
+    if str(data.get("lang")) != "ur":
+        return 0
+    n = 0
+    u = lambda v: isinstance(v, str) and bool(_URS.search(v))
+    def bad(o):
+        if isinstance(o, dict):
+            return any(bad(v) for k, v in o.items() if k not in ("at", "on", "say", "who"))
+        if isinstance(o, list):
+            return any(bad(v) for v in o)
+        return u(o)
+    for k in ("show", "headline", "cta_text", "cta_sub"):
+        if u(data.get(k)):
+            data[k] = {"show": "PAISA TALK", "cta_text": "Aap kya karte?", "cta_sub": "Comment mein batayein"}.get(k, "")
+            n += 1
+    for ci, ch in enumerate(data.get("chapters") or []):
+        for k in ("title", "sub"):
+            if u(ch.get(k)):
+                ch[k] = f"Hissa {ci + 1}" if k == "title" else ""
+        for sh in ch.get("shots") or []:
+            if not isinstance(sh, dict):
+                continue
+            for k in ("sign", "head", "card", "sub", "text"):
+                if u(sh.get(k)):
+                    sh[k] = (data.get("show") or "PAISA TALK") if k == "sign" else (f"Hissa {ci + 1}" if k == "card" else "")
+                    n += 1
+            its = sh.get("items") or []
+            keep = [it for it in its if not bad(it)]
+            n += len(its) - len(keep)
+            sh["items"] = keep
+            if sh.get("full") and bad(sh["full"]):
+                sh.pop("full")
+                n += 1
+    return n
+
+
 def normalize(data):
     data["format"] = "studio"
     from .writer import clean_plan
@@ -91,10 +132,10 @@ def normalize(data):
                 if str(data.get("lang")) == "ur":
                     if parts > part:
                         cta = {"say": data.get("cta_say") or "اگلا حصہ چاہیے؟ کمنٹ میں لکھیں۔",
-                               "text": data.get("cta_text") or f"حصہ {part + 1}؟", "sub": data.get("cta_sub") or "کمنٹ کریں"}
+                               "text": data.get("cta_text") or f"PART {part + 1}?", "sub": data.get("cta_sub") or "Comment karein"}
                     else:
                         cta = {"say": data.get("cta_say") or "آپ ہوتے تو کیا کرتے؟ کمنٹ میں بتائیں۔",
-                               "text": data.get("cta_text") or "آپ کیا کرتے؟", "sub": data.get("cta_sub") or "کمنٹ میں بتائیں"}
+                               "text": data.get("cta_text") or "Aap kya karte?", "sub": data.get("cta_sub") or "Comment mein batayein"}
                 elif parts > part:
                     nxt = part + 1
                     cta = {"say": data.get("cta_say") or f"Part {nxt} is next. Comment {nxt} if you want it.",
@@ -125,6 +166,7 @@ def normalize(data):
             pool = KOKORO_WOMEN if fem else KOKORO_MEN
             c["kokoro"] = next((v for v in pool if v not in used), pool[0])
         used.add(c["kokoro"])
+    roman_guard(data)
     return data
 
 
@@ -359,6 +401,12 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
                 GA.prefetch(names, settings["gemini_key"], log)
             except Exception as e:
                 log(f"NOTE: new drawings skipped ({str(e)[:100]})")
+            for d_ in sorted({GA.scene_desc(f["shot"].get("set")) for f in flat} - {None}):
+                try:
+                    if GA.get_scene(d_, settings["gemini_key"]):
+                        log(f"Place ready: {d_}")
+                except Exception as e:
+                    log(f"NOTE: place '{d_}' skipped ({str(e)[:80]})")
         pr.set(2)
         audio, words, spans = make_audio(data, flat, settings, log, progress=lambda f: pr.set(2, f, f"{int(f * 100)}%"))
         total = len(audio) / V.SR
@@ -430,8 +478,25 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
             m = sh.get("music") or {"danger": "danger", "fire": "danger", "night": "tension", "dark": "tension", "flashback": "sad",
                                     "sad": "sad"}.get(str(sh.get("mood") or ""), None)
             moods.append((f["f0"] / FPS, f["f1"] / FPS, A.norm_music(m or data.get("music", "calm"))))
-        amb = [(f["f0"] / FPS, f["f1"] / FPS, str(f["shot"]["ambience"])) for f in flat if f["shot"].get("ambience")]
-        mdb = float(data.get("music_db") or (-31.0 if data.get("tiktok_format") == "podcast" else (-26.0 if vert else -25.0)))
+        def _auto_amb(sh):
+            if sh.get("ambience"):
+                return str(sh["ambience"])
+            nm = json.dumps(sh.get("set") or "").lower()
+            for keys, kind in ((("bazaar", "market", "fast_food", "diner", "stock_exchange", "trading"), "crowd"),
+                               (("harbor", "beach", "sea", "port"), "sea"), (("desert", "caravan", "battlefield", "mountain", "egypt"), "wind"),
+                               (("camp",), "fire"), (("street", "downtown", "city", "istanbul"), "city"), (("park", "village", "farm", "forest"), "forest")):
+                if any(k in nm for k in keys):
+                    return kind
+            return None
+        amb = [(f["f0"] / FPS, f["f1"] / FPS, _auto_amb(f["shot"])) for f in flat]
+        amb = [a_ for a_ in amb if a_[2]]
+        try:
+            from .. import music2 as M2
+            A.STYLE = data.get("music_style") or M2.auto_style(" ".join(str(data.get(k) or "") for k in ("title", "topic", "series")),
+                                                              podcast=data.get("format") == "podcast" or data.get("tiktok_format") == "podcast")
+        except Exception:
+            A.STYLE = "modern"
+        mdb = float(data.get("music_db") or (-28.0 if (data.get("tiktok_format") == "podcast" or data.get("format") == "podcast") else (-24.0 if vert else -23.0)))
         mixd = A.mix(audio, sorted(evs), music_db=mdb, seed=3, moods=moods, ambience=amb if not vert else [])
         wav = os.path.join(work, "audio.wav")
         A.write_wav(wav, mixd)

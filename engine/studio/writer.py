@@ -1,6 +1,6 @@
 """Studio writer: topic -> research -> plan (chapters, cast with looks + voices, retention) -> every chapter as
 a shot list where EVERY spoken line has its own picture (a new shot every 2-3 seconds) -> automatic checks + fixes."""
-import json, os, re, time
+import json, os, re, time, random
 from .. import gemini as G
 from .. import script as SC
 from .. import draw as D
@@ -17,19 +17,19 @@ def schema_doc():
     sets = ", ".join(sorted(ST.PRESETS))
     poses = ", ".join(sorted(D.POSES))
     faces = ", ".join(D.FACES)
-    props = ", ".join(sorted(set(P.PROPS)))[:1600]
+    props = ", ".join(sorted(k for k in set(P.PROPS) if not k.endswith("_b")))[:2800]
     return f"""SHOT JSON (one shot = one picture for ONE short spoken line, 5-12 words, about 2-3 seconds):
 {{"say": "the spoken line", "speaker": "narrator" or a cast key (then that character SAYS the line in their own voice),
- "set": SET or {{"kind":"interior","wall":"wood|plain|stripes|panel|brick|tiles|wallpaper|curtain","wall_color":"#hex","floor":"wood|checker|tile|carpet|concrete",
-          "window":"day|night|dusk|none","decor":["clock","frame","sign:TEXT","chalkboard:LINE1|LINE2","shelves:candy|jars|books","poster:TEXT","bookshelf","calendar:1956","ticker:TEXT","menu","flag","chart"],
-          "furniture":"desk|counter|glass_counter|table|couch|bench|podium|chairs|bed|podcast_desk|none"}}
-        or {{"kind":"exterior","sky":"day|dusk|night|overcast|snow","far":"city|hills|trees|sea|none","buildings":["house","shop:TEXT","store:TEXT","tower","factory:TEXT","bank:TEXT","school:TEXT","fastfood:TEXT","warehouse","barn","church"],
-          "ground":"road|grass|snow|sand|plaza|dirt|rails","near":["lamp","tree","bush","fence","car","hydrant"]}},
+ "set": SET or {{"kind":"interior","wall":"wood|plain|stripes|panel|brick|tiles|wallpaper|curtain|palace|stone|glass","wall_color":"#hex","floor":"wood|checker|tile|carpet|concrete",
+          "window":"day|night|dusk|none","decor":["clock","frame","sign:TEXT","chalkboard:LINE1|LINE2","shelves:candy|jars|books","poster:TEXT","bookshelf","calendar:1956","ticker:TEXT","menu","flag","chart","lanterns","tapestry","screens","whiteboard:LINE1|LINE2","logo:TEXT","weapons","map_wall"],
+          "furniture":"desk|counter|glass_counter|table|couch|bench|podium|chairs|bed|podcast_desk|throne|cushions|stall|desk_laptop|trading_desks|war_table|none"}}
+        or {{"kind":"exterior","sky":"day|dusk|night|overcast|snow","far":"city|hills|trees|sea|dunes|istanbul|mountains|medieval|palms|none","buildings":["house","shop:TEXT","store:TEXT","tower","factory:TEXT","bank:TEXT","school:TEXT","fastfood:TEXT","warehouse","barn","church","palace","mosque","bazaar:TEXT","castle","tent","temple:TEXT","hut","bank_old:TEXT","office_tower:TEXT"],
+          "ground":"road|grass|snow|sand|plaza|dirt|rails","near":["lamp","tree","bush","fence","car","hydrant","palm","crates","barrels","banner","cart","rocks","campfire","camel","horse","plant_pot"]}},
  "sign": "TEXT on the main sign of the set (shop name, bank name...)", "time": "day|night|dusk",
  "cast": [{{"who": cast key, "age": "kid|teen|adult|old", "x": 0.1-0.9, "pose": POSE, "face": FACE, "hold": "object",
            "do": "enter_left|enter_right|exit_left|exit_right|walk_to:0.7|jump|sit|turn|tremble|duck|fall", "at": "word from say",
            "react": FACE, "react_pose": POSE, "behind": true (stands behind the counter/desk), "depth": "back", "in": "car|taxi|truck|bus"}}],
- "items": [{{"kind": "prop", "name": "object noun", "x": 0-1, "y": 0-1, "size": 0.08-0.3, "at": "word", "anim": "pop|fall|slide_left|slide_right|grow"}},
+ "items": [{{"kind": "prop", "name": "object noun", "x": 0-1, "y": 0-1, "size": 0.08-0.3, "at": "word", "anim": "pop|fall|slide_left|slide_right|grow|walk_right|walk_left|cross_right|cross_left"}}  (animals - horse, camel, elephant, ox, dog, horse_rider - walk with moving legs: walk_* = walks in and stops, cross_* = crosses the whole frame),
            {{"kind": "tag|label|price|big|stamp|note|speech|thought|calendar|ticker", "text": "SHORT TEXT", "on": cast key (sits above/next to them) or {{"x":0.7,"y":0.3}}, "at": "word", "up": true|false (price arrows)}},
            {{"kind": "newspaper", "title": "THE DAILY NEWS", "headline": "..."}}, {{"kind": "document", "title": "...", "lines": ["...", "..."], "signature": "..."}},
            {{"kind": "check", "to": "...", "amount": "$..."}}, {{"kind": "chart", "title": "...", "series": [{{"name": "...", "values": [numbers], "end_label": "$..."}}], "labels": ["1965", "2024"]}},
@@ -41,13 +41,16 @@ def schema_doc():
  "light": "window|lamp|candle|spot|fire_left|moon|emergency", "sfx": ["ding","pop","whoosh","hit","boom","crowd","door","footsteps","tick","alarm","bell","riser"],
  "music": "calm|tension|danger|sad|hope|silence", "transition": "fade|whip|flash"}}
 SETS (presets): {sets}
+ANY OTHER PLACE (when no preset fits the story - a Viking longship, a 1920s Chicago speakeasy, a Mughal court, a Wall
+Street pit in 1929, a Chinese porcelain workshop...): "set": "gen: <short English description of the place, era and mood>".
+It is drawn once in the same cartoon style and reused - keep the SAME text for every shot in that place.
 POSES: {poses}
 FACES: {faces}
 DRAWN OBJECTS (best quality; any other simple noun also works, it gets drawn automatically): {props}
 CAST LOOK: {{"female": bool, "age": "kid|teen|adult|old", "skin": "light|fair|tan|olive|brown|dark", "hair": "short|side_part|thin_combed|bald|balding|buzz|curly|afro|long|bob|ponytail|bun|spiky|slick",
   "hair_color": "brown|dark_brown|black|blonde|red|grey|white|silver|auburn", "glasses": "none|round|square|thick", "facial": "none|mustache|beard|goatee|stubble",
-  "build": "slim|normal|heavy", "outfit": "suit|shirt|polo|uniform|sweater|tshirt|dress|coat|apron|overalls|robe|hoodie|vest", "color": "navy|grey|charcoal|black|brown|tan|beige|cream|white|red|maroon|green|dark_green|olive|yellow|mustard|orange|pink|purple|teal|khaki|denim|blue|light_blue",
-  "color2": second colour (trousers / tie), "tie": colour, "hat": "none|cap|fedora|hardhat|police|chef|crown|beanie|cowboy|top_hat|turban|helmet|headscarf|beret|headphones", "hat_color": colour, "badge": bool}}"""
+  "build": "slim|normal|heavy", "outfit": "suit|shirt|polo|uniform|sweater|tshirt|dress|coat|apron|overalls|robe|hoodie|vest|kurta|kaftan|sultan|armor|soldier|janissary|tribal|toga|cloak|villain|lab_coat", "color": "navy|grey|charcoal|black|brown|tan|beige|cream|white|red|maroon|green|dark_green|olive|yellow|mustard|orange|pink|purple|teal|khaki|denim|blue|light_blue",
+  "color2": second colour (trousers / tie), "tie": colour, "hat": "none|cap|fedora|hardhat|police|chef|crown|beanie|cowboy|top_hat|turban|helmet|headscarf|beret|headphones|fez|sultan|helmet_ancient|hood|headband|keffiyeh", "hat_color": colour, "badge": bool}}"""
 
 
 VISUAL_RULES = """VISUAL RULES (this is what makes the video feel premium):
@@ -65,6 +68,12 @@ VISUAL_RULES = """VISUAL RULES (this is what makes the video feel premium):
 - Each chapter starts with a "card" shot (title + place/year).
 - Cold open: start at the most surprising true moment of the story, then go back to the beginning.
 - Bookend: the last chapter returns to the opening scene.
+- MATCH THE WORLD OF THE STORY: an empire / history topic uses the history sets (ottoman_palace, divan, grand_bazaar,
+  desert_caravan, army_camp, battlefield, castle, ancient_harbor, ancient_rome, village, treasury...), period clothes
+  (sultan, kaftan, janissary, armor, toga, tribal, cloak) and animals (horses, camels walking in). A tech / business topic
+  uses tech_office, startup_office, control_room, trading_floor, silicon_valley, and objects like website, laptop, monitor,
+  server, credit_card, building, shop. Villains look villainous (cloak/villain outfit, smug or angry face), wild people
+  look wild (tribal, fur), kings look royal. Something new happens on screen in EVERY shot.
 - No gore. Respectful. Facts only from the research."""
 
 
@@ -86,13 +95,17 @@ def _json(key, prompt, temp=0.8, search=False, tries=3):
     raise G.GeminiError(f"Gemini ka jawab 3 dafa bhi theek JSON nahi tha ({str(last)[:120]}). Thori der baad dobara try karein.")
 
 
-LONG_URDU = """LANGUAGE: URDU (long video for a Pakistani audience). Every spoken "say" line is in URDU SCRIPT (اردو): natural,
-everyday Pakistani Urdu like a good Urdu storyteller on YouTube (not bookish, not Hindi). Common English words are fine but
-WRITE THEM IN URDU SCRIPT (اسٹاک، کمپنی، بزنس). Every number in "say" is written as Urdu WORDS, never digits.
+LONG_URDU = """LANGUAGE: URDU (long video for a Pakistani audience). Every spoken "say" line is written in URDU SCRIPT (اردو)
+(the voice engine needs it) but the LANGUAGE is the casual Urdu-English mix young Pakistanis really speak - like a popular
+Pakistani YouTuber or podcast: lots of everyday English words (business, profit, system, actually, basically, deal, market,
+tax, strategy, smart, level, game), never pure / bookish / textbook Urdu, never Hindi words. Example of the tone:
+"یار، یہ بزنس ماڈل ایکچوئلی جینئس تھا۔" / "اب سوچو، پورا سسٹم ٹیکس پر چل رہا تھا۔" English words are WRITTEN IN URDU SCRIPT. Every number in "say" is written as Urdu WORDS, never digits.
 End sentences with ۔ or ؟. Every shot ALSO has "say_en": the same line in simple English (for the creator to read; it
-is NOT spoken). On-screen text (cards, big, tag, stamp, label, list items, document lines, headlines) is Urdu script,
-1-5 words; years on screen may be digits (1976); money as "800 ڈالر" (never "$800"); percent as "10 فیصد", never "%".
-Character names stay the real people."""
+is NOT spoken).
+ON-SCREEN TEXT IS NEVER URDU SCRIPT (most viewers cannot read it). Everything written on screen - cards, "sub", big, tag,
+stamp, label, price, list titles and items, document lines, newspaper headlines, signs, chart titles - is ROMAN URDU
+(Urdu in English letters: "Sirf 800 dollar", "Qarz khatam", "Sultan ka faisla") or simple ENGLISH ("TAX", "GOLD", "1453").
+1-5 words. Numbers as digits: "$800", "10%", "1453". Character names stay the real people."""
 
 
 SAFE_RULES = """MONETIZATION-SAFE (YouTube's "inauthentic content" rules - follow all of them):
@@ -273,7 +286,7 @@ Make {n_ch} chapters whose "words" add up to ~{words}.
 {lang_rules}
 {('For URDU: the YouTube packaging is ENGLISH (the channel is English, only the video speaks Urdu): "title", "titles", '
   '"title_en" and the seo description are English (title under 60 chars, ending "| Urdu"); also "title_roman" (Roman Urdu). '
-  'The THUMBNAIL text is 2-4 big ENGLISH words. Chapter cards and on-screen text inside the video stay Urdu.') if lang_rules else ""}"""
+  'The THUMBNAIL text is 2-4 big ENGLISH words. Chapter titles/subs and all on-screen text are ROMAN URDU or English, never Urdu script.') if lang_rules else ""}"""
     return _json(key, p, temp=0.85)
 
 
@@ -372,13 +385,17 @@ def _other_cam(c):
     return "pull" if c == "push" else "push"
 
 
-def write(key, topic, minutes=12, out_dir=None, progress=None, lang="en", voice=None):
+def write(key, topic, minutes=12, out_dir=None, progress=None, lang="en", voice=None, hosts=0, show=None, voices=None):
+    """hosts=0: narrated documentary. hosts=2: long podcast (2 hosts). hosts=3: documentary-podcast with 3 hosts
+    (a lead, a facts person, a funny guy) - mostly story visuals, the hosts' desk only now and then."""
     def step(p, m):
         if progress:
             progress(p, m)
     minutes = max(3.0, min(25.0, float(minutes)))
     ur = lang == "ur"
-    lang_rules = LONG_URDU if ur else ""
+    hosts = int(hosts or 0)
+    talk = talk_hosts(hosts, ur, voices) if hosts in (2, 3) else {}
+    lang_rules = (LONG_URDU if ur else "") + (talk_rules(talk, ur, show) if talk else "")
     typed = topic
     fname = topic
     if ur:
@@ -390,6 +407,9 @@ def write(key, topic, minutes=12, out_dir=None, progress=None, lang="en", voice=
     step(15, "Plan: chapters, cast, looks, voices...")
     variety, st_name, hook_style = variety_note(out_dir)
     pl = clean_plan(plan(key, topic, minutes, res, lang_rules, variety))
+    if talk:
+        pl["cast"] = {k: v for k, v in (pl.get("cast") or {}).items() if k not in talk}
+        pl["cast"].update(talk)
     chs = [c for c in (pl.get("chapters") or []) if isinstance(c, dict)]
     if len(chs) < 3:
         raise G.GeminiError("Gemini ne poora plan nahi diya. Dobara koshish karein.")
@@ -417,15 +437,20 @@ def write(key, topic, minutes=12, out_dir=None, progress=None, lang="en", voice=
         nar.update(voice=voice or "g:Charon", speed=1.05)
         data["narrator"] = nar
         for v_ in data["cast"].values():
-            if not str(v_.get("voice", "")).startswith("g:"):
+            if not str(v_.get("voice", "")).startswith(("g:", "gc:", "az:")):
                 v_["voice"] = "g:Iapetus" if v_.get("gender") != "female" else "g:Leda"
+    if talk:
+        hk = list(talk)
+        data["narrator"] = dict(data["narrator"], voice=talk[hk[0]]["voice"])
+        data.update(talk_format=len(talk), hosts=hk, snappy=True, show=talk_show(ur, show), studio_set=random.choice(["podcast_studio", "podcast_warm"]))
+        fix_talk(data, hk)
     step(88, "Checks: every line has its picture, speakers on screen...")
     notes = check_and_fix(data)
     data = B.normalize(data)
     out_dir = out_dir or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, ("urdu-long-" + (slug(fname, 46) or time.strftime("%m%d-%H%M"))) if ur
-                        else "studio-" + slug(data["title"], 46)) + ".json"
+    pre = ("urdu-" if ur else "") + ({2: "podcast-", 3: "doc3-"}.get(len(talk), "long-" if ur else "studio-"))
+    path = os.path.join(out_dir, pre + (slug(fname if ur else data["title"], 46) or time.strftime("%m%d-%H%M"))) + ".json"
     safe_write_json(path, data)
     nshots = sum(len(c["shots"]) for c in data["chapters"])
     step(100, f"Done: {nshots} shots, {len(data['cast'])} characters. {len(notes)} auto-fixes.")
@@ -500,3 +525,124 @@ Return ONLY JSON:
     safe_write_json(path, data)
     step(100, "Done")
     return path, data
+
+
+# ------------------------------------------------------------------ podcast / 3-host documentary (long, 16:9)
+_M_OUT = ["shirt", "polo", "sweater", "hoodie", "kurta", "suit", "vest", "tshirt", "coat", "kurta"]
+_F_OUT = ["kurta", "sweater", "shirt", "hoodie", "dress", "coat", "kurta"]
+_COLS = ["navy", "maroon", "teal", "olive", "mustard", "charcoal", "white", "dark_green", "denim", "orange", "purple", "beige", "black", "light_blue"]
+
+
+def talk_show(ur, show=None):
+    return (show or ("BAITHAK" if ur else "THE DEEP DIVE")).upper()[:18]
+
+
+def talk_hosts(n, ur, voices=None):
+    """The hosts with NEW clothes every video (same faces, so the audience knows them)."""
+    r = random.Random(time.time())
+    cols = r.sample(_COLS, 6)
+    v = dict(voices or {})
+    lead = {"name": "Ali" if ur else "Leo", "gender": "male", "voice": v.get("lead") or ("g:Iapetus" if ur else "g:Orus"),
+            "kokoro": "am_michael", "role": "lead host: tells the story, asks the big questions, keeps it moving",
+            "style": "warm, confident storyteller, curious",
+            "look": {"skin": "tan", "hair": "side_part", "hair_color": "black", "facial": r.choice(["stubble", "beard", "none"]),
+                     "glasses": r.choice(["none", "none", "square"]), "outfit": r.choice(_M_OUT), "color": cols[0], "color2": cols[3] if r.random() < .3 else None}}
+    girl = {"name": "Sana" if ur else "Maya", "gender": "female", "voice": v.get("girl") or ("g:Kore" if ur else "g:Kore"),
+            "kokoro": "af_heart", "role": "the facts person: numbers, how the system really worked, sharp follow-up questions",
+            "style": "smart, quick, a little sarcastic",
+            "look": {"female": True, "skin": "fair", "hair": r.choice(["long", "ponytail", "bun", "bob"]), "hair_color": "dark_brown",
+                     "outfit": r.choice(_F_OUT), "color": cols[1], "glasses": r.choice(["none", "round"]),
+                     "hat": r.choice(["none", "none", "headscarf"]), "hat_color": r.choice(["cream", "white", "pink", "beige"])}}
+    fun = {"name": "Bilal" if ur else "Zack", "gender": "male", "voice": v.get("fun") or "g:Puck", "kokoro": "am_puck",
+           "role": "the FUNNY one: every 6-10 lines a short funny, relatable example or comparison from everyday life "
+                   "(" + ("Pakistani: the mohalla shop, rickshaw, wedding, cricket, chai, exams, the cousin who" if ur else
+                          "everyday: a group chat, a landlord, a gym bro, a toddler") + "), a quick joke, an over-reaction; "
+                   "he also asks the 'dumb' question the viewer is thinking. Never mean, never about religion or groups of people.",
+           "style": "playful, cheeky, high energy, good timing",
+           "look": {"skin": "light", "hair": r.choice(["spiky", "curly", "buzz", "slick"]), "hair_color": "black", "build": r.choice(["heavy", "normal"]),
+                    "facial": r.choice(["mustache", "none", "goatee"]), "outfit": r.choice(_M_OUT + ["tshirt", "hoodie"]), "color": cols[2],
+                    "hat": r.choice(["none", "cap", "beanie", "none"]), "hat_color": cols[4]}}
+    out = {"ali": lead, "sana": girl} if n == 3 else {"leo": dict(lead, name="Ali" if ur else "Leo"), "maya": dict(girl)}
+    if n == 3:
+        out["bilal"] = fun
+    for k, h in out.items():
+        h["look"] = {a: b for a, b in h["look"].items() if b is not None}
+        h["speed"] = 1.06
+    return out
+
+
+def talk_rules(hosts, ur, show=None):
+    keys = list(hosts)
+    who = "\n".join(f'- "{k}" ({h["name"]}): {h["role"]}' for k, h in hosts.items())
+    return f"""
+
+FORMAT: A {"3-HOST DOCUMENTARY PODCAST" if len(keys) == 3 else "2-HOST PODCAST"} (16:9, long). The show is called "{talk_show(ur, show)}".
+THE HOSTS (their keys are fixed, their looks are given - do NOT put them in your cast list):
+{who}
+- There is NO narrator. EVERY spoken line has "speaker": one of {keys} (or, rarely, a real historical person saying a short quote).
+  The hosts talk TO EACH OTHER like friends: questions, answers, quick reactions ("Wait, what?", "Seriously?"), interruptions,
+  callbacks to earlier jokes. Speaker changes often (every 1-3 lines). Each host stays in character.
+- ONLY ABOUT 1 IN 5 SHOTS shows the hosts at their desk: "set": "podcast_studio", "cast": [all hosts with "behind": true],
+  camera "close:<speaker>" (mostly) or "wide". Use the desk for: the first lines, each chapter opening after the card,
+  big reactions, the funny moments, and the ending.
+- ALL OTHER SHOTS ARE THE STORY ITSELF while the host keeps talking (add "vo": true): the real places and people of the
+  story, animated - the right historical set (ottoman_palace, grand_bazaar, desert_caravan, army_camp, battlefield,
+  ancient_harbor, castle, istanbul, village, treasury...), characters in the right clothes (sultan, kaftan, janissary,
+  armor, toga, tribal, cloak/villain...), animals walking in ("horse", "camel" with "anim": "walk_right" or "cross_left"),
+  objects popping on their word (gold, coin_bag, scroll, map, sword, spices, silk, ship, cannon, scales, tughra...),
+  charts / lists / maps full screen for numbers. Bad people look bad (villain cloak, angry/smug face), wild people look wild.
+- When the funny host makes a comparison, SHOW IT too (a cartoon of the funny example: the shopkeeper, the rickshaw...).
+- Never more than 2 desk shots in a row. Never more than 6 story shots without a host reaction somewhere (a desk shot
+  or a host's voice reacting)."""
+
+
+def fix_talk(data, hk):
+    """Make the talk show consistent: every line belongs to a host (or a real person), desk shots show all hosts in
+    their seats, story shots are voice-over without the hosts. Returns the share of desk shots."""
+    cast = data.get("cast") or {}
+    xs = {2: (.33, .67), 3: (.22, .5, .78)}[len(hk)]
+    studio = data.get("studio_set") or "podcast_studio"
+    desk = total = 0
+    rr = 0
+    for ch in data.get("chapters") or []:
+        run = 0
+        for sh in ch.get("shots") or []:
+            if not isinstance(sh, dict) or sh.get("type") in ("card", "cta"):
+                continue
+            total += 1
+            sp = str(sh.get("speaker") or "narrator").lower()
+            if sp not in cast or sp == "narrator":
+                sp = hk[rr % len(hk)] if sp == "narrator" else hk[0]
+                rr += 1
+            sh["speaker"] = sp
+            setn = sh.get("set") if isinstance(sh.get("set"), str) else ""
+            ccast = [c for c in (sh.get("cast") or []) if isinstance(c, dict)]
+            has_host = any(c.get("who") in hk for c in ccast)
+            story_set = bool(sh.get("set")) and not str(setn).startswith("podcast")
+            is_desk = str(setn).startswith("podcast") or (has_host and not story_set and not sh.get("vo") and not sh.get("full"))
+            if is_desk:
+                desk += 1
+                run += 1
+                old = {c.get("who"): c for c in ccast}
+                sh["set"] = studio
+                sh["sign"] = data.get("show")
+                sh["cast"] = [dict(old.get(k, {}), who=k, x=xs[i], behind=True, depth="front",
+                                   face=(old.get(k, {}).get("face") or ("happy" if k == sp else random.choice(["neutral", "thinking", "happy"])))) for i, k in enumerate(hk)]
+                for c in sh["cast"]:
+                    c.pop("do", None)
+                    c.pop("in", None)
+                cam = str(sh.get("camera") or "")
+                if not (cam.startswith("close:") and cam[6:] in hk) and cam not in ("wide", "two_shot"):
+                    sh["camera"] = "close:" + sp if random.random() < .7 else "wide"
+                sh.pop("vo", None)
+                for it in sh.get("items") or []:          # free text sits above the hosts' heads, never on a face
+                    if isinstance(it, dict) and not it.get("on") and it.get("kind") != "prop":
+                        it["x"], it["y"] = .5, .13
+            else:
+                run = 0
+                sh["cast"] = [c for c in ccast if c.get("who") not in hk]
+                if sp in hk:
+                    sh["vo"] = True
+                if str(setn).startswith("podcast"):
+                    sh["set"] = "explainer"
+    return desk / max(1, total)

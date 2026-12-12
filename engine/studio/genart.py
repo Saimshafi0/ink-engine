@@ -107,3 +107,79 @@ def prefetch(names, key, log=print):
             made += 1
             log(f"Drew new object: {n}")
     return made
+
+
+# ------------------------------------------------------------------ any place: Gemini draws a whole background once
+SCENE_DIR = os.path.join(DIR, "scenes")
+SCENE_STYLE = """Draw ONE background scene for a 2D cartoon video as SVG, in this exact style:
+- viewBox="0 0 1920 1080". It is ONLY the place (a room, a street, a landscape...): NO people, NO animals, NO text
+  except short signs that really belong there.
+- The FLOOR / GROUND starts at y=820 and fills the bottom of the picture (characters will stand on y=880).
+- Keep the middle area (x 500-1420, y 300-880) fairly calm: characters stand there. Detail goes on the sides and the back wall / sky.
+- Flat colours with dark outlines: stroke="#2b2522" stroke-width="5" stroke-linejoin="round". Warm, slightly muted palette.
+  Simple shading shapes for depth. 40-160 shapes. Only rect, path, circle, ellipse, polygon, line, g, linearGradient.
+- No filters, no images, no scripts, no external references, no fonts other than Oswald.
+Return ONLY the SVG code, starting with <svg and ending with </svg>."""
+
+
+def scene_path(desc):
+    return os.path.join(SCENE_DIR, _name(desc) + ".svg")
+
+
+def scene_body(desc):
+    """Cached scene -> SVG body for the stage (covers the whole camera margin). None if not drawn yet."""
+    p = scene_path(desc)
+    if not os.path.exists(p):
+        return None
+    try:
+        s = open(p, encoding="utf-8").read()
+    except Exception:
+        return None
+    inner = re.sub(r"^[\s\S]*?<svg[^>]*>", "", s, count=1)
+    inner = re.sub(r"</svg>\s*$", "", inner)
+    return (f'<svg x="-160" y="-90" width="2240" height="1260" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">'
+            f'{inner}</svg>')
+
+
+def get_scene(desc, key=None):
+    """Draw (once) and cache a background for any place the presets don't have."""
+    if os.path.exists(scene_path(desc)):
+        return True
+    key = key or KEY
+    if not key:
+        return False
+    from .. import gemini as G
+    for _ in range(2):
+        try:
+            txt = G.generate(key, SCENE_STYLE + f"\n\nPLACE: {desc}", temperature=0.5, json_mode=False)
+        except Exception:
+            return False
+        m = re.search(r"<svg[\s\S]*?</svg>", txt or "")
+        if not m:
+            continue
+        s = m.group(0)
+        if re.search(r"<script|href=\"http|xlink:href=\"http|<image|<foreignObject", s, re.I):
+            continue
+        if "viewBox" not in s:
+            s = s.replace("<svg", '<svg viewBox="0 0 1920 1080"', 1)
+        if "xmlns" not in s:
+            s = s.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
+        try:
+            V.render(s, 96, cache=False)
+        except Exception:
+            continue
+        with _LOCK:
+            os.makedirs(SCENE_DIR, exist_ok=True)
+            with open(scene_path(desc), "w", encoding="utf-8") as f:
+                f.write(s)
+        return True
+    return False
+
+
+def scene_desc(spec):
+    """'gen: a 1920s speakeasy bar' / {"gen": "..."} -> the description, else None."""
+    if isinstance(spec, dict) and spec.get("gen"):
+        return str(spec["gen"]).strip()
+    if isinstance(spec, str) and spec.lower().startswith("gen:"):
+        return spec.split(":", 1)[1].strip()
+    return None

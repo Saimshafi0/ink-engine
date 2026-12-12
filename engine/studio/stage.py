@@ -12,6 +12,7 @@ from . import chars as CH
 from . import sets as ST
 from . import props as P
 from . import genart as GA
+from . import props_more as PM
 from .. import render as R
 from .. import fx as FX
 from .. import draw as D
@@ -163,6 +164,12 @@ class Item:
             t = min(.35 + .45 * order, max(.3, dur * .55))
         self.t0 = max(0.0, t - .1)
         self.anim = str(spec.get("anim") or ("pop" if self.kind not in ("chart", "document", "doc", "list") else "draw")).lower()
+        if self.kind == "prop" and not spec.get("anim") and PM.walks(spec.get("name")):
+            self.anim = "walk_right"                 # animals walk in by default
+        if self.anim in ("walk", "gallop", "run", "enter_left", "enter"):
+            self.anim = "walk_right"
+        elif self.anim in ("enter_right",):
+            self.anim = "walk_left"
         self.idx = idx
         # placement (stage units, centre)
         self.w = self.h = 0.0
@@ -230,15 +237,20 @@ class Item:
     def box(self):
         return (self.cx - self.w / 2, self.cy - self.h / 2, self.cx + self.w / 2, self.cy + self.h / 2)
 
-    def image(self, px_per_unit, p=1.0, key=None):
+    def image(self, px_per_unit, p=1.0, key=None, frame=0):
         px_per_unit = self.peak
         q = 1.0 if not self.reveal else round(min(1.0, p) * 16) / 16
-        ck = q
+        ck = (q, frame)
         im = self.cache.get(ck)
         if im is None:
             W = max(8, int(self.w * px_per_unit))
             if self.kind == "prop":
-                im = GA.picture(self.spec.get("name", "box"), W, key)
+                nm = self.spec.get("name", "box")
+                if frame:
+                    k_ = P.prop_key(nm)
+                    if k_ and (k_ + "_b") in P.PROPS:
+                        nm = k_ + "_b"
+                im = GA.picture(nm, W, key)
                 if im is None:
                     im = Image.new("RGBA", (W, W), (0, 0, 0, 0))
             else:
@@ -866,9 +878,28 @@ def _render_scene(proc, shot, task, n, OW, OH, words, dur, key, pxu, zmax, kind)
             p = 1.0
             if it.reveal:
                 p = min(1.0, max(.05, (t - it.t0) / max(.8, (dur - it.t0) * .8)))
-            im = it.image(ppu, p, task.get("gemini_key"))
+            frame, flip_, dx, dy = 0, False, 0.0, 0.0
+            walking = it.kind == "prop" and it.anim in ("walk_right", "walk_left", "cross_right", "cross_left")
+            if walking:
+                ksec = max(0.0, t - it.t0)
+                left = it.anim.endswith("left")
+                if it.anim.startswith("cross"):          # crosses the whole frame during the shot
+                    span = SW * 1.3
+                    prog = ksec / max(1.0, dur - it.t0)
+                    dx = (-span / 2 + span * prog) * (-1 if left else 1) + (SW / 2 - it.cx)
+                    moving = True
+                else:                                    # walks in from the side, then stands
+                    T = 1.6
+                    moving = ksec < T
+                    dx = (1 - ease(min(1.0, ksec / T))) * SW * .55 * (1 if left else -1)
+                step = int(ksec * FPS / 5)
+                frame = step % 2 if moving else 0
+                dy = -abs(math.sin(ksec * math.pi * 2.4)) * it.h * .04 if moving else 0.0
+                flip_ = left
+            im = it.image(ppu, p, task.get("gemini_key"), frame)
+            if flip_:
+                im = im.transpose(Image.FLIP_LEFT_RIGHT)
             sc = ppu / it.peak
-            dx = dy = 0.0
             if it.anim == "pop" and k < len(R.POP):
                 sc *= R.POP[int(k)]
             elif it.anim == "fall" and k < 10:

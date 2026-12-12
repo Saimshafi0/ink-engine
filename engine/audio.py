@@ -201,7 +201,7 @@ def mix(voice24, events, music_db=-24.0, target_lufs=-14.0, seed=1, music=True, 
     out[:len(v)] += v
     vl = lufs(v) if len(v) > SR else -20
     if music:
-        story = bool(moods) and any(k != "calm" for _, _, k in moods)
+        story = bool(moods)
         m = music_track(n / SR + 0.5, moods, seed) if story else make_music(n / SR + 0.5, seed=seed)
         m = _fit(m, n)
         if story:
@@ -261,10 +261,13 @@ SFX_ALIAS = {"metal_creak": "creak", "ship_creak": "creak", "groan": "creak", "h
              "earthquake": "rumble", "quake": "rumble", "storm": "thunder", "shatter": "glass", "church_bell": "bell",
              "dog_whine": "whistle", "build": "riser", "rise": "riser", "sting": "hit", "stinger": "hit",
              "water_rush": "water", "flood": "water", "rushing_water": "water"}
-MUSIC_KINDS = ("calm", "tension", "danger", "sad", "silence", "hope")
+MUSIC_KINDS = ("calm", "tension", "danger", "sad", "silence", "hope", "epic", "upbeat", "mystery")
+STYLE = "modern"          # set by the builder: modern | oriental | lofi | epic (engine/music2.py)
 MUSIC_ALIAS = {"rising_tension": "tension", "suspense": "tension", "dark": "tension", "panic": "danger", "action": "danger",
                "climax": "danger", "chase": "danger", "aftermath": "sad", "grief": "sad", "loss": "sad", "quiet": "silence",
-               "none": "silence", "neutral": "calm", "setup": "calm", "happy": "hope", "relief": "hope", "warm": "hope"}
+               "none": "silence", "neutral": "calm", "setup": "calm", "happy": "hope", "relief": "hope", "warm": "hope",
+               "triumph": "epic", "glory": "epic", "war": "epic", "battle": "epic", "march": "epic", "fun": "upbeat", "funny": "upbeat",
+               "energetic": "upbeat", "mysterious": "mystery", "secret": "mystery", "curious": "mystery"}
 AMB_KINDS = ("sea", "wind", "rain", "fire", "crowd", "hum", "city", "forest")
 
 
@@ -431,6 +434,11 @@ def _bed(kind, seed=1):
     tt = np.arange(n) / SR
     if kind == "silence":
         return np.zeros(n, np.float32)
+    try:
+        from . import music2 as M2
+        return M2.bed(kind, STYLE, seed)
+    except Exception:
+        pass
     if kind == "calm":
         return make_music(L, seed=seed)
     if kind == "hope":

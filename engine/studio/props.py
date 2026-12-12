@@ -268,6 +268,9 @@ PROPS = {
     "ballot_box": _ballot, "vote": _ballot,
 }
 
+from . import props_more as _PM
+_PM.register(PROPS)
+
 
 def prop_key(name):
     n = str(name or "").lower().strip().replace(" ", "_").replace("-", "_")

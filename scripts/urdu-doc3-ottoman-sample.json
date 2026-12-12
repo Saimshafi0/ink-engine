@@ -1,0 +1,1412 @@
+{
+  "format": "studio",
+  "lang": "ur",
+  "title": "How the Ottoman Empire Got So Rich | Urdu",
+  "title_en": "How the Ottoman Empire Got So Rich | Urdu",
+  "title_roman": "Ottoman Empire itni amir kaise bani",
+  "topic": "How the Ottoman Empire grew financially",
+  "typed_topic": "Ottoman empire financially itna grow kaise hua",
+  "narrator": {
+    "voice": "g:Iapetus",
+    "speed": 1.05,
+    "kokoro": "bm_george"
+  },
+  "cast": {
+    "mehmed": {
+      "name": "Sultan Mehmed II",
+      "gender": "male",
+      "voice": "g:Orus",
+      "look": {
+        "outfit": "sultan",
+        "color": "dark_green",
+        "color2": "cream",
+        "hat": "sultan",
+        "facial": "beard",
+        "hair_color": "brown",
+        "skin": "fair"
+      },
+      "ages": {},
+      "kokoro": "am_michael"
+    },
+    "suleiman": {
+      "name": "Suleiman the Magnificent",
+      "gender": "male",
+      "voice": "g:Orus",
+      "look": {
+        "outfit": "sultan",
+        "color": "maroon",
+        "hat": "sultan",
+        "facial": "beard",
+        "hair_color": "black",
+        "build": "slim"
+      },
+      "ages": {},
+      "kokoro": "am_adam"
+    },
+    "sipahi": {
+      "name": "Sipahi rider",
+      "gender": "male",
+      "look": {
+        "outfit": "armor",
+        "color": "red",
+        "hat": "helmet_ancient",
+        "facial": "mustache"
+      },
+      "ages": {},
+      "voice": "g:Charon",
+      "kokoro": "am_eric"
+    },
+    "janissary": {
+      "name": "Janissary",
+      "gender": "male",
+      "look": {
+        "outfit": "janissary",
+        "color": "blue",
+        "hat": "fez",
+        "hat_color": "white",
+        "facial": "mustache"
+      },
+      "ages": {},
+      "voice": "g:Algenib",
+      "kokoro": "am_liam"
+    },
+    "farmer": {
+      "name": "Farmer",
+      "gender": "male",
+      "look": {
+        "outfit": "tunic",
+        "color": "olive",
+        "hat": "headband",
+        "facial": "beard",
+        "age": "old"
+      },
+      "ages": {},
+      "voice": "g:Achird",
+      "kokoro": "am_onyx"
+    },
+    "merchant": {
+      "name": "Venetian merchant",
+      "gender": "male",
+      "look": {
+        "outfit": "coat",
+        "color": "purple",
+        "hat": "beret",
+        "facial": "goatee"
+      },
+      "ages": {},
+      "voice": "g:Sadaltager",
+      "kokoro": "am_fenrir"
+    },
+    "spice": {
+      "name": "Spice trader",
+      "gender": "male",
+      "look": {
+        "outfit": "kaftan",
+        "color": "orange",
+        "hat": "turban",
+        "facial": "beard"
+      },
+      "ages": {},
+      "voice": "g:Zubenelgenubi",
+      "kokoro": "bm_lewis"
+    },
+    "defterdar": {
+      "name": "Treasurer",
+      "gender": "male",
+      "look": {
+        "outfit": "kaftan",
+        "color": "navy",
+        "hat": "fez",
+        "glasses": "round",
+        "facial": "beard",
+        "age": "old"
+      },
+      "ages": {},
+      "voice": "g:Puck",
+      "kokoro": "bm_fable"
+    },
+    "byz": {
+      "name": "Byzantine emperor",
+      "gender": "male",
+      "look": {
+        "outfit": "cloak",
+        "color": "purple",
+        "hat": "crown",
+        "facial": "beard",
+        "hair_color": "grey"
+      },
+      "ages": {},
+      "voice": "g:Charon",
+      "kokoro": "am_michael"
+    },
+    "ali": {
+      "name": "Ali",
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "kokoro": "am_michael",
+      "role": "lead host: tells the story, asks the big questions, keeps it moving",
+      "style": "warm, confident storyteller, curious",
+      "look": {
+        "skin": "tan",
+        "hair": "side_part",
+        "hair_color": "black",
+        "facial": "beard",
+        "glasses": "none",
+        "outfit": "polo",
+        "color": "dark_green",
+        "color2": "olive"
+      },
+      "speed": 1.06,
+      "ages": {}
+    },
+    "sana": {
+      "name": "Sana",
+      "gender": "female",
+      "voice": "g:Kore",
+      "kokoro": "af_heart",
+      "role": "the facts person: numbers, how the system really worked, sharp follow-up questions",
+      "style": "smart, quick, a little sarcastic",
+      "look": {
+        "female": true,
+        "skin": "fair",
+        "hair": "bob",
+        "hair_color": "dark_brown",
+        "outfit": "dress",
+        "color": "navy",
+        "glasses": "none",
+        "hat": "none",
+        "hat_color": "cream"
+      },
+      "speed": 1.06,
+      "ages": {}
+    },
+    "bilal": {
+      "name": "Bilal",
+      "gender": "male",
+      "voice": "g:Puck",
+      "kokoro": "am_puck",
+      "role": "the FUNNY one: every 6-10 lines a short funny, relatable example or comparison from everyday life (Pakistani: the mohalla shop, rickshaw, wedding, cricket, chai, exams, the cousin who), a quick joke, an over-reaction; he also asks the 'dumb' question the viewer is thinking. Never mean, never about religion or groups of people.",
+      "style": "playful, cheeky, high energy, good timing",
+      "look": {
+        "skin": "light",
+        "hair": "slick",
+        "hair_color": "black",
+        "build": "heavy",
+        "facial": "goatee",
+        "outfit": "polo",
+        "color": "teal",
+        "hat": "cap",
+        "hat_color": "purple"
+      },
+      "speed": 1.06,
+      "ages": {}
+    }
+  },
+  "chapters": [
+    {
+      "title": "1453: Shehar nahi, chabi",
+      "sub": "Constantinople, 1453",
+      "shots": [
+        {
+          "type": "card",
+          "say": "",
+          "card": "1453: Shehar nahi, chabi",
+          "sub": "Constantinople, 1453",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "یار، ایک سوال۔ ایک سلطنت چھ سو سال کیسے چلی؟",
+          "say_en": "One question: how did an empire last 600 years?",
+          "speaker": "ali",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "face": "happy",
+              "pose": "explain",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "sana",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front",
+              "face": "thinking"
+            },
+            {
+              "who": "bilal",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front",
+              "face": "neutral"
+            }
+          ],
+          "camera": "close:ali",
+          "items": [
+            {
+              "kind": "big",
+              "text": "600 SAAL",
+              "at": "چھ",
+              "x": 0.5,
+              "y": 0.13
+            }
+          ],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "بھائی، میرا تو بجٹ چھ دن نہیں چلتا۔",
+          "say_en": "Bro, my budget doesn't last six days.",
+          "speaker": "bilal",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "face": "laugh",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "sana",
+              "face": "laugh",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "bilal",
+              "face": "laugh",
+              "pose": "explain",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front"
+            }
+          ],
+          "camera": "close:bilal",
+          "items": [],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "اور جواب تلوار نہیں، پیسہ ہے۔ سسٹم ہے۔",
+          "say_en": "The answer isn't the sword. It's money. A system.",
+          "speaker": "sana",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front",
+              "face": "thinking"
+            },
+            {
+              "who": "sana",
+              "face": "smug",
+              "pose": "explain",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "bilal",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front",
+              "face": "happy"
+            }
+          ],
+          "camera": "close:sana",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "PAISA + SYSTEM",
+              "on": "sana"
+            }
+          ],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "انتیس مئی، چودہ سو ترپن۔",
+          "say_en": "29 May 1453.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "istanbul",
+          "cast": [],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "1453",
+              "x": 0.82,
+              "y": 0.25
+            }
+          ],
+          "camera": "pan_right",
+          "music": "epic",
+          "sfx": [
+            "boom"
+          ]
+        },
+        {
+          "say": "اکیس سال کا سلطان محمد، قسطنطنیہ کی دیواروں کے باہر۔",
+          "say_en": "21-year-old Sultan Mehmed outside the walls.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "castle",
+          "cast": [
+            {
+              "who": "mehmed",
+              "x": 0.3,
+              "pose": "point",
+              "face": "angry"
+            },
+            {
+              "who": "janissary",
+              "x": 0.55
+            },
+            {
+              "who": "janissary",
+              "x": 0.72,
+              "depth": "back"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "cannon",
+              "x": 0.86,
+              "y": 0.7,
+              "size": 0.2,
+              "anim": "slide_left"
+            }
+          ],
+          "camera": "push",
+          "fx": [
+            "smoke"
+          ],
+          "sfx": [
+            "boom"
+          ]
+        },
+        {
+          "say": "شہر گرا۔ لیکن اصل انعام شہر نہیں تھا۔",
+          "say_en": "The city fell. But the city wasn't the real prize.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "ottoman_city",
+          "cast": [
+            {
+              "who": "byz",
+              "x": 0.3,
+              "face": "sad",
+              "pose": "slump"
+            },
+            {
+              "who": "mehmed",
+              "x": 0.65,
+              "face": "smug"
+            }
+          ],
+          "items": [],
+          "camera": "two_shot"
+        },
+        {
+          "say": "اصل انعام تھا ٹریڈ روٹ۔ یورپ اور ایشیا کے بیچ کا گیٹ۔",
+          "say_en": "The real prize: the trade route. The gate between Europe and Asia.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "explainer",
+          "cast": [],
+          "items": [],
+          "camera": "auto",
+          "full": {
+            "kind": "list",
+            "title": "ISTANBUL = GATE",
+            "items": [
+              "Europe ⇄ Asia",
+              "Black Sea ⇄ Mediterranean",
+              "Silk + Spices pass here"
+            ],
+            "highlight": "1"
+          }
+        },
+        {
+          "say": "یعنی جیسے موٹروے کا ٹول پلازہ۔ جو بھی گزرے، پیسے دے۔",
+          "say_en": "So like a motorway toll plaza. Whoever passes, pays.",
+          "speaker": "bilal",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "face": "laugh",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "sana",
+              "face": "laugh",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "bilal",
+              "face": "excited",
+              "pose": "explain",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front"
+            }
+          ],
+          "camera": "close:bilal",
+          "items": [],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "ٹول پلازہ، لیکن پوری دنیا کے لیے۔",
+          "say_en": "A toll plaza, but for the whole world.",
+          "speaker": "bilal",
+          "vo": true,
+          "set": "grand_bazaar",
+          "cast": [
+            {
+              "who": "spice",
+              "x": 0.3,
+              "pose": "explain"
+            },
+            {
+              "who": "merchant",
+              "x": 0.65,
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "camel",
+              "x": 0.5,
+              "y": 0.72,
+              "size": 0.3,
+              "anim": "cross_right"
+            },
+            {
+              "kind": "price",
+              "text": "TOLL",
+              "x": 0.5,
+              "y": 0.2
+            }
+          ],
+          "camera": "auto",
+          "ambience": "crowd"
+        },
+        {
+          "say": "تو سلطان نے پہلا کام کیا کیا؟ مارکیٹ بنائی۔",
+          "say_en": "So what did the sultan do first? He built a market.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "ottoman_palace",
+          "cast": [
+            {
+              "who": "mehmed",
+              "x": 0.5,
+              "pose": "point",
+              "face": "smug"
+            },
+            {
+              "who": "defterdar",
+              "x": 0.78,
+              "pose": "write"
+            }
+          ],
+          "items": [],
+          "camera": "push"
+        },
+        {
+          "say": "چودہ سو پچپن میں، گرینڈ بازار۔ ایک چھت کے نیچے ہزاروں دکانیں۔",
+          "say_en": "1455: the Grand Bazaar. Thousands of shops under one roof.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "grand_bazaar",
+          "cast": [
+            {
+              "who": "spice",
+              "x": 0.25,
+              "pose": "present"
+            },
+            {
+              "who": "farmer",
+              "x": 0.5,
+              "face": "happy"
+            },
+            {
+              "who": "merchant",
+              "x": 0.75,
+              "hold": "coin_bag"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "1455",
+              "x": 0.85,
+              "y": 0.2
+            },
+            {
+              "kind": "prop",
+              "name": "spices",
+              "x": 0.15,
+              "y": 0.75,
+              "size": 0.14
+            }
+          ],
+          "camera": "pan_left"
+        },
+        {
+          "say": "ہر دکان کا کرایہ، سیدھا سرکاری خزانے میں۔",
+          "say_en": "Every shop's rent went straight to the treasury.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "treasury",
+          "cast": [
+            {
+              "who": "defterdar",
+              "x": 0.45,
+              "pose": "write",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "treasure_chest",
+              "x": 0.72,
+              "y": 0.7,
+              "size": 0.2,
+              "anim": "pop"
+            },
+            {
+              "kind": "prop",
+              "name": "gold_coin",
+              "x": 0.72,
+              "y": 0.45,
+              "size": 0.1,
+              "anim": "fall"
+            }
+          ],
+          "camera": "auto",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Tankhwah nahi, zameen",
+      "sub": "Timar system",
+      "shots": [
+        {
+          "type": "card",
+          "say": "",
+          "card": "Tankhwah nahi, zameen",
+          "sub": "Timar system, 1400s",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "اب سب سے بڑا خرچہ کیا ہوتا ہے ایک ایمپائر کا؟",
+          "say_en": "Now what is an empire's biggest expense?",
+          "speaker": "sana",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front",
+              "face": "neutral"
+            },
+            {
+              "who": "sana",
+              "face": "happy",
+              "pose": "explain",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "bilal",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front",
+              "face": "neutral"
+            }
+          ],
+          "camera": "close:sana",
+          "items": [],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "شادیاں؟",
+          "say_en": "Weddings?",
+          "speaker": "bilal",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "face": "laugh",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "sana",
+              "face": "laugh",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "bilal",
+              "face": "confused",
+              "pose": "explain",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front"
+            }
+          ],
+          "camera": "close:bilal",
+          "items": [],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "آرمی۔ اور عثمانیوں نے اس کا جینئس حل نکالا۔",
+          "say_en": "The army. And the Ottomans found a genius fix.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "army_camp",
+          "cast": [
+            {
+              "who": "janissary",
+              "x": 0.3
+            },
+            {
+              "who": "janissary",
+              "x": 0.5,
+              "depth": "back"
+            },
+            {
+              "who": "sipahi",
+              "x": 0.72,
+              "pose": "proud"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "idea",
+              "x": 0.5,
+              "y": 0.2,
+              "size": 0.12
+            }
+          ],
+          "camera": "auto",
+          "ambience": "fire"
+        },
+        {
+          "say": "کیش سیلری کی جگہ، فوجی کو زمین کا ٹکڑا دے دو۔",
+          "say_en": "Instead of cash salary, give the soldier a piece of land.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "village",
+          "cast": [
+            {
+              "who": "sipahi",
+              "x": 0.4,
+              "pose": "proud"
+            },
+            {
+              "who": "farmer",
+              "x": 0.7,
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "horse",
+              "x": 0.18,
+              "y": 0.7,
+              "size": 0.28
+            },
+            {
+              "kind": "label",
+              "text": "TIMAR",
+              "x": 0.55,
+              "y": 0.18
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "اس زمین کا ٹیکس وہ خود اکٹھا کرے، اور اسی سے گھوڑا اور ہتھیار پالے۔",
+          "say_en": "He collects that land's tax himself, and pays for his horse and weapons from it.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "village",
+          "cast": [
+            {
+              "who": "farmer",
+              "x": 0.35,
+              "pose": "give",
+              "hold": "wheat"
+            },
+            {
+              "who": "sipahi",
+              "x": 0.62,
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "sword",
+              "x": 0.85,
+              "y": 0.5,
+              "size": 0.14
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "یعنی سیلری نہیں، پلاٹ دے دیا۔ بالکل ہماری ہاؤسنگ اسکیموں والا سین۔",
+          "say_en": "So no salary, just a plot. Exactly our housing-scheme scene.",
+          "speaker": "bilal",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "face": "laugh",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "sana",
+              "face": "laugh",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "bilal",
+              "face": "laugh",
+              "pose": "explain",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front"
+            }
+          ],
+          "camera": "close:bilal",
+          "items": [],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "ہاہا، لیکن فرق یہ ہے کہ یہاں پلاٹ اصلی تھا۔",
+          "say_en": "Haha, but here the plot was real.",
+          "speaker": "ali",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "face": "laugh",
+              "pose": "explain",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "sana",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front",
+              "face": "happy"
+            },
+            {
+              "who": "bilal",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front",
+              "face": "neutral"
+            }
+          ],
+          "camera": "close:ali",
+          "items": [],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "فائدہ دیکھو: خزانے سے ایک سکہ نہیں گیا، اور لاکھوں گھڑسوار تیار۔",
+          "say_en": "The benefit: not one coin left the treasury, yet huge cavalry was ready.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "battlefield",
+          "cast": [
+            {
+              "who": "sipahi",
+              "x": 0.3,
+              "pose": "point"
+            },
+            {
+              "who": "sipahi",
+              "x": 0.55,
+              "depth": "back"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "horse_rider",
+              "x": 0.5,
+              "y": 0.72,
+              "size": 0.3,
+              "anim": "cross_right"
+            },
+            {
+              "kind": "big",
+              "text": "0 COINS SPENT"
+            }
+          ],
+          "camera": "auto",
+          "sfx": [
+            "footsteps"
+          ],
+          "music": "epic"
+        },
+        {
+          "say": "اور ہر گاؤں میں سلطنت کا ایک آدمی، جو نظم بھی سنبھالتا تھا۔",
+          "say_en": "And in every village, one of the empire's men keeping order.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "village",
+          "cast": [
+            {
+              "who": "sipahi",
+              "x": 0.5,
+              "pose": "wave"
+            },
+            {
+              "who": "farmer",
+              "x": 0.25
+            },
+            {
+              "who": "farmer",
+              "x": 0.78,
+              "face": "happy"
+            }
+          ],
+          "items": [],
+          "camera": "wide"
+        }
+      ]
+    },
+    {
+      "title": "Misr ka khazana",
+      "sub": "Egypt, 1517",
+      "shots": [
+        {
+          "type": "card",
+          "say": "",
+          "card": "Misr ka khazana",
+          "sub": "Cairo, 1517",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "پھر آیا پندرہ سو سترہ۔ اور گیم بدل گئی۔",
+          "say_en": "Then came 1517. And the game changed.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "desert_caravan",
+          "cast": [],
+          "items": [
+            {
+              "kind": "big",
+              "text": "1517"
+            },
+            {
+              "kind": "prop",
+              "name": "horse_rider",
+              "x": 0.5,
+              "y": 0.72,
+              "size": 0.3,
+              "anim": "cross_left"
+            }
+          ],
+          "camera": "auto",
+          "music": "epic",
+          "sfx": [
+            "riser"
+          ]
+        },
+        {
+          "say": "سلطان سلیم نے مصر فتح کیا۔ دریائے نیل، اناج، اور ریڈ سی کی تجارت۔",
+          "say_en": "Sultan Selim took Egypt: the Nile, grain, and the Red Sea trade.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "egypt",
+          "cast": [
+            {
+              "who": "janissary",
+              "x": 0.35,
+              "pose": "point"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "camel",
+              "x": 0.6,
+              "y": 0.72,
+              "size": 0.28,
+              "anim": "walk_left"
+            },
+            {
+              "kind": "prop",
+              "name": "wheat",
+              "x": 0.85,
+              "y": 0.7,
+              "size": 0.13
+            }
+          ],
+          "camera": "auto",
+          "ambience": "wind"
+        },
+        {
+          "say": "مصر اکیلا ہر سال خزانے کو سونے کا بڑا حصہ بھیجتا تھا۔",
+          "say_en": "Egypt alone sent a big share of gold to the treasury every year.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "explainer",
+          "cast": [],
+          "items": [],
+          "camera": "auto",
+          "full": {
+            "kind": "chart",
+            "title": "Khazane ki aamdani (andaza)",
+            "series": [
+              {
+                "name": "Egypt",
+                "values": [
+                  1,
+                  3,
+                  6,
+                  9
+                ],
+                "end_label": "Sab se bara hissa"
+              }
+            ],
+            "labels": [
+              "1500",
+              "1517",
+              "1530",
+              "1550"
+            ]
+          }
+        },
+        {
+          "say": "مطلب مصر اس ایمپائر کا اے ٹی ایم تھا۔",
+          "say_en": "So Egypt was the empire's ATM.",
+          "speaker": "bilal",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "face": "laugh",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "sana",
+              "face": "laugh",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "bilal",
+              "face": "excited",
+              "pose": "explain",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front"
+            }
+          ],
+          "camera": "close:bilal",
+          "items": [],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "بالکل۔ اور اے ٹی ایم کے ساتھ حج کا راستہ بھی ان کے پاس آ گیا۔",
+          "say_en": "Exactly. And with the ATM came the Hajj route too.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "desert_caravan",
+          "cast": [
+            {
+              "who": "spice",
+              "x": 0.3,
+              "pose": "walk"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "camel",
+              "x": 0.62,
+              "y": 0.72,
+              "size": 0.28,
+              "anim": "walk_right"
+            },
+            {
+              "kind": "label",
+              "text": "HAJJ ROUTE",
+              "x": 0.5,
+              "y": 0.2
+            }
+          ],
+          "camera": "auto",
+          "ambience": "wind"
+        },
+        {
+          "say": "پھر سلیمان آئے، جنہیں یورپ نے کہا: دی میگنیفیسنٹ۔",
+          "say_en": "Then came Suleiman, whom Europe called The Magnificent.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "ottoman_palace",
+          "cast": [
+            {
+              "who": "suleiman",
+              "x": 0.5,
+              "pose": "proud",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "SULEIMAN 1520-1566",
+              "on": "suleiman"
+            }
+          ],
+          "camera": "push",
+          "music": "epic"
+        },
+        {
+          "say": "ان کے دور میں قانون لکھا گیا۔ ٹیکس کتنا، کس پر، کب۔",
+          "say_en": "In his time the law was written down: how much tax, on whom, when.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "divan",
+          "cast": [
+            {
+              "who": "defterdar",
+              "x": 0.35,
+              "pose": "write"
+            },
+            {
+              "who": "suleiman",
+              "x": 0.68
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "scroll",
+              "x": 0.5,
+              "y": 0.35,
+              "size": 0.16,
+              "anim": "grow"
+            },
+            {
+              "kind": "prop",
+              "name": "scales",
+              "x": 0.85,
+              "y": 0.4,
+              "size": 0.14
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "اور یہی اصل راز ہے۔ تاجر کو پتا ہو",
+          "say_en": "That's the real secret. If a trader knows the tax won't change tomorrow, he comes.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "grand_bazaar",
+          "cast": [
+            {
+              "who": "merchant",
+              "x": 0.35,
+              "face": "happy",
+              "hold": "coin_bag"
+            },
+            {
+              "who": "spice",
+              "x": 0.65,
+              "pose": "present"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "TAX FIXED = TRUST",
+              "x": 0.5,
+              "y": 0.18
+            }
+          ],
+          "camera": "auto",
+          "ambience": "crowd"
+        },
+        {
+          "say": "کہ کل ٹیکس نہیں بدلے گا، تو وہ آتا ہے۔",
+          "say_en": "",
+          "speaker": "sana",
+          "vo": true,
+          "set": "grand_bazaar",
+          "cast": [
+            {
+              "who": "merchant",
+              "x": 0.35,
+              "face": "happy",
+              "hold": "coin_bag"
+            },
+            {
+              "who": "spice",
+              "x": 0.65,
+              "pose": "present"
+            }
+          ],
+          "items": [],
+          "camera": "push",
+          "ambience": "crowd",
+          "transition": null
+        },
+        {
+          "say": "یعنی ہر بجٹ میں نیا ٹیکس نہیں۔ واہ، کیا زمانہ تھا۔",
+          "say_en": "So no new tax every budget. What an era.",
+          "speaker": "bilal",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "face": "laugh",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "sana",
+              "face": "laugh",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "bilal",
+              "face": "laugh",
+              "pose": "explain",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front"
+            }
+          ],
+          "camera": "close:bilal",
+          "items": [],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "لیکن ہر کہانی میں ایک موڑ ہوتا ہے۔",
+          "say_en": "But every story has a twist.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "ancient_harbor",
+          "cast": [
+            {
+              "who": "merchant",
+              "x": 0.4,
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "sailing_ship",
+              "x": 0.75,
+              "y": 0.55,
+              "size": 0.24,
+              "anim": "cross_left"
+            }
+          ],
+          "camera": "auto",
+          "music": "tension",
+          "ambience": "sea"
+        },
+        {
+          "say": "چودہ سو اٹھانوے: پرتگالی سمندر کے راستے سیدھے انڈیا پہنچ گئے۔",
+          "say_en": "1498: the Portuguese reached India by sea.",
+          "speaker": "ali",
+          "vo": true,
+          "set": "ancient_harbor",
+          "cast": [],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "map",
+              "x": 0.5,
+              "y": 0.4,
+              "size": 0.3,
+              "anim": "grow"
+            },
+            {
+              "kind": "calendar",
+              "text": "1498",
+              "x": 0.85,
+              "y": 0.2
+            }
+          ],
+          "camera": "auto",
+          "music": "tension"
+        },
+        {
+          "say": "یعنی ٹول پلازہ کے ساتھ ہی کسی نے بائی پاس بنا دیا۔",
+          "say_en": "So someone built a bypass right next to the toll plaza.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "explainer",
+          "cast": [],
+          "items": [],
+          "camera": "auto",
+          "full": {
+            "kind": "list",
+            "title": "PURANA vs NAYA RASTA",
+            "items": [
+              "Purana: Asia → Istanbul → Europe (toll)",
+              "Naya: Africa ke gird, samandar se (no toll)"
+            ],
+            "highlight": "2"
+          }
+        },
+        {
+          "say": "اوہ نو۔ یہ تو سیدھا بزنس پر حملہ ہے۔",
+          "say_en": "Oh no. That's a direct hit on the business.",
+          "speaker": "bilal",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "face": "worried",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "sana",
+              "face": "worried",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "bilal",
+              "face": "shocked",
+              "pose": "explain",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front"
+            }
+          ],
+          "camera": "close:bilal",
+          "items": [],
+          "sign": "BAITHAK"
+        },
+        {
+          "say": "اور اگلے حصے میں: سکوں میں ملاوٹ، اور پہلا قرضہ۔",
+          "say_en": "Next: watered-down coins, and the first loan.",
+          "speaker": "ali",
+          "set": "podcast_warm",
+          "cast": [
+            {
+              "who": "ali",
+              "face": "happy",
+              "pose": "explain",
+              "x": 0.22,
+              "behind": true,
+              "depth": "front"
+            },
+            {
+              "who": "sana",
+              "x": 0.5,
+              "behind": true,
+              "depth": "front",
+              "face": "thinking"
+            },
+            {
+              "who": "bilal",
+              "x": 0.78,
+              "behind": true,
+              "depth": "front",
+              "face": "happy"
+            }
+          ],
+          "camera": "wide",
+          "items": [
+            {
+              "kind": "big",
+              "text": "AGLA: QARZA",
+              "x": 0.5,
+              "y": 0.13
+            }
+          ],
+          "sign": "BAITHAK"
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "text": "EMPIRE OF GOLD",
+    "who": "suleiman",
+    "face": "smug"
+  },
+  "seo": {
+    "title": "How the Ottoman Empire Got So Rich | Urdu",
+    "description": "How did one empire stay rich for 600 years? Three friends break down the Ottoman money system: Istanbul's trade gate, the Grand Bazaar, the timar land system and Egypt's treasure.\n\nSources: Halil Inalcik, The Ottoman Empire: The Classical Age; Sevket Pamuk, A Monetary History of the Ottoman Empire.",
+    "tags": [
+      "ottoman empire",
+      "urdu documentary",
+      "history in urdu",
+      "ottoman economy",
+      "suleiman",
+      "mehmed ii",
+      "grand bazaar"
+    ]
+  },
+  "voice_provider": "g",
+  "music_style": "oriental",
+  "made_by": "hand-sample",
+  "talk_format": 3,
+  "hosts": [
+    "ali",
+    "sana",
+    "bilal"
+  ],
+  "snappy": true,
+  "show": "BAITHAK",
+  "studio_set": "podcast_warm",
+  "tiktok": {}
+}
