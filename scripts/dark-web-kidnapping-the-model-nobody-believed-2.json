@@ -1,0 +1,1659 @@
+{
+  "title": "Dark Web Kidnapping: The Model Nobody Believed",
+  "thumbnail_text": "SOLD ONLINE?!",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "thumbnails": [
+    {
+      "text": "SOLD ONLINE?!",
+      "title": "She Was Kidnapped and Listed on the Dark Web",
+      "color": "red",
+      "hero": "person",
+      "pose": "scared",
+      "face": "shocked",
+      "wear": "pink",
+      "hold": "phone",
+      "bg_prop": "computer",
+      "arrow": true,
+      "effects": [
+        "question",
+        "sweat",
+        "exclaim"
+      ]
+    },
+    {
+      "text": "NOBODY BELIEVED",
+      "title": "The Dark Web Kidnapping That Shocked Britain",
+      "color": "purple",
+      "hero": "person",
+      "pose": "facepalm",
+      "face": "sad",
+      "wear": "rich",
+      "hold": "phone",
+      "props": [
+        "keep_out",
+        "computer"
+      ],
+      "marks": [
+        "x",
+        "x"
+      ],
+      "effects": [
+        "question"
+      ]
+    },
+    {
+      "text": "A FAKE GANG?!",
+      "title": "The Bizarre Truth Behind Chloe Ayling's Kidnapping",
+      "color": "yellow",
+      "hero": "person",
+      "pose": "point",
+      "face": "confused",
+      "wear": "red",
+      "above": "question_mark",
+      "bg_prop": "house",
+      "sidekick": {
+        "pose": "shrug",
+        "face": "shocked"
+      },
+      "effects": [
+        "stars",
+        "question"
+      ]
+    }
+  ],
+  "seo": {
+    "titles": [
+      "She Was Kidnapped and Listed on the Dark Web",
+      "The Dark Web Kidnapping That Shocked Britain",
+      "The Bizarre Truth Behind Chloe Ayling's Kidnapping",
+      "Chloe Ayling: Six Days Inside a Kidnapper's Trap",
+      "The Dark Web Story That Almost Nobody Believed"
+    ],
+    "best_title": "She Was Kidnapped and Listed on the Dark Web",
+    "description_hook": "A modelling job in Milan turned into six days of captivity and a terrifying dark web threat.\nThis is the real story of Chloe Ayling, the woman whose kidnapping became a media controversy.",
+    "paragraphs": [
+      "In July 2017, British model Chloe Ayling travelled to Milan, Italy, believing she had arrived for a modelling assignment. Instead, she was abducted, taken to a farmhouse and told that she could be sold through the dark web. Her kidnapper demanded a ransom of €300,000.",
+      "The case became one of the strangest real-life dark web crime stories. Lukasz Herba was eventually convicted of kidnapping Chloe and sentenced to 16 years and nine months in prison. But the most disturbing part came after her release: people questioned whether her story was even true.",
+      "Explore the real events, the investigation, the mysterious Black Death Group, the dark web claims and the shocking difference between what Chloe experienced and what the public believed. Based on court reporting and contemporary news coverage."
+    ],
+    "sources": [
+      "The Guardian - Chloe Ayling kidnapper sentenced to 16 years in prison (2018)",
+      "Associated Press - British model Chloe Ayling's kidnapper sentenced to more than 16 years (2018)",
+      "ITV News - The kidnap of British model Chloe Ayling: The crime that captured a nation (2024)",
+      "ABC News - Model says she was freed after deep web kidnapping in Italy: Police (2017)",
+      "UK Judiciary - Italy v Michal Konrad Herba, extradition judgment (2017)",
+      "The Independent - Inside the Chloe Ayling kidnapping story (2024)"
+    ],
+    "tags": [
+      "dark web",
+      "Chloe Ayling",
+      "dark web kidnapping",
+      "real crime story",
+      "true crime documentary",
+      "dark web stories",
+      "real life kidnapping",
+      "Milan kidnapping",
+      "Lukasz Herba",
+      "Black Death Group",
+      "internet crime",
+      "deep web",
+      "cybercrime documentary",
+      "true crime history",
+      "kidnapping documentary",
+      "British crime stories",
+      "dark web explained",
+      "real life victims",
+      "crime investigation",
+      "unsolved mysteries"
+    ],
+    "hashtags": [
+      "#DarkWeb",
+      "#TrueCrime",
+      "#History"
+    ],
+    "pinned_comment": "If you were Chloe, would you ever trust another modelling opportunity after something like this?"
+  },
+  "shorts": [
+    {
+      "scenes": [
+        3
+      ],
+      "hook": "A MODELLING JOB BECAME A NIGHTMARE",
+      "title": "The Photoshoot That Was Actually a Trap",
+      "description": "She travelled to Milan for a modelling job. What happened next changed her life.",
+      "hashtags": [
+        "#shorts",
+        "#truecrime",
+        "#ChloeAyling"
+      ],
+      "pinned": "Would you have suspected anything was wrong?"
+    },
+    {
+      "scenes": [
+        6
+      ],
+      "hook": "A CRIMINAL GANG THAT DIDN'T EXIST?",
+      "title": "The Fake Gang Behind a Real Kidnapping",
+      "description": "Her kidnapper claimed an international criminal organisation was watching her. The truth was stranger.",
+      "hashtags": [
+        "#shorts",
+        "#darkweb",
+        "#truecrime"
+      ],
+      "pinned": "Why would someone invent an entire criminal organisation?"
+    },
+    {
+      "scenes": [
+        8
+      ],
+      "hook": "SHE SURVIVED, THEN FACED ANOTHER TRIAL",
+      "title": "When the Public Became the Jury",
+      "description": "After surviving six days of captivity, Chloe faced something she never expected: public suspicion.",
+      "hashtags": [
+        "#shorts",
+        "#crime",
+        "#documentary"
+      ],
+      "pinned": "Should the public judge victims before the courts?"
+    },
+    {
+      "scenes": [
+        10
+      ],
+      "hook": "THE KIDNAPPER WAS CONVICTED",
+      "title": "The Verdict That Changed Everything",
+      "description": "A Milan court found Lukasz Herba guilty. But the internet had already delivered its own verdict.",
+      "hashtags": [
+        "#shorts",
+        "#ChloeAyling",
+        "#history"
+      ],
+      "pinned": "Can a court verdict ever undo years of public suspicion?"
+    }
+  ],
+  "scenes": [
+    {
+      "chapter": "The Auction",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "shocked",
+              "wear": "pink",
+              "hold": "phone"
+            }
+          ],
+          "props": [
+            "computer",
+            "question_mark"
+          ],
+          "label": "ITALY, 2017",
+          "frame": "close",
+          "say": "Italy, 2017. A young woman is told strangers may soon be bidding on her.",
+          "ai": "A frightened young woman in a dark room beside a glowing computer."
+        },
+        {
+          "type": "big",
+          "text": "€300,000.",
+          "say": "The price being demanded to stop the supposed online auction was €300,000."
+        },
+        {
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "worried",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "phone",
+            "computer",
+            "chain"
+          ],
+          "frame": "medium",
+          "say": "Her name was Chloe Ayling, a 20-year-old British model visiting Milan for work.",
+          "ai": "Young woman standing nervously in a room with a computer and phone."
+        },
+        {
+          "type": "me",
+          "pose": "point",
+          "face": "serious",
+          "text": "A REAL CASE.",
+          "say": "And before this sounds like another internet horror story, the kidnapper was convicted."
+        },
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "point",
+              "face": "smug",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "computer",
+            "money",
+            "question_mark"
+          ],
+          "say": "Her captor claimed a mysterious organisation was preparing to sell her online.",
+          "ai": "Shadowy criminal silhouette beside a computer with money symbols."
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "house",
+            "key"
+          ],
+          "say": "For six days, Chloe was held far from home, unable to understand what came next.",
+          "ai": "A small frightened woman beside an isolated farmhouse."
+        },
+        {
+          "type": "me",
+          "pose": "think",
+          "face": "confused",
+          "text": "BUT WHY?",
+          "say": "But the strangest part wasn't the supposed auction, it was the man behind it."
+        },
+        {
+          "type": "big",
+          "text": "THE GANG WASN'T REAL.",
+          "say": "Because the organisation supposedly controlling everything was not what her captor claimed."
+        }
+      ],
+      "say": "Italy, 2017. A young woman is told strangers may soon be bidding on her. The price being demanded to stop the supposed online auction was €300,000. Her name was Chloe Ayling, a 20-year-old British model visiting Milan for work. And before this sounds like another internet horror story, the kidnapper was convicted. Her captor claimed a mysterious organisation was preparing to sell her online. For six days, Chloe was held far from home, unable to understand what came next. But the strangest part wasn't the supposed auction, it was the man behind it. Because the organisation supposedly controlling everything was not what her captor claimed."
+    },
+    {
+      "chapter": "Milan Job",
+      "shots": [
+        {
+          "type": "map",
+          "region": "Europe",
+          "label": "MILAN, ITALY",
+          "prop": "camera",
+          "say": "Let's rewind to July 2017, when Chloe travelled from Britain to Milan."
+        },
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "walk",
+              "face": "happy",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "suitcase",
+            "airplane",
+            "camera"
+          ],
+          "say": "She believed she was attending a professional photoshoot arranged through modelling contacts.",
+          "ai": "Young model arriving in Milan with luggage and a camera."
+        },
+        {
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "neutral",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "camera",
+            "chair",
+            "phone"
+          ],
+          "say": "The appointment appeared ordinary, which is precisely why it seemed worth attending.",
+          "ai": "A simple photography studio with camera equipment and an empty chair."
+        },
+        {
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "shocked",
+              "wear": "pink"
+            },
+            {
+              "pose": "hold",
+              "face": "angry",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "camera",
+            "bag",
+            "door"
+          ],
+          "say": "Instead of photographers, she encountered men who attacked and abducted her, according to investigators.",
+          "ai": "A dramatic non-graphic illustration of a woman being confronted in a studio."
+        },
+        {
+          "type": "draw",
+          "bg": "street_night",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "scared",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "car",
+            "bag",
+            "street"
+          ],
+          "say": "She later told police she had been placed inside a bag and transported away.",
+          "ai": "A closed car on a quiet Italian street at night."
+        },
+        {
+          "type": "draw",
+          "bg": "mountains",
+          "people": [
+            {
+              "pose": "drive",
+              "face": "neutral",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "car",
+            "road",
+            "trees"
+          ],
+          "say": "The journey took her away from Milan towards the countryside of northern Italy.",
+          "ai": "A car travelling along a remote countryside road."
+        },
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "worried",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "house",
+            "tree",
+            "cloud"
+          ],
+          "label": "PIEDMONT",
+          "say": "Eventually, she arrived at an isolated farmhouse in the Piedmont region.",
+          "ai": "An isolated farmhouse surrounded by trees and quiet countryside."
+        },
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "shrug",
+              "face": "unimpressed"
+            }
+          ],
+          "props": [
+            "scroll"
+          ],
+          "say": "The modelling appointment had become something considerably worse than a disappointing professional booking.",
+          "auto_visual": true,
+          "text": "NOT A PHOTOSHOOT."
+        }
+      ],
+      "say": "Let's rewind to July 2017, when Chloe travelled from Britain to Milan. She believed she was attending a professional photoshoot arranged through modelling contacts. The appointment appeared ordinary, which is precisely why it seemed worth attending. Instead of photographers, she encountered men who attacked and abducted her, according to investigators. She later told police she had been placed inside a bag and transported away. The journey took her away from Milan towards the countryside of northern Italy. Eventually, she arrived at an isolated farmhouse in the Piedmont region. The modelling appointment had become something considerably worse than a disappointing professional booking."
+    },
+    {
+      "chapter": "Six Days",
+      "shots": [
+        {
+          "type": "big",
+          "text": "SIX DAYS.",
+          "say": "Chloe would spend six days in captivity, according to the prosecution."
+        },
+        {
+          "type": "draw",
+          "bg": "cabin",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "chair",
+            "window",
+            "door"
+          ],
+          "say": "She described being restrained inside the farmhouse, frightened and uncertain about her future.",
+          "ai": "A woman sitting alone inside a sparse farmhouse room."
+        },
+        {
+          "type": "draw",
+          "bg": "cabin",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "worried",
+              "wear": "pink"
+            },
+            {
+              "pose": "stand",
+              "face": "neutral",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "key",
+            "door"
+          ],
+          "say": "The man holding her was Lukasz Herba, a Polish national living in Britain.",
+          "ai": "A guarded farmhouse doorway with two separated figures."
+        },
+        {
+          "type": "draw",
+          "bg": "cabin",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "scared",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "window",
+            "moon",
+            "bed"
+          ],
+          "say": "She believed escaping could put her life in even greater danger.",
+          "ai": "A frightened woman looking towards a farmhouse window at night."
+        },
+        {
+          "type": "me",
+          "pose": "think",
+          "face": "serious",
+          "text": "FEAR CHANGES THINGS.",
+          "say": "And honestly, fear doesn't always produce the dramatic escape scenes people expect."
+        },
+        {
+          "type": "draw",
+          "bg": "market",
+          "people": [
+            {
+              "pose": "walk",
+              "face": "worried",
+              "wear": "pink"
+            },
+            {
+              "pose": "walk",
+              "face": "neutral",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "shoe",
+            "bag"
+          ],
+          "say": "At one point, she accompanied Herba on an ordinary-looking shopping trip.",
+          "ai": "Two people walking through a small Italian shop."
+        },
+        {
+          "type": "draw",
+          "bg": "market",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "worried",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "shoe",
+            "window"
+          ],
+          "say": "Later, this unusual detail would become ammunition for people questioning her account.",
+          "ai": "A woman looking anxiously through a shop window."
+        },
+        {
+          "type": "draw",
+          "bg": "cabin",
+          "people": [
+            {
+              "pose": "think",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "clock",
+            "moon",
+            "window"
+          ],
+          "say": "But a shopping trip doesn't tell you what someone believes might happen afterward.",
+          "ai": "A lonely farmhouse room with a clock and dark window."
+        }
+      ],
+      "say": "Chloe would spend six days in captivity, according to the prosecution. She described being restrained inside the farmhouse, frightened and uncertain about her future. The man holding her was Lukasz Herba, a Polish national living in Britain. She believed escaping could put her life in even greater danger. And honestly, fear doesn't always produce the dramatic escape scenes people expect. At one point, she accompanied Herba on an ordinary-looking shopping trip. Later, this unusual detail would become ammunition for people questioning her account. But a shopping trip doesn't tell you what someone believes might happen afterward."
+    },
+    {
+      "chapter": "Black Death",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "shocked",
+              "wear": "pink"
+            },
+            {
+              "pose": "point",
+              "face": "smug",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "computer",
+            "skull",
+            "phone"
+          ],
+          "say": "Herba told Chloe that a criminal organisation called the Black Death Group was involved.",
+          "ai": "A sinister shadow pointing at a computer screen with a fictional gang name."
+        },
+        {
+          "type": "big",
+          "text": "BLACK DEATH.",
+          "say": "The name sounded like something created by someone who watched too many crime films."
+        },
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "worried",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "computer",
+            "question_mark",
+            "phone"
+          ],
+          "say": "She was told the group could monitor her and arrange an online sale.",
+          "ai": "A woman looking at a computer with shadowy online figures."
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "point",
+              "face": "neutral",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "money",
+            "phone",
+            "computer"
+          ],
+          "say": "Herba also demanded €300,000, supposedly to prevent the auction from happening.",
+          "ai": "A ransom demand represented by money and a phone."
+        },
+        {
+          "type": "diagram",
+          "title": "THE THREAT",
+          "steps": [
+            [
+              "computer",
+              "Claimed online auction"
+            ],
+            [
+              "money",
+              "€300,000 ransom"
+            ],
+            [
+              "question_mark",
+              "Threat of being sold"
+            ]
+          ],
+          "say": "The story presented Chloe with three terrifying possibilities, captivity, an auction and ransom."
+        },
+        {
+          "type": "me",
+          "pose": "point",
+          "face": "confused",
+          "text": "SOMETHING IS OFF.",
+          "say": "But here's the twist: the supposed criminal organisation was apparently invented by Herba."
+        },
+        {
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "pose": "smug",
+              "face": "neutral",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "mask",
+            "computer",
+            "question_mark"
+          ],
+          "say": "Later reporting described Black Death as a fictional organisation created to support his story.",
+          "ai": "A lone man sitting beside a computer with a theatrical mask."
+        },
+        {
+          "type": "big",
+          "text": "A REAL KIDNAPPING. A FAKE GANG.",
+          "say": "The kidnapping was real, but the terrifying criminal empire was another matter entirely."
+        }
+      ],
+      "say": "Herba told Chloe that a criminal organisation called the Black Death Group was involved. The name sounded like something created by someone who watched too many crime films. She was told the group could monitor her and arrange an online sale. Herba also demanded €300,000, supposedly to prevent the auction from happening. The story presented Chloe with three terrifying possibilities, captivity, an auction and ransom. But here's the twist: the supposed criminal organisation was apparently invented by Herba. Later reporting described Black Death as a fictional organisation created to support his story. The kidnapping was real, but the terrifying criminal empire was another matter entirely."
+    },
+    {
+      "chapter": "Online Auction",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "point",
+              "face": "smug",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "computer",
+            "phone",
+            "money"
+          ],
+          "say": "Herba used encrypted online communications while contacting Chloe's modelling representative about the ransom.",
+          "ai": "A man using a computer to send a threatening message."
+        },
+        {
+          "type": "draw",
+          "bg": "office",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "shocked",
+              "wear": "white"
+            }
+          ],
+          "props": [
+            "phone",
+            "desk",
+            "paper"
+          ],
+          "say": "The representative was suddenly dealing with an extraordinary demand for hundreds of thousands of euros.",
+          "ai": "A worried modelling agent reading a threatening message at a desk."
+        },
+        {
+          "type": "big",
+          "text": "€300,000.",
+          "say": "The ransom was not a small amount that could disappear into somebody's weekend budget."
+        },
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "worried",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "computer",
+            "phone"
+          ],
+          "say": "Chloe believed the threat because the person controlling her surroundings appeared to control everything.",
+          "ai": "A woman looking anxiously at a computer in a dark room."
+        },
+        {
+          "type": "me",
+          "pose": "explain",
+          "face": "neutral",
+          "text": "THE DARK WEB.",
+          "say": "The dark web itself is simply a hidden part of the internet, not a supernatural criminal kingdom."
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "PUBLIC WEB",
+            "prop": "computer",
+            "mark": "tick"
+          },
+          "right": {
+            "title": "HIDDEN NETWORKS",
+            "prop": "computer",
+            "mark": "tick"
+          },
+          "say": "Some hidden services offer privacy, while others have been abused for criminal activity."
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "think",
+              "face": "confused",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "question_mark",
+            "computer"
+          ],
+          "say": "In Chloe's case, the terrifying online auction was part of the threat made against her.",
+          "ai": "A woman thinking about an online threat with a question mark."
+        },
+        {
+          "type": "me",
+          "pose": "shrug",
+          "face": "unimpressed",
+          "text": "NOT EVERYTHING ONLINE IS TRUE.",
+          "say": "Which is a useful lesson, considering how confidently people believe things on the internet."
+        }
+      ],
+      "say": "Herba used encrypted online communications while contacting Chloe's modelling representative about the ransom. The representative was suddenly dealing with an extraordinary demand for hundreds of thousands of euros. The ransom was not a small amount that could disappear into somebody's weekend budget. Chloe believed the threat because the person controlling her surroundings appeared to control everything. The dark web itself is simply a hidden part of the internet, not a supernatural criminal kingdom. Some hidden services offer privacy, while others have been abused for criminal activity. In Chloe's case, the terrifying online auction was part of the threat made against her. Which is a useful lesson, considering how confidently people believe things on the internet."
+    },
+    {
+      "chapter": "Unexpected Release",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "village",
+          "people": [
+            {
+              "pose": "walk",
+              "face": "neutral",
+              "wear": "black"
+            },
+            {
+              "pose": "walk",
+              "face": "worried",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "house",
+            "road",
+            "car"
+          ],
+          "say": "After six days, Herba made a decision that would eventually lead investigators directly to him.",
+          "ai": "Two people walking away from an isolated farmhouse."
+        },
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "walk",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "car",
+            "building",
+            "flag"
+          ],
+          "say": "He brought Chloe to the British consulate in Milan and left her there.",
+          "ai": "A woman approaching the British consulate building."
+        },
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "worried",
+              "wear": "pink"
+            },
+            {
+              "pose": "listen",
+              "face": "shocked",
+              "wear": "blue"
+            }
+          ],
+          "props": [
+            "flag",
+            "phone",
+            "paper"
+          ],
+          "say": "There, she could finally tell officials what had happened during her captivity.",
+          "ai": "A woman speaking to a consulate official."
+        },
+        {
+          "type": "big",
+          "text": "JULY 17, 2017.",
+          "say": "July 17 marked the end of the reported six-day ordeal and the beginning of an investigation."
+        },
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "run",
+              "face": "angry",
+              "wear": "blue"
+            },
+            {
+              "pose": "point",
+              "face": "serious",
+              "wear": "blue"
+            }
+          ],
+          "props": [
+            "police",
+            "car",
+            "phone"
+          ],
+          "say": "Italian authorities began investigating the abduction and identifying the man responsible.",
+          "ai": "Italian police officers investigating a car and reviewing evidence."
+        },
+        {
+          "type": "map",
+          "region": "Europe",
+          "label": "MILAN, ITALY",
+          "prop": "magnifying_glass",
+          "say": "The investigation centred on Milan, where the supposed modelling appointment had taken place."
+        },
+        {
+          "type": "draw",
+          "bg": "office",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "angry",
+              "wear": "blue"
+            }
+          ],
+          "props": [
+            "computer",
+            "paper",
+            "magnifying_glass"
+          ],
+          "say": "Investigators examined the circumstances, the suspect's movements and the available evidence.",
+          "ai": "Police investigator studying documents and a computer."
+        },
+        {
+          "type": "me",
+          "pose": "point",
+          "face": "serious",
+          "text": "THE SUSPECT.",
+          "say": "And the person at the centre of the investigation was already known to Chloe."
+        }
+      ],
+      "say": "After six days, Herba made a decision that would eventually lead investigators directly to him. He brought Chloe to the British consulate in Milan and left her there. There, she could finally tell officials what had happened during her captivity. July 17 marked the end of the reported six-day ordeal and the beginning of an investigation. Italian authorities began investigating the abduction and identifying the man responsible. The investigation centred on Milan, where the supposed modelling appointment had taken place. Investigators examined the circumstances, the suspect's movements and the available evidence. And the person at the centre of the investigation was already known to Chloe."
+    },
+    {
+      "chapter": "The Suspect",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "office",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "neutral",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "paper",
+            "magnifier",
+            "computer"
+          ],
+          "say": "His name was Lukasz Herba, a Polish man who was living in Britain.",
+          "ai": "A suspect standing beside a police investigation board."
+        },
+        {
+          "type": "big",
+          "text": "LUKASZ HERBA.",
+          "say": "He would eventually become the central defendant in one of Italy's most unusual kidnapping trials."
+        },
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "angry",
+              "wear": "blue"
+            }
+          ],
+          "props": [
+            "handcuffs",
+            "police",
+            "car"
+          ],
+          "say": "Italian police arrested Herba after Chloe's release and questioned him about the kidnapping.",
+          "ai": "Police officers arresting a man on a city street."
+        },
+        {
+          "type": "draw",
+          "bg": "office",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "angry",
+              "wear": "black"
+            },
+            {
+              "pose": "listen",
+              "face": "serious",
+              "wear": "blue"
+            }
+          ],
+          "props": [
+            "table",
+            "paper",
+            "phone"
+          ],
+          "say": "Herba denied that the events happened as Chloe described and offered a different explanation.",
+          "ai": "A suspect speaking to investigators across an interview table."
+        },
+        {
+          "type": "draw",
+          "bg": "court",
+          "people": [
+            {
+              "pose": "point",
+              "face": "angry",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "gavel",
+            "court",
+            "paper"
+          ],
+          "say": "He claimed Chloe had agreed to the kidnapping as a publicity stunt.",
+          "ai": "A defendant presenting an alternative account inside a courtroom."
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "shrug",
+              "face": "confused",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "question_mark",
+            "phone"
+          ],
+          "say": "He also claimed he was in love with her and wanted to help her financially.",
+          "ai": "A woman surrounded by question marks representing a bizarre defence."
+        },
+        {
+          "type": "me",
+          "pose": "facepalm",
+          "face": "unimpressed",
+          "text": "THAT'S HIS EXPLANATION.",
+          "say": "It was an extraordinary explanation, although extraordinary explanations are not automatically true."
+        },
+        {
+          "type": "draw",
+          "bg": "court",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "serious",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "gavel",
+            "paper",
+            "chair"
+          ],
+          "say": "The court would have to consider the evidence rather than simply choose the stranger story."
+        }
+      ],
+      "say": "His name was Lukasz Herba, a Polish man who was living in Britain. He would eventually become the central defendant in one of Italy's most unusual kidnapping trials. Italian police arrested Herba after Chloe's release and questioned him about the kidnapping. Herba denied that the events happened as Chloe described and offered a different explanation. He claimed Chloe had agreed to the kidnapping as a publicity stunt. He also claimed he was in love with her and wanted to help her financially. It was an extraordinary explanation, although extraordinary explanations are not automatically true. The court would have to consider the evidence rather than simply choose the stranger story."
+    },
+    {
+      "chapter": "Public Suspicion",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "walk",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "phone",
+            "camera",
+            "cloud"
+          ],
+          "say": "But Chloe's ordeal did not end when she returned safely to Britain."
+        },
+        {
+          "type": "crowd",
+          "bg": "city",
+          "count": 10,
+          "poses": [
+            "point",
+            "think",
+            "shrug",
+            "hold"
+          ],
+          "faces": [
+            "confused",
+            "angry",
+            "unimpressed",
+            "shocked"
+          ],
+          "hold": "phone",
+          "say": "Newspaper headlines and online comments turned her into a subject of public suspicion."
+        },
+        {
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "phone",
+            "computer",
+            "speech"
+          ],
+          "say": "People questioned why she had gone shopping with the man holding her captive.",
+          "ai": "A woman sitting beside a phone showing critical online comments."
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "point",
+              "face": "angry",
+              "wear": "rich"
+            }
+          ],
+          "props": [
+            "camera",
+            "speech",
+            "question_mark"
+          ],
+          "say": "Others judged her behaviour and appearance after returning, as if trauma had a dress code.",
+          "ai": "A critical commentator pointing at a photograph."
+        },
+        {
+          "type": "me",
+          "pose": "facepalm",
+          "face": "unimpressed",
+          "text": "THE INTERNET KNOWS EVERYTHING.",
+          "say": "Apparently, millions of strangers had suddenly qualified as professional hostage negotiators."
+        },
+        {
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "phone",
+            "cloud",
+            "heart"
+          ],
+          "say": "The attention brought scrutiny to someone who had already experienced an extremely frightening crime.",
+          "ai": "A lonely woman sitting with a phone and fading social media messages."
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "think",
+              "face": "serious",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "court",
+            "gavel",
+            "question_mark"
+          ],
+          "say": "Yet suspicion in newspapers was not the same thing as a finding in court.",
+          "ai": "A woman looking towards a courtroom symbol."
+        },
+        {
+          "type": "big",
+          "text": "THE VICTIM BECAME THE STORY.",
+          "say": "And that is where this case became about more than the kidnapping itself."
+        }
+      ],
+      "say": "But Chloe's ordeal did not end when she returned safely to Britain. Newspaper headlines and online comments turned her into a subject of public suspicion. People questioned why she had gone shopping with the man holding her captive. Others judged her behaviour and appearance after returning, as if trauma had a dress code. Apparently, millions of strangers had suddenly qualified as professional hostage negotiators. The attention brought scrutiny to someone who had already experienced an extremely frightening crime. Yet suspicion in newspapers was not the same thing as a finding in court. And that is where this case became about more than the kidnapping itself."
+    },
+    {
+      "chapter": "The Courtroom",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "ancient",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "serious",
+              "wear": "black"
+            },
+            {
+              "pose": "sit",
+              "face": "serious",
+              "wear": "blue"
+            }
+          ],
+          "props": [
+            "court",
+            "gavel",
+            "paper"
+          ],
+          "say": "The case moved through the Italian justice system, where the evidence was examined.",
+          "ai": "A courtroom with a defendant, judge and legal documents."
+        },
+        {
+          "type": "timeline",
+          "title": "THE CASE",
+          "points": [
+            [
+              "JULY 2017",
+              "house"
+            ],
+            [
+              "2017",
+              "police"
+            ],
+            [
+              "JUNE 2018",
+              "gavel"
+            ]
+          ],
+          "say": "The timeline stretched from the July abduction to the eventual courtroom verdict."
+        },
+        {
+          "type": "draw",
+          "bg": "court",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "angry",
+              "wear": "black"
+            },
+            {
+              "pose": "sit",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "gavel",
+            "paper",
+            "court"
+          ],
+          "say": "Prosecutors argued that Herba had kidnapped Chloe and demanded ransom for her release.",
+          "ai": "A prosecutor presenting evidence in a courtroom."
+        },
+        {
+          "type": "draw",
+          "bg": "court",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "angry",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "paper",
+            "speech",
+            "question_mark"
+          ],
+          "say": "The defence maintained its claim that Chloe had participated in a staged scheme.",
+          "ai": "Defence lawyer addressing a courtroom."
+        },
+        {
+          "type": "me",
+          "pose": "think",
+          "face": "serious",
+          "text": "EVIDENCE MATTERS.",
+          "say": "This is why real investigations matter more than online theories and suspicious-looking photographs."
+        },
+        {
+          "type": "draw",
+          "bg": "court",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "serious",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "gavel",
+            "court",
+            "paper"
+          ],
+          "say": "The Milan court considered the case and found Herba guilty of kidnapping."
+        },
+        {
+          "type": "big",
+          "text": "16 YEARS, 9 MONTHS.",
+          "say": "In June 2018, he received a sentence of 16 years and nine months."
+        },
+        {
+          "type": "draw",
+          "bg": "court",
+          "people": [
+            {
+              "pose": "stand",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "gavel",
+            "green_tick",
+            "paper"
+          ],
+          "say": "The verdict was an important legal confirmation of the kidnapping Chloe had reported.",
+          "ai": "A woman standing outside a courtroom with a verdict document."
+        }
+      ],
+      "say": "The case moved through the Italian justice system, where the evidence was examined. The timeline stretched from the July abduction to the eventual courtroom verdict. Prosecutors argued that Herba had kidnapped Chloe and demanded ransom for her release. The defence maintained its claim that Chloe had participated in a staged scheme. This is why real investigations matter more than online theories and suspicious-looking photographs. The Milan court considered the case and found Herba guilty of kidnapping. In June 2018, he received a sentence of 16 years and nine months. The verdict was an important legal confirmation of the kidnapping Chloe had reported."
+    },
+    {
+      "chapter": "The Bigger Truth",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "think",
+              "face": "confused",
+              "wear": "white"
+            }
+          ],
+          "props": [
+            "computer",
+            "question_mark"
+          ],
+          "say": "So what does this case actually tell us about the dark web?"
+        },
+        {
+          "type": "compare",
+          "left": {
+            "title": "REAL CRIME",
+            "prop": "house",
+            "mark": "tick"
+          },
+          "right": {
+            "title": "FAKE GANG",
+            "prop": "skull",
+            "mark": "x"
+          },
+          "say": "A real kidnapping was supported by a fictional criminal organisation used to frighten its victim."
+        },
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "point",
+              "face": "smug",
+              "wear": "black"
+            }
+          ],
+          "props": [
+            "computer",
+            "mask",
+            "question_mark"
+          ],
+          "say": "The internet provided a convincing setting for threats that were difficult for Chloe to verify.",
+          "ai": "A shadowy figure beside a computer and a theatrical mask."
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "neutral",
+              "wear": "blue"
+            }
+          ],
+          "props": [
+            "magnifying_glass",
+            "computer",
+            "paper"
+          ],
+          "say": "Investigators still relied on ordinary evidence, witness accounts and the suspect's actions."
+        },
+        {
+          "type": "diagram",
+          "title": "WHAT MATTERED",
+          "steps": [
+            [
+              "person",
+              "The victim's account"
+            ],
+            [
+              "phone",
+              "Digital evidence"
+            ],
+            [
+              "gavel",
+              "Court findings"
+            ]
+          ],
+          "say": "The case was ultimately decided through evidence, not the dramatic mythology of the dark web."
+        },
+        {
+          "type": "me",
+          "pose": "shrug",
+          "face": "serious",
+          "text": "REAL LIFE IS MESSIER.",
+          "say": "Real crime rarely behaves like a neatly edited thriller with a convenient soundtrack."
+        },
+        {
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "phone",
+            "window",
+            "heart"
+          ],
+          "say": "And for Chloe, the public reaction became another difficult part of the experience.",
+          "ai": "A woman looking through a window while holding her phone."
+        },
+        {
+          "type": "big",
+          "text": "SURVIVAL WASN'T THE END.",
+          "say": "Getting home was only the beginning of rebuilding a life after the kidnapping."
+        }
+      ],
+      "say": "So what does this case actually tell us about the dark web? A real kidnapping was supported by a fictional criminal organisation used to frighten its victim. The internet provided a convincing setting for threats that were difficult for Chloe to verify. Investigators still relied on ordinary evidence, witness accounts and the suspect's actions. The case was ultimately decided through evidence, not the dramatic mythology of the dark web. Real crime rarely behaves like a neatly edited thriller with a convenient soundtrack. And for Chloe, the public reaction became another difficult part of the experience. Getting home was only the beginning of rebuilding a life after the kidnapping."
+    },
+    {
+      "chapter": "Aftermath",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "walk",
+              "face": "neutral",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "house",
+            "sun",
+            "phone"
+          ],
+          "say": "Chloe returned to Britain, but the story continued to follow her through public life."
+        },
+        {
+          "type": "draw",
+          "bg": "room",
+          "people": [
+            {
+              "pose": "sit",
+              "face": "thinking",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "book",
+            "pen",
+            "table"
+          ],
+          "say": "She later published a memoir describing her account of the kidnapping and its aftermath.",
+          "ai": "A woman writing a memoir at a desk."
+        },
+        {
+          "type": "draw",
+          "bg": "office",
+          "people": [
+            {
+              "pose": "explain",
+              "face": "serious",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "camera",
+            "book",
+            "microphone"
+          ],
+          "say": "She also spoke publicly about the experience and the way people had treated her."
+        },
+        {
+          "type": "timeline",
+          "title": "CHLOE'S STORY",
+          "points": [
+            [
+              "2017",
+              "house"
+            ],
+            [
+              "2018",
+              "book"
+            ],
+            [
+              "2024",
+              "television"
+            ]
+          ],
+          "say": "Her story moved from the original crime to a memoir and later dramatic retellings."
+        },
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "walk",
+              "face": "neutral",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "sun",
+            "tree",
+            "road"
+          ],
+          "say": "Years later, the case remained a reminder of how quickly public opinion can turn."
+        },
+        {
+          "type": "me",
+          "pose": "point",
+          "face": "serious",
+          "text": "LISTEN TO VICTIMS.",
+          "say": "Questioning evidence is necessary, but humiliating victims is not an investigative technique."
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "think",
+              "face": "neutral",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "heart",
+            "book",
+            "sun"
+          ],
+          "say": "The case leaves a bigger question about privacy, trust and the consequences of online abuse.",
+          "ai": "A woman standing beside a book and a bright window."
+        },
+        {
+          "type": "big",
+          "text": "THE INTERNET NEVER FORGETS.",
+          "say": "Sometimes the hardest part of surviving a crime is dealing with everyone else's version of it."
+        }
+      ],
+      "say": "Chloe returned to Britain, but the story continued to follow her through public life. She later published a memoir describing her account of the kidnapping and its aftermath. She also spoke publicly about the experience and the way people had treated her. Her story moved from the original crime to a memoir and later dramatic retellings. Years later, the case remained a reminder of how quickly public opinion can turn. Questioning evidence is necessary, but humiliating victims is not an investigative technique. The case leaves a bigger question about privacy, trust and the consequences of online abuse. Sometimes the hardest part of surviving a crime is dealing with everyone else's version of it."
+    },
+    {
+      "chapter": "The Final Question",
+      "shots": [
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "scared",
+              "face": "worried",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "computer",
+            "phone",
+            "moon"
+          ],
+          "say": "Return to that original image: a young woman being told strangers might bid on her."
+        },
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "think",
+              "face": "sad",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "computer",
+            "question_mark"
+          ],
+          "say": "The terrifying auction was part of a threat, but the captivity itself was real."
+        },
+        {
+          "type": "draw",
+          "bg": "white",
+          "people": [
+            {
+              "pose": "point",
+              "face": "serious",
+              "wear": "blue"
+            }
+          ],
+          "props": [
+            "gavel",
+            "green_tick",
+            "paper"
+          ],
+          "say": "A court convicted the kidnapper, despite the extraordinary claims surrounding the case."
+        },
+        {
+          "type": "me",
+          "pose": "think",
+          "face": "serious",
+          "text": "WHO DO WE BELIEVE?",
+          "say": "The lesson isn't to believe every story immediately, but to let evidence lead."
+        },
+        {
+          "type": "draw",
+          "bg": "city",
+          "people": [
+            {
+              "pose": "walk",
+              "face": "neutral",
+              "wear": "pink"
+            }
+          ],
+          "props": [
+            "sun",
+            "road",
+            "house"
+          ],
+          "say": "Because behind every headline is a person who has to live after the cameras leave."
+        },
+        {
+          "type": "draw",
+          "bg": "night",
+          "people": [
+            {
+              "pose": "think",
+              "face": "confused",
+              "wear": "white"
+            }
+          ],
+          "props": [
+            "computer",
+            "question_mark",
+            "skull"
+          ],
+          "say": "And the dark web has produced many other stories stranger than this one."
+        },
+        {
+          "type": "big",
+          "text": "SOME STORIES ARE EVEN DARKER.",
+          "say": "Some involve hidden marketplaces, mysterious identities and crimes investigators struggled to uncover."
+        },
+        {
+          "type": "me",
+          "pose": "point",
+          "face": "smug",
+          "text": "NEXT: THE SILK ROAD.",
+          "say": "Next time, we follow the online marketplace that turned an anonymous website into a global criminal empire."
+        }
+      ],
+      "say": "Return to that original image: a young woman being told strangers might bid on her. The terrifying auction was part of a threat, but the captivity itself was real. A court convicted the kidnapper, despite the extraordinary claims surrounding the case. The lesson isn't to believe every story immediately, but to let evidence lead. Because behind every headline is a person who has to live after the cameras leave. And the dark web has produced many other stories stranger than this one. Some involve hidden marketplaces, mysterious identities and crimes investigators struggled to uncover. Next time, we follow the online marketplace that turned an anonymous website into a global criminal empire."
+    }
+  ]
+}
