@@ -57,6 +57,12 @@ class Actor:
         self.react = spec.get("react")
         self.react_pose = spec.get("react_pose")
         self.ph = random.Random(idx * 13 + 5).uniform(0, 6.28)
+        self.gest = random.Random(idx * 7 + len(str(spec.get("who")))).choice([
+            ["explain", "stand", "explain", "present"], ["explain", "shrug", "explain", "stand"],
+            ["present", "explain", "point", "explain"], ["explain", "stand", "think", "explain"],
+            ["explain", "present", "stand", "explain", "shrug"]])
+        if self.hold:
+            self.gest = ["explain", "stand"]
         self.target_x = None
         if act.startswith("walk_to"):
             try:
@@ -122,26 +128,43 @@ class Actor:
         flip = self.flip
         if walking:
             pose = "walk" if pose not in ("run",) else pose
-            step = int(t * 6) % 2
+            step = (0, .5, 1, .5)[int(t * 9) % 4]          # 4-phase stride: legs swing through
             going_left = (a in ("enter_right", "exit_left")) or (self.target_x is not None and self.target_x < self.x)
             flip = going_left
         if a == "turn" and t >= self.t_act:
             flip = not self.flip
         sway = 0
-        if mouth > .05 and pose in ("stand", "explain", "present", "point", "hold"):
-            if pose == "stand":
-                pose = "explain" if int((t + self.ph) / 1.3) % 2 else "stand"
-            sway = round(math.sin(t * 5 + self.ph) * 2) * 4
+        blend = None
+        if self.t_react is not None and self.react_pose and 0 <= t - self.t_react < .3:     # react: ease into the new pose
+            k = round(min(1.0, (t - self.t_react) / .3) * 4) / 4
+            blend = (self.pose, round(1 - k, 2)) if k < 1 else None
+        elif not walking and mouth > .05 and pose in ("stand", "explain", "present", "point", "hold", "shrug", "think"):
+            # talking hands: a natural gesture cycle with smooth moves between gestures (not snapping)
+            seq = self.gest
+            T = 1.5
+            u = (t + self.ph) / T
+            i = int(u) % len(seq)
+            a_, b_ = seq[i], seq[(i + 1) % len(seq)]
+            f = u - int(u)
+            if pose in ("stand", "explain"):
+                pose = a_
+                if f > .72 and a_ != b_:
+                    k = (f - .72) / .28
+                    k = k * k * (3 - 2 * k)
+                    blend = (b_, round(k * 4) / 4)
+            sway = round(math.sin(t * 4.2 + self.ph) * 2) * 3
+        elif not walking and pose in ("stand", "hips", "crossed", "think"):
+            sway = round(math.sin(t * 1.3 + self.ph) * 1) * 2                      # idle: tiny breathing movement
         blink = (int((t + self.ph) * 10) % 41) in (0, 1)
-        return dict(pose=pose, face=face, flip=flip, step=step, sway=sway, blink=blink), x, walking
+        return dict(pose=pose, face=face, flip=flip, step=step, sway=sway, blink=blink, blend=blend), x, walking
 
     def sprite(self, st, mouth, look_dir, px_per_unit):
         px_per_unit = self.peak
         mq = 0 if mouth < .12 else (1 if mouth < .45 else 2)
-        key = (st["pose"], st["face"], st["flip"], st["step"], st["sway"], st["blink"], mq, look_dir)
+        key = (st["pose"], st["face"], st["flip"], st["step"], st["sway"], st["blink"], mq, look_dir, st.get("blend"))
         im = self.cache.get(key)
         if im is None:
-            if len(self.cache) > 60:
+            if len(self.cache) > 220:
                 self.cache.pop(next(iter(self.cache)))
             state = dict(st, mouth=(0, .35, .85)[mq], look=look_dir)
             svg = CH.character_svg(self.look, state, uid=f"a{self.idx}", pad=40)
@@ -223,7 +246,9 @@ class Item:
         # keep inside the stage (for a 9:16 short: inside the tall centre window, stacked above the people)
         if self.spec.get("_vert") and a is None and k not in ("speech", "thought"):
             self.cx = SW / 2 + (self.cx - SW / 2) * .25
-            if actors and k not in ("calendar",):       # free text sits ABOVE the heads on a phone, never on a face
+            if k == "prop" and PM.walks(self.spec.get("name")):   # animals walk on the ground, never fly over heads
+                self.cy = ST.GY - self.h / 2 + self.h * .04
+            elif actors and k not in ("calendar",):       # free text sits ABOVE the heads on a phone, never on a face
                 top = min(b.head_box(tight=True)[1] for b in actors.values())
                 if self.cy + self.h / 2 > top - 8:
                     self.cy = top - 8 - self.h / 2

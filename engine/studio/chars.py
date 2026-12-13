@@ -92,10 +92,28 @@ def svg(look, state=None, uid="c"):
     pose = D.norm_pose(st.get("pose", "stand"))
     face = D.norm_face(st.get("face", "neutral"))
     P = dict(D.POSES[pose])
-    if st.get("step"):                      # walk cycle: swap the legs (and arms) every few frames
-        P["LL"], P["RL"] = [(-x, y) for x, y in P["RL"]], [(-x, y) for x, y in P["LL"]]
+
+    def _lerp(A, B, k):
+        return [(ax + (bx - ax) * k, ay + (by - ay) * k) for (ax, ay), (bx, by) in zip(A, B)]
+    bl = st.get("blend")                    # smooth gesture: arms move from this pose towards another one
+    if bl and bl[1] and not P.get("sit") and not P.get("lie"):
+        Q = D.POSES[D.norm_pose(bl[0])]
+        k = float(bl[1])
+        if not Q.get("sit") and not Q.get("lie"):
+            for part in ("L", "R"):
+                P[part] = _lerp(P[part], Q[part], k)
+            if k > .5:
+                for fl in ("open_hands", "finger", "holds", "chin"):
+                    P.pop(fl, None)
+                    if fl in Q:
+                        P[fl] = Q[fl]
+    stp = float(st.get("step") or 0)        # walk cycle 0..1: legs (and arms) swing through, not just swap
+    if stp:
+        SL, SR = [(-x, y) for x, y in P["RL"]], [(-x, y) for x, y in P["LL"]]
+        P["LL"], P["RL"] = _lerp(P["LL"], SL, stp), _lerp(P["RL"], SR, stp)
         if pose in ("walk", "run"):
-            P["L"], P["R"] = [(-x, y) for x, y in P["R"]], [(-x, y) for x, y in P["L"]]
+            AL, AR = [(-x, y) for x, y in P["R"]], [(-x, y) for x, y in P["L"]]
+            P["L"], P["R"] = _lerp(P["L"], AL, stp), _lerp(P["R"], AR, stp)
     if st.get("sway"):                      # talking: the gesturing hand moves a little
         a = math.radians(float(st["sway"]))
         P["R"] = [(x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)) for x, y in P["R"]]

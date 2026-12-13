@@ -193,7 +193,25 @@ def lufs(x):
     return 20 * np.log10(rms) - 0.7
 
 
+LEVELS = {"music": "low", "sound": "low"}     # set from Settings by set_levels() before every video
+
+
+def set_levels(settings):
+    s = settings or {}
+    LEVELS["music"] = str(s.get("music_level") or "low").lower()
+    LEVELS["sound"] = str(s.get("sound_level") or "low").lower()
+
+
 def mix(voice24, events, music_db=-24.0, target_lufs=-14.0, seed=1, music=True, moods=None, ambience=None):
+    """Voice + music + sound effects. Settings win: music off/low/normal, sound off/low/normal."""
+    if LEVELS["music"] == "off":
+        music = False
+    elif LEVELS["music"] == "low":
+        music_db -= 4.0
+    if LEVELS["sound"] == "off":
+        events, ambience = [], None
+    elif LEVELS["sound"] == "low":
+        events = [e for e in events if e[1] not in ("boom", "riser", "crowd", "heartbeat")]
     """voice24: voice at 24k. events: list of (time_sec, kind). Returns stereo int16 bytes-ready float array (n,2)."""
     v = resample(voice24, 24000, SR)
     n = len(v) + int(1.5 * SR)

@@ -289,6 +289,7 @@ def ai_paths(flat, data, mode, settings, log):
 # ---------------------------------------------------------------------
 def make_video(script_path, preview=False, mode="A", settings=None, out_name=None, shorts=True, log=print):
     settings = settings or {}
+    A.set_levels(settings)
     steps = ["Reading script", "Making the voice", "Planning shots", "AI pictures" if mode == "B" else "Preparing pictures",
              "Drawing video frames", "Mixing music + sound", "Joining video", "Captions + thumbnails + SEO"]
     if shorts and not preview:

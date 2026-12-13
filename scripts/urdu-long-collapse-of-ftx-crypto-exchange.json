@@ -1,0 +1,4507 @@
+{
+  "format": "studio",
+  "title": "The Collapse of FTX: How SBF Lost $32B | Urdu",
+  "topic": "The Collapse of FTX and Sam Bankman-Fried's Crypto Empire",
+  "music": "calm",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "style": "Fast-paced, investigative, gritty documentary explainer with sharp witty pauses and rising tension",
+    "speed": 1.05
+  },
+  "cast": {
+    "sbf": {
+      "name": "Sam Bankman-Fried",
+      "look": {
+        "hair": "wild unruly black curly afro",
+        "face": "stubbled pale rounded face, tired dark circles under eyes",
+        "clothing": "oversized black wrinkled t-shirt, beige cargo shorts, scuffed white tube socks"
+      },
+      "ages": {
+        "young": {
+          "clothing": "clean grey hoodie and cargo shorts"
+        }
+      },
+      "gender": "male",
+      "voice": "g:Algenib",
+      "style": "Muttering, rapid-fire, dismissive, nervous tech-bro jargon",
+      "kokoro": "am_michael"
+    },
+    "caroline": {
+      "name": "Caroline Ellison",
+      "look": {
+        "hair": "wavy mouse-brown shoulder length hair",
+        "face": "round wire-rimmed glasses, nervous hesitant smile",
+        "clothing": "oversized collegiate knit sweater, dark trousers"
+      },
+      "gender": "female",
+      "voice": "g:Kore",
+      "style": "Timid, quiet, giggly nervous delivery masking catastrophic admissions",
+      "ages": {},
+      "kokoro": "af_heart"
+    },
+    "cz": {
+      "name": "Changpeng Zhao (CZ)",
+      "look": {
+        "hair": "closely shaved buzzcut head",
+        "face": "stoic, calculating narrow eyes, slight smirk",
+        "clothing": "sharp black fitted polo shirt with subtle yellow Binance trim"
+      },
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "Cold, measured, polite but ruthless corporate power tone",
+      "ages": {},
+      "kokoro": "am_adam"
+    },
+    "john_ray": {
+      "name": "John J. Ray III",
+      "look": {
+        "hair": "neatly parted silver-grey hair",
+        "face": "hardened, deeply lined veteran attorney face, steel square spectacles",
+        "clothing": "charcoal bespoke three-piece suit with muted blue silk tie"
+      },
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "Grave, booming, blunt midwestern legal authority",
+      "ages": {},
+      "kokoro": "am_eric"
+    },
+    "ryne_miller": {
+      "name": "Ryne Miller",
+      "look": {
+        "hair": "short combed dark brown hair",
+        "face": "stressed, jaw clenched, sweat visible on forehead",
+        "clothing": "unbuttoned white collared dress shirt with loosened tie"
+      },
+      "gender": "male",
+      "voice": "g:Orus",
+      "style": "Frantic, urgent, lawyer trying to put out an inferno",
+      "ages": {},
+      "kokoro": "am_liam"
+    }
+  },
+  "chapters": [
+    {
+      "title": "Decision 1: The Magic Token Engine",
+      "sub": "Hong Kong to Nassau, 2019-2022",
+      "shots": [
+        {
+          "say": "بارہ دسمبر دو ہزار بائیس، شام کے ٹھیک چھ بجے۔",
+          "say_en": "December 12, 2022, exactly six in the evening.",
+          "speaker": "narrator",
+          "set": "gen: luxury waterfront Albany Marina resort exterior at dusk with palm trees and modern penthouse towers Nassau Bahamas",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "12 DEC 2022",
+              "at": "بارہ"
+            },
+            {
+              "kind": "tag",
+              "text": "6:00 PM EST",
+              "at": "چھ"
+            }
+          ],
+          "camera": "wide",
+          "mood": "dark",
+          "music": "danger",
+          "cast": []
+        },
+        {
+          "say": "بہاماس کا بارہ ہزار اسکوائر فٹ کا لگژری آرکڈ پینٹ ہاؤس۔",
+          "say_en": "The twelve thousand square foot luxury Orchid Penthouse in the Bahamas.",
+          "speaker": "narrator",
+          "set": "gen: ultra luxury modern penthouse living room with floor to ceiling glass windows overlooking ocean Albany Nassau Bahamas",
+          "time": "night",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ORCHID PENTHOUSE",
+              "at": "آرکڈ"
+            },
+            {
+              "kind": "label",
+              "text": "12,000 SQ FT",
+              "at": "بارہ"
+            }
+          ],
+          "camera": "push",
+          "mood": "dark",
+          "light": "window",
+          "cast": []
+        },
+        {
+          "say": "سیم بینک مین فریڈ کارگو شارٹس میں صوفے پر بیٹھا ویڈیو گیم کھیل رہا تھا۔",
+          "say_en": "Sam Bankman-Fried sat on the couch in cargo shorts playing video games barefoot.",
+          "speaker": "narrator",
+          "set": "gen: ultra luxury modern penthouse living room with floor to ceiling glass windows overlooking ocean Albany Nassau Bahamas",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "neutral",
+              "hold": "laptop"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "monitor",
+              "x": 0.75,
+              "y": 0.45,
+              "size": 0.22,
+              "at": "ویڈیو"
+            },
+            {
+              "kind": "label",
+              "text": "LEAGUE OF LEGENDS",
+              "at": "کھیل"
+            }
+          ],
+          "camera": "close:sbf",
+          "mood": "normal"
+        },
+        {
+          "say": "اچانک رائل بہاماس پولیس کا دستہ دروازہ توڑ کر اندر داخل ہوتا ہے۔",
+          "say_en": "Suddenly, a squad of Royal Bahamas Police breaks through the door.",
+          "speaker": "narrator",
+          "set": "gen: ultra luxury modern penthouse living room with floor to ceiling glass windows overlooking ocean Albany Nassau Bahamas",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.65,
+              "pose": "sit",
+              "face": "shocked",
+              "react": "scared",
+              "react_pose": "tremble",
+              "at": "پولیس"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "POLICE RAID",
+              "at": "داخل"
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "sfx": [
+            "door",
+            "hit"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "بتیس ارب ڈالر کی ایمپائر خاک میں مل چکی تھی اور آٹھ ارب ڈالر غائب تھے۔",
+          "say_en": "A thirty-two billion dollar empire had turned to dust, with eight billion vanished.",
+          "speaker": "narrator",
+          "set": "gen: ultra luxury modern penthouse living room with floor to ceiling glass windows overlooking ocean Albany Nassau Bahamas",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.45,
+              "pose": "stand",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$32 BILLION",
+              "on": {
+                "x": 0.3,
+                "y": 0.25
+              },
+              "at": "بتیس"
+            },
+            {
+              "kind": "tag",
+              "text": "$8 BILLION MISSING",
+              "on": {
+                "x": 0.7,
+                "y": 0.25
+              },
+              "at": "آٹھ"
+            }
+          ],
+          "camera": "two_shot",
+          "fx": [
+            "shake"
+          ],
+          "sfx": [
+            "boom"
+          ]
+        },
+        {
+          "say": "کرپٹو کی تاریخ کا یہ سب سے بڑا فراڈ آخر کیسے ہوا؟",
+          "say_en": "How did the biggest fraud in crypto history actually happen?",
+          "speaker": "narrator",
+          "set": "black",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "THE $32B COLLAPSE",
+              "at": "فراڈ"
+            }
+          ],
+          "camera": "crash",
+          "mood": "dark",
+          "music": "tension"
+        },
+        {
+          "type": "card",
+          "card": "DECISION 1: THE MAGIC TOKEN ENGINE",
+          "sub": "Hong Kong to Nassau, 2019-2022",
+          "say": "",
+          "say_en": "",
+          "speaker": "narrator",
+          "set": "black",
+          "transition": "fade",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "کہانی شروع ہوتی ہے دو ہزار سترہ میں ایک ٹریڈنگ فرم، الامیڈا ریسرچ سے۔",
+          "say_en": "The story begins in 2017 with a quantitative trading firm, Alameda Research.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "present",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ALAMEDA RESEARCH",
+              "at": "الامیڈا"
+            },
+            {
+              "kind": "calendar",
+              "text": "2017",
+              "at": "سترہ"
+            }
+          ],
+          "camera": "push",
+          "music": "calm"
+        },
+        {
+          "say": "پھر دو ہزار انیس میں سیم نے اپنی کرپٹو ایکسچینج ایف ٹی ایکس لانچ کر دی۔",
+          "say_en": "Then in 2019, Sam launched his own crypto exchange, FTX.",
+          "speaker": "narrator",
+          "set": "startup_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.45,
+              "pose": "trade",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "laptop",
+              "x": 0.45,
+              "y": 0.65,
+              "size": 0.15,
+              "at": "ایف"
+            },
+            {
+              "kind": "big",
+              "text": "FTX EXCHANGE",
+              "at": "لانچ"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "ہم ٹریڈرز کے لیے دنیا کی سب سے محفوظ اور فاسٹ ایکسچینج بنا رہے ہیں۔",
+          "say_en": "We are building the safest and fastest exchange in the world for traders.",
+          "speaker": "sbf",
+          "set": "startup_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "speech",
+              "text": "BUILT BY TRADERS",
+              "on": "sbf",
+              "at": "محفوظ"
+            }
+          ],
+          "camera": "close:sbf",
+          "music": "hope"
+        },
+        {
+          "say": "مگر پس پردہ ایک جادوئی ٹوکن ایجاد کیا گیا، جس کا نام تھا ایف ٹی ٹی۔",
+          "say_en": "But behind the scenes, a magical token was created, called FTT.",
+          "speaker": "narrator",
+          "set": "startup_office",
+          "time": "night",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.6,
+              "pose": "think",
+              "face": "neutral",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "crypto",
+              "x": 0.35,
+              "y": 0.45,
+              "size": 0.2,
+              "anim": "pop",
+              "at": "ٹوکن"
+            },
+            {
+              "kind": "tag",
+              "text": "FTT TOKEN",
+              "at": "ایف"
+            }
+          ],
+          "camera": "two_shot",
+          "music": "tension"
+        },
+        {
+          "say": "ایف ٹی ایکس نے خود ہی اربوں ڈالرز کے فرضی ٹوکنز مفت میں پرنٹ کیے۔",
+          "say_en": "FTX simply minted billions of dollars worth of fictional tokens out of thin air.",
+          "speaker": "narrator",
+          "set": "tech_office",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.35,
+              "pose": "present",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "coins",
+              "x": 0.65,
+              "y": 0.5,
+              "size": 0.25,
+              "anim": "grow",
+              "at": "پرنٹ"
+            },
+            {
+              "kind": "label",
+              "text": "PRINTED OUT OF THIN AIR",
+              "at": "مفت"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "اور اسی فرضی ٹوکن کو کولیٹرل دکھا کر مارکیٹ سے اربوں کا اصلی کیش ادھار لیا۔",
+          "say_en": "And using this fake token as collateral, they borrowed billions in real cash.",
+          "speaker": "narrator",
+          "full": {
+            "kind": "chart",
+            "title": "THE FTT COLLATERAL LOOPHOLE",
+            "series": [
+              {
+                "name": "Paper FTT Value",
+                "values": [
+                  1,
+                  5,
+                  12,
+                  22,
+                  25
+                ],
+                "end_label": "$25"
+              },
+              {
+                "name": "Real Cash Borrowed",
+                "values": [
+                  0,
+                  2,
+                  5,
+                  8,
+                  10
+                ],
+                "end_label": "$10B"
+              }
+            ],
+            "labels": [
+              "2019",
+              "2020",
+              "2021",
+              "mid-2022",
+              "Nov 2022"
+            ]
+          },
+          "sfx": [
+            "ding"
+          ],
+          "music": "tension",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "مگر اصل خوفناک کھیل ایف ٹی ایکس کے کمپیوٹر کوڈ میں چھپایا گیا تھا۔",
+          "say_en": "But the real sinister trick was hidden inside FTX's core computer code.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.4,
+              "pose": "point",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "screen",
+              "x": 0.7,
+              "y": 0.45,
+              "size": 0.25,
+              "at": "کوڈ"
+            },
+            {
+              "kind": "tag",
+              "text": "BACKDOOR CODE",
+              "at": "چھپایا"
+            }
+          ],
+          "camera": "wide",
+          "mood": "dark"
+        },
+        {
+          "say": "انجینئرز کو حکم دیا گیا کہ الامیڈا کے لیے اسپیشل فیچر بنایا جائے۔",
+          "say_en": "Engineers were ordered to build a special feature exclusively for Alameda.",
+          "speaker": "narrator",
+          "set": "tech_office",
+          "time": "night",
+          "items": [
+            {
+              "kind": "document",
+              "title": "FTX INTERNAL ENGINE CODE",
+              "lines": [
+                "// Gary Wang / Nishad Singh commit",
+                "if (account == ALAMEDA_RESEARCH) {",
+                "  bypass_risk_engine = true;",
+                "}"
+              ],
+              "signature": "COMMITTED 2019"
+            }
+          ],
+          "camera": "auto",
+          "cast": []
+        },
+        {
+          "say": "اس فیچر کا نام تھا: الاؤ نیگیٹو۔",
+          "say_en": "The name of this feature was: allow_negative.",
+          "speaker": "narrator",
+          "set": "black",
+          "items": [
+            {
+              "kind": "big",
+              "text": "allow_negative = true",
+              "at": "نیگیٹو"
+            }
+          ],
+          "camera": "crash",
+          "sfx": [
+            "alarm"
+          ],
+          "mood": "danger",
+          "cast": []
+        },
+        {
+          "say": "اس ایک خفیہ لائن نے الامیڈا کو پینسٹھ ارب ڈالر کی ان لمیٹڈ کریڈٹ لائن دے دی۔",
+          "say_en": "This single secret line granted Alameda an unlimited sixty-five billion dollar credit line.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "time": "night",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.65,
+              "pose": "trade",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$65 BILLION CREDIT",
+              "on": {
+                "x": 0.65,
+                "y": 0.2
+              },
+              "at": "پینسٹھ"
+            },
+            {
+              "kind": "stamp",
+              "text": "NO MARGIN CALLS",
+              "at": "کریڈٹ"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "جبکہ باقی عام کسٹمرز کا اکاؤنٹ ایک سینٹ نیچے جانے پر فورا بند کر دیا جاتا تھا۔",
+          "say_en": "While ordinary customers would get liquidated immediately if their balance dropped by a cent.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.35,
+              "pose": "shrug",
+              "face": "unimpressed"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "AUTO LIQUIDATION",
+              "at": "بند"
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "ہمارے پاس کسٹمرز کے فنڈز موجود ہیں، جو ہم اپنے ادھار چکانے میں استعمال کر رہے ہیں۔",
+          "say_en": "We used customer funds on Alameda for our investments and debt payments.",
+          "speaker": "caroline",
+          "set": "boss_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.5,
+              "pose": "confused",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "CAROLINE ELLISON (CEO)",
+              "on": "caroline",
+              "at": "کسٹمرز"
+            },
+            {
+              "kind": "prop",
+              "name": "money_bag",
+              "x": 0.25,
+              "y": 0.6,
+              "size": 0.18,
+              "at": "فنڈز"
+            }
+          ],
+          "camera": "close:caroline",
+          "mood": "tension"
+        },
+        {
+          "say": "الامیڈا کسٹمرز کے اصلی ڈالرز اٹھا کر رسکی ٹریڈز میں اڑا رہی تھی۔",
+          "say_en": "Alameda was taking real customer deposits and blowing them on risky trades.",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "time": "night",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "chart_down",
+              "x": 0.2,
+              "y": 0.4,
+              "size": 0.2,
+              "anim": "fall",
+              "at": "اڑا"
+            },
+            {
+              "kind": "stamp",
+              "text": "CLIENT DEPOSITS",
+              "at": "اصلی"
+            }
+          ],
+          "camera": "pull",
+          "music": "danger"
+        },
+        {
+          "say": "دو ہزار اکیس کے آخر میں، سیم نے اپنا پورا ہیڈ کوارٹر بہاماس شفٹ کر دیا۔",
+          "say_en": "In late 2021, Sam shifted his entire headquarters to the Bahamas.",
+          "speaker": "narrator",
+          "set": "gen: aerial view of Albany resort Nassau Bahamas luxury marina with tropical yachts",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "happy",
+              "do": "walk_to:0.5",
+              "at": "بہاماس"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "NASSAU, BAHAMAS",
+              "at": "بہاماس"
+            },
+            {
+              "kind": "calendar",
+              "text": "2021",
+              "at": "اکیس"
+            }
+          ],
+          "camera": "wide",
+          "music": "calm"
+        },
+        {
+          "say": "اور کسٹمرز کے پیسوں سے عیاشی کا ایسا طوفان آیا جو تاریخ نے نہیں دیکھا تھا۔",
+          "say_en": "And an unprecedented spending spree on customer funds began in paradise.",
+          "speaker": "narrator",
+          "set": "gen: luxury waterfront Albany Marina resort exterior at dusk with palm trees and modern penthouse towers Nassau Bahamas",
+          "time": "day",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "cash_stack",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.22,
+              "anim": "grow",
+              "at": "عیاشی"
+            },
+            {
+              "kind": "label",
+              "text": "BAHAMAS EMPIRE",
+              "at": "طوفان"
+            }
+          ],
+          "camera": "pan_right",
+          "cast": []
+        },
+        {
+          "say": "ایف ٹی ایکس نے بہاماس میں پینتیس لگژری پراپرٹیز پر دو سو چھپن ملین ڈالر خرچ کیے۔",
+          "say_en": "FTX spent two hundred fifty-six million dollars on thirty-five luxury Bahamas properties.",
+          "speaker": "narrator",
+          "full": {
+            "kind": "list",
+            "title": "FTX BAHAMAS REAL ESTATE SPENDING",
+            "items": [
+              "35 Luxury Waterfront Properties",
+              "Albany Orchid Penthouse: $30,000,000",
+              "Old Fort Bay Vacation Homes: $16,400,000",
+              "Total Real Estate Spent: $256,000,000"
+            ],
+            "highlight": "4"
+          },
+          "sfx": [
+            "ding"
+          ],
+          "music": "tension",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "صرف سیم کے اپنے آرکڈ پینٹ ہاؤس کی قیمت تیس ملین ڈالر تھی۔",
+          "say_en": "Sam's personal Orchid Penthouse alone was valued at thirty million dollars.",
+          "speaker": "narrator",
+          "set": "gen: ultra luxury modern penthouse living room with floor to ceiling glass windows overlooking ocean Albany Nassau Bahamas",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$30,000,000",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "تیس"
+            }
+          ],
+          "camera": "close:sbf"
+        },
+        {
+          "say": "مگر عوام اور میڈیا کے سامنے سیم خود کو ایک درویش ثابت کرتا تھا۔",
+          "say_en": "Yet before the public and media, Sam painted himself as a humble ascetic.",
+          "speaker": "narrator",
+          "set": "stage",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "present",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "EFFECTIVE ALTRUISM",
+              "at": "درویش"
+            }
+          ],
+          "camera": "wide",
+          "music": "hope"
+        },
+        {
+          "say": "میرا مقصد صرف زیادہ سے زیادہ کما کر دنیا کی بہتری کے لیے سب کچھ ڈونیٹ کرنا ہے۔",
+          "say_en": "My only goal is to earn as much as possible so I can donate it all for the world.",
+          "speaker": "sbf",
+          "set": "stage",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "speech",
+              "text": "EARN TO GIVE",
+              "on": "sbf",
+              "at": "ڈونیٹ"
+            }
+          ],
+          "camera": "close:sbf"
+        },
+        {
+          "say": "میڈیا اور وال اسٹریٹ کے بڑے سرمایہ کار اس سادگی کے جال میں بری طرح پھنس گئے۔",
+          "say_en": "Media and Wall Street investors fell completely for his messy-hair humble act.",
+          "speaker": "narrator",
+          "full": {
+            "kind": "newspaper",
+            "title": "FINANCIAL ELITE WEEKLY",
+            "headline": "THE NEXT WARREN BUFFETT: SBF VALUED AT $32 BILLION"
+          },
+          "sfx": [
+            "whoosh"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "کسی کو خبر نہیں تھی کہ ایکسچینج کے اندر آٹھ",
+          "say_en": "Nobody had a clue that a hole of over eight billion dollars had opened inside the exchange.",
+          "speaker": "narrator",
+          "set": "gen: dark server room with glowing blue FTX mainframe racks Nassau Bahamas",
+          "time": "night",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "$8.7B HOLE",
+              "at": "گڑھا"
+            },
+            {
+              "kind": "prop",
+              "name": "servers",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.28,
+              "at": "ایکسچینج"
+            }
+          ],
+          "camera": "pull",
+          "mood": "dark",
+          "music": "danger",
+          "cast": []
+        },
+        {
+          "say": "ارب ڈالر سے زیادہ کا کھوکھلا گڑھا بن چکا ہے۔",
+          "say_en": "",
+          "speaker": "narrator",
+          "set": "gen: dark server room with glowing blue FTX mainframe racks Nassau Bahamas",
+          "time": "night",
+          "items": [],
+          "camera": "push",
+          "mood": "dark",
+          "music": "danger",
+          "cast": [],
+          "transition": null
+        },
+        {
+          "say": "پھر نومبر دو ہزار بائیس میں، الامیڈا کی بیلنس شیٹ دنیا کے سامنے لیک ہو گئی۔",
+          "say_en": "Then in November 2022, Alameda's secret balance sheet leaked to the world.",
+          "speaker": "narrator",
+          "set": "newsroom",
+          "time": "day",
+          "items": [
+            {
+              "kind": "document",
+              "title": "COINDESK SCOOP: ALAMEDA BALANCE SHEET",
+              "lines": [
+                "Assets: $14.6B Total",
+                "FTT Token Holdings: $5.8B",
+                "Net Equity backed primarily by fake FTX token"
+              ],
+              "signature": "Ian Allison Scoop"
+            },
+            {
+              "kind": "calendar",
+              "text": "2 NOV 2022",
+              "at": "نومبر"
+            }
+          ],
+          "camera": "auto",
+          "sfx": [
+            "ding"
+          ],
+          "cast": []
+        },
+        {
+          "say": "اور بائنانس کے سی ای او سی زی نے اس رپورٹ کو غور سے دیکھا۔",
+          "say_en": "And Binance CEO CZ examined the leaked numbers very carefully.",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "cz",
+              "x": 0.5,
+              "pose": "think",
+              "face": "smug",
+              "hold": "smartphone"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "CHANGPENG ZHAO (CZ)",
+              "on": "cz",
+              "at": "زی"
+            },
+            {
+              "kind": "thought",
+              "text": "THEY HAVE NO REAL ASSETS",
+              "on": "cz",
+              "at": "غور"
+            }
+          ],
+          "camera": "close:cz",
+          "music": "tension"
+        },
+        {
+          "say": "بتیس ارب ڈالر کی اس جعلی سلطنت کی الٹی گنتی اب شروع ہو چکی تھی۔",
+          "say_en": "The final countdown for this thirty-two billion dollar fake empire had just begun.",
+          "speaker": "narrator",
+          "set": "black",
+          "items": [
+            {
+              "kind": "big",
+              "text": "COUNTDOWN TO ZERO",
+              "at": "الٹی"
+            },
+            {
+              "kind": "price",
+              "text": "$32,000,000,000",
+              "up": false,
+              "at": "بتیس"
+            }
+          ],
+          "camera": "crash",
+          "mood": "dark",
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger",
+          "cast": []
+        }
+      ]
+    },
+    {
+      "title": "The Leaked Sheet and CZ's Strike",
+      "sub": "CoinDesk Scoop to Twitter War, Nov 2-6, 2022",
+      "shots": [
+        {
+          "type": "card",
+          "card": "The Leaked Sheet and CZ's Strike",
+          "sub": "CoinDesk Scoop to Twitter War, Nov 2-6, 2022",
+          "say": "",
+          "say_en": "",
+          "camera": "static",
+          "music": "tension",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "دو نومبر دو ہزار بائیس کو کرپٹو دنیا میں دھماکہ ہوا۔",
+          "say_en": "On November 2, 2022, an explosion rocked the crypto world.",
+          "speaker": "narrator",
+          "set": "newsroom",
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "NOV 2, 2022",
+              "at": "دو",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              }
+            },
+            {
+              "kind": "newspaper",
+              "title": "COINDESK SCOOP",
+              "headline": "ALAMEDA BALANCE SHEET LEAKED"
+            }
+          ],
+          "camera": "push",
+          "mood": "tension",
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "کوائن ڈیسک کے رپورٹر ایان ایلیسن نے ایک خفیہ رپورٹ چھاپ دی۔",
+          "say_en": "CoinDesk reporter Ian Allison published a confidential scoop.",
+          "speaker": "narrator",
+          "set": "newsroom",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "IAN ALLISON",
+              "at": "ایان",
+              "on": {
+                "x": 0.5,
+                "y": 0.15
+              }
+            },
+            {
+              "kind": "prop",
+              "name": "document",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.22,
+              "anim": "pop"
+            }
+          ],
+          "camera": "auto",
+          "cast": []
+        },
+        {
+          "say": "سیم بینک مین فرائیڈ کی ٹریڈنگ فرم الامیڈا ریسرچ ننگی ہو چکی تھی۔",
+          "say_en": "Sam Bankman-Fried's trading firm, Alameda Research, stood completely exposed.",
+          "speaker": "narrator",
+          "set": "tech_office",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "sweating",
+              "react": "scared",
+              "at": "ننگی"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "ALAMEDA RESEARCH",
+              "on": "sbf",
+              "at": "الامیڈا"
+            }
+          ],
+          "camera": "close:sbf"
+        },
+        {
+          "say": "اس بیلنس شیٹ میں ایک خوفناک سچ چھپا تھا۔",
+          "say_en": "A terrifying truth was hidden inside that balance sheet.",
+          "speaker": "narrator",
+          "set": "table_top",
+          "full": {
+            "kind": "document",
+            "title": "ALAMEDA BALANCE SHEET",
+            "lines": [
+              "Assets: $14.6 Billion",
+              "FTT Token Holdings: ~$6 Billion",
+              "Net Equity: Backed by FTT"
+            ],
+            "signature": "Confidential"
+          },
+          "camera": "push",
+          "music": "danger",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "الامیڈا کے اربوں ڈالر کے اثاثے دراصل صرف ایف ٹی ٹی ٹوکنز تھے۔",
+          "say_en": "Alameda's billions in assets were actually just FTT tokens.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "crypto",
+              "x": 0.45,
+              "y": 0.45,
+              "size": 0.2,
+              "anim": "grow"
+            },
+            {
+              "kind": "big",
+              "text": "FTT TOKEN ONLY",
+              "at": "اثاثے"
+            }
+          ],
+          "camera": "auto",
+          "cast": []
+        },
+        {
+          "say": "اور یہ ٹوکن خود ایف ٹی ایکس نے اپنے کمپیوٹر پر پرنٹ کیے تھے!",
+          "say_en": "And these tokens were printed out of thin air by FTX itself!",
+          "speaker": "narrator",
+          "set": "startup_office",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "trade",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "laptop",
+              "x": 0.5,
+              "y": 0.65,
+              "size": 0.15
+            },
+            {
+              "kind": "stamp",
+              "text": "PRINTED OUT OF THIN AIR",
+              "at": "پرنٹ"
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "say": "نہ کوئی اصلی کیش، نہ ڈالر، بس ہوا میں بنی جعلی دولت۔",
+          "say_en": "No real cash, no dollars, just counterfeit phantom wealth.",
+          "speaker": "narrator",
+          "set": "office",
+          "items": [
+            {
+              "kind": "list",
+              "title": "REAL RESERVES",
+              "items": [
+                "Cash: $0",
+                "US Dollars: Missing",
+                "Collateral: Fake FTT"
+              ],
+              "highlight": "3"
+            }
+          ],
+          "camera": "static",
+          "cast": []
+        },
+        {
+          "say": "اگر ایف ٹی ٹی کی قیمت گرتی، تو دونوں کمپنیاں فورا ڈوب جاتیں۔",
+          "say_en": "If FTT's price dropped, both companies would immediately drown.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "full": {
+            "kind": "chart",
+            "title": "FTT House of Cards",
+            "series": [
+              {
+                "name": "Solvency",
+                "values": [
+                  100,
+                  95,
+                  80,
+                  40,
+                  10,
+                  0
+                ],
+                "end_label": "CRASH"
+              }
+            ],
+            "labels": [
+              "Nov 2",
+              "Nov 4",
+              "Nov 6",
+              "Nov 7",
+              "Nov 8",
+              "Nov 9"
+            ]
+          },
+          "camera": "auto",
+          "sfx": [
+            "alarm"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "ہانگ کانگ کے دفتر میں الامیڈا کی سی ای او کیرولین شدید پریشان تھی۔",
+          "say_en": "In the Hong Kong office, Alameda CEO Caroline was terrified.",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "caroline",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "CAROLINE ELLISON (CEO)",
+              "on": "caroline",
+              "at": "کیرولین"
+            }
+          ],
+          "camera": "close:caroline",
+          "music": "tension"
+        },
+        {
+          "say": "چھ نومبر کی صبح کیرولین نے ٹوئٹر پر مارکیٹ کو سنبھالنے کی کوشش کی۔",
+          "say_en": "On the morning of November 6, Caroline attempted damage control on Twitter.",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "caroline",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "NOV 6, 2022",
+              "at": "چھ",
+              "on": {
+                "x": 0.2,
+                "y": 0.2
+              }
+            },
+            {
+              "kind": "prop",
+              "name": "phone",
+              "x": 0.6,
+              "y": 0.55,
+              "size": 0.12,
+              "anim": "pop"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "اگر کوئی ایف ٹی ٹی بیچنا چاہتا ہے، تو ہم بائیس ڈالر پر خرید لیں گے!",
+          "say_en": "If anyone wants to dump FTT, we will happily buy it all at $22!",
+          "speaker": "caroline",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "caroline",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$22 DEFENSE LINE",
+              "at": "بائیس"
+            }
+          ],
+          "camera": "close:caroline",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "یہ ایک کھلی وارننگ تھی، بائیس ڈالر کی لکیر ٹوٹنے کا مطلب موت تھا۔",
+          "say_en": "This was an open red line; falling below $22 meant instant death.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "$22 OR BUST",
+              "at": "موت"
+            }
+          ],
+          "camera": "auto",
+          "cast": []
+        },
+        {
+          "say": "اور یہ ٹویٹ سیم کے سب سے بڑے حریف کی نظروں میں آ گئی۔",
+          "say_en": "And this tweet caught the eagle eye of Sam's biggest rival.",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "cz",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "CHANGPENG ZHAO (CZ)",
+              "on": "cz",
+              "at": "حریف"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "بائنانس کا مالک، سی زی۔ کرپٹو کا سب سے طاقتور آدمی۔",
+          "say_en": "Binance CEO, CZ. The undisputed heavyweight king of crypto.",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "cz",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "BINANCE FOUNDER",
+              "on": "cz",
+              "at": "بائنانس"
+            }
+          ],
+          "camera": "close:cz"
+        },
+        {
+          "say": "سی زی نے بھانپ لیا کہ ایف ٹی ایکس کا یہ محل ریت پر کھڑا ہے۔",
+          "say_en": "CZ saw instantly that FTX's castle was built on sand.",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "cz",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "smartphone",
+              "x": 0.7,
+              "y": 0.5,
+              "size": 0.12,
+              "anim": "slide_right"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "ٹھیک ایک گھنٹے بعد، سی زی نے ٹویٹر پر میزائل داغ دیا۔",
+          "say_en": "Just an hour later, CZ launched an absolute tactical missile on Twitter.",
+          "speaker": "narrator",
+          "set": "war_room",
+          "cast": [
+            {
+              "who": "cz",
+              "age": "adult",
+              "x": 0.45,
+              "pose": "point_up",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "CZ TWEET STRIKE",
+              "at": "میزائل"
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "حالیہ انکشافات کے بعد، بائنانس اپنے تمام ایف ٹی ٹی ٹوکنز بیچ رہا ہے!",
+          "say_en": "Due to recent revelations, Binance has decided to liquidate all remaining FTT!",
+          "speaker": "cz",
+          "set": "war_room",
+          "cast": [
+            {
+              "who": "cz",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "LIQUIDATING FTT",
+              "at": "بیچ"
+            }
+          ],
+          "camera": "close:cz"
+        },
+        {
+          "say": "یہ معمولی رقم نہیں تھی، پورے پانچ سو اسی ملین ڈالر کا انبار تھا!",
+          "say_en": "This was no small change: a mammoth $580 million stockpile!",
+          "speaker": "narrator",
+          "set": "treasury",
+          "items": [
+            {
+              "kind": "price",
+              "text": "$580,000,000 DUMP",
+              "at": "پانچ"
+            },
+            {
+              "kind": "prop",
+              "name": "money_bag",
+              "x": 0.5,
+              "y": 0.6,
+              "size": 0.25,
+              "anim": "fall"
+            }
+          ],
+          "camera": "crash",
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "جیسے ہی یہ ٹویٹ پوسٹ ہوئی، پوری مارکیٹ میں کہرام مچ گیا۔",
+          "say_en": "The second this tweet went live, outright pandemonium hit the market.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "items": [
+            {
+              "kind": "ticker",
+              "text": "PANIC SELLING: FTT TANKING",
+              "at": "کہرام"
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "sfx": [
+            "crowd"
+          ],
+          "cast": []
+        },
+        {
+          "say": "انویسٹرز سمجھ گئے کہ الامیڈا کے پاس کیش خریدنے کا دم نہیں ہے۔",
+          "say_en": "Investors knew Alameda lacked real cash reserves to defend the price.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "cast": [
+            {
+              "who": "caroline",
+              "age": "adult",
+              "x": 0.45,
+              "pose": "scared",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "BLUFF CALLED",
+              "at": "انویسٹرز"
+            }
+          ],
+          "camera": "close:caroline"
+        },
+        {
+          "say": "ایف ٹی ٹی کی قیمت تاش کے پتوں کی طرح بکھرنے لگی۔",
+          "say_en": "The price of FTT began collapsing like a brittle house of cards.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "full": {
+            "kind": "chart",
+            "title": "FTT Token Collapse",
+            "series": [
+              {
+                "name": "Price USD",
+                "values": [
+                  25.5,
+                  24.0,
+                  22.1,
+                  15.0,
+                  6.0,
+                  2.0
+                ],
+                "end_label": "$1.40"
+              }
+            ],
+            "labels": [
+              "Nov 5",
+              "Nov 6",
+              "Nov 7",
+              "Nov 8",
+              "Nov 9",
+              "Nov 10"
+            ]
+          },
+          "camera": "auto",
+          "sfx": [
+            "alarm"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "اور اسی لمحے، ایف ٹی ایکس ایکسچینج پر قیامت ٹوٹ پڑی۔",
+          "say_en": "And right at that moment, doomsday struck the FTX exchange itself.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "items": [
+            {
+              "kind": "big",
+              "text": "BANK RUN IGNITES",
+              "at": "قیامت"
+            }
+          ],
+          "camera": "push",
+          "music": "danger",
+          "cast": []
+        },
+        {
+          "say": "لاکھوں یوزرز نے اپنے پیسے نکالنے کے لیے ایک ساتھ ودڈرال کے بٹن دبائے۔",
+          "say_en": "Millions of users simultaneously hit the withdrawal buttons to save their money.",
+          "speaker": "narrator",
+          "set": "tech_office",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "computer",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.22,
+              "anim": "pop"
+            },
+            {
+              "kind": "label",
+              "text": "WITHDRAWAL FLOOD",
+              "at": "بٹن"
+            }
+          ],
+          "camera": "auto",
+          "sfx": [
+            "alarm"
+          ],
+          "cast": []
+        },
+        {
+          "say": "ودڈرال کی رفتار سو ملین ڈالر فی گھنٹہ سے بھی تجاوز کر گئی۔",
+          "say_en": "Withdrawal volume exploded past $100 million every single hour.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "items": [
+            {
+              "kind": "ticker",
+              "text": "RUN RATE: >$100,000,000 / HR",
+              "at": "سو"
+            }
+          ],
+          "camera": "crash",
+          "sfx": [
+            "riser"
+          ],
+          "cast": []
+        },
+        {
+          "say": "بہاماس کے لگژری پینٹ ہاؤس میں سیم بینک مین کے ہوش اڑ گئے۔",
+          "say_en": "In his luxury Bahamas penthouse, Sam Bankman-Fried lost his cool entirely.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse living room in Bahamas with ocean view through panoramic glass windows, high modern ceilings",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "sweating"
+            }
+          ],
+          "camera": "close:sbf",
+          "items": []
+        },
+        {
+          "say": "اس نے جلدی سے فون اٹھایا اور دنیا کے سامنے جھوٹ بول دیا۔",
+          "say_en": "He quickly picked up his phone and lied blatantly to the entire world.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse living room in Bahamas with ocean view through panoramic glass windows, high modern ceilings",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "phone",
+              "x": 0.45,
+              "y": 0.5,
+              "size": 0.12
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "ایف ٹی ایکس بالکل ٹھیک ہے۔ ہمارے سارے اثاثے بالکل محفوظ ہیں!",
+          "say_en": "FTX is fine. Assets are fine!",
+          "speaker": "sbf",
+          "set": "gen: luxury penthouse living room in Bahamas with ocean view through panoramic glass windows, high modern ceilings",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "note",
+              "text": "FTX IS FINE. ASSETS ARE FINE.",
+              "at": "محفوظ",
+              "on": "sbf"
+            }
+          ],
+          "camera": "close:sbf"
+        },
+        {
+          "say": "لیکن یہ ٹویٹ ایک سفید جھوٹ تھا، جسے بعد میں اس نے ڈیلیٹ کر دیا۔",
+          "say_en": "But this tweet was a bald-faced lie, which he later secretly deleted.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse living room in Bahamas with ocean view through panoramic glass windows, high modern ceilings",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "TWEET DELETED",
+              "at": "ڈیلیٹ"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "کیونکہ والٹس اندر سے خالی تھے، گاہکوں کے اربوں ڈالرز غائب ہو چکے تھے!",
+          "say_en": "Because the cold wallets were empty inside—billions in user funds were gone!",
+          "speaker": "narrator",
+          "set": "treasury",
+          "items": [
+            {
+              "kind": "label",
+              "text": "FTX VAULT: EMPTY",
+              "at": "خالی"
+            },
+            {
+              "kind": "price",
+              "text": "-$8.7 BILLION GAP",
+              "at": "اربوں"
+            }
+          ],
+          "camera": "wide",
+          "mood": "dark",
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "مگر یہ پیسہ کہاں گیا؟ کیا خود سسٹم چوری کو چھپا رہا تھا؟",
+          "say_en": "Where did the customer money vanish? Was the code itself hiding the theft?",
+          "speaker": "narrator",
+          "set": "control_room",
+          "items": [
+            {
+              "kind": "big",
+              "text": "THE SECRET BACKDOOR",
+              "at": "چوری"
+            }
+          ],
+          "camera": "push",
+          "music": "tension",
+          "cast": []
+        }
+      ]
+    },
+    {
+      "title": "Decision 2: The $8 Billion Lie",
+      "sub": "The Orchid Penthouse, Nov 7-8, 2022",
+      "shots": [
+        {
+          "type": "card",
+          "card": "The $8 Billion Lie",
+          "sub": "The Orchid Penthouse, Nov 7-8, 2022",
+          "say": "",
+          "say_en": "",
+          "camera": "static",
+          "music": "danger",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "سات نومبر کی صبح، بہاماس کے پرتعیش پینٹ ہاؤس میں خوف پھیل چکا تھا۔",
+          "say_en": "On the morning of November 7, panic spread inside the luxury Bahamas penthouse.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.45,
+              "pose": "sit",
+              "face": "sweating",
+              "hold": "smartphone"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ORCHID PENTHOUSE",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "پینٹ"
+            }
+          ],
+          "camera": "wide",
+          "time": "day",
+          "mood": "tension",
+          "music": "tension"
+        },
+        {
+          "say": "سیم بینک مین فرائیڈ نے دنیا کے سامنے اپنے موبائل سے ٹویٹ کیا۔",
+          "say_en": "Sam Bankman-Fried tweeted to the world from his phone.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "hold",
+              "face": "smug",
+              "hold": "smartphone"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "iphone",
+              "x": 0.52,
+              "y": 0.55,
+              "size": 0.15,
+              "anim": "pop",
+              "at": "ٹویٹ"
+            }
+          ],
+          "camera": "close:sbf",
+          "time": "day"
+        },
+        {
+          "say": "ایف ٹی ایکس ٹھیک ہے، سارے اثاثے بالکل محفوظ ہیں!",
+          "say_en": "FTX is fine, assets are fine!",
+          "speaker": "sbf",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "present",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "FTX IS FINE. ASSETS ARE FINE.",
+              "at": "محفوظ"
+            }
+          ],
+          "camera": "close:sbf",
+          "time": "day",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "مگر پس پردہ ایک تاریخی بینک رن شروع ہو چکا تھا۔",
+          "say_en": "But behind the scenes, a historic bank run had ignited.",
+          "speaker": "narrator",
+          "set": "gen: server room with glowing red error panels and terminal screens",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "servers",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.3,
+              "anim": "shake"
+            },
+            {
+              "kind": "label",
+              "text": "BANK RUN",
+              "x": 0.5,
+              "y": 0.15,
+              "at": "بینک"
+            }
+          ],
+          "camera": "push",
+          "time": "night",
+          "mood": "danger",
+          "sfx": [
+            "alarm"
+          ],
+          "cast": []
+        },
+        {
+          "say": "صرف چوبیس گھنٹوں کے اندر چار ارب ڈالرز نکالے جا رہے تھے۔",
+          "say_en": "Within just 24 hours, four billion dollars were being pulled out.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "items": [
+            {
+              "kind": "price",
+              "text": "$4,000,000,000",
+              "x": 0.5,
+              "y": 0.3,
+              "up": false,
+              "at": "چار"
+            },
+            {
+              "kind": "stamp",
+              "text": "24 HOURS",
+              "x": 0.5,
+              "y": 0.55,
+              "at": "چوبیس"
+            }
+          ],
+          "camera": "wide",
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "danger",
+          "cast": []
+        },
+        {
+          "say": "ہر گھنٹے دس کروڑ ڈالرز والٹس سے نکل رہے تھے۔",
+          "say_en": "Every hour, a hundred million dollars were draining from wallets.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "items": [
+            {
+              "kind": "chart",
+              "title": "Hourly Outflows ($M)",
+              "series": [
+                {
+                  "name": "Outflow",
+                  "values": [
+                    20,
+                    50,
+                    75,
+                    100,
+                    120
+                  ],
+                  "end_label": "$100M/HR"
+                }
+              ],
+              "labels": [
+                "1 AM",
+                "5 AM",
+                "9 AM",
+                "1 PM",
+                "5 PM"
+              ]
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "tick"
+          ],
+          "cast": []
+        },
+        {
+          "say": "سیم کے والٹس خالی ہو رہے تھے، اور سسٹم کریش کے قریب تھا۔",
+          "say_en": "Sam's wallets were emptying, and the system was nearing collapse.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "scared",
+              "at": "خالی"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "vault",
+              "x": 0.2,
+              "y": 0.6,
+              "size": 0.22,
+              "anim": "pop"
+            }
+          ],
+          "camera": "close:sbf",
+          "time": "day",
+          "mood": "danger"
+        },
+        {
+          "say": "اب سوال یہ تھا کہ صارفین کے اصل اربوں ڈالرز کہاں گئے؟",
+          "say_en": "Now the question was, where did the users' billions actually go?",
+          "speaker": "narrator",
+          "set": "gen: dark server room with glowing green code on terminals",
+          "items": [
+            {
+              "kind": "big",
+              "text": "WHERE IS THE CASH?",
+              "x": 0.5,
+              "y": 0.25,
+              "at": "کہاں"
+            }
+          ],
+          "camera": "wide",
+          "mood": "dark",
+          "music": "tension",
+          "cast": []
+        },
+        {
+          "say": "کوئی الارم کیوں نہیں بجا؟ کوئی آڈٹ الرٹ کیوں نہیں آیا؟",
+          "say_en": "Why did no alarm sound? Why did no audit alert trigger?",
+          "speaker": "narrator",
+          "set": "gen: dark server room with glowing green code on terminals",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "dashboard",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.28,
+              "anim": "pop"
+            },
+            {
+              "kind": "stamp",
+              "text": "NO ALARMS",
+              "x": 0.5,
+              "y": 0.15,
+              "at": "الارم"
+            }
+          ],
+          "camera": "push",
+          "cast": []
+        },
+        {
+          "say": "سچائی ایکسچینج کے خفیہ کمپیوٹر کوڈ میں دفن تھی۔",
+          "say_en": "The truth was buried inside the exchange's secret computer code.",
+          "speaker": "narrator",
+          "set": "gen: close up glowing computer monitor showing Python code",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "screen",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.3,
+              "anim": "pop"
+            }
+          ],
+          "camera": "static",
+          "cast": []
+        },
+        {
+          "say": "دو ہزار انیس میں، سیم نے اپنے انجینئرز کو ایک خاص کوڈ لکھنے کو کہا۔",
+          "say_en": "In 2019, Sam told his engineers to write a special piece of code.",
+          "speaker": "narrator",
+          "set": "startup_office",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.45,
+              "pose": "point",
+              "face": "smug",
+              "at": "خاص"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "2019",
+              "x": 0.8,
+              "y": 0.2,
+              "at": "انیس"
+            }
+          ],
+          "camera": "two_shot",
+          "time": "day",
+          "mood": "flashback"
+        },
+        {
+          "say": "اس بیک ڈور فیچر کا نام تھا الاؤ نیگیٹو بیلنس!",
+          "say_en": "That backdoor feature was called 'allow_negative' balance!",
+          "speaker": "narrator",
+          "full": {
+            "kind": "document",
+            "title": "FTX Internal Codebase",
+            "lines": [
+              "account: ALAMEDA_RESEARCH",
+              "allow_negative = True",
+              "max_borrow_limit = $65,000,000,000"
+            ],
+            "signature": "Gary Wang / SBF"
+          },
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "عام ٹریڈر کا اکاؤنٹ اگر صفر پر آتا، تو سسٹم فوری پوزیشن بند کر دیتا۔",
+          "say_en": "If a regular trader's account hit zero, the system liquidated it instantly.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "items": [
+            {
+              "kind": "label",
+              "text": "REGULAR USER: AUTO-LIQUIDATE",
+              "x": 0.5,
+              "y": 0.25,
+              "at": "صفر"
+            },
+            {
+              "kind": "prop",
+              "name": "scales",
+              "x": 0.5,
+              "y": 0.6,
+              "size": 0.2
+            }
+          ],
+          "camera": "wide",
+          "time": "day",
+          "cast": []
+        },
+        {
+          "say": "لیکن المیڈا ریسرچ کے اکاؤنٹ پر یہ قانون لاگو نہیں تھا!",
+          "say_en": "But for Alameda Research, this rule never applied!",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "ALAMEDA: IMMUNE",
+              "on": "caroline",
+              "at": "المیڈا"
+            }
+          ],
+          "camera": "close:caroline",
+          "time": "day"
+        },
+        {
+          "say": "المیڈا پینسٹھ ارب ڈالرز تک مائنس میں جا سکتی تھی۔",
+          "say_en": "Alameda could run a negative balance of up to sixty-five billion dollars.",
+          "speaker": "narrator",
+          "set": "office",
+          "items": [
+            {
+              "kind": "big",
+              "text": "-$65,000,000,000",
+              "x": 0.5,
+              "y": 0.4,
+              "at": "پینسٹھ"
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "hit"
+          ],
+          "cast": []
+        },
+        {
+          "say": "جب بھی المیڈا کو نقصان ہوتا، وہ صارفین کے فنڈز کھینچ لیتی۔",
+          "say_en": "Whenever Alameda suffered losses, it silently pulled customer funds.",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.6,
+              "pose": "hold",
+              "face": "worried",
+              "hold": "money_bag",
+              "at": "کھینچ"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "FTX CUSTOMER DEPOSITS",
+              "x": 0.3,
+              "y": 0.2,
+              "at": "صارفین"
+            }
+          ],
+          "camera": "two_shot",
+          "time": "day"
+        },
+        {
+          "say": "ہم نے گاہکوں کے پیسے قرضے چکانے اور ٹریڈز کے لیے استعمال کیے۔",
+          "say_en": "We used customer funds to repay our loans and finance trades.",
+          "speaker": "caroline",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "note",
+              "text": "CONFESSION",
+              "x": 0.8,
+              "y": 0.3,
+              "at": "قرضے"
+            }
+          ],
+          "camera": "close:caroline",
+          "time": "day"
+        },
+        {
+          "say": "سیم نے ایک آٹھ ارب ڈالر کا کھلا کالا سوراخ بنا رکھا تھا۔",
+          "say_en": "Sam had created an eight-billion-dollar gaping black hole.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "think",
+              "face": "scared"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "-$8,000,000,000",
+              "x": 0.5,
+              "y": 0.25,
+              "up": false,
+              "at": "آٹھ"
+            }
+          ],
+          "camera": "push",
+          "time": "night",
+          "mood": "danger"
+        },
+        {
+          "say": "اور اب، وہ آٹھ ارب واپس دینے کا کوئی راستہ نہیں بچا تھا۔",
+          "say_en": "And now, there was no way to return that eight billion.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.45,
+              "pose": "facepalm",
+              "face": "sweating",
+              "at": "راستہ"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "INSOLVENT",
+              "x": 0.75,
+              "y": 0.3,
+              "at": "واپس"
+            }
+          ],
+          "camera": "close:sbf",
+          "time": "night"
+        },
+        {
+          "say": "آٹھ نومبر کی رات تین بجے، پینٹ ہاؤس کا ماحول قبرستان بن گیا۔",
+          "say_en": "At 3 AM on November 8, the penthouse atmosphere turned into a graveyard.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "NOV 8, 3:00 AM",
+              "on": {
+                "x": 0.5,
+                "y": 0.15
+              },
+              "at": "تین"
+            }
+          ],
+          "camera": "wide",
+          "time": "night",
+          "mood": "dark",
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "say": "سیم نے چیف انجینئر کو آخری اور تباہ کن آرڈر دیا۔",
+          "say_en": "Sam gave his chief engineer the final and catastrophic order.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "point",
+              "face": "angry"
+            }
+          ],
+          "camera": "close:sbf",
+          "time": "night",
+          "items": []
+        },
+        {
+          "say": "تمام کرپٹو ودڈراولز فوری طور پر روک دو!",
+          "say_en": "Halt all crypto withdrawals immediately!",
+          "speaker": "sbf",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "throw",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "WITHDRAWALS PAUSED",
+              "x": 0.5,
+              "y": 0.3,
+              "at": "روک"
+            }
+          ],
+          "camera": "crash",
+          "time": "night",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "say": "ایک کلک پر صارفین کے اپنے پیسوں کا لاک لگ گیا۔",
+          "say_en": "With a single click, customer funds were locked away.",
+          "speaker": "narrator",
+          "set": "gen: server room with glowing red error panels and terminal screens",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "safe",
+              "x": 0.5,
+              "y": 0.55,
+              "size": 0.25,
+              "anim": "pop"
+            },
+            {
+              "kind": "label",
+              "text": "FUNDS FROZEN",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "لاک"
+            }
+          ],
+          "camera": "wide",
+          "time": "night",
+          "mood": "danger",
+          "sfx": [
+            "hit"
+          ],
+          "cast": []
+        },
+        {
+          "say": "مارکیٹ میں خبر پھیلتے ہی ایف ٹی ٹی ٹوکن پاتال میں گر پڑا۔",
+          "say_en": "As news hit the market, the FTT token plummeted into the abyss.",
+          "speaker": "narrator",
+          "full": {
+            "kind": "chart",
+            "title": "FTT Token Collapse ($)",
+            "series": [
+              {
+                "name": "FTT Price",
+                "values": [
+                  25,
+                  22,
+                  18,
+                  10,
+                  4
+                ],
+                "end_label": "$3.80"
+              }
+            ],
+            "labels": [
+              "Nov 5",
+              "Nov 6",
+              "Nov 7",
+              "Nov 8 AM",
+              "Nov 8 PM"
+            ]
+          },
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "danger",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "چند گھنٹوں میں قیمت اسی فیصد گر کر چار ڈالر سے نیچے آگئی!",
+          "say_en": "Within hours the price crashed 80%, sinking below four dollars!",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "items": [
+            {
+              "kind": "price",
+              "text": "$3.80",
+              "x": 0.4,
+              "y": 0.3,
+              "up": false,
+              "at": "چار"
+            },
+            {
+              "kind": "stamp",
+              "text": "-80% CRASH",
+              "x": 0.65,
+              "y": 0.3,
+              "at": "اسی"
+            }
+          ],
+          "camera": "wide",
+          "time": "day",
+          "mood": "danger",
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "سیم کا سب سے بڑا تاش کا محل زمین بوس ہو چکا تھا۔",
+          "say_en": "Sam's grand house of cards had completely collapsed.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "shocked",
+              "react": "sweating",
+              "at": "زمین"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "HOUSE OF CARDS",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "تاش"
+            }
+          ],
+          "camera": "push",
+          "time": "night"
+        },
+        {
+          "say": "اب سیم کے پاس صرف ایک ہی آخری امید بچی تھی، اس کا کٹر حریف سی زی!",
+          "say_en": "Now Sam had only one last hope left, his fierce rival CZ!",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse overlooking Nassau marina with glass walls and modern desk",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.35,
+              "pose": "hold",
+              "face": "worried",
+              "hold": "smartphone"
+            },
+            {
+              "who": "cz",
+              "x": 0.72,
+              "pose": "crossed",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "RIVAL: CZ",
+              "on": "cz",
+              "at": "سی"
+            }
+          ],
+          "camera": "two_shot",
+          "time": "night",
+          "music": "tension"
+        }
+      ]
+    },
+    {
+      "title": "Decision 3: The Fake Bailout and Caroline's Confession",
+      "sub": "Hong Kong & Nassau, Nov 8-9, 2022",
+      "shots": [
+        {
+          "say": "",
+          "speaker": "narrator",
+          "type": "card",
+          "card": "DECISION 3: THE FAKE BAILOUT",
+          "sub": "Hong Kong & Nassau, Nov 8-9, 2022",
+          "set": "black",
+          "time": "day",
+          "camera": "static",
+          "music": "tension",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "آٹھ نومبر کو دنیا بھر کے کرپٹو ٹریڈرز دنگ رہ گئے۔",
+          "say_en": "On November 8th, crypto traders worldwide were stunned.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "time": "day",
+          "cast": [
+            {
+              "who": "cz",
+              "x": 0.35,
+              "pose": "stand",
+              "face": "smug"
+            },
+            {
+              "who": "sbf",
+              "x": 0.7,
+              "pose": "hold",
+              "hold": "phone",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "ticker",
+              "text": "BREAKING: BINANCE TO BUY FTX",
+              "at": "دنگ"
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": [
+            "ding"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "بائننس کے سی زی نے ایف ٹی ایکس کو خریدنے کا اعلان کر دیا۔",
+          "say_en": "Binance's CZ announced an agreement to buy FTX.",
+          "speaker": "narrator",
+          "set": "tech_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "cz",
+              "x": 0.5,
+              "pose": "present",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "document",
+              "title": "LETTER OF INTENT",
+              "lines": [
+                "Binance acquires FTX.com",
+                "Subject to Due Diligence"
+              ],
+              "signature": "CZ & SBF"
+            }
+          ],
+          "camera": "close:cz",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "مارکیٹ میں فوراً چالیس فیصد کا ریلیف پمپ دیکھنے کو ملا۔",
+          "say_en": "The market immediately saw a forty percent relief pump.",
+          "speaker": "narrator",
+          "set": "explainer",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sbf",
+              "x": 0.25,
+              "pose": "celebrate",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "chart",
+              "title": "FTT Price Bounce",
+              "series": [
+                {
+                  "name": "FTT",
+                  "values": [
+                    14,
+                    16,
+                    21,
+                    20
+                  ],
+                  "end_label": "+40% PUMP"
+                }
+              ],
+              "labels": [
+                "10 AM",
+                "11 AM",
+                "12 PM",
+                "1 PM"
+              ]
+            },
+            {
+              "kind": "tag",
+              "text": "FALSE RELIEF",
+              "on": {
+                "x": 0.75,
+                "y": 0.25
+              },
+              "at": "ریلیف"
+            }
+          ],
+          "camera": "pull",
+          "music": "hope"
+        },
+        {
+          "say": "ہم اپنے کسٹمرز کو مکمل پروٹیکٹ کریں گے، سب محفوظ ہے!",
+          "say_en": "We will fully protect our customers, everything is safe!",
+          "speaker": "sbf",
+          "set": "war_room",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sbf",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "excited",
+              "react": "sweating",
+              "at": "محفوظ"
+            }
+          ],
+          "items": [
+            {
+              "kind": "speech",
+              "text": "FTX IS SAVED?",
+              "on": "sbf",
+              "at": "پروٹیکٹ"
+            }
+          ],
+          "camera": "close:sbf"
+        },
+        {
+          "say": "مگر یہ کوئی پکی ڈیل نہیں، محض نان بائنڈنگ ایل او آئی تھی۔",
+          "say_en": "But this was not a binding deal, merely a non-binding LOI.",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "cz",
+              "x": 0.6,
+              "pose": "crossed",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "NON-BINDING",
+              "at": "نان بائنڈنگ"
+            }
+          ],
+          "camera": "auto",
+          "sfx": [
+            "pop"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "اگر بکس میں گڑبڑ ہوئی، تو ہم کسی بھی وقت نکل سکتے ہیں۔",
+          "say_en": "If something is wrong with the books, we can walk away anytime.",
+          "speaker": "cz",
+          "set": "boardroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "cz",
+              "x": 0.5,
+              "pose": "point",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "DUE DILIGENCE",
+              "on": "cz",
+              "at": "بکس"
+            }
+          ],
+          "camera": "close:cz"
+        },
+        {
+          "say": "اور حقیقت اس سے کہیں زیادہ بھیانک تھی جتنی سی زی نے سوچی تھی۔",
+          "say_en": "And the reality was far more gruesome than CZ had imagined.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "THE HIDDEN CRIME",
+              "at": "بھیانک"
+            }
+          ],
+          "camera": "push",
+          "mood": "dark",
+          "sfx": [
+            "riser"
+          ]
+        },
+        {
+          "say": "نو نومبر کی صبح، ہانگ کانگ کے المیڈا آفس میں ایمرجنسی میٹنگ بلائی گئی۔",
+          "say_en": "On the morning of November 9th, an emergency all-hands was called in Alameda's Hong Kong office.",
+          "speaker": "narrator",
+          "set": "gen: sleek Hong Kong skyscraper conference room with glass walls overlooking Victoria Harbour daylight",
+          "time": "day",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "HONG KONG ALL-HANDS",
+              "at": "ہانگ کانگ"
+            },
+            {
+              "kind": "calendar",
+              "text": "NOV 9",
+              "at": "صبح"
+            }
+          ],
+          "camera": "wide",
+          "music": "sad"
+        },
+        {
+          "say": "کیرولین ایلیسن کے سامنے درجنوں بے چین ملازمین بیٹھے تھے۔",
+          "say_en": "Dozens of anxious employees sat directly in front of Caroline Ellison.",
+          "speaker": "narrator",
+          "set": "gen: sleek Hong Kong skyscraper conference room with glass walls overlooking Victoria Harbour daylight",
+          "time": "day",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.3,
+              "pose": "tremble",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "CAROLINE ELLISON (CEO)",
+              "on": "caroline",
+              "at": "کیرولین"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "میٹنگ کی آڈیو چپکے سے ریکارڈ ہو رہی تھی۔",
+          "say_en": "The audio of this meeting was being secretly recorded.",
+          "speaker": "narrator",
+          "set": "gen: sleek Hong Kong skyscraper conference room with glass walls overlooking Victoria Harbour daylight",
+          "time": "day",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.5,
+              "pose": "lean",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "phone",
+              "x": 0.8,
+              "y": 0.7,
+              "size": 0.12,
+              "anim": "pop"
+            },
+            {
+              "kind": "tag",
+              "text": "SECRET RECORDING",
+              "at": "ریکارڈ"
+            }
+          ],
+          "camera": "close:caroline",
+          "sfx": [
+            "bell"
+          ]
+        },
+        {
+          "say": "ہم نے لونز واپس کرنے کے لیے ایف ٹی ایکس کسٹمرز کے پیسے استعمال کیے۔",
+          "say_en": "We used FTX customer funds to pay back our loans.",
+          "speaker": "caroline",
+          "set": "gen: sleek Hong Kong skyscraper conference room with glass walls overlooking Victoria Harbour daylight",
+          "time": "day",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "crying",
+              "react": "facepalm",
+              "at": "استعمال"
+            }
+          ],
+          "items": [
+            {
+              "kind": "speech",
+              "text": "WE USED CUSTOMER DEPOSITS",
+              "on": "caroline",
+              "at": "پیسے"
+            }
+          ],
+          "camera": "close:caroline",
+          "sfx": [
+            "hit"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "مطلب... میں معذرت چاہتی ہوں، مگر یہی سچ ہے۔",
+          "say_en": "I mean... I guess I'm sorry, but that's the truth.",
+          "speaker": "caroline",
+          "set": "gen: sleek Hong Kong skyscraper conference room with glass walls overlooking Victoria Harbour daylight",
+          "time": "day",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "sad"
+            }
+          ],
+          "camera": "close:caroline",
+          "items": []
+        },
+        {
+          "say": "کمرے میں سناٹا چھا گیا، ملازمین صدمے سے کانپ اٹھے۔",
+          "say_en": "The room fell dead silent; employees trembled in total shock.",
+          "speaker": "narrator",
+          "set": "gen: sleek Hong Kong skyscraper conference room with glass walls overlooking Victoria Harbour daylight",
+          "time": "day",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.3,
+              "pose": "look",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "CRIMINAL FRAUD CONFESSED",
+              "at": "صدمے"
+            }
+          ],
+          "camera": "pull",
+          "sfx": [
+            "boom"
+          ]
+        },
+        {
+          "say": "یہ معمولی نقصان نہیں تھا، یہ سیدھا کریمنل فراڈ تھا۔",
+          "say_en": "This wasn't a standard loss; this was outright criminal fraud.",
+          "speaker": "narrator",
+          "set": "explainer",
+          "time": "day",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.35,
+              "pose": "stand",
+              "face": "sad"
+            },
+            {
+              "who": "sbf",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "COMMINGLING FUNDS",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "فراڈ"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "ادھر بائننس کی فنانشل ٹیم نے ایف ٹی ایکس کے انٹرنل کھاتے کھولے۔",
+          "say_en": "Meanwhile, Binance's financial team opened up FTX's internal ledgers.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "time": "day",
+          "cast": [
+            {
+              "who": "cz",
+              "x": 0.45,
+              "pose": "look",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "laptop",
+              "x": 0.45,
+              "y": 0.65,
+              "size": 0.18,
+              "anim": "pop"
+            },
+            {
+              "kind": "tag",
+              "text": "DUE DILIGENCE AUDIT",
+              "at": "کھاتے"
+            }
+          ],
+          "camera": "push",
+          "music": "tension"
+        },
+        {
+          "say": "اور جو انہوں نے دیکھا، اس نے ان کے ہوش اڑا دیئے۔",
+          "say_en": "And what they saw made their jaws drop.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "time": "day",
+          "cast": [
+            {
+              "who": "cz",
+              "x": 0.5,
+              "pose": "think",
+              "face": "shocked"
+            }
+          ],
+          "camera": "close:cz",
+          "sfx": [
+            "whoosh"
+          ],
+          "items": []
+        },
+        {
+          "say": "بیلنس شیٹ میں سیدھا آٹھ بلین ڈالر کا کالا سوراخ تھا!",
+          "say_en": "There was a direct eight billion dollar black hole on the balance sheet!",
+          "speaker": "narrator",
+          "full": {
+            "kind": "list",
+            "title": "FTX Real Balance Sheet",
+            "items": [
+              "Customer Liabilities: $16 Billion",
+              "Liquid Assets: Only $900 Million",
+              "Illiquid Shitcoins: $7 Billion",
+              "Net Black Hole: -$8.7 BILLION"
+            ],
+            "highlight": "4"
+          },
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "کسٹمرز کے ڈالرز المیڈا کے پرائیویٹ قرضے چکانے میں اڑا دیئے گئے تھے۔",
+          "say_en": "Customer dollars were blown repaying Alameda's private term loans.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "x": 0.4,
+              "pose": "throw",
+              "hold": "cash_stack",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$8,000,000,000 GAP",
+              "on": "sbf",
+              "at": "ڈالرز"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "نہ کوئی آڈٹ تھا، نہ کوئی رسک مینجمنٹ، صرف لاقانونیت!",
+          "say_en": "No audits, no risk management, just complete lawlessness!",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "ZERO CONTROLS",
+              "at": "لاقانونیت"
+            }
+          ],
+          "camera": "close:sbf"
+        },
+        {
+          "say": "یہ مسائل ہمارے کنٹرول اور ہماری مدد کرنے کی صلاحیت سے باہر ہیں۔",
+          "say_en": "These issues are beyond our control or ability to help.",
+          "speaker": "cz",
+          "set": "tech_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "cz",
+              "x": 0.5,
+              "pose": "point",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "speech",
+              "text": "WE ARE WALKING AWAY",
+              "on": "cz",
+              "at": "باہر"
+            }
+          ],
+          "camera": "close:cz",
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "چوبیس گھنٹے کے اندر اندر بائننس ڈیل سے پیچھے ہٹ گیا۔",
+          "say_en": "Within twenty-four hours, Binance officially backed out of the deal.",
+          "speaker": "narrator",
+          "set": "tech_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "cz",
+              "x": 0.6,
+              "pose": "walk",
+              "do": "exit_right",
+              "face": "unimpressed",
+              "at": "پیچھے"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "WALKED AWAY IN 24H",
+              "at": "چوبیس"
+            }
+          ],
+          "camera": "pull",
+          "music": "tension"
+        },
+        {
+          "say": "سی زی نے وہ پیپر دیکھا جس نے ایف ٹی ایکس کی موت پر مہر لگا دی۔",
+          "say_en": "CZ saw the paper that sealed FTX's absolute doom.",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "cz",
+              "x": 0.45,
+              "pose": "point",
+              "face": "disgusted"
+            }
+          ],
+          "items": [
+            {
+              "kind": "document",
+              "title": "DUE DILIGENCE FINDINGS",
+              "lines": [
+                "Customer funds commingled",
+                "Mishandled regulatory investigations",
+                "Unfillable liquidity black hole"
+              ],
+              "signature": "ABANDON ACQUISITION"
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "door"
+          ]
+        },
+        {
+          "say": "اب سیم بینکمین فرائیڈ کے بچنے کا ہر راستہ ہمیشہ کے لیے بند ہو چکا تھا۔",
+          "say_en": "Now, every escape route for Sam Bankman-Fried was permanently shut.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse Albany Bahamas night with dark glass balcony looking over marina",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "scared",
+              "react": "tremble",
+              "at": "بند"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "NO BAILOUT",
+              "at": "راستہ"
+            }
+          ],
+          "camera": "close:sbf",
+          "mood": "dark",
+          "music": "danger"
+        },
+        {
+          "say": "بہاماس کے شاندار پینٹ ہاؤس میں موت جیسی خاموشی چھا گئی۔",
+          "say_en": "A deathly silence fell over the lavish Bahamas penthouse.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse Albany Bahamas night with dark glass balcony looking over marina",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "worried"
+            }
+          ],
+          "camera": "pull",
+          "mood": "night",
+          "items": []
+        },
+        {
+          "say": "وال اسٹریٹ، سیلیکون ویلی اور تمام بڑے انویسٹرز نے فون اٹھانا بند کر دیئے۔",
+          "say_en": "Wall Street, Silicon Valley, and all major investors stopped answering his calls.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse Albany Bahamas night with dark glass balcony looking over marina",
+          "time": "night",
+          "cast": [
+            {
+              "who": "sbf",
+              "x": 0.4,
+              "pose": "hold",
+              "hold": "phone",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "CALL REJECTED",
+              "at": "بند"
+            }
+          ],
+          "camera": "auto",
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "say": "اور کمپنی کے اندر وکلاء اب ایک ہی لفظ دہرا رہے تھے: دیوالیہ پن!",
+          "say_en": "And inside the company, lawyers were repeating only one word: Bankruptcy!",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "time": "night",
+          "cast": [
+            {
+              "who": "ryne_miller",
+              "x": 0.5,
+              "pose": "point",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "CHAPTER 11",
+              "at": "دیوالیہ"
+            }
+          ],
+          "camera": "close:ryne_miller",
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger"
+        }
+      ]
+    },
+    {
+      "title": "The Capitulation and Midnight Hack",
+      "sub": "Wilmington & Nassau, Nov 10-12, 2022",
+      "shots": [
+        {
+          "type": "card",
+          "card": "The Capitulation and Midnight Hack",
+          "sub": "Wilmington & Nassau, Nov 10-12, 2022",
+          "say": "",
+          "say_en": "",
+          "speaker": "narrator",
+          "camera": "static",
+          "music": "tension",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "گیارہ نومبر کی صبح، بہاماس میں سیم بینک مین فرائیڈ کے لیے تمام راستے بند ہو چکے تھے۔",
+          "say_en": "On the morning of November 11, all doors were closed for Sam Bankman-Fried in the Bahamas.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse living room in Nassau overlooking the ocean at dawn, scattered papers and empty coffee mugs",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "NOV 11 2022",
+              "on": {
+                "x": 0.8,
+                "y": 0.2
+              },
+              "at": "صبح"
+            }
+          ],
+          "camera": "push",
+          "mood": "dawn",
+          "light": "window",
+          "music": "tension"
+        },
+        {
+          "say": "وکلاء کے مسلسل پریشر کے بعد، سیم نے استعفے کے کاغذات پر دستخط کر دیئے۔",
+          "say_en": "Under intense pressure from corporate lawyers, Sam signed his resignation papers.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse living room in Nassau overlooking the ocean at dawn, scattered papers and empty coffee mugs",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "lean",
+              "face": "sad",
+              "hold": "document"
+            }
+          ],
+          "items": [
+            {
+              "kind": "document",
+              "title": "RESIGNATION",
+              "lines": [
+                "I hereby resign as CEO",
+                "Sam Bankman-Fried"
+              ],
+              "signature": "SBF"
+            }
+          ],
+          "camera": "close:sbf",
+          "mood": "dark",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "کیا واقعی کوئی اور حل نہیں بچا؟",
+          "say_en": "Is there really no other option left?",
+          "speaker": "sbf",
+          "set": "gen: luxury penthouse living room in Nassau overlooking the ocean at dawn, scattered papers and empty coffee mugs",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "worried"
+            }
+          ],
+          "camera": "close:sbf",
+          "mood": "dark",
+          "items": []
+        },
+        {
+          "say": "صبح نو بجے، ڈیلاویئر کی عدالت میں چیپٹر الیون بینکرپسی داخل کر دی گئی۔",
+          "say_en": "At 9 AM, Chapter 11 bankruptcy was filed in the Delaware court.",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "items": [
+            {
+              "kind": "document",
+              "title": "CHAPTER 11",
+              "lines": [
+                "District of Delaware",
+                "FTX Trading Ltd."
+              ],
+              "signature": "FILED"
+            },
+            {
+              "kind": "stamp",
+              "text": "BANKRUPT",
+              "at": "بینکرپسی"
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "ایک سو تیس کمپنیوں کا کنٹرول ریسٹرکچرنگ ایکسپرٹ جان جے رے کے حوالے ہو گیا۔",
+          "say_en": "Control of 130 entities was handed over to restructuring expert John J. Ray III.",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "john_ray",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "JOHN J. RAY III",
+              "on": "john_ray",
+              "at": "جان"
+            },
+            {
+              "kind": "label",
+              "text": "130 ENTITIES",
+              "x": 0.2,
+              "y": 0.25,
+              "at": "ایک سو تیس"
+            }
+          ],
+          "camera": "close:john_ray",
+          "mood": "normal"
+        },
+        {
+          "say": "میرے پورے کیریئر میں ایسا مکمل فیلئیر کبھی نہیں دیکھا گیا۔",
+          "say_en": "Never in my career have I seen such a complete failure.",
+          "speaker": "john_ray",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "john_ray",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "disgusted"
+            }
+          ],
+          "camera": "close:john_ray",
+          "sfx": [
+            "ding"
+          ],
+          "items": []
+        },
+        {
+          "say": "بتیس ارب ڈالر کی چمکتی ہوئی ایمپائر اب قانونی ملبے کا ڈھیر بن چکی تھی۔",
+          "say_en": "The sparkling thirty-two billion dollar empire had turned into legal ruins.",
+          "speaker": "narrator",
+          "set": "gen: dark corporate skyscraper with FTX logo shattered into cracked digital pieces",
+          "items": [
+            {
+              "kind": "price",
+              "text": "$32 BILLION -> $0",
+              "x": 0.5,
+              "y": 0.3,
+              "at": "بتیس"
+            }
+          ],
+          "camera": "pull",
+          "mood": "dark",
+          "music": "sad",
+          "cast": []
+        },
+        {
+          "say": "لیکن اصل خوفناک ڈراما تو ابھی ادھی رات کو شروع ہونا تھا۔",
+          "say_en": "But the true horror drama was about to unfold at midnight.",
+          "speaker": "narrator",
+          "set": "city_night",
+          "items": [
+            {
+              "kind": "clock",
+              "text": "10:00 PM",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "ادھی رات"
+            }
+          ],
+          "camera": "push",
+          "mood": "night",
+          "light": "emergency",
+          "music": "danger",
+          "cast": []
+        },
+        {
+          "say": "رات دس بجے، بلاک چین پر اچانک الارم بجنے لگے۔",
+          "say_en": "At 10 PM, alarms suddenly blared across the blockchain.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "items": [
+            {
+              "kind": "big",
+              "text": "RED ALERT",
+              "at": "الارم"
+            }
+          ],
+          "camera": "crash",
+          "mood": "danger",
+          "fx": [
+            "flicker"
+          ],
+          "sfx": [
+            "alarm"
+          ],
+          "cast": []
+        },
+        {
+          "say": "ایف ٹی ایکس کے ہاٹ والٹس سے کرپٹو تیزی سے غائب ہو رہا تھا۔",
+          "say_en": "Crypto was rapidly vanishing from FTX's hot wallets.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "items": [
+            {
+              "kind": "chart",
+              "title": "HOT WALLET BALANCE",
+              "series": [
+                {
+                  "name": "USD",
+                  "values": [
+                    500,
+                    380,
+                    210,
+                    80,
+                    0
+                  ],
+                  "end_label": "DRAINED"
+                }
+              ],
+              "labels": [
+                "10:00",
+                "10:15",
+                "10:30",
+                "10:45",
+                "11:00"
+              ]
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "whoosh"
+          ],
+          "cast": []
+        },
+        {
+          "say": "کوئی نامعلوم شخص فنڈز ایک خفیہ اکاؤنٹ میں ٹرانسفر کر رہا تھا۔",
+          "say_en": "An unknown entity was siphoning funds into a secret account.",
+          "speaker": "narrator",
+          "set": "gen: dark server room with glowing green code terminals and a hooded silhouette draining files",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "UNAUTHORIZED DRAINER",
+              "x": 0.5,
+              "y": 0.25,
+              "at": "خفیہ"
+            }
+          ],
+          "camera": "pan_left",
+          "mood": "dark",
+          "light": "spot",
+          "cast": []
+        },
+        {
+          "say": "صرف چند گھنٹوں میں ساڑھے چار سو ملین ڈالر غائب ہو گئے!",
+          "say_en": "In just a few hours, four hundred and fifty million dollars vanished!",
+          "speaker": "narrator",
+          "set": "control_room",
+          "items": [
+            {
+              "kind": "price",
+              "text": "$477,000,000",
+              "x": 0.5,
+              "y": 0.4,
+              "at": "چار سو ملین"
+            }
+          ],
+          "camera": "crash",
+          "mood": "danger",
+          "sfx": [
+            "hit"
+          ],
+          "cast": []
+        },
+        {
+          "say": "کمپنی کے جنرل کونسل رائن ملر نے فوری ٹیلی گرام پر پیغام بھیجا۔",
+          "say_en": "General Counsel Ryne Miller immediately sent an urgent message on Telegram.",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ryne_miller",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "hold",
+              "hold": "smartphone",
+              "face": "scared"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "RYNE MILLER",
+              "on": "ryne_miller",
+              "at": "رائن ملر"
+            }
+          ],
+          "camera": "close:ryne_miller",
+          "light": "lamp"
+        },
+        {
+          "say": "ایف ٹی ایکس ہیک ہو چکا ہے! تمام ایپس فوری ڈیلیٹ کر دیں!",
+          "say_en": "FTX has been hacked! Delete all apps immediately!",
+          "speaker": "ryne_miller",
+          "set": "office",
+          "cast": [
+            {
+              "who": "ryne_miller",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "APPS ARE MALWARE!",
+              "at": "ڈیلیٹ"
+            }
+          ],
+          "camera": "close:ryne_miller",
+          "sfx": [
+            "bell"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "ان کے مطابق، آفیشل ایپس کو میلویئر کے ذریعے ہائی جیک کر لیا گیا تھا۔",
+          "say_en": "According to them, the official apps had been hijacked by malware.",
+          "speaker": "narrator",
+          "set": "gen: smartphone screen glitching with red skull malware warning over the FTX logo",
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "MALWARE DETECTED",
+              "x": 0.5,
+              "y": 0.5,
+              "at": "میلویئر"
+            }
+          ],
+          "camera": "push",
+          "mood": "danger",
+          "fx": [
+            "shake"
+          ],
+          "cast": []
+        },
+        {
+          "say": "پوری دنیا کے یوزرز اپنے لائیو بیلنس صفر ہوتے دیکھ کر چیخ اٹھے۔",
+          "say_en": "Users worldwide screamed watching their live balances hit zero.",
+          "speaker": "narrator",
+          "set": "bedroom",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "shocked",
+              "hold": "smartphone"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "BALANCE: $0.00",
+              "x": 0.5,
+              "y": 0.25,
+              "at": "صفر"
+            }
+          ],
+          "camera": "close:sbf",
+          "mood": "night",
+          "light": "lamp"
+        },
+        {
+          "say": "مگر یہ ہیکر آخر تھا کون؟ کوئی بیرونی گینگ یا اندر کا کوئی ملازم؟",
+          "say_en": "Yet who was this hacker? An outside gang or an insider employee?",
+          "speaker": "narrator",
+          "set": "gen: split screen mystery showing an anonymous cyber criminal against an internal corporate employee badge",
+          "items": [
+            {
+              "kind": "label",
+              "text": "OUTSIDER OR INSIDER?",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "اندر"
+            }
+          ],
+          "camera": "static",
+          "mood": "dark",
+          "cast": []
+        },
+        {
+          "say": "ادھی رات کو بہاماس میں انجینئرز کے درمیان کھلبلی مچ گئی۔",
+          "say_en": "At midnight, chaos broke out among engineers in the Bahamas.",
+          "speaker": "narrator",
+          "set": "gen: frantic war room in Bahamas penthouse with glowing monitors, cables everywhere, pizza boxes",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.2,
+              "pose": "sit",
+              "face": "sweating"
+            }
+          ],
+          "camera": "wide",
+          "mood": "night",
+          "light": "emergency",
+          "music": "danger",
+          "items": []
+        },
+        {
+          "say": "ابھی بھی والٹس میں ایک ارب ڈالر کے اثاثے بچے ہوئے تھے۔",
+          "say_en": "There was still one billion dollars in assets remaining in the wallets.",
+          "speaker": "narrator",
+          "set": "gen: frantic war room in Bahamas penthouse with glowing monitors, cables everywhere, pizza boxes",
+          "items": [
+            {
+              "kind": "big",
+              "text": "$1,000,000,000 REMAINING",
+              "at": "ایک ارب"
+            }
+          ],
+          "camera": "push",
+          "cast": []
+        },
+        {
+          "say": "اگر یہ فنڈز بھی بہہ جاتے، تو ریکوری کی کوئی امید باقی نہ رہتی۔",
+          "say_en": "If these funds also drained, no hope of recovery would remain.",
+          "speaker": "narrator",
+          "set": "gen: frantic war room in Bahamas penthouse with glowing monitors, cables everywhere, pizza boxes",
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "TOTAL WIPEOUT RISK",
+              "x": 0.5,
+              "y": 0.3,
+              "at": "امید"
+            }
+          ],
+          "camera": "static",
+          "sfx": [
+            "tick"
+          ],
+          "cast": []
+        },
+        {
+          "say": "انجینئرز نے جلدی میں فزیکل یوبی کیز اور ہارڈویئر والٹس نکالے۔",
+          "say_en": "Engineers quickly pulled out physical YubiKeys and hardware wallets.",
+          "speaker": "narrator",
+          "set": "gen: close-up on wooden desk with hands plugging black and gold YubiKey USB devices into a laptop",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "key",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.25,
+              "anim": "pop"
+            },
+            {
+              "kind": "label",
+              "text": "YUBIKEYS",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "یوبی کیز"
+            }
+          ],
+          "camera": "push",
+          "sfx": [
+            "ding"
+          ],
+          "cast": []
+        },
+        {
+          "say": "انٹرنیٹ کنکشن کاٹ کر کولڈ اسٹوریج پر ٹرانسفر کا کام شروع ہوا۔",
+          "say_en": "Internet connections were cut, and transfers to cold storage began.",
+          "speaker": "narrator",
+          "set": "gen: frantic war room in Bahamas penthouse with glowing monitors, cables everywhere, pizza boxes",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "OFFLINE COLD STORAGE",
+              "x": 0.5,
+              "y": 0.25,
+              "at": "کولڈ اسٹوریج"
+            }
+          ],
+          "camera": "pan_right",
+          "mood": "dark",
+          "cast": []
+        },
+        {
+          "say": "یہ ہیکرز اور انجینئرز کے درمیان سیکنڈز کی جان لیوا جنگ تھی۔",
+          "say_en": "This was a deadly race of seconds between hackers and engineers.",
+          "speaker": "narrator",
+          "set": "control_room",
+          "items": [
+            {
+              "kind": "chart",
+              "title": "HACKER VS ENGINEERS",
+              "series": [
+                {
+                  "name": "Secured",
+                  "values": [
+                    0,
+                    200,
+                    600,
+                    1000
+                  ],
+                  "end_label": "$1B SAVED"
+                }
+              ],
+              "labels": [
+                "01:00",
+                "01:30",
+                "02:00",
+                "02:30"
+              ]
+            }
+          ],
+          "camera": "push",
+          "fx": [
+            "shake"
+          ],
+          "sfx": [
+            "alarm"
+          ],
+          "cast": []
+        },
+        {
+          "say": "صبح دو بجے تک، انہوں نے ایک ارب ڈالر محفوظ والٹس میں بند کر لئے۔",
+          "say_en": "By 2 AM, they managed to lock one billion dollars away into safe vaults.",
+          "speaker": "narrator",
+          "set": "gen: steel vault door shutting with glowing neon cryptographic lock seals",
+          "items": [
+            {
+              "kind": "big",
+              "text": "$1B SECURED",
+              "at": "ایک ارب"
+            },
+            {
+              "kind": "prop",
+              "name": "vault",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.28,
+              "anim": "pop"
+            }
+          ],
+          "camera": "pull",
+          "sfx": [
+            "hit"
+          ],
+          "music": "hope",
+          "cast": []
+        },
+        {
+          "say": "سیم بینک مین فرائیڈ اپنے شاندار پینٹ ہاؤس کے ایک کونے میں تنہا بیٹھا تھا۔",
+          "say_en": "Sam Bankman-Fried sat alone in a dark corner of his luxury penthouse.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse living room in Nassau overlooking the ocean at dawn, scattered papers and empty coffee mugs",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "sad"
+            }
+          ],
+          "camera": "close:sbf",
+          "mood": "dark",
+          "light": "moon",
+          "music": "sad",
+          "items": []
+        },
+        {
+          "say": "نہ کوئی کمپنی بچی تھی، نہ دولت، اور نہ ہی باہر کی دنیا میں کوئی عزت۔",
+          "say_en": "Neither company was left, nor wealth, nor any honor in the outside world.",
+          "speaker": "narrator",
+          "set": "gen: luxury penthouse living room in Nassau overlooking the ocean at dawn, scattered papers and empty coffee mugs",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "worried"
+            }
+          ],
+          "camera": "pull",
+          "mood": "dark",
+          "items": []
+        },
+        {
+          "say": "اور اب نساؤ کی سڑکوں پر پولیس کے سائرن قریب آ رہے تھے۔",
+          "say_en": "And now, police sirens were drawing closer on the streets of Nassau.",
+          "speaker": "narrator",
+          "set": "city_night",
+          "items": [
+            {
+              "kind": "label",
+              "text": "POLICE CLOSING IN",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "سائرن"
+            }
+          ],
+          "camera": "push",
+          "mood": "night",
+          "light": "emergency",
+          "fx": [
+            "fog"
+          ],
+          "sfx": [
+            "alarm"
+          ],
+          "music": "danger",
+          "cast": []
+        }
+      ]
+    },
+    {
+      "title": "The Reckoning and the Final Lesson",
+      "sub": "Fox Hill to Manhattan Federal Court, Dec 2022 - Present",
+      "shots": [
+        {
+          "type": "card",
+          "card": "The Reckoning and the Final Lesson",
+          "sub": "Fox Hill to Manhattan Federal Court, Dec 2022 - Present",
+          "say": "اور یوں، کرپٹو کی تاریخ کا سب سے بڑا ایمپائر زمین بوس ہو گیا۔",
+          "say_en": "And just like that, the biggest empire in crypto history collapsed to the ground.",
+          "speaker": "narrator",
+          "set": "black",
+          "camera": "static",
+          "music": "sad",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "لیکن وہ آدھی رات کا چار سو ملین ڈالر کا پراسرار ہیک کیا تھا؟",
+          "say_en": "But what about that mysterious 400 million dollar midnight hack?",
+          "speaker": "narrator",
+          "set": "control_room",
+          "cast": [
+            {
+              "who": "ryne_miller",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "$400M HACK",
+              "on": "ryne_miller",
+              "at": "چار"
+            }
+          ],
+          "camera": "close:ryne_miller",
+          "mood": "dark",
+          "sfx": [
+            "alarm"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "لوگ سمجھے سیم اپنا خفیہ فنڈ لے کر بھاگ رہا ہے۔",
+          "say_en": "People assumed Sam was fleeing with his secret getaway fund.",
+          "speaker": "narrator",
+          "set": "airport",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.45,
+              "pose": "run",
+              "face": "sweating",
+              "hold": "briefcase"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "GETAWAY FUND?",
+              "at": "خفیہ"
+            }
+          ],
+          "camera": "push",
+          "mood": "night"
+        },
+        {
+          "say": "مگر حقیقت بعد میں کھلی: وہ ایک آزاد سم سویپنگ گینگ تھا۔",
+          "say_en": "But the truth emerged later: it was an independent SIM-swapping gang.",
+          "speaker": "narrator",
+          "set": "newsroom",
+          "full": {
+            "kind": "newspaper",
+            "title": "BLOCKCHAIN INVESTIGATION",
+            "headline": "DOJ: SIM-SWAP RING DRAINED FTX WALLETS"
+          },
+          "sfx": [
+            "ding"
+          ],
+          "camera": "static",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "کوئی ماسٹر پلان نہیں تھا، صرف لاپرواہی اور بے قابو انتشار تھا۔",
+          "say_en": "There was no master plan, only pure negligence and uncontrollable chaos.",
+          "speaker": "narrator",
+          "set": "startup_office",
+          "camera": "pan_right",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "server",
+              "x": 0.25,
+              "y": 0.6,
+              "size": 0.25
+            },
+            {
+              "kind": "label",
+              "text": "NO SECURITY CONTROLS",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "انتشار"
+            }
+          ],
+          "mood": "dark",
+          "cast": []
+        },
+        {
+          "say": "اور اس انتشار کی اصل قیمت عام لوگوں نے چکائی۔",
+          "say_en": "And the real price of this chaos was paid by ordinary people.",
+          "speaker": "narrator",
+          "set": "street",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.8,
+              "pose": "walk",
+              "face": "neutral",
+              "do": "exit_right",
+              "at": "قیمت"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "1,000,000+ VICTIMS",
+              "at": "لوگوں"
+            }
+          ],
+          "camera": "wide",
+          "music": "sad"
+        },
+        {
+          "say": "دنیا بھر کے دس لاکھ سے زیادہ یوزرز کے اکاؤنٹس سیز ہو گئے۔",
+          "say_en": "Over one million users worldwide had their accounts frozen.",
+          "speaker": "narrator",
+          "full": {
+            "kind": "list",
+            "title": "FTX GLOBAL CREDITORS",
+            "items": [
+              "Retail Depositors: 1,000,000+",
+              "Customer Shortfall: $8.7 Billion",
+              "Frozen Accounts Worldwide: 100%"
+            ],
+            "highlight": "1"
+          },
+          "sfx": [
+            "hit"
+          ],
+          "camera": "static",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "کسی کی زندگی بھر کی جمع پونجی تھی، کسی کی فیملی سیونگز۔",
+          "say_en": "For some it was a lifetime of savings, for others their family wealth.",
+          "speaker": "narrator",
+          "set": "living_room",
+          "camera": "push",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "laptop",
+              "x": 0.5,
+              "y": 0.6,
+              "size": 0.22
+            },
+            {
+              "kind": "tag",
+              "text": "BALANCE: $0.00",
+              "x": 0.5,
+              "y": 0.35,
+              "at": "سیونگز"
+            }
+          ],
+          "mood": "dark",
+          "cast": []
+        },
+        {
+          "say": "بہاماس کے لوکل ورکرز بنا ورک پرمٹ اور تنخواہوں کے لاوارث رہ گئے۔",
+          "say_en": "Bahamian local workers were left stranded without work permits or pay.",
+          "speaker": "narrator",
+          "set": "gen: Bahamas office building parking lot, palm trees, overcast tropical sky",
+          "camera": "pan_left",
+          "items": [
+            {
+              "kind": "label",
+              "text": "STRANDED STAFF",
+              "x": 0.45,
+              "y": 0.2,
+              "at": "لاوارث"
+            }
+          ],
+          "mood": "cold",
+          "cast": []
+        },
+        {
+          "say": "جب نئے سی ای او جان رے تھری نے چارج سنبھالا تو وہ دنگ رہ گئے۔",
+          "say_en": "When new CEO John J. Ray III took charge, he was stunned.",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "john_ray",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "shocked"
+            }
+          ],
+          "camera": "close:john_ray",
+          "music": "tension",
+          "items": []
+        },
+        {
+          "say": "میرے پورے کیریئر میں اتنی بدترین اور ناکام مینجمنٹ کبھی نہیں دیکھی گئی۔",
+          "say_en": "Never in my career have I seen such a complete failure of corporate controls.",
+          "speaker": "john_ray",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "john_ray",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "speech",
+              "text": "Zero Corporate Control",
+              "on": "john_ray",
+              "at": "کیریئر"
+            }
+          ],
+          "camera": "close:john_ray"
+        },
+        {
+          "say": "سیم کو بہاماس کی کچی جیل فوکس ہل بھیج دیا گیا۔",
+          "say_en": "Sam was remanded to the harsh Fox Hill prison in the Bahamas.",
+          "speaker": "narrator",
+          "set": "prison",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "FOX HILL PRISON",
+              "x": 0.5,
+              "y": 0.15,
+              "at": "فوکس"
+            }
+          ],
+          "camera": "push",
+          "mood": "dark"
+        },
+        {
+          "say": "وہاں سے ہتھکڑیوں میں نیویارک کی فیڈرل کورٹ لایا گیا۔",
+          "say_en": "From there, he was extradited in handcuffs to New York Federal Court.",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.4,
+              "pose": "stand",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "MANHATTAN FEDERAL COURT",
+              "on": "sbf",
+              "at": "نیویارک"
+            }
+          ],
+          "camera": "wide",
+          "sfx": [
+            "door"
+          ]
+        },
+        {
+          "say": "عدالت میں اس کے اپنے ساتھیوں نے اس کے خلاف گواہی دی۔",
+          "say_en": "In court, his own closest partners testified against him.",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "caroline",
+              "x": 0.35,
+              "pose": "point",
+              "face": "serious"
+            },
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.7,
+              "pose": "look",
+              "face": "sweating"
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": [
+            "gavel"
+          ],
+          "items": []
+        },
+        {
+          "say": "اور جج کا فیصلہ آیا: پچیس سال قید با مشقت۔",
+          "say_en": "And the judge's verdict came down: twenty-five years in federal prison.",
+          "speaker": "narrator",
+          "set": "courtroom",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "tremble",
+              "face": "scared"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "25 YEARS PRISON",
+              "at": "پچیس"
+            }
+          ],
+          "camera": "crash",
+          "sfx": [
+            "boom"
+          ],
+          "music": "sad"
+        },
+        {
+          "say": "بتیس بلین ڈالر کی فینٹسی ایک ہی لمحے میں راکھ بن گئی۔",
+          "say_en": "A thirty-two billion dollar fantasy turned to ash in a single moment.",
+          "speaker": "narrator",
+          "set": "stock_exchange",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "fall",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$32 BILLION -> $0",
+              "up": false,
+              "at": "بتیس"
+            }
+          ],
+          "camera": "pull"
+        },
+        {
+          "say": "سیم نے دنیا کو بیچا تھا کہ وہ صرف خیرات کرنے کے لیے کما رہا ہے۔",
+          "say_en": "Sam sold the world a story that he only earned to give it away.",
+          "speaker": "narrator",
+          "set": "stage",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.5,
+              "pose": "present",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "EFFECTIVE ALTRUISM",
+              "x": 0.5,
+              "y": 0.18,
+              "at": "خیرات"
+            }
+          ],
+          "camera": "push",
+          "light": "spot"
+        },
+        {
+          "say": "اس نے اپنے لالچ پر ریاضی اور نیکی کا خوبصورت نقاب چڑھایا تھا۔",
+          "say_en": "He masked his raw greed under mathematical formulas and fake virtue.",
+          "speaker": "narrator",
+          "set": "lecture_hall",
+          "cast": [
+            {
+              "who": "sbf",
+              "age": "young",
+              "x": 0.45,
+              "pose": "explain",
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "whiteboard",
+              "x": 0.8,
+              "y": 0.5,
+              "size": 0.25
+            }
+          ],
+          "camera": "close:sbf",
+          "music": "calm"
+        },
+        {
+          "say": "ہم انسان کسی سمارٹ چہرے اور پیچیدہ الگورتھم پر اتنی جلدی بھروسہ کیوں کر لیتے ہیں؟",
+          "say_en": "Why do we humans trust a smart face and complex algorithms so easily?",
+          "speaker": "narrator",
+          "set": "podcast_warm",
+          "camera": "push",
+          "items": [
+            {
+              "kind": "note",
+              "text": "TRUST vs CODE",
+              "x": 0.5,
+              "y": 0.25,
+              "at": "الگورتھم"
+            }
+          ],
+          "cast": []
+        },
+        {
+          "say": "جب اربوں ڈالر داؤ پر ہوں، تو کوڈ کے پیچھے انسان ہی فیصلہ کرتا ہے۔",
+          "say_en": "When billions are at stake, humans behind the code still make the calls.",
+          "speaker": "narrator",
+          "set": "tech_office",
+          "camera": "pan_left",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "monitor",
+              "x": 0.35,
+              "y": 0.5,
+              "size": 0.22
+            },
+            {
+              "kind": "prop",
+              "name": "server",
+              "x": 0.7,
+              "y": 0.55,
+              "size": 0.24
+            }
+          ],
+          "mood": "dark",
+          "cast": []
+        },
+        {
+          "say": "اور انسان کا لالچ کسی بھی کمپیوٹر کوڈ سے زیادہ تیز نکلتا ہے۔",
+          "say_en": "And human greed always moves faster than any computer code.",
+          "speaker": "narrator",
+          "set": "trading_floor",
+          "camera": "wide",
+          "items": [
+            {
+              "kind": "ticker",
+              "text": "GREED > CODE",
+              "at": "تیز"
+            }
+          ],
+          "mood": "night",
+          "cast": []
+        },
+        {
+          "say": "بہاماس کا وہی مرینا اب بالکل خاموش ہے، سورج سمندر میں ڈوب رہا ہے۔",
+          "say_en": "The same Bahamas marina is quiet now, the sun sinking into the ocean.",
+          "speaker": "narrator",
+          "set": "gen: Quiet Albany luxury yacht marina at sunset, calm turquoise water, gentle ripples",
+          "camera": "pull",
+          "time": "dusk",
+          "mood": "dawn",
+          "music": "sad",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "کھڑکی کے پاس ایک تنہا لیپ ٹاپ کھلا پڑا ہے۔",
+          "say_en": "By the window, a lone laptop sits open and glowing.",
+          "speaker": "narrator",
+          "set": "gen: Luxury penthouse terrace overlooking sunset marina, single wooden table with laptop",
+          "camera": "push",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "laptop",
+              "x": 0.5,
+              "y": 0.55,
+              "size": 0.25
+            }
+          ],
+          "cast": []
+        },
+        {
+          "say": "اسکرین پر خالی لیجر ہے، اور کرسر خاموشی سے پلکیں جھپک رہا ہے۔",
+          "say_en": "An empty ledger glows on the screen, a lone cursor blinking silently.",
+          "speaker": "narrator",
+          "set": "gen: Close-up of laptop screen displaying empty FTX balance sheet with blinking cursor at sunset",
+          "camera": "close:sbf",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "TOTAL BALANCE: $0.00",
+              "x": 0.5,
+              "y": 0.45,
+              "at": "خالی"
+            }
+          ],
+          "sfx": [
+            "tick"
+          ],
+          "cast": []
+        },
+        {
+          "say": "کیا مالیاتی اعتماد کو کبھی مکمل طور پر آٹومیٹ کیا جا سکتا ہے؟",
+          "say_en": "Can financial trust ever be truly automated?",
+          "speaker": "narrator",
+          "set": "gen: Close-up of laptop screen displaying empty FTX balance sheet with blinking cursor at sunset",
+          "camera": "static",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "big",
+              "text": "CAN TRUST BE AUTOMATED?",
+              "at": "اعتماد"
+            }
+          ],
+          "transition": "fade",
+          "cast": []
+        },
+        {
+          "say": "اپنی رائے کمنٹس میں ضرور بتائیے گا۔",
+          "say_en": "Share your thoughts in the comments below.",
+          "speaker": "narrator",
+          "set": "black",
+          "camera": "static",
+          "items": [
+            {
+              "kind": "label",
+              "text": "COMMENT BELOW",
+              "x": 0.5,
+              "y": 0.5,
+              "at": "کمنٹس"
+            }
+          ],
+          "music": "silence",
+          "transition": "fade",
+          "cast": []
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "text": "LOST $32 BILLION",
+    "who": "sbf",
+    "face": "shocked"
+  },
+  "seo": {
+    "description": "How did Sam Bankman-Fried go from the golden boy of cryptocurrency with a $32 billion valuation to facing 25 years in federal prison? In this documentary explainer, we break down the 10-day collapse of FTX and Alameda Research.\n\nFrom the leaked balance sheet by CoinDesk to the vicious tweet exchange with Binance CEO Changpeng Zhao (CZ), discover the three fatal decisions that triggered an $8.7 billion bank run. We explore the secret backdoor code 'allow_negative', the panicked confession by Alameda CEO Caroline Ellison, and the chaotic midnight hack.\n\nFeaturing detailed timelines, trial evidence, and bankruptcy reports from John J. Ray III, this is the definitive account of modern finance's fastest empire collapse.",
+    "tags": [
+      "FTX Collapse",
+      "Sam Bankman Fried",
+      "SBF",
+      "Crypto Crash",
+      "Alameda Research",
+      "Caroline Ellison",
+      "Binance CZ",
+      "FTT Token",
+      "FTX Fraud Urdu",
+      "John J Ray III",
+      "Crypto Documentary",
+      "Business Breakdown Urdu",
+      "FTX Bankruptcy",
+      "Financial Fraud",
+      "Bitcoin News"
+    ],
+    "sources": [
+      "Going Infinite: The Rise and Fall of a New Tycoon - Michael Lewis (2023)",
+      "Declaration of John J. Ray III in Support of Chapter 11 Petitions - U.S. Bankruptcy Court, D. Del. (Case No. 22-11068)",
+      "Trial Transcripts and Exhibits - United States v. Samuel Bankman-Fried, S5 22-cr-673, S.D.N.Y.",
+      "SEC Complaint against Samuel Bankman-Fried, Caroline Ellison, and Gary Wang (Dec 2022)",
+      "CoinDesk: Divisions in Sam Bankman-Fried's Crypto Empire Blur on His Trading Titan Alameda's Balance Sheet (Ian Allison, Nov 2, 2022)"
+    ],
+    "title": "The Collapse of FTX: How SBF Lost $32B | Urdu",
+    "titles": [
+      "FTX Ka Collapse: Sam Bankman-Fried Ne 32 Billion Dollar Kaise Duboye",
+      "Inside FTX's $8.7 Billion Fraud | Urdu Documentary",
+      "How Sam Bankman-Fried Built and Destroyed FTX | Urdu",
+      "The 3 Decisions That Destroyed FTX Empire | Urdu",
+      "FTX Collapse Explained: Crypto's Biggest Heist | Urdu"
+    ]
+  },
+  "made_by": "studio-writer",
+  "structure": "three_decisions",
+  "hook_style": "the ending first",
+  "lang": "ur",
+  "typed_topic": "FTX: a $32 billion exchange gone in days",
+  "title_en": "",
+  "title_roman": "FTX Ka Collapse: Sam Bankman-Fried Ne 32 Billion Dollar Kaise Duboye",
+  "voice_provider": "g",
+  "tiktok": {}
+}

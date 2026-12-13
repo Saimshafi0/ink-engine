@@ -102,6 +102,7 @@ def render_one(sh, voice, speed, folder, letter, pr, step, mode, aimap):
 
 
 def render_pair(path, mode="A", settings=None, out_name=None, log=print):
+    A.set_levels(settings)
     data, warns = validate_pair(SC.read_json(path))
     topic = data.get("topic") or data["shorts"][0].get("topic", "short")
     folder = os.path.join(OUT, out_name or ("shorts-" + slug(os.path.splitext(os.path.basename(path))[0], 60)))

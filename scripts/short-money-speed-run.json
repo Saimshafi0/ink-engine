@@ -1,0 +1,551 @@
+{
+  "format": "studio",
+  "vertical": true,
+  "title": "Money Speed-Run: 10,000 Years in 60 Seconds",
+  "topic": "The history of money from barter debts to digital money",
+  "music": "upbeat",
+  "narrator": {
+    "voice": "g:Orus",
+    "kokoro": "am_michael"
+  },
+  "cast": {
+    "max": {
+      "name": "Max",
+      "gender": "male",
+      "voice": "g:Orus",
+      "kokoro": "am_michael",
+      "look": {
+        "outfit": "suit",
+        "color": "navy",
+        "hair": "side_part",
+        "facial": "stubble"
+      },
+      "ages": {}
+    },
+    "sana": {
+      "name": "Sana",
+      "gender": "female",
+      "voice": "g:Kore",
+      "kokoro": "af_heart",
+      "look": {
+        "female": true,
+        "outfit": "kurta",
+        "color": "maroon",
+        "hair": "long",
+        "hair_color": "dark_brown"
+      },
+      "ages": {}
+    },
+    "bilal": {
+      "name": "Bilal",
+      "gender": "male",
+      "voice": "g:Puck",
+      "kokoro": "am_puck",
+      "look": {
+        "outfit": "hoodie",
+        "color": "teal",
+        "hair": "curly",
+        "hat": "cap",
+        "hat_color": "purple",
+        "build": "heavy"
+      },
+      "ages": {}
+    },
+    "oldman": {
+      "name": "The Old Investor",
+      "gender": "male",
+      "kokoro": "bm_george",
+      "look": {
+        "outfit": "suit",
+        "color": "grey",
+        "hair": "side_part",
+        "hair_color": "white",
+        "glasses": "square",
+        "age": "old"
+      },
+      "ages": {},
+      "voice": "g:Charon"
+    },
+    "founder": {
+      "name": "The Founder",
+      "gender": "male",
+      "kokoro": "am_adam",
+      "look": {
+        "outfit": "tshirt",
+        "color": "black",
+        "hair": "buzz",
+        "glasses": "round"
+      },
+      "ages": {},
+      "voice": "g:Algenib"
+    },
+    "sultan": {
+      "name": "The Sultan",
+      "gender": "male",
+      "kokoro": "bm_lewis",
+      "look": {
+        "outfit": "sultan",
+        "color": "dark_green",
+        "hat": "sultan",
+        "facial": "beard"
+      },
+      "ages": {},
+      "voice": "g:Iapetus"
+    },
+    "janissary": {
+      "name": "Janissary",
+      "gender": "male",
+      "look": {
+        "outfit": "janissary",
+        "color": "blue",
+        "hat": "fez",
+        "hat_color": "white",
+        "facial": "mustache"
+      },
+      "ages": {},
+      "voice": "g:Achird",
+      "kokoro": "am_eric"
+    },
+    "knight": {
+      "name": "Knight",
+      "gender": "male",
+      "look": {
+        "outfit": "armor",
+        "color": "red",
+        "hat": "helmet_ancient",
+        "facial": "mustache"
+      },
+      "ages": {},
+      "voice": "g:Sadaltager",
+      "kokoro": "am_liam"
+    },
+    "villain": {
+      "name": "Swindler",
+      "gender": "male",
+      "look": {
+        "outfit": "villain",
+        "color": "purple",
+        "hat": "hood",
+        "facial": "goatee"
+      },
+      "ages": {},
+      "voice": "g:Zubenelgenubi",
+      "kokoro": "am_onyx"
+    },
+    "tribal": {
+      "name": "Hunter",
+      "gender": "male",
+      "look": {
+        "outfit": "tribal",
+        "color": "brown",
+        "hat": "headband",
+        "hair": "long",
+        "facial": "beard"
+      },
+      "ages": {},
+      "voice": "g:Charon",
+      "kokoro": "am_fenrir"
+    }
+  },
+  "chapters": [
+    {
+      "title": "Money speed-run",
+      "sub": "",
+      "shots": [
+        {
+          "say": "Money is older than writing. Let's speed-run it.",
+          "speaker": "max",
+          "set": "startup_office",
+          "cast": [
+            {
+              "who": "max",
+              "x": 0.5,
+              "pose": "present",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "MONEY SPEED-RUN"
+            }
+          ],
+          "camera": "close:max",
+          "music": "upbeat"
+        },
+        {
+          "say": "Before coins, people traded and kept score of who owed what.",
+          "speaker": "max",
+          "vo": true,
+          "set": "village",
+          "cast": [
+            {
+              "who": "tribal",
+              "x": 0.35,
+              "pose": "give",
+              "hold": "wheat",
+              "face": "happy"
+            },
+            {
+              "who": "bilal",
+              "x": 0.68,
+              "face": "confused",
+              "pose": "think"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "I OWE YOU",
+              "x": 0.5,
+              "y": 0.16
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "So my cousin still owes me for a goat?",
+          "speaker": "bilal",
+          "set": "village",
+          "cast": [
+            {
+              "who": "bilal",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "laugh"
+            }
+          ],
+          "camera": "close:bilal",
+          "items": [
+            {
+              "kind": "prop",
+              "name": "ox",
+              "x": 0.2,
+              "y": 0.72,
+              "size": 0.24,
+              "anim": "walk_right"
+            }
+          ]
+        },
+        {
+          "say": "Around six hundred BC, Lydia stamped the first coins.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "temple",
+          "cast": [],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "gold_coin",
+              "x": 0.5,
+              "y": 0.45,
+              "size": 0.3,
+              "anim": "grow"
+            },
+            {
+              "kind": "calendar",
+              "text": "600 BC",
+              "x": 0.5,
+              "y": 0.18
+            }
+          ]
+        },
+        {
+          "say": "Empires ran on them.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "ottoman_palace",
+          "cast": [
+            {
+              "who": "sultan",
+              "x": 0.5,
+              "pose": "present",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "treasure_chest",
+              "x": 0.5,
+              "y": 0.78,
+              "size": 0.2,
+              "anim": "pop"
+            }
+          ],
+          "camera": "push",
+          "music": "epic"
+        },
+        {
+          "say": "The Ottoman sultan paid his janissaries in silver coins, every three months.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "divan",
+          "cast": [
+            {
+              "who": "sultan",
+              "x": 0.3,
+              "pose": "give",
+              "hold": "coin_bag"
+            },
+            {
+              "who": "janissary",
+              "x": 0.68,
+              "face": "happy",
+              "pose": "hips"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "SALARY DAY",
+              "x": 0.5,
+              "y": 0.16
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "In Europe, knights got land instead of cash.",
+          "speaker": "max",
+          "vo": true,
+          "set": "castle",
+          "cast": [
+            {
+              "who": "knight",
+              "x": 0.5,
+              "pose": "flex",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "horse",
+              "x": 0.15,
+              "y": 0.72,
+              "size": 0.26,
+              "anim": "walk_right"
+            }
+          ],
+          "camera": "close:knight"
+        },
+        {
+          "say": "Then came the paper promises. And the swindlers.",
+          "speaker": "max",
+          "vo": true,
+          "set": "wall_street_old",
+          "cast": [
+            {
+              "who": "villain",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "signed_contract",
+              "x": 0.78,
+              "y": 0.4,
+              "size": 0.18,
+              "anim": "slide_left"
+            }
+          ],
+          "camera": "push",
+          "music": "tension"
+        },
+        {
+          "say": "In 1720 the South Sea Bubble burst. Even Isaac Newton lost a fortune.",
+          "speaker": "max",
+          "vo": true,
+          "set": "explainer",
+          "full": {
+            "kind": "chart",
+            "title": "South Sea shares, 1720",
+            "series": [
+              {
+                "name": "Price",
+                "values": [
+                  128,
+                  330,
+                  550,
+                  1000,
+                  800,
+                  290,
+                  150
+                ],
+                "end_label": "CRASH"
+              }
+            ],
+            "labels": [
+              "Jan",
+              "Mar",
+              "May",
+              "Jun",
+              "Aug",
+              "Sep",
+              "Dec"
+            ]
+          },
+          "cast": []
+        },
+        {
+          "say": "Smart old money learned one trick: let it grow, and wait.",
+          "speaker": "max",
+          "vo": true,
+          "set": "bank_lobby",
+          "cast": [
+            {
+              "who": "oldman",
+              "x": 0.5,
+              "pose": "think",
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "hourglass",
+              "x": 0.8,
+              "y": 0.42,
+              "size": 0.16,
+              "anim": "pop"
+            }
+          ],
+          "music": "calm"
+        },
+        {
+          "say": "Patience. The most boring superpower.",
+          "speaker": "oldman",
+          "set": "bank_lobby",
+          "cast": [
+            {
+              "who": "oldman",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "smug"
+            }
+          ],
+          "camera": "close:oldman"
+        },
+        {
+          "say": "Today most money isn't paper at all. It's numbers on a screen.",
+          "speaker": "sana",
+          "vo": true,
+          "set": "tech_office",
+          "cast": [
+            {
+              "who": "founder",
+              "x": 0.5,
+              "pose": "point",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "credit_card",
+              "x": 0.82,
+              "y": 0.4,
+              "size": 0.16,
+              "anim": "slide_left"
+            },
+            {
+              "kind": "prop",
+              "name": "website",
+              "x": 0.2,
+              "y": 0.4,
+              "size": 0.2,
+              "anim": "pop"
+            }
+          ],
+          "music": "upbeat"
+        },
+        {
+          "say": "We just move the numbers faster.",
+          "speaker": "founder",
+          "set": "tech_office",
+          "cast": [
+            {
+              "who": "founder",
+              "x": 0.5,
+              "pose": "present",
+              "face": "happy"
+            }
+          ],
+          "camera": "close:founder"
+        },
+        {
+          "say": "So what is money, really?",
+          "speaker": "bilal",
+          "set": "startup_office",
+          "cast": [
+            {
+              "who": "bilal",
+              "x": 0.3,
+              "pose": "shrug",
+              "face": "confused"
+            },
+            {
+              "who": "sana",
+              "x": 0.7,
+              "face": "smug"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "Trust. Coins, gold, apps. It only works while we all believe it.",
+          "speaker": "sana",
+          "set": "startup_office",
+          "cast": [
+            {
+              "who": "sana",
+              "x": 0.5,
+              "pose": "present",
+              "face": "happy"
+            }
+          ],
+          "camera": "close:sana",
+          "items": [
+            {
+              "kind": "big",
+              "text": "MONEY = TRUST"
+            }
+          ]
+        },
+        {
+          "type": "cta",
+          "say": "Want the full video? Comment below. And subscribe.",
+          "speaker": "narrator",
+          "text": "WANT THE FULL VIDEO?",
+          "sub": "COMMENT BELOW",
+          "sfx": [
+            "ding"
+          ]
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "text": "MONEY SPEED-RUN",
+    "who": "sultan",
+    "face": "smug"
+  },
+  "seo": {
+    "title": "Money Speed-Run: 10,000 Years in 60 Seconds",
+    "description": "From debts kept in memory to Lydia's first coins, Ottoman silver, knights' land, the South Sea Bubble and money that is now just numbers on a screen.\n\nSources: David Graeber, Debt: The First 5,000 Years; Niall Ferguson, The Ascent of Money.",
+    "tags": [
+      "history of money",
+      "money",
+      "shorts",
+      "ottoman",
+      "south sea bubble",
+      "finance"
+    ]
+  },
+  "made_by": "hand-sample",
+  "tiktok": {}
+}

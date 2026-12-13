@@ -277,6 +277,7 @@ def make_covers(data, folder):
 # ---------------------------------------------------------------------------- render
 def make_short(script_path, settings=None, out_name=None, log=print):
     settings = settings or {}
+    A.set_levels(settings)
     data = normalize(SC.read_json(script_path))
     steps = ["Reading", "Voice", "Planning shots", "Drawing frames", "Sound", "Joining", "Cover + info"]
     name = out_name or ("short-" + slug(os.path.splitext(os.path.basename(script_path))[0], 50))

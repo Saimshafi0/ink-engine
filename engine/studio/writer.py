@@ -13,12 +13,15 @@ from . import build as B
 WPM = 150
 
 
+EXAMPLE_SHOTS = '\n\nEXAMPLE SHOTS (this is the QUALITY we want - copy the level of detail, not the content):\n{"say": "Money is older than writing. Let\'s speed-run it.", "speaker": "max", "set": "startup_office", "cast": [{"who": "max", "x": 0.5, "pose": "present", "face": "happy"}], "items": [{"kind": "big", "text": "MONEY SPEED-RUN"}], "camera": "close:max", "music": "upbeat"}\n{"say": "Before coins, people traded and kept score of who owed what.", "speaker": "max", "vo": true, "set": "village", "cast": [{"who": "hunter", "x": 0.35, "pose": "give", "hold": "wheat", "face": "happy"}, {"who": "bilal", "x": 0.68, "face": "confused", "pose": "think"}], "items": [{"kind": "label", "text": "I OWE YOU", "x": 0.5, "y": 0.16}], "camera": "two_shot"}\n{"say": "So my cousin still owes me for an ox?", "speaker": "bilal", "set": "village", "cast": [{"who": "bilal", "x": 0.5, "pose": "shrug", "face": "laugh"}], "camera": "close:bilal", "items": [{"kind": "prop", "name": "ox", "x": 0.2, "y": 0.72, "size": 0.24, "anim": "walk_right"}]}\n{"say": "The sultan paid his janissaries in silver, every three months.", "speaker": "sana", "vo": true, "set": "divan", "cast": [{"who": "sultan", "x": 0.3, "pose": "give", "hold": "coin_bag", "face": "smug"}, {"who": "janissary", "x": 0.68, "face": "happy", "pose": "hips"}], "items": [{"kind": "label", "text": "SALARY DAY", "x": 0.5, "y": 0.16}], "camera": "two_shot", "music": "epic"}\n{"say": "In 1720 the bubble burst. Even Isaac Newton lost a fortune.", "speaker": "max", "vo": true, "full": {"kind": "chart", "title": "South Sea shares, 1720", "series": [{"name": "Price", "values": [128, 330, 550, 1000, 800, 290, 150], "end_label": "CRASH"}], "labels": ["Jan", "Mar", "May", "Jun", "Aug", "Sep", "Dec"]}, "sfx": ["boom"], "music": "tension"}\n{"say": "He signed it. Twelve days later, he wanted out.", "speaker": "narrator", "set": "office", "cast": [{"who": "wayne", "x": 0.45, "pose": "think", "face": "worried", "react": "scared", "react_pose": "facepalm", "at": "twelve"}], "items": [{"kind": "prop", "name": "signed_contract", "x": 0.78, "y": 0.45, "size": 0.18, "anim": "slide_left"}, {"kind": "stamp", "text": "12 DAYS", "at": "twelve"}], "camera": "push"}\n{"say": "Wait. Eight hundred dollars? For ten percent of Apple?", "speaker": "maya", "set": "podcast_studio", "cast": [{"who": "maya", "x": 0.33, "face": "shocked", "pose": "shrug"}, {"who": "leo", "x": 0.67, "face": "smug"}], "items": [{"kind": "price", "text": "$800", "at": "eight"}], "camera": "close:maya"}\nWhat makes them good: one short line per shot; the right place for THAT moment; real characters doing something\n(pose + face, a reaction ON the key word with "react"/"at"); 1-2 objects that pop on the exact word; animals walking in;\nnumbers as a full-screen chart; the camera picks the face that matters; music changes with the mood.'
+
+
 def schema_doc():
     sets = ", ".join(sorted(ST.PRESETS))
     poses = ", ".join(sorted(D.POSES))
     faces = ", ".join(D.FACES)
     props = ", ".join(sorted(k for k in set(P.PROPS) if not k.endswith("_b")))[:2800]
-    return f"""SHOT JSON (one shot = one picture for ONE short spoken line, 5-12 words, about 2-3 seconds):
+    doc = f"""SHOT JSON (one shot = one picture for ONE short spoken line, 5-12 words, about 2-3 seconds):
 {{"say": "the spoken line", "speaker": "narrator" or a cast key (then that character SAYS the line in their own voice),
  "set": SET or {{"kind":"interior","wall":"wood|plain|stripes|panel|brick|tiles|wallpaper|curtain|palace|stone|glass","wall_color":"#hex","floor":"wood|checker|tile|carpet|concrete",
           "window":"day|night|dusk|none","decor":["clock","frame","sign:TEXT","chalkboard:LINE1|LINE2","shelves:candy|jars|books","poster:TEXT","bookshelf","calendar:1956","ticker:TEXT","menu","flag","chart","lanterns","tapestry","screens","whiteboard:LINE1|LINE2","logo:TEXT","weapons","map_wall"],
@@ -51,6 +54,7 @@ CAST LOOK: {{"female": bool, "age": "kid|teen|adult|old", "skin": "light|fair|ta
   "hair_color": "brown|dark_brown|black|blonde|red|grey|white|silver|auburn", "glasses": "none|round|square|thick", "facial": "none|mustache|beard|goatee|stubble",
   "build": "slim|normal|heavy", "outfit": "suit|shirt|polo|uniform|sweater|tshirt|dress|coat|apron|overalls|robe|hoodie|vest|kurta|kaftan|sultan|armor|soldier|janissary|tribal|toga|cloak|villain|lab_coat", "color": "navy|grey|charcoal|black|brown|tan|beige|cream|white|red|maroon|green|dark_green|olive|yellow|mustard|orange|pink|purple|teal|khaki|denim|blue|light_blue",
   "color2": second colour (trousers / tie), "tie": colour, "hat": "none|cap|fedora|hardhat|police|chef|crown|beanie|cowboy|top_hat|turban|helmet|headscarf|beret|headphones|fez|sultan|helmet_ancient|hood|headband|keffiyeh", "hat_color": colour, "badge": bool}}"""
+    return doc + EXAMPLE_SHOTS
 
 
 VISUAL_RULES = """VISUAL RULES (this is what makes the video feel premium):
@@ -68,12 +72,13 @@ VISUAL_RULES = """VISUAL RULES (this is what makes the video feel premium):
 - Each chapter starts with a "card" shot (title + place/year).
 - Cold open: start at the most surprising true moment of the story, then go back to the beginning.
 - Bookend: the last chapter returns to the opening scene.
-- MATCH THE WORLD OF THE STORY: an empire / history topic uses the history sets (ottoman_palace, divan, grand_bazaar,
+- MATCH THE WORLD OF THE STORY (only what fits THIS topic): IF the story is historical / an empire, use the history sets (ottoman_palace, divan, grand_bazaar,
   desert_caravan, army_camp, battlefield, castle, ancient_harbor, ancient_rome, village, treasury...), period clothes
   (sultan, kaftan, janissary, armor, toga, tribal, cloak) and animals (horses, camels walking in). A tech / business topic
   uses tech_office, startup_office, control_room, trading_floor, silicon_valley, and objects like website, laptop, monitor,
   server, credit_card, building, shop. Villains look villainous (cloak/villain outfit, smug or angry face), wild people
-  look wild (tribal, fur), kings look royal. Something new happens on screen in EVERY shot.
+  look wild (tribal, fur), kings look royal. A modern story NEVER gets ancient sets or period clothes.
+  Something new happens on screen in EVERY shot.
 - No gore. Respectful. Facts only from the research."""
 
 
@@ -646,3 +651,50 @@ def fix_talk(data, hk):
                 if str(setn).startswith("podcast"):
                     sh["set"] = "explainer"
     return desk / max(1, total)
+
+
+# ------------------------------------------------------------------ one prompt for ChatGPT / Gemini web (no API key)
+def copy_prompt(topic, minutes=12, lang="en", hosts=0, show=None):
+    """The whole script in ONE prompt, for people who write it in ChatGPT / Gemini web and paste the JSON back."""
+    minutes = max(3.0, min(25.0, float(minutes)))
+    words = int(minutes * WPM)
+    n_ch = max(4, min(10, int(minutes / 1.6)))
+    ur = lang == "ur"
+    talk = talk_hosts(int(hosts), ur) if int(hosts or 0) in (2, 3) else {}
+    lang_rules = (LONG_URDU if ur else "") + (talk_rules(talk, ur, show) if talk else "")
+    host_json = json.dumps(talk, ensure_ascii=False) if talk else ""
+    return f"""You are the head writer + director of a premium animated YouTube channel (2D cartoon, documentary storytelling,
+witty and clear like the best biography / business / history explainer channels).
+TOPIC: "{topic}". LENGTH: {minutes:g} min = ~{words} spoken words in {n_ch} chapters.
+Research the topic first (real dates, real numbers, real names, real sources). Never invent facts.
+
+{STY.RETENTION}
+
+{VISUAL_RULES}
+
+{SAFE_RULES}
+{INSIGHT_LONG}
+
+CAST: the real people of THIS story (max 6) with a look that makes them recognisable as cartoon characters, a voice
+and a speaking style each. Dress them for THEIR world and time: modern business people in suits / shirts / hoodies,
+historical people in period clothes only if the story is historical.
+{("THE HOSTS (copy them EXACTLY into \"cast\" with these keys): " + host_json) if talk else ""}
+
+NARRATION: conversational, witty, concrete, present the facts like a story. Short sentences (5-12 words per shot).
+No "in this video", no greetings. Every chapter starts with a "card" shot.
+
+{schema_doc()}
+
+{lang_rules}
+{('YouTube packaging is ENGLISH: "title" (under 60 chars, ending "| Urdu"), "title_roman" (Roman Urdu), seo description '
+  'English, thumbnail text 2-4 ENGLISH words.') if ur else ""}
+
+Return ONLY one JSON object (no markdown, no comments):
+{{"format": "studio", "lang": "{lang}", "title": "under 60 chars, curiosity + specific", "topic": "{topic}",
+ "narrator": {{"voice": "g:Charon", "kokoro": "bm_george", "style": "how the narrator sounds"}},
+ "cast": {{"key": {{"name": "", "gender": "male|female", "voice": "g:Algenib|g:Iapetus|g:Achird|g:Orus|g:Puck|g:Kore|g:Aoede|g:Leda",
+          "look": {{...see CAST LOOK above...}}, "ages": {{"young": {{...overrides}}}}, "style": "how they talk"}}}},
+ "chapters": [{{"title": "short chapter title", "sub": "place, year", "shots": [SHOT, SHOT, ...]}}],
+ "thumbnail": {{"text": "2-4 WORDS", "who": "cast key", "face": "shocked|happy|smug"}},
+ "seo": {{"description": "3 short paragraphs + sources", "tags": ["15 tags"]}}{', "talk_format": ' + str(len(talk)) + ', "hosts": ' + json.dumps(list(talk)) + ', "show": "' + talk_show(ur, show) + '"' if talk else ''}}}
+Write ALL {n_ch} chapters, ~{words} spoken words in total. If your answer gets cut off, I will say "continue"."""

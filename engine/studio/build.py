@@ -392,6 +392,7 @@ def run_pool(tasks, progress=None):
 # ------------------------------------------------------------------ main
 def make_video(script_path, settings=None, out_name=None, preview=False, log=print):
     settings = settings or {}
+    A.set_levels(settings)
     data = load(script_path)
     steps = ["Reading script", "New drawings (objects)", "Voices (every character)", "Planning shots", "Drawing frames",
              "Music + sound", "Joining video", "Captions, storyboard, thumbnail, SEO"]
@@ -524,7 +525,6 @@ def make_video(script_path, settings=None, out_name=None, preview=False, log=pri
             A.STYLE = "modern"
         talky = data.get("tiktok_format") == "podcast" or data.get("format") == "podcast" or data.get("talk_format")
         mdb = float(data.get("music_db") or (-30.0 if talky else (-25.0 if vert else -26.0)))
-        mdb += {"low": -4.0, "normal": 0.0}.get(mus, -4.0)
         mixd = A.mix(audio, sorted(evs), music_db=mdb, seed=3, moods=moods, ambience=amb if not vert else [], music=mus != "off")
         wav = os.path.join(work, "audio.wav")
         A.write_wav(wav, mixd)
