@@ -1,0 +1,728 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "explainer",
+  "title": "Jab Paisa Kagaz Ban Gaya - Part 2",
+  "topic": "How Inflation Works and Causes Purchasing Power to Decline",
+  "part": 2,
+  "parts": 2,
+  "series": "Jab Paisa Kagaz Ban Gaya",
+  "music": "calm",
+  "structure": "countdown",
+  "hook_style": "a tiny detail that turns out to matter",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.05,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "lang": "ur",
+  "captions": false,
+  "voice_provider": "g",
+  "cast": {
+    "schacht": {
+      "name": "Hjalmar Schacht",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "pale",
+        "hair": "short parted",
+        "hair_color": "dark blonde",
+        "glasses": "round rimless",
+        "facial": "clean shaven",
+        "build": "slim",
+        "outfit": "formal high stiff collar suit",
+        "color": "dark grey",
+        "color2": "white",
+        "tie": "black necktie",
+        "hat": "none"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "historical banker",
+      "kokoro": "am_michael"
+    },
+    "zweig": {
+      "name": "Stefan Zweig",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "neatly combed slicked",
+        "hair_color": "dark brown",
+        "glasses": "none",
+        "facial": "neat small mustache",
+        "build": "average",
+        "outfit": "tailored tweed overcoat",
+        "color": "brown",
+        "color2": "cream",
+        "tie": "dark bow tie",
+        "hat": "fedora"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Algenib",
+      "style": "literary observer",
+      "kokoro": "am_adam"
+    },
+    "kollwitz": {
+      "name": "Käthe Kollwitz",
+      "look": {
+        "female": true,
+        "age": "old",
+        "skin": "fair",
+        "hair": "pulled back bun",
+        "hair_color": "grey",
+        "glasses": "small round glasses",
+        "facial": "tired lined face",
+        "build": "slender",
+        "outfit": "heavy woolen shawl and dark dress",
+        "color": "charcoal",
+        "color2": "black",
+        "tie": "none",
+        "hat": "none"
+      },
+      "ages": {},
+      "gender": "female",
+      "voice": "g:Aoede",
+      "style": "somber artist",
+      "kokoro": "af_heart"
+    },
+    "leo": {
+      "name": "Ali",
+      "gender": "male",
+      "voice": "g:Charon",
+      "kokoro": "am_puck",
+      "speed": 1.05,
+      "style": "upbeat money nerd who tells the story with energy and real numbers",
+      "look": {
+        "skin": "light",
+        "hair": "curly",
+        "hair_color": "brown",
+        "glasses": "round",
+        "facial": "beard",
+        "outfit": "shirt",
+        "color": "orange",
+        "hat": "headphones",
+        "hat_color": "#2d2d33"
+      },
+      "ages": {}
+    }
+  },
+  "chapters": [
+    {
+      "title": "Aakhri Din",
+      "shots": [
+        {
+          "say": "دس ہزار مارک کی لائف انشورنس بالکل کچرا بن گئی۔",
+          "speaker": "leo",
+          "set": "explainer",
+          "camera": "close:leo",
+          "cast": [
+            {
+              "who": "leo",
+              "pose": "explain",
+              "face": "shocked",
+              "x": 0.5
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "99.9999999999% LOSS",
+              "at": "کچرا"
+            }
+          ],
+          "sfx": [
+            "boom"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "اس سے ایک چھوٹا ڈاک ٹکٹ بھی نہیں مل سکتا تھا۔",
+          "speaker": "leo",
+          "set": "paper",
+          "camera": "static",
+          "cast": [],
+          "full": {
+            "kind": "document",
+            "title": "INSURANCE 1913",
+            "lines": [
+              "Value: 10,000 Marks",
+              "Postage Stamp: 100M Marks",
+              "Real Value: Zero"
+            ],
+            "signature": "Reichsbank"
+          },
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "WORTHLESS",
+              "on": {
+                "x": 0.5,
+                "y": 0.4
+              },
+              "at": "ٹکٹ"
+            }
+          ],
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "پانچ نومبر، صبح ساڑھے آٹھ بجے۔",
+          "speaker": "narrator",
+          "type": "card",
+          "card": "10 DAYS TO COLLAPSE",
+          "sub": "Berlin, 5 November 1923",
+          "set": "black",
+          "camera": "static",
+          "cast": [],
+          "sfx": [
+            "tick"
+          ],
+          "music": "tension",
+          "items": []
+        },
+        {
+          "say": "لوگ ویلفیئر آفس کے باہر راشن لینے کھڑے تھے۔",
+          "speaker": "narrator",
+          "set": "gen: Berlin street outside municipal welfare office, grey cold November, cobblestone",
+          "camera": "wide",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "old",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "SCHEUNENVIERTEL",
+              "on": "kollwitz",
+              "at": "لوگ"
+            }
+          ],
+          "mood": "cold",
+          "sfx": [
+            "crowd"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "ملی ہوئی رقم ٹرام کے ٹکٹ سے بھی کم تھی۔",
+          "speaker": "kollwitz",
+          "set": "gen: Berlin street outside municipal welfare office, grey cold November, cobblestone",
+          "camera": "close:kollwitz",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "old",
+              "x": 0.5,
+              "pose": "look",
+              "face": "sad",
+              "hold": "banknote"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "Tram: 150M Marks",
+              "on": {
+                "x": 0.7,
+                "y": 0.3
+              },
+              "at": "ٹکٹ"
+            }
+          ],
+          "music": "sad"
+        },
+        {
+          "say": "غصے میں بھوکے ہجوم نے دکانیں لوٹ لیں۔",
+          "speaker": "narrator",
+          "set": "gen: ransacked Berlin grocery storefront broken glass on pavement",
+          "camera": "wide",
+          "cast": [],
+          "items": [
+            {
+              "kind": "big",
+              "text": "1,000+ ARRESTS",
+              "at": "لوٹ"
+            }
+          ],
+          "mood": "danger",
+          "fx": [
+            "smoke"
+          ],
+          "sfx": [
+            "alarm"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "تیرہ نومبر، پوٹسڈامر پلاٹز پر سارا کیش فیل ہو گیا۔",
+          "speaker": "narrator",
+          "type": "card",
+          "card": "2 DAYS TO COLLAPSE",
+          "sub": "Potsdamer Platz, 13 November 1923",
+          "set": "black",
+          "camera": "static",
+          "cast": [],
+          "sfx": [
+            "tick"
+          ],
+          "music": "danger",
+          "items": []
+        },
+        {
+          "say": "کنڈکٹر نے کاغذی نوٹ لینے سے صاف انکار کر دیا۔",
+          "speaker": "zweig",
+          "set": "gen: vintage Berlin streetcar tram door entrance, cobblestone street",
+          "camera": "close:zweig",
+          "cast": [
+            {
+              "who": "zweig",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "confused"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "NO CASH",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "انکار"
+            }
+          ],
+          "sfx": [
+            "hit"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "ٹکٹ کے بدلے صرف سوئیاں اور سگریٹ چل رہے تھے۔",
+          "speaker": "leo",
+          "set": "explainer",
+          "camera": "auto",
+          "cast": [
+            {
+              "who": "leo",
+              "pose": "point",
+              "face": "excited",
+              "x": 0.5
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "can",
+              "x": 0.3,
+              "y": 0.5,
+              "size": 0.15,
+              "anim": "pop",
+              "at": "سوئیاں"
+            },
+            {
+              "kind": "label",
+              "text": "BARTER ECONOMY",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "بدلے"
+            }
+          ],
+          "sfx": [
+            "pop"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "چودہ نومبر، سینٹرل بینک نے انتہا کر دی۔",
+          "speaker": "narrator",
+          "type": "card",
+          "card": "24 HOURS REMAINING",
+          "sub": "Reichsbank Berlin, 14 November 1923",
+          "set": "black",
+          "camera": "static",
+          "cast": [],
+          "sfx": [
+            "tick"
+          ],
+          "music": "danger",
+          "items": []
+        },
+        {
+          "say": "سو ٹریلین مارک کا ایک نیا نوٹ چھاپا گیا۔",
+          "speaker": "leo",
+          "set": "explainer",
+          "camera": "close:leo",
+          "cast": [
+            {
+              "who": "leo",
+              "pose": "hold",
+              "face": "shocked",
+              "hold": "banknote",
+              "x": 0.5
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "100,000,000,000,000"
+            }
+          ],
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "ایک انڈے کی قیمت پانچ سو ارب مارک ہو گئی!",
+          "speaker": "leo",
+          "set": "grocery",
+          "camera": "auto",
+          "cast": [
+            {
+              "who": "leo",
+              "pose": "scared",
+              "face": "sweating",
+              "x": 0.5
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "1 EGG = 500B",
+              "on": {
+                "x": 0.7,
+                "y": 0.4
+              },
+              "at": "انڈے",
+              "up": true
+            }
+          ],
+          "sfx": [
+            "ding"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "سترہ سو تیراسی مشینیں دن رات نوٹ چھاپ رہی تھیں۔",
+          "speaker": "narrator",
+          "set": "gen: massive 1920s German currency printing press hall towering machines paper rolls",
+          "camera": "wide",
+          "cast": [],
+          "items": [
+            {
+              "kind": "label",
+              "text": "1,783 PRESSES",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "مشینیں"
+            }
+          ],
+          "fx": [
+            "smoke"
+          ],
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "پندرہ نومبر، رات بارہ بجے ایک معجزہ ہوا۔",
+          "speaker": "narrator",
+          "type": "card",
+          "card": "MIDNIGHT: ZERO HOUR",
+          "sub": "Reich Chancellery, 15 November 1923",
+          "set": "black",
+          "camera": "static",
+          "cast": [],
+          "sfx": [
+            "bell"
+          ],
+          "music": "hope",
+          "items": []
+        },
+        {
+          "say": "کرنسی کمشنر ہجالمار شاکٹ نے پرانا مارک کینسل کر دیا۔",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "camera": "close:schacht",
+          "cast": [
+            {
+              "who": "schacht",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "HJALMAR SCHACHT",
+              "on": "schacht",
+              "at": "شاکٹ"
+            }
+          ],
+          "music": "hope"
+        },
+        {
+          "say": "ہماری نئی کرنسی کے پیچھے فیکٹریاں اور زمینیں ہوں گی۔",
+          "speaker": "schacht",
+          "set": "boardroom",
+          "camera": "close:schacht",
+          "cast": [
+            {
+              "who": "schacht",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "neutral",
+              "hold": "contract"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "RENTENMARK",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "کرنسی"
+            }
+          ],
+          "sfx": [
+            "pop"
+          ],
+          "music": "hope"
+        },
+        {
+          "say": "ایک جھٹکے میں بارہ زیروز کاٹ دیے گئے۔",
+          "speaker": "leo",
+          "set": "explainer",
+          "camera": "close:leo",
+          "cast": [
+            {
+              "who": "leo",
+              "pose": "point_up",
+              "face": "excited",
+              "x": 0.5
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "CUT 12 ZEROS",
+              "at": "زیروز"
+            }
+          ],
+          "sfx": [
+            "hit"
+          ],
+          "music": "hope"
+        },
+        {
+          "say": "ایک ٹریلین پرانے مارک کا بدلہ صرف ایک رینٹن مارک!",
+          "speaker": "leo",
+          "set": "paper",
+          "camera": "static",
+          "cast": [],
+          "full": {
+            "kind": "list",
+            "title": "THE RESET RATE",
+            "items": [
+              "Old: 1,000,000,000,000 Marks",
+              "New: 1 Rentenmark",
+              "Inflation: Stopped overnight"
+            ],
+            "highlight": "1"
+          },
+          "items": [
+            {
+              "kind": "label",
+              "text": "1 TRILLION = 1",
+              "on": {
+                "x": 0.5,
+                "y": 0.8
+              },
+              "at": "ایک"
+            }
+          ],
+          "sfx": [
+            "ding"
+          ],
+          "music": "hope"
+        },
+        {
+          "say": "اگلی صبح مارکیٹ میں قیمتیں بالکل رک گئیں۔",
+          "speaker": "narrator",
+          "set": "grocery",
+          "camera": "wide",
+          "cast": [
+            {
+              "who": "zweig",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "smile",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "BREAD: FIXED",
+              "on": {
+                "x": 0.7,
+                "y": 0.3
+              },
+              "at": "قیمتیں"
+            }
+          ],
+          "music": "hope"
+        },
+        {
+          "say": "تو پھر پچھلی ویڈیو کا سوال: اصل دولت کہاں گئی؟",
+          "speaker": "leo",
+          "set": "explainer",
+          "camera": "close:leo",
+          "cast": [
+            {
+              "who": "leo",
+              "pose": "think",
+              "face": "thinking",
+              "x": 0.5
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "REAL LESSON",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "سوال"
+            }
+          ],
+          "music": "calm"
+        },
+        {
+          "say": "پیسے کی اصل طاقت چھپے ہوئے نمبرز میں نہیں ہوتی۔",
+          "speaker": "leo",
+          "set": "explainer",
+          "camera": "auto",
+          "cast": [
+            {
+              "who": "leo",
+              "pose": "explain",
+              "face": "neutral",
+              "x": 0.5
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "TRUST = VALUE",
+              "at": "طاقت"
+            }
+          ],
+          "music": "calm"
+        },
+        {
+          "say": "جب مارکیٹ کا بھروسہ ٹوٹ جائے، تو کاغذ زیرو بن جاتا ہے۔",
+          "speaker": "leo",
+          "set": "explainer",
+          "camera": "close:leo",
+          "cast": [
+            {
+              "who": "leo",
+              "pose": "point",
+              "face": "neutral",
+              "x": 0.5
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "PAPER = ZERO",
+              "on": {
+                "x": 0.5,
+                "y": 0.3
+              },
+              "at": "زیرو"
+            }
+          ],
+          "sfx": [
+            "hit"
+          ],
+          "music": "calm"
+        },
+        {
+          "say": "آپ ہوتے تو کیا کرتے؟ کمنٹ میں بتائیں۔",
+          "text": "Aap kya karte?",
+          "sub": "Comment mein batayein",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ],
+          "items": []
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "Jab 10,000 Mark ki insurance policy se ek daak ticket bhi na mil saka! Germany hyperinflation ka aakhri sach.",
+    "hashtags": [
+      "hyperinflation",
+      "moneytok",
+      "personalfinance",
+      "history",
+      "economics"
+    ],
+    "hook_text": "99.9999999999% LOSS",
+    "yt_title": "How Germany Erased 12 Zeros Overnight (1923)",
+    "next": "Series complete!"
+  },
+  "thumbnail": {
+    "text": "CUT 12 ZEROS",
+    "who": "leo",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "Jab Paisa Kagaz Ban Gaya Part 2: Germany 1923 Hyperinflation Ending",
+    "tags": [
+      "german hyperinflation",
+      "weimar republic",
+      "rentenmark",
+      "hjalmar schacht",
+      "money printing",
+      "inflation explainer",
+      "urdu finance",
+      "economics history",
+      "potsdamer platz",
+      "reichsbank"
+    ]
+  },
+  "made_by": "tiktok-writer",
+  "show": "MONEY TALK",
+  "headline": "99.9999999999% LOSS"
+}

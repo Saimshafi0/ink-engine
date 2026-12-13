@@ -1,0 +1,925 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "explainer",
+  "title": "Jab Paisa Kagaz Ban Gaya - Part 1",
+  "topic": "How Inflation Works and Causes Purchasing Power to Decline",
+  "part": 1,
+  "parts": 2,
+  "series": "Jab Paisa Kagaz Ban Gaya",
+  "music": "calm",
+  "structure": "countdown",
+  "hook_style": "a tiny detail that turns out to matter",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.05,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "lang": "ur",
+  "captions": false,
+  "voice_provider": "g",
+  "cast": {
+    "schacht": {
+      "name": "Hjalmar Schacht",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "pale",
+        "hair": "short parted",
+        "hair_color": "dark blonde",
+        "glasses": "round rimless",
+        "facial": "clean shaven",
+        "build": "slim",
+        "outfit": "formal high stiff collar suit",
+        "color": "dark grey",
+        "color2": "white",
+        "tie": "black necktie",
+        "hat": "none"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "historical banker",
+      "kokoro": "am_michael"
+    },
+    "zweig": {
+      "name": "Stefan Zweig",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "neatly combed slicked",
+        "hair_color": "dark brown",
+        "glasses": "none",
+        "facial": "neat small mustache",
+        "build": "average",
+        "outfit": "tailored tweed overcoat",
+        "color": "brown",
+        "color2": "cream",
+        "tie": "dark bow tie",
+        "hat": "fedora"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Algenib",
+      "style": "literary observer",
+      "kokoro": "am_adam"
+    },
+    "kollwitz": {
+      "name": "Käthe Kollwitz",
+      "look": {
+        "female": true,
+        "age": "old",
+        "skin": "fair",
+        "hair": "pulled back bun",
+        "hair_color": "grey",
+        "glasses": "small round glasses",
+        "facial": "tired lined face",
+        "build": "slender",
+        "outfit": "heavy woolen shawl and dark dress",
+        "color": "charcoal",
+        "color2": "black",
+        "tie": "none",
+        "hat": "none"
+      },
+      "ages": {},
+      "gender": "female",
+      "voice": "g:Aoede",
+      "style": "somber artist",
+      "kokoro": "af_heart"
+    },
+    "leo": {
+      "name": "Ali",
+      "gender": "male",
+      "voice": "g:Charon",
+      "kokoro": "am_puck",
+      "speed": 1.05,
+      "style": "upbeat money nerd who tells the story with energy and real numbers",
+      "look": {
+        "skin": "light",
+        "hair": "curly",
+        "hair_color": "brown",
+        "glasses": "round",
+        "facial": "beard",
+        "outfit": "shirt",
+        "color": "orange",
+        "hat": "headphones",
+        "hat_color": "#2d2d33"
+      },
+      "ages": {}
+    }
+  },
+  "chapters": [
+    {
+      "title": "The 428 Billion Bread",
+      "shots": [
+        {
+          "say": "ایک روٹی چار سو اٹھائیس ارب مارکس کی مل رہی تھی۔",
+          "speaker": "narrator",
+          "set": "gen: 1923 Berlin street outside German bakery shop window with blackboard price",
+          "sign": "BÄCKEREI",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "adult",
+              "x": 0.45,
+              "pose": "scared",
+              "face": "shocked",
+              "hold": "coin_bag"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "BREAD FOR 428 BILLION",
+              "at": "روٹی"
+            },
+            {
+              "kind": "price",
+              "text": "428,000,000,000 M",
+              "on": {
+                "x": 0.72,
+                "y": 0.35
+              },
+              "up": true,
+              "at": "ارب"
+            }
+          ],
+          "camera": "push",
+          "mood": "danger",
+          "sfx": [
+            "boom"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "یہ کوئی فکشن نہیں، برلن انیس سو تیئیس کا سچ ہے۔",
+          "speaker": "leo",
+          "set": "podcast_warm",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "BERLIN 1923",
+              "on": "leo",
+              "at": "تیئیس"
+            }
+          ],
+          "camera": "close:leo",
+          "mood": "normal",
+          "music": "tension"
+        },
+        {
+          "say": "انفلیشن کا مطلب چیزیں ختم ہونا نہیں ہوتا۔",
+          "speaker": "leo",
+          "set": "explainer",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.35,
+              "pose": "point",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "WHAT IS INFLATION?",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "انفلیشن"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "بلکہ کرنسی اتنی چھپتی ہے کہ اس کی ویلیو زیرو ہو جائے۔",
+          "speaker": "leo",
+          "set": "explainer",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.35,
+              "pose": "explain",
+              "face": "worried"
+            }
+          ],
+          "full": {
+            "kind": "chart",
+            "title": "GERMAN MARK VALUE",
+            "series": [
+              {
+                "name": "Purchasing Power",
+                "values": [
+                  100,
+                  45,
+                  12,
+                  1,
+                  0
+                ],
+                "end_label": "ZERO"
+              }
+            ],
+            "labels": [
+              "1920",
+              "1921",
+              "1922",
+              "Oct 1923",
+              "Nov 1923"
+            ]
+          },
+          "camera": "crash",
+          "mood": "danger",
+          "sfx": [
+            "whoosh"
+          ],
+          "items": []
+        },
+        {
+          "say": "اگر نوٹ زیادہ چھاپنے سے دولت نہیں بنتی، تو سیونگز کہاں گئیں؟",
+          "speaker": "leo",
+          "set": "podcast_warm",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "confused"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "WHERE DID SAVINGS GO?",
+              "at": "سیونگز"
+            }
+          ],
+          "camera": "close:leo",
+          "mood": "tension",
+          "sfx": [
+            "tick"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Cartons of Cash",
+      "shots": [
+        {
+          "say": "",
+          "speaker": "narrator",
+          "type": "card",
+          "card": "OCTOBER 15, 1923",
+          "sub": "Siemensstadt, Berlin",
+          "camera": "static",
+          "sfx": [
+            "door"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "پندرہ اکتوبر، صبح کے ٹھیک آٹھ بجے۔",
+          "speaker": "narrator",
+          "set": "factory_floor",
+          "sign": "SIEMENS",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "look",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "clock",
+              "x": 0.8,
+              "y": 0.25,
+              "at": "آٹھ"
+            },
+            {
+              "kind": "calendar",
+              "text": "15 OCT 1923",
+              "on": {
+                "x": 0.2,
+                "y": 0.25
+              },
+              "at": "اکتوبر"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal"
+        },
+        {
+          "say": "فیکٹری پے ماسٹر نے لفافے چھوڑ کر گتے کے ڈبے اٹھا لیے۔",
+          "speaker": "narrator",
+          "set": "factory_floor",
+          "sign": "SIEMENS PAY OFFICE",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "adult",
+              "x": 0.45,
+              "pose": "carry",
+              "face": "sweating",
+              "hold": "crates"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "CARDBOARD CARTONS",
+              "on": "kollwitz",
+              "at": "ڈبے"
+            }
+          ],
+          "camera": "push",
+          "mood": "normal",
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "اربوں مارکس کے بنڈل اتنے موٹے تھے کہ لفافہ پھٹ جاتا تھا۔",
+          "speaker": "narrator",
+          "set": "factory_floor",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "give",
+              "face": "worried",
+              "hold": "money_stack"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "BILLION MARK BUNDLES",
+              "on": {
+                "x": 0.5,
+                "y": 0.2
+              },
+              "at": "بنڈل"
+            }
+          ],
+          "camera": "close:kollwitz",
+          "mood": "tension"
+        },
+        {
+          "say": "لوگ تنخواہ گننے کے بجائے وزن کر رہے تھے۔",
+          "speaker": "leo",
+          "set": "podcast_warm",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "WEIGHING CASH",
+              "at": "وزن"
+            }
+          ],
+          "camera": "close:leo",
+          "mood": "normal",
+          "sfx": [
+            "pop"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "The Midday Race",
+      "shots": [
+        {
+          "say": "",
+          "speaker": "narrator",
+          "type": "card",
+          "card": "OCTOBER 20, 1923",
+          "sub": "AEG Turbine Factory, Berlin",
+          "camera": "static",
+          "sfx": [
+            "alarm"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "بیس اکتوبر کو فیکٹری میں ایمرجنسی بریک دی گئی۔",
+          "speaker": "narrator",
+          "set": "factory_exterior",
+          "sign": "AEG TURBINENFABRIK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "run",
+              "face": "sweating",
+              "hold": "sack",
+              "do": "walk_to:0.6"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "1 HOUR EMERGENCY LEAVE",
+              "on": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "at": "بریک"
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "sfx": [
+            "alarm",
+            "footsteps"
+          ]
+        },
+        {
+          "say": "ورکرز گیٹ کی طرف دیوانہ وار بھاگے۔",
+          "speaker": "narrator",
+          "set": "factory_exterior",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "adult",
+              "x": 0.55,
+              "pose": "run",
+              "face": "scared",
+              "hold": "bag"
+            }
+          ],
+          "camera": "crash",
+          "mood": "danger",
+          "fx": [
+            "shake"
+          ],
+          "sfx": [
+            "crowd"
+          ],
+          "items": []
+        },
+        {
+          "say": "باہر فیملیز کپڑوں کے تھیلے لے کر کھڑی تھیں۔",
+          "speaker": "narrator",
+          "set": "factory_exterior",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "adult",
+              "x": 0.35,
+              "pose": "give",
+              "face": "worried",
+              "hold": "money_stack"
+            },
+            {
+              "who": "schacht",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "carry",
+              "face": "scared",
+              "hold": "sack"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "LAUNDRY BAGS FOR MONEY",
+              "on": "schacht",
+              "at": "تھیلے"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "danger"
+        },
+        {
+          "say": "کیونکہ شام تک یہ کیش آدھا بیکار ہو چکا ہوتا!",
+          "speaker": "leo",
+          "set": "podcast_warm",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "VALUE DROPS HOURLY",
+              "on": {
+                "x": 0.7,
+                "y": 0.3
+              },
+              "up": false,
+              "at": "بیکار"
+            }
+          ],
+          "camera": "close:leo",
+          "mood": "tension",
+          "sfx": [
+            "riser"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wiping The Zeros",
+      "shots": [
+        {
+          "say": "",
+          "speaker": "narrator",
+          "type": "card",
+          "card": "OCTOBER 22, 1923",
+          "sub": "Wittenbergplatz Market, Berlin",
+          "camera": "static",
+          "sfx": [
+            "crowd"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "وائس دوپہر بارہ بجے وٹن برگ پلاٹز مارکیٹ پہنچی۔",
+          "speaker": "narrator",
+          "set": "market_hall",
+          "sign": "WITTENBERGPLATZ MARKT",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "walk",
+              "face": "worried",
+              "hold": "shopping_bag"
+            }
+          ],
+          "camera": "pan_left",
+          "mood": "tension",
+          "items": []
+        },
+        {
+          "say": "دکاندار ہر گھنٹے بعد گیلے کپڑے سے قیمت مٹاتے تھے۔",
+          "speaker": "narrator",
+          "set": "market_hall",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "adult",
+              "x": 0.35,
+              "pose": "look",
+              "face": "shocked"
+            },
+            {
+              "who": "schacht",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "point",
+              "face": "sweating",
+              "hold": "cloth"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "ADDING ZEROES",
+              "at": "مٹاتے"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "tension",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "اور بورڈ پر مزید تین صفر لکھ دیتے۔",
+          "speaker": "narrator",
+          "set": "market_hall",
+          "time": "day",
+          "cast": [
+            {
+              "who": "schacht",
+              "age": "adult",
+              "x": 0.6,
+              "pose": "explain",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "+ 000",
+              "on": {
+                "x": 0.4,
+                "y": 0.35
+              },
+              "up": true,
+              "at": "صفر"
+            }
+          ],
+          "camera": "close:schacht",
+          "mood": "tension",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "ایک گھنٹے کی تاخیر کا مطلب بھوکا پیٹ تھا!",
+          "speaker": "kollwitz",
+          "set": "market_hall",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kollwitz",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "sad",
+              "hold": "money"
+            }
+          ],
+          "camera": "close:kollwitz",
+          "mood": "sad",
+          "music": "sad",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "Pay Before You Eat",
+      "shots": [
+        {
+          "say": "",
+          "speaker": "narrator",
+          "type": "card",
+          "card": "OCTOBER 24, 1923",
+          "sub": "Café Bauer, Unter den Linden",
+          "camera": "static",
+          "sfx": [
+            "bell"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "چوبیس اکتوبر کو کیفے باور میں مینیو کارڈز سے ریٹس غائب ہو گئے۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "sign": "CAFÉ BAUER",
+          "time": "day",
+          "cast": [
+            {
+              "who": "zweig",
+              "age": "adult",
+              "x": 0.45,
+              "pose": "sit",
+              "face": "confused",
+              "hold": "menu"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "NO PRICES ON MENU",
+              "on": "zweig",
+              "at": "غائب"
+            }
+          ],
+          "camera": "push",
+          "mood": "normal"
+        },
+        {
+          "say": "ویٹر ہر ٹیبل پر جا کر گھنٹے کا نیا ملٹی پلائر بتاتا۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "time": "day",
+          "cast": [
+            {
+              "who": "zweig",
+              "age": "adult",
+              "x": 0.35,
+              "pose": "sit",
+              "face": "shocked"
+            },
+            {
+              "who": "schacht",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "explain",
+              "face": "neutral",
+              "hold": "document"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "MULTIPLIER x10",
+              "on": {
+                "x": 0.65,
+                "y": 0.25
+              },
+              "up": true,
+              "at": "ملٹی پلائر"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "tension",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "جو کھانا کچن سے نکلا نہیں، گاہک کو اس کے پیسے پہلے دینے پڑتے۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "time": "day",
+          "cast": [
+            {
+              "who": "zweig",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "give",
+              "face": "worried",
+              "hold": "money_stack"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "PAY BEFORE COOKING",
+              "on": {
+                "x": 0.5,
+                "y": 0.25
+              },
+              "at": "پہلے"
+            }
+          ],
+          "camera": "close:zweig",
+          "mood": "tension"
+        },
+        {
+          "say": "ورنہ کافی پیتے پیتے اس کی قیمت ڈبل ہو جاتی!",
+          "speaker": "zweig",
+          "set": "diner",
+          "time": "day",
+          "cast": [
+            {
+              "who": "zweig",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "hold",
+              "face": "shocked",
+              "hold": "cup"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "2X PRICE IN 30 MIN",
+              "on": {
+                "x": 0.75,
+                "y": 0.3
+              },
+              "up": true,
+              "at": "ڈبل"
+            }
+          ],
+          "camera": "close:zweig",
+          "mood": "tension",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "جب ایک انشورنس پالیسی سے ماچس بھی نہ خریدی جا سکی، تو عوام سڑکوں پر آ گئی۔",
+          "speaker": "leo",
+          "set": "podcast_warm",
+          "sign": "MONEY TALK",
+          "time": "day",
+          "cast": [
+            {
+              "who": "leo",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "NOT EVEN A MATCHBOX",
+              "at": "ماچس"
+            }
+          ],
+          "camera": "close:leo",
+          "mood": "danger",
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "اگلا حصہ چاہیے؟ کمنٹ میں لکھیں۔",
+          "text": "PART 2?",
+          "sub": "Comment karein",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ],
+          "items": []
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "Jab 428 arab marks ki sirf aik roti milti thi. German hyperinflation 1923 ka khaufnak sach!",
+    "hashtags": [
+      "moneytok",
+      "inflation",
+      "historyfacts",
+      "pakistanifinance"
+    ],
+    "hook_text": "BREAD FOR 428 BILLION",
+    "yt_title": "When Money Became Scrap Paper: 1923 German Inflation (Part 1)",
+    "next": "How life savings vanished and 1 trillion paper marks became 1 Rentenmark"
+  },
+  "thumbnail": {
+    "text": "428 BILLION BREAD",
+    "who": "kollwitz",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "Jab Paisa Kagaz Ban Gaya: 1923 Weimar Hyperinflation Explained Part 1",
+    "tags": [
+      "hyperinflation 1923",
+      "german mark crash",
+      "money talk urdu",
+      "weimar republic",
+      "currency crisis",
+      "economics urdu",
+      "inflation explained",
+      "berlin 1923",
+      "paisa kagaz ban gaya",
+      "financial history"
+    ]
+  },
+  "made_by": "tiktok-writer",
+  "show": "MONEY TALK",
+  "headline": "BREAD FOR 428 BILLION"
+}
