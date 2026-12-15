@@ -1,0 +1,661 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "story",
+  "title": "McDonald's Ka Asal Business - Part 1",
+  "topic": "How McDonald's operates as a real estate company through its franchise business model",
+  "part": 1,
+  "parts": 2,
+  "series": "McDonald's Ka Asal Business",
+  "music": "hope",
+  "structure": "what_if",
+  "hook_style": "a question the viewer can't answer",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.05,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "lang": "ur",
+  "captions": false,
+  "voice_provider": "g",
+  "cast": {
+    "kroc": {
+      "name": "Ray Kroc",
+      "look": {
+        "female": false,
+        "age": "old",
+        "skin": "fair",
+        "hair": "receding",
+        "hair_color": "grey",
+        "glasses": "round",
+        "facial": "clean",
+        "build": "average",
+        "outfit": "formal",
+        "color": "brown",
+        "color2": "white",
+        "tie": "striped"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "ambitious, stressed salesman",
+      "kokoro": "am_michael"
+    },
+    "sonneborn": {
+      "name": "Harry Sonneborn",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "neat",
+        "hair_color": "dark",
+        "glasses": "square",
+        "facial": "clean",
+        "build": "chubby",
+        "outfit": "formal",
+        "color": "grey",
+        "color2": "white",
+        "tie": "navy"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Orus",
+      "style": "calm, analytical financial mastermind",
+      "kokoro": "am_adam"
+    }
+  },
+  "chapters": [
+    {
+      "title": "The Burger Trap",
+      "shots": [
+        {
+          "say": "کیا میکڈونلڈز واقعی برگر بیچ کر ارب پتی بنا؟",
+          "speaker": "narrator",
+          "set": "diner",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "think",
+              "face": "confused"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "NOT A BURGER COMPANY"
+            }
+          ],
+          "camera": "close:kroc",
+          "music": "tension"
+        },
+        {
+          "say": "انیس سو چوّن میں رے کراک کیلیفورنیا پہنچے۔",
+          "speaker": "narrator",
+          "set": "fast_food",
+          "sign": "MCDONALD'S HAMBURGERS",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.45,
+              "pose": "walk",
+              "face": "shocked"
+            }
+          ],
+          "head": "1954 CALIFORNIA",
+          "camera": "wide",
+          "sfx": [
+            "whoosh"
+          ],
+          "items": []
+        },
+        {
+          "say": "وہاں پندرہ سینٹ کا برگر سیکنڈوں میں بک رہا تھا۔",
+          "speaker": "narrator",
+          "set": "fast_food",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "present",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "cheeseburger",
+              "x": 0.3,
+              "y": 0.5,
+              "size": 0.15,
+              "anim": "pop"
+            },
+            {
+              "kind": "price",
+              "text": "$0.15 BURGER",
+              "at": "سینٹ"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "میکڈونلڈ برادرز کے پاس زبردست اسمبلی لائن سسٹم تھا۔",
+          "speaker": "narrator",
+          "set": "kitchen",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.55,
+              "pose": "point",
+              "face": "smug"
+            }
+          ],
+          "head": "SPEEDEE SYSTEM",
+          "camera": "auto",
+          "items": []
+        },
+        {
+          "say": "کراک نے کہا، میں اسے پوری دنیا میں پھیلاؤں گا۔",
+          "speaker": "kroc",
+          "set": "office",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "flex",
+              "face": "excited"
+            }
+          ],
+          "camera": "close:kroc",
+          "music": "hope",
+          "items": []
+        },
+        {
+          "say": "انیس سو پچپن میں ایک پارٹنرشپ ڈیل سائن ہوئی۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.45,
+              "pose": "hold",
+              "hold": "signed_contract",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "MARCH 1955",
+              "at": "پچپن"
+            }
+          ],
+          "camera": "push"
+        },
+        {
+          "say": "نئی برانچ کی فیس صرف نو سو پچاس ڈالر تھی۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "give",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$950 FEE",
+              "at": "ڈالر"
+            }
+          ],
+          "camera": "close:kroc"
+        },
+        {
+          "say": "مگر یہ ڈیل کراک کی سب سے بڑی غلطی بن گئی۔",
+          "speaker": "narrator",
+          "full": {
+            "kind": "document",
+            "title": "FRANCHISE AGREEMENT",
+            "lines": [
+              "ROYALTY: 1.9% SALES",
+              "BROTHERS CUT: 0.5%",
+              "RAY KROC SHARE: 1.4%"
+            ],
+            "signature": "MCDONALD BROS"
+          },
+          "camera": "static",
+          "sfx": [
+            "hit"
+          ],
+          "music": "danger",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "سیلز پر ٹوٹل رائلٹی صرف ایک اعشاریہ نو فیصد تھی۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "think",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "1.9% TOTAL ROYALTY"
+            }
+          ],
+          "camera": "close:kroc"
+        },
+        {
+          "say": "ادھا فیصد بھائی لے جاتے، کراک کو ملتا معمولی شیئر۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "KROC CUT: 1.4%",
+              "at": "شیئر"
+            }
+          ],
+          "camera": "auto"
+        },
+        {
+          "say": "صرف ایک اعشاریہ چار فیصد سے دفتر کا کرایہ نہیں نکلتا تھا۔",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "sweating"
+            }
+          ],
+          "head": "CASH BLEEDING",
+          "camera": "push",
+          "items": []
+        },
+        {
+          "say": "اگر کراک نے یہ ڈیل نہ بدلی ہوتی، تو دیوالیہ ہو جاتے۔",
+          "speaker": "narrator",
+          "full": {
+            "kind": "chart",
+            "title": "KROC CASH BALANCE",
+            "series": [
+              {
+                "name": "Cash",
+                "values": [
+                  5000,
+                  3200,
+                  1100,
+                  400,
+                  -2500
+                ],
+                "end_label": "BANKRUPT"
+              }
+            ],
+            "labels": [
+              "1955",
+              "1956",
+              "1957",
+              "1958",
+              "1959"
+            ]
+          },
+          "camera": "static",
+          "sfx": [
+            "boom"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "ہم ہر مہینے لاکھوں برگر بیچ کر قرض میں ڈوب رہے ہیں۔",
+          "speaker": "kroc",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "angry"
+            }
+          ],
+          "camera": "close:kroc",
+          "music": "tension",
+          "items": []
+        },
+        {
+          "say": "نومبر انیس سو پچپن میں، شکاگو دفتر میں ایک شخص داخل ہوا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.35,
+              "pose": "sit",
+              "face": "confused"
+            },
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "walk",
+              "do": "enter_right",
+              "face": "smug"
+            }
+          ],
+          "head": "CHICAGO 1955",
+          "camera": "two_shot",
+          "sfx": [
+            "door"
+          ],
+          "items": []
+        },
+        {
+          "say": "یہ تھے سابق فائنانس وائس پریزیڈنٹ ہیری سونے بورن۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "present",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "HARRY SONNEBORN",
+              "on": "sonneborn"
+            }
+          ],
+          "camera": "close:sonneborn"
+        },
+        {
+          "say": "سونے بورن نے اکاؤنٹس دیکھ کر کراک کو سیدھا دیکھا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "think",
+              "face": "smug"
+            }
+          ],
+          "camera": "push",
+          "items": []
+        },
+        {
+          "say": "رے، تم غلط سوچ رہے ہو، تم فوڈ بزنس میں نہیں ہو۔",
+          "speaker": "sonneborn",
+          "set": "office",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "smug"
+            }
+          ],
+          "camera": "close:sonneborn",
+          "music": "calm",
+          "items": []
+        },
+        {
+          "say": "تم اصل میں رئیل اسٹیٹ کے بزنس میں ہو!",
+          "speaker": "sonneborn",
+          "set": "office",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "flex",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "REAL ESTATE BUSINESS"
+            }
+          ],
+          "camera": "close:sonneborn",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "کراک نے حیرت سے پوچھا، رئیل اسٹیٹ کیسے؟",
+          "speaker": "narrator",
+          "set": "office",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "shocked"
+            }
+          ],
+          "camera": "close:kroc",
+          "items": []
+        },
+        {
+          "say": "سونے بورن نے فرینچائز رئیلٹی کارپوریشن کی بنیاد رکھی۔",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "present",
+              "face": "happy"
+            },
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.35,
+              "pose": "think",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "FRANCHISE REALTY CORP",
+              "at": "کارپوریشن"
+            }
+          ],
+          "head": "NEW COMPANY 1956",
+          "camera": "two_shot"
+        },
+        {
+          "say": "پلان یہ تھا کہ میکڈونلڈز زمین خود بیس سال کے لیے لیز پر لے گا۔",
+          "speaker": "narrator",
+          "set": "street",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "building",
+              "x": 0.2,
+              "y": 0.45,
+              "size": 0.25,
+              "anim": "pop"
+            },
+            {
+              "kind": "label",
+              "text": "20 YEAR GROUND LEASE",
+              "at": "لیز"
+            }
+          ],
+          "head": "THE LAND MASTER",
+          "camera": "wide"
+        },
+        {
+          "say": "پھر وہی زمین آگے فرینچائزی کو منافع پر سب لیز کرے گا۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "hold",
+              "hold": "cash_stack",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "+40% SUBLEASE RENT",
+              "up": true,
+              "at": "منافع"
+            }
+          ],
+          "camera": "close:kroc"
+        },
+        {
+          "say": "برگر صرف اس لیے بیچا جاتا ہے تاکہ کرایہ دار ہمیں کرایہ دے سکے۔",
+          "speaker": "sonneborn",
+          "set": "boss_office",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "smug"
+            }
+          ],
+          "camera": "close:sonneborn",
+          "items": []
+        },
+        {
+          "say": "سونے بورن کے اس فارمولے نے آگے کیا دھماکا کیا؟",
+          "speaker": "narrator",
+          "set": "black",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.35,
+              "pose": "stand",
+              "face": "shocked"
+            },
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "PART 2: THE REAL BILLIONS"
+            }
+          ],
+          "camera": "two_shot",
+          "music": "danger"
+        },
+        {
+          "say": "اگلا حصہ چاہیے؟ کمنٹ میں لکھیں۔",
+          "text": "PART 2?",
+          "sub": "Comment karein",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ],
+          "items": []
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "McDonald's burgers se nahi, zameen se arbon dollar kamata hai! Dekhein Ray Kroc aur Sonneborn ka secret plan.",
+    "hashtags": [
+      "#McDonalds",
+      "#BusinessSecrets",
+      "#RealEstate",
+      "#RayKroc",
+      "#MoneyTalkUrdu"
+    ],
+    "hook_text": "NOT A BURGER COMPANY",
+    "yt_title": "How McDonald's Secretly Became a Real Estate Giant (Part 1)",
+    "next": "Harry Sonneborn's percentage rent clause and the $2.7M buyout"
+  },
+  "thumbnail": {
+    "text": "BURGER SECRET",
+    "who": "kroc",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "McDonald's Ka Asal Business Model Urdu - Part 1",
+    "tags": [
+      "mcdonalds",
+      "ray kroc",
+      "harry sonneborn",
+      "business model",
+      "real estate",
+      "money talk urdu",
+      "pakistan finance",
+      "franchise model",
+      "burger business",
+      "case study"
+    ]
+  },
+  "made_by": "tiktok-writer",
+  "show": "MONEY TALK",
+  "headline": "NOT A BURGER COMPANY"
+}

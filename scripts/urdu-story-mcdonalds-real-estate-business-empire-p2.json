@@ -1,0 +1,658 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "story",
+  "title": "McDonald's Ka Asal Business (Part 2)",
+  "topic": "How McDonald's operates as a real estate company through its franchise business model",
+  "part": 2,
+  "parts": 2,
+  "series": "McDonald's Ka Asal Business",
+  "music": "hope",
+  "structure": "what_if",
+  "hook_style": "a question the viewer can't answer",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.05,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "lang": "ur",
+  "captions": false,
+  "voice_provider": "g",
+  "cast": {
+    "kroc": {
+      "name": "Ray Kroc",
+      "look": {
+        "female": false,
+        "age": "old",
+        "skin": "fair",
+        "hair": "receding",
+        "hair_color": "grey",
+        "glasses": "round",
+        "facial": "clean",
+        "build": "average",
+        "outfit": "formal",
+        "color": "brown",
+        "color2": "white",
+        "tie": "striped"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "ambitious, stressed salesman",
+      "kokoro": "am_michael"
+    },
+    "sonneborn": {
+      "name": "Harry Sonneborn",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "fair",
+        "hair": "neat",
+        "hair_color": "dark",
+        "glasses": "square",
+        "facial": "clean",
+        "build": "chubby",
+        "outfit": "formal",
+        "color": "grey",
+        "color2": "white",
+        "tie": "navy"
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Orus",
+      "style": "calm, analytical financial mastermind",
+      "kokoro": "am_adam"
+    }
+  },
+  "chapters": [
+    {
+      "title": "The Landlord Trap",
+      "shots": [
+        {
+          "say": "دنیا کا سب سے بڑا لینڈ لارڈ برگر کیوں بیچتا ہے؟",
+          "speaker": "narrator",
+          "set": "fast_food",
+          "sign": "MCDONALD'S",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "BURGER OR LANDLORD?"
+            }
+          ],
+          "camera": "close:kroc",
+          "music": "tension"
+        },
+        {
+          "say": "اگر کروک صرف رائلٹی پر رہتا، تو دیوالیہ ہو جاتا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "adult",
+              "x": 0.45,
+              "pose": "think",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "1.4% ROYALTY = BROKE",
+              "at": "دیوالیہ"
+            }
+          ],
+          "camera": "close:kroc",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "لیکن ہیری سونبرن نے ایک بالکل نیا فارمولا بنایا۔",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "present",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "HARRY SONNEBORN",
+              "at": "سونبرن"
+            }
+          ],
+          "camera": "close:sonneborn",
+          "music": "hope"
+        },
+        {
+          "say": "ہم فرنچائزی کو زمین بھی خود ہی کرائے پر دیں گے۔",
+          "speaker": "sonneborn",
+          "set": "boss_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "explain",
+              "face": "happy"
+            },
+            {
+              "who": "kroc",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "think",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "deed",
+              "x": 0.55,
+              "y": 0.5,
+              "size": 0.18,
+              "anim": "pop"
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "سونبرن نے معاہدے میں ایک خفیہ شق ڈال دی۔",
+          "speaker": "narrator",
+          "set": "office",
+          "time": "day",
+          "full": {
+            "kind": "document",
+            "title": "LEASE AGREEMENT",
+            "lines": [
+              "FIXED BASE RENT",
+              "OR 5% GROSS SALES",
+              "WHICHEVER IS HIGHER"
+            ],
+            "signature": "FRANCHISE REALTY"
+          },
+          "camera": "static",
+          "sfx": [
+            "pop"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "یا فکسڈ رینٹ، یا کُل سیلز کا پانچ فیصد۔",
+          "speaker": "narrator",
+          "set": "office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "5% GROSS SALES",
+              "at": "پانچ"
+            }
+          ],
+          "camera": "close:kroc"
+        },
+        {
+          "say": "یعنی جتنے زیادہ برگر بکیں، کرایہ اتنا ہی اوپر!",
+          "speaker": "narrator",
+          "set": "fast_food",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "celebrate",
+              "face": "laugh"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "burger",
+              "x": 0.25,
+              "y": 0.55,
+              "size": 0.18,
+              "anim": "pop"
+            },
+            {
+              "kind": "tag",
+              "text": "RENT RISES",
+              "up": true,
+              "at": "اوپر"
+            }
+          ],
+          "camera": "close:kroc",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "اس کے اوپر ہر آپریٹر سے دس ہزار ڈالر ڈپازٹ لیا۔",
+          "speaker": "narrator",
+          "set": "bank_lobby",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "give",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "price",
+              "text": "$10,000 DEPOSIT",
+              "at": "دس"
+            }
+          ],
+          "camera": "close:sonneborn"
+        },
+        {
+          "say": "اسی ایڈوانس کیش سے کمپنی نے اگلی زمینیں خریدیں۔",
+          "speaker": "narrator",
+          "set": "boardroom",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.35,
+              "pose": "point",
+              "face": "happy"
+            },
+            {
+              "who": "kroc",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "clap",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "money_stack",
+              "x": 0.5,
+              "y": 0.6,
+              "size": 0.2,
+              "anim": "pop"
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "ہیری، تم دنیا کے سب سے بڑے جینئس ہو!",
+          "speaker": "kroc",
+          "set": "boss_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "celebrate",
+              "face": "laugh"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "YOU ARE A GENIUS"
+            }
+          ],
+          "camera": "close:kroc"
+        }
+      ]
+    },
+    {
+      "title": "The $2.7 Million Buyout",
+      "shots": [
+        {
+          "say": "انیس سو اکسٹھ میں میکڈونلڈ برادرز تنگ آ گئے۔",
+          "speaker": "narrator",
+          "set": "diner",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "1961",
+              "at": "اکسٹھ"
+            }
+          ],
+          "camera": "close:kroc",
+          "music": "tension"
+        },
+        {
+          "say": "انہوں نے کہا، ستائیس لاکھ ڈالر کیش دو اور پورا برانڈ لے لو۔",
+          "speaker": "narrator",
+          "set": "hearing",
+          "time": "day",
+          "items": [
+            {
+              "kind": "price",
+              "text": "$2,700,000 CASH",
+              "at": "ستائیس"
+            }
+          ],
+          "camera": "static",
+          "sfx": [
+            "hit"
+          ],
+          "cast": []
+        },
+        {
+          "say": "کروک کے پاس کیش نہیں تھا، لیکن زمینیں موجود تھیں۔",
+          "speaker": "narrator",
+          "set": "wall_street_old",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "LAND AS COLLATERAL",
+              "at": "زمینیں"
+            }
+          ],
+          "camera": "close:sonneborn"
+        },
+        {
+          "say": "سونبرن نے وال اسٹریٹ سے ساری پراپرٹی پر لون اٹھا لیا۔",
+          "speaker": "narrator",
+          "set": "bank_exterior",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "present",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "check",
+              "x": 0.5,
+              "y": 0.45,
+              "size": 0.22,
+              "anim": "slide_left"
+            }
+          ],
+          "camera": "close:sonneborn",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "چیک کٹا، اور میکڈونلڈز ہمیشہ کے لیے رے کروک کا ہو گیا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "time": "day",
+          "full": {
+            "kind": "check",
+            "to": "MCDONALD BROTHERS",
+            "amount": "$2,700,000"
+          },
+          "camera": "static",
+          "sfx": [
+            "ding"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "ہمارا اصل بزنس فوڈ نہیں، بلکہ رئیل اسٹیٹ ہے!",
+          "speaker": "sonneborn",
+          "set": "boss_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "REAL ESTATE BUSINESS"
+            }
+          ],
+          "camera": "close:sonneborn",
+          "music": "hope"
+        }
+      ]
+    },
+    {
+      "title": "The Rental Empire",
+      "shots": [
+        {
+          "say": "برگر صرف اس لیے بیچتے ہیں تاکہ لوگ کرایہ ادا کر سکیں۔",
+          "speaker": "sonneborn",
+          "set": "fast_food",
+          "time": "day",
+          "cast": [
+            {
+              "who": "sonneborn",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "explain",
+              "face": "smug"
+            },
+            {
+              "who": "kroc",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "sit",
+              "face": "laugh"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "cheeseburger",
+              "x": 0.55,
+              "y": 0.55,
+              "size": 0.16,
+              "anim": "pop"
+            }
+          ],
+          "camera": "two_shot"
+        },
+        {
+          "say": "آج دنیا بھر میں اکتالیس ہزار سے زیادہ ریسٹورنٹس ہیں۔",
+          "speaker": "narrator",
+          "set": "city_night",
+          "time": "night",
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "41,000+ LOCATIONS",
+              "at": "اکتالیس"
+            }
+          ],
+          "camera": "wide",
+          "sfx": [
+            "pop"
+          ],
+          "cast": []
+        },
+        {
+          "say": "اور کمپنی سالانہ نو ارب ڈالر صرف کرائے سے کماتی ہے۔",
+          "speaker": "narrator",
+          "set": "office_building",
+          "time": "day",
+          "items": [
+            {
+              "kind": "price",
+              "text": "$9 BILLION RENT",
+              "up": true,
+              "at": "نو"
+            }
+          ],
+          "camera": "wide",
+          "sfx": [
+            "ding"
+          ],
+          "cast": []
+        },
+        {
+          "say": "سٹور کا برگر بکے نہ بکے، ہیڈکوارٹر کو رینٹ ملتا رہے گا۔",
+          "speaker": "narrator",
+          "set": "drive_thru",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "hips",
+              "face": "smug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "GUARANTEED RENT",
+              "at": "رینٹ"
+            }
+          ],
+          "camera": "close:kroc"
+        },
+        {
+          "say": "آج تک میکڈونلڈز کا پچاسی فیصد منافع صرف رینٹ سے آتا ہے۔",
+          "speaker": "narrator",
+          "set": "boss_office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "kroc",
+              "age": "old",
+              "x": 0.5,
+              "pose": "celebrate",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "85% PROFIT FROM RENT"
+            }
+          ],
+          "camera": "close:kroc",
+          "sfx": [
+            "boom"
+          ],
+          "music": "epic"
+        },
+        {
+          "say": "آپ ہوتے تو کیا کرتے؟ کمنٹ میں بتائیں۔",
+          "text": "Aap kya karte?",
+          "sub": "Comment mein batayein",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ],
+          "items": []
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "McDonald's burgers nahi, asal mein zameen bechta hai! Dekhein Sonneborn ka master plan.",
+    "hashtags": [
+      "McDonaldsSecret",
+      "RealEstateEmpire",
+      "BusinessCaseStudy",
+      "MoneyTalk",
+      "UrduFacts"
+    ],
+    "hook_text": "THE ULTIMATE LANDLORD",
+    "yt_title": "McDonald's Ka Asal Business: 85% Profit Comes From RENT!",
+    "next": "Series complete"
+  },
+  "thumbnail": {
+    "text": "85% RENT PROFIT",
+    "who": "kroc",
+    "face": "smug"
+  },
+  "seo": {
+    "title": "McDonald's Real Estate Business Model Explained in Urdu",
+    "tags": [
+      "mcdonalds real estate",
+      "ray kroc business model",
+      "harry sonneborn",
+      "urdu finance",
+      "business strategy",
+      "rental income",
+      "mcdonalds history",
+      "how mcdonalds makes money",
+      "franchise model",
+      "money talk urdu"
+    ]
+  },
+  "made_by": "tiktok-writer",
+  "show": "MONEY TALK",
+  "headline": "THE ULTIMATE LANDLORD"
+}

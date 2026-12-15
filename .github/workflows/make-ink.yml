@@ -102,5 +102,5 @@ jobs:
         with:
           name: result
           path: output/result
-          retention-days: 3
+          retention-days: 14
           if-no-files-found: warn
