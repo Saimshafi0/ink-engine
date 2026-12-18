@@ -1,0 +1,4630 @@
+{
+  "format": "studio",
+  "title": "28 Men Trapped on Antarctic Ice for 497 Days | Urdu",
+  "topic": "Ernest Shackleton and the Endurance Antarctic expedition survival story",
+  "music": "calm",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "style": "Fast-paced, suspenseful, gritty documentary storytelling with natural Pakistani Urdu-English cadence.",
+    "speed": 1.05
+  },
+  "cast": {
+    "shackleton": {
+      "name": "Ernest Shackleton",
+      "look": {
+        "hair": "dark brown parted hair",
+        "face": "determined square jaw, intense piercing eyes, weathered skin",
+        "clothing": "heavy wool sailor sweater, thick fur-trimmed polar parka, leather sea boots"
+      },
+      "gender": "male",
+      "voice": "g:Orus",
+      "style": "Calm, deeply commanding, authoritative yet protective of his men.",
+      "ages": {},
+      "kokoro": "am_michael"
+    },
+    "worsley": {
+      "name": "Frank Worsley",
+      "look": {
+        "hair": "dark receding hair under a knitted watch cap",
+        "face": "sharp energetic eyes, windswept stubble",
+        "clothing": "naval pea coat, sextant around neck, fingerless wool gloves"
+      },
+      "gender": "male",
+      "voice": "g:Algenib",
+      "style": "Excitable, mathematically sharp, adventurous navigator.",
+      "ages": {},
+      "kokoro": "am_adam"
+    },
+    "mcnish": {
+      "name": "Harry 'Chippy' McNish",
+      "look": {
+        "hair": "scruffy grey hair and bushy grey mustache",
+        "face": "grizzled 50-year-old Scottish craftsman, skeptical squint",
+        "clothing": "patchwork woolen jacket, heavy carpenter apron, holding a wood saw"
+      },
+      "gender": "male",
+      "voice": "g:Iapetus",
+      "style": "Grumpy, outspoken, brilliantly practical Scottish carpenter.",
+      "ages": {},
+      "kokoro": "am_eric"
+    },
+    "blackborow": {
+      "name": "Perce Blackborow",
+      "look": {
+        "hair": "tousled dark hair",
+        "face": "boyish 18-year-old face, pale and frost-nipped cheeks",
+        "clothing": "oversized steward woolen jacket, oilskin trousers, bandaged left foot"
+      },
+      "ages": {
+        "young": {
+          "clothing": "ragged civilian clothes from hiding inside locker"
+        }
+      },
+      "gender": "male",
+      "voice": "g:Puck",
+      "style": "Youthful, earnest, terrified yet enduring severe pain with quiet grit.",
+      "kokoro": "am_liam"
+    },
+    "wild": {
+      "name": "Frank Wild",
+      "look": {
+        "hair": "receding sandy hair under balaclava",
+        "face": "lean, wiry, calm mustache, frost-bitten ears",
+        "clothing": "worn reindeer-skin smock, stained with seal oil and blubber soot"
+      },
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "Steady, unwavering second-in-command, reassuring and firm.",
+      "ages": {},
+      "kokoro": "am_onyx"
+    },
+    "crean": {
+      "name": "Tom Crean",
+      "look": {
+        "hair": "thick black hair, stubble",
+        "face": "rugged Irish heavyweight boxer frame, tough grin",
+        "clothing": "bulky Aran knit sweater, canvas windbreaker, smoking a short pipe"
+      },
+      "gender": "male",
+      "voice": "g:Zubenelgenubi",
+      "style": "Indomitable, dry Irish humor, physically unstoppable.",
+      "ages": {},
+      "kokoro": "am_fenrir"
+    }
+  },
+  "chapters": [
+    {
+      "title": "Challan Aur Stowaway",
+      "sub": "London to Weddell Sea, 1914",
+      "shots": [
+        {
+          "say": "نو مئی انیس سو سولہ۔ کھلا سمندر اور اسی فٹ اونچی طوفانی لہریں۔",
+          "say_en": "May 9, 1916. Open ocean and eighty-foot hurricane waves.",
+          "speaker": "narrator",
+          "set": "gen: tiny open wooden lifeboat tossed in violent frozen Southern Ocean waves hurricane storm",
+          "camera": "wide",
+          "mood": "danger",
+          "fx": [
+            "rain",
+            "shake"
+          ],
+          "music": "danger",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "hold",
+              "face": "worried"
+            },
+            {
+              "who": "worsley",
+              "x": 0.3,
+              "pose": "hold",
+              "face": "scared"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "MAY 9, 1916",
+              "at": "نو",
+              "x": 0.5,
+              "y": 0.15
+            },
+            {
+              "kind": "label",
+              "text": "80 FT WAVES",
+              "at": "اسی",
+              "x": 0.75,
+              "y": 0.28
+            }
+          ],
+          "sfx": [
+            "boom"
+          ]
+        },
+        {
+          "say": "صرف بائیس فٹ کی کھلی کشتی پر چھ بے بس انسان سوار تھے۔",
+          "say_en": "Six helpless men crammed into a tiny 22.5-foot open boat.",
+          "speaker": "narrator",
+          "set": "gen: tiny open wooden lifeboat tossed in violent frozen Southern Ocean waves hurricane storm",
+          "camera": "two_shot",
+          "mood": "danger",
+          "fx": [
+            "rain",
+            "shake"
+          ],
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.35,
+              "pose": "scared",
+              "face": "worried",
+              "hold": "cup"
+            },
+            {
+              "who": "mcnish",
+              "x": 0.65,
+              "pose": "dig",
+              "face": "scared",
+              "hold": "blade"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "BOAT: 22.5 FEET",
+              "at": "بائیس",
+              "x": 0.5,
+              "y": 0.2
+            }
+          ],
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "چھوٹے چاقوؤں سے وہ کشتی کی برف چھیل رہے تھے تاکہ کشتی ڈوب نہ جائے۔",
+          "say_en": "Chipping five inches of glaze ice with pocketknives to prevent capsizing.",
+          "speaker": "narrator",
+          "set": "gen: gunwales of small wooden boat coated in thick ice frozen spray",
+          "camera": "close:mcnish",
+          "mood": "cold",
+          "fx": [
+            "shake"
+          ],
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.5,
+              "pose": "dig",
+              "face": "worried",
+              "hold": "blade"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "5 INCH ICE",
+              "at": "برف",
+              "x": 0.5,
+              "y": 0.25
+            }
+          ],
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "آٹھ سو ناٹیکل میل دور تک کوئی مدد کا نام و نشان نہیں تھا۔",
+          "say_en": "Eight hundred nautical miles to the nearest outpost with zero hope.",
+          "speaker": "narrator",
+          "set": "gen: vast stormy freezing Southern Ocean under dark heavy clouds",
+          "camera": "pull",
+          "mood": "danger",
+          "items": [
+            {
+              "kind": "big",
+              "text": "800 NAUTICAL MILES",
+              "at": "آٹھ"
+            },
+            {
+              "kind": "stamp",
+              "text": "SURVIVAL ODDS: 0%",
+              "at": "مدد",
+              "x": 0.5,
+              "y": 0.7
+            }
+          ],
+          "music": "tension",
+          "cast": []
+        },
+        {
+          "say": "یہ تو آخری جنگ تھی۔ اصل تباہی چار سو ستانوے دن پہلے شروع ہوئی تھی۔",
+          "say_en": "This was their endgame. The nightmare began exactly 497 days earlier.",
+          "speaker": "narrator",
+          "set": "gen: antique sepia Antarctic map showing Weddell Sea route",
+          "camera": "push",
+          "mood": "flashback",
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "497 DAYS EARLIER",
+              "at": "چار"
+            }
+          ],
+          "music": "sad",
+          "sfx": [
+            "riser"
+          ],
+          "cast": []
+        },
+        {
+          "say": "جب ان کا عظیم بحری جہاز برف کے جبڑوں میں لکڑی کی طرح پس گیا تھا۔",
+          "say_en": "When their mighty ship was crushed like matchwood in polar pack ice.",
+          "speaker": "narrator",
+          "set": "gen: tall wooden three masted ship crushed sideways by giant blue white pack ice",
+          "camera": "wide",
+          "mood": "danger",
+          "fx": [
+            "snow",
+            "dust"
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "ship",
+              "x": 0.5,
+              "y": 0.5,
+              "size": 0.3
+            },
+            {
+              "kind": "stamp",
+              "text": "CRUSHED SHIP",
+              "at": "پس",
+              "x": 0.5,
+              "y": 0.2
+            }
+          ],
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "اٹھائیس مرد، زیرو ریڈیو اور برف کے سوا کچھ بھی نہیں۔",
+          "say_en": "Twenty-eight men, zero radios, and nothing but endless ice.",
+          "speaker": "narrator",
+          "set": "gen: flat barren frozen white Antarctic sea ice under grey sky",
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "fog"
+          ],
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.45,
+              "pose": "stand",
+              "face": "worried"
+            },
+            {
+              "who": "wild",
+              "x": 0.6,
+              "pose": "crossed",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "28 MEN",
+              "at": "اٹھائیس",
+              "x": 0.4,
+              "y": 0.3
+            },
+            {
+              "kind": "tag",
+              "text": "ZERO RADIOS",
+              "at": "ریڈیو",
+              "x": 0.65,
+              "y": 0.3
+            }
+          ]
+        },
+        {
+          "say": "",
+          "say_en": "",
+          "type": "card",
+          "card": "Challan Aur Stowaway",
+          "sub": "London to Weddell Sea, 1914",
+          "transition": "fade",
+          "music": "tension",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "اگست انیس سو چودہ۔ لندن کی بندرگاہ پر جہاز اینڈیورنس تیار کھڑا تھا۔",
+          "say_en": "August 1914. Ship Endurance was docked and ready in London.",
+          "speaker": "narrator",
+          "set": "harbor",
+          "time": "day",
+          "camera": "wide",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.4,
+              "pose": "stand",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "sailing_ship",
+              "x": 0.7,
+              "y": 0.45,
+              "size": 0.28
+            },
+            {
+              "kind": "tag",
+              "text": "HMS ENDURANCE",
+              "at": "اینڈیورنس",
+              "x": 0.7,
+              "y": 0.2
+            }
+          ],
+          "music": "calm"
+        },
+        {
+          "say": "لیکن اچانک پہلی جنگِ عظیم کا اعلان ہو گیا۔",
+          "say_en": "Suddenly, World War I broke out across Europe.",
+          "speaker": "narrator",
+          "set": "newsroom",
+          "camera": "push",
+          "mood": "danger",
+          "full": {
+            "kind": "newspaper",
+            "title": "THE DAILY NEWS",
+            "headline": "WAR DECLARED: GREAT BRITAIN ENTERS WAR"
+          },
+          "sfx": [
+            "whoosh"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "شیکلٹن نے ایڈمرلٹی کو خط بھیجا کہ جہاز اور عملہ جنگ کے لیے حاضر ہے۔",
+          "say_en": "Shackleton cabled Admiralty offering his ship and crew for the war.",
+          "speaker": "narrator",
+          "set": "office",
+          "camera": "close:shackleton",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "hold",
+              "hold": "paper",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "OFFER TO NAVY",
+              "at": "حاضر",
+              "x": 0.5,
+              "y": 0.25
+            }
+          ]
+        },
+        {
+          "say": "ونسٹن چرچل کا ایک لفظ پر مشتمل تاریخی جواب آیا: آگے بڑھو۔",
+          "say_en": "Winston Churchill sent back a one-word telegram: 'Proceed.'",
+          "speaker": "narrator",
+          "set": "office",
+          "camera": "wide",
+          "full": {
+            "kind": "document",
+            "title": "ADMIRALTY TELEGRAM",
+            "lines": [
+              "TO: SHACKLETON",
+              "PROCEED."
+            ],
+            "signature": "W. Churchill"
+          },
+          "sfx": [
+            "ding"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "جہاز سمندر میں نکلا، پر بیونس آئرس میں ایک غیر متوقع گڑبڑ ہو گئی۔",
+          "say_en": "They sailed south, but Buenos Aires brought an unexpected surprise.",
+          "speaker": "narrator",
+          "set": "harbor",
+          "camera": "wide",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.35,
+              "pose": "explain",
+              "face": "thinking"
+            },
+            {
+              "who": "crean",
+              "x": 0.65,
+              "pose": "crossed",
+              "face": "confused"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "BUENOS AIRES",
+              "at": "بیونس",
+              "x": 0.5,
+              "y": 0.2
+            }
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "عملے کو کپڑوں کی بند الماری سے ایک اٹھارہ سالہ لڑکا ملا۔",
+          "say_en": "The crew found an 18-year-old boy crammed into a clothing locker.",
+          "speaker": "narrator",
+          "set": "gen: cramped wooden ship cabin with open narrow locker door",
+          "camera": "two_shot",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.3,
+              "pose": "point",
+              "face": "shocked"
+            },
+            {
+              "who": "blackborow",
+              "age": "teen",
+              "x": 0.68,
+              "pose": "scared",
+              "face": "sweating",
+              "do": "tremble",
+              "at": "الماری"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "PERCE BLACKBOROW",
+              "at": "لڑکا",
+              "on": "blackborow"
+            },
+            {
+              "kind": "label",
+              "text": "AGE: 18",
+              "at": "اٹھارہ",
+              "x": 0.7,
+              "y": 0.25
+            }
+          ],
+          "sfx": [
+            "pop"
+          ]
+        },
+        {
+          "say": "پرس بلیک بورو بغیر ٹکٹ چوری چھپے جہاز پر سوار ہو گیا تھا۔",
+          "say_en": "Perce Blackborow had smuggled himself onboard as a stowaway.",
+          "speaker": "narrator",
+          "set": "gen: cramped wooden ship cabin with open narrow locker door",
+          "camera": "close:blackborow",
+          "cast": [
+            {
+              "who": "blackborow",
+              "age": "teen",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "STOWAWAY",
+              "at": "چوری",
+              "x": 0.5,
+              "y": 0.2
+            }
+          ]
+        },
+        {
+          "say": "تمہیں پتا ہے، اگر راشن ختم ہوا تو پہلا نمبر تمہارا ہوگا؟",
+          "say_en": "Do you know that if starvation comes, you will be eaten first?",
+          "speaker": "shackleton",
+          "set": "gen: captain wooden quarters aboard sailing ship chart table",
+          "camera": "two_shot",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.35,
+              "pose": "point",
+              "face": "angry"
+            },
+            {
+              "who": "blackborow",
+              "age": "teen",
+              "x": 0.7,
+              "pose": "bow",
+              "face": "scared",
+              "do": "tremble",
+              "at": "پہلا"
+            }
+          ],
+          "items": []
+        },
+        {
+          "say": "جی سر، لیکن گوشت ان سے بہتر نہیں نکلے گا!",
+          "say_en": "They’d get a lot more meat off you, sir!",
+          "speaker": "blackborow",
+          "set": "gen: captain wooden quarters aboard sailing ship chart table",
+          "camera": "close:blackborow",
+          "cast": [
+            {
+              "who": "blackborow",
+              "age": "teen",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "laugh"
+            }
+          ],
+          "items": []
+        },
+        {
+          "say": "شیکلٹن ہنس پڑے اور اسے جہاز کا باقاعدہ اسٹیورڈ بنا لیا۔",
+          "say_en": "Shackleton grinned and officially signed him on as ship's steward.",
+          "speaker": "narrator",
+          "set": "gen: captain wooden quarters aboard sailing ship chart table",
+          "camera": "two_shot",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.35,
+              "pose": "give",
+              "hold": "document",
+              "face": "happy"
+            },
+            {
+              "who": "blackborow",
+              "age": "teen",
+              "x": 0.7,
+              "pose": "clap",
+              "face": "excited"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "SIGNED AS STEWARD",
+              "at": "اسٹیورڈ",
+              "x": 0.55,
+              "y": 0.25
+            }
+          ],
+          "music": "hope"
+        },
+        {
+          "say": "پانچ نومبر کو وہ ساؤتھ جارجیا کے وہیلنگ اسٹیشن گرٹ ویکن پہنچے۔",
+          "say_en": "On November 5 they reached the whaling station at Grytviken, South Georgia.",
+          "speaker": "narrator",
+          "set": "gen: subantarctic whaling outpost Grytviken South Georgia snowy mountains whale oil tanks",
+          "camera": "wide",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.3,
+              "pose": "walk_to:0.5",
+              "face": "neutral",
+              "at": "پہنچے"
+            },
+            {
+              "who": "worsley",
+              "x": 0.2,
+              "pose": "walk_to:0.4",
+              "face": "neutral",
+              "at": "پہنچے"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "GRYTVIKEN, SOUTH GEORGIA",
+              "at": "گرٹ",
+              "x": 0.5,
+              "y": 0.18
+            }
+          ]
+        },
+        {
+          "say": "ناروے کے تجربہ کار ملاحوں نے شیکلٹن کو ایک خطرناک وارننگ دی۔",
+          "say_en": "Veteran Norwegian whalers issued a grave warning to Shackleton.",
+          "speaker": "narrator",
+          "set": "gen: rustic wooden interior of whaling station office maps on wall",
+          "camera": "two_shot",
+          "mood": "tension",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.35,
+              "pose": "crossed",
+              "face": "worried"
+            },
+            {
+              "who": "worsley",
+              "x": 0.65,
+              "pose": "think",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "WARNING: UNUSUAL PACK ICE",
+              "at": "وارننگ",
+              "x": 0.5,
+              "y": 0.2
+            }
+          ],
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "say": "اس سال سمندر میں خوفناک برف معمول سے بہت زیادہ شمال تک پھیل چکی ہے۔",
+          "say_en": "This year monstrous pack ice has drifted far further north than usual.",
+          "speaker": "narrator",
+          "set": "gen: rustic wooden interior of whaling station office maps on wall",
+          "camera": "wide",
+          "full": {
+            "kind": "chart",
+            "title": "WEDDELL SEA ICE EXTENT 1914",
+            "series": [
+              {
+                "name": "Normal Ice",
+                "values": [
+                  10,
+                  20,
+                  35,
+                  40
+                ],
+                "end_label": "Normal"
+              },
+              {
+                "name": "1914 Ice",
+                "values": [
+                  25,
+                  45,
+                  75,
+                  95
+                ],
+                "end_label": "EXTREME"
+              }
+            ],
+            "labels": [
+              "50°S",
+              "55°S",
+              "57°S",
+              "60°S"
+            ]
+          },
+          "music": "danger",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "پھر بھی، پانچ دسمبر کو اینڈیورنس برفانی سمندر کی طرف روانہ ہو گئی۔",
+          "say_en": "Regardless, on December 5 Endurance sailed straight into polar waters.",
+          "speaker": "narrator",
+          "set": "gen: subantarctic whaling outpost Grytviken South Georgia snowy mountains whale oil tanks",
+          "camera": "pan_right",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "point",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "sailing_ship",
+              "x": 0.75,
+              "y": 0.45,
+              "size": 0.25
+            },
+            {
+              "kind": "calendar",
+              "text": "DECEMBER 5, 1914",
+              "at": "دسمبر"
+            }
+          ]
+        },
+        {
+          "say": "جہاز پر اٹھائیس مرد، انہتر برفانی کتے اور ایک بلی سوار تھی۔",
+          "say_en": "Aboard were twenty-eight men, sixty-nine sledge dogs, and one cat.",
+          "speaker": "narrator",
+          "set": "gen: deck of wooden ship Endurance packed with dog kennels gear ropes",
+          "camera": "wide",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.3,
+              "pose": "hips",
+              "face": "happy"
+            },
+            {
+              "who": "mcnish",
+              "x": 0.7,
+              "pose": "hold",
+              "hold": "book",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "28 MEN",
+              "at": "اٹھائیس",
+              "x": 0.25,
+              "y": 0.25
+            },
+            {
+              "kind": "label",
+              "text": "69 SLEDGE DOGS",
+              "at": "انہتر",
+              "x": 0.5,
+              "y": 0.25
+            },
+            {
+              "kind": "label",
+              "text": "MRS. CHIPPY",
+              "at": "بلی",
+              "x": 0.75,
+              "y": 0.25
+            }
+          ]
+        },
+        {
+          "say": "یہ بلی کارپینٹر ہیری میکنیش کی لاڈلی پالتو مسز چپی تھی۔",
+          "say_en": "The cat was carpenter Harry McNish's beloved pet Mrs. Chippy.",
+          "speaker": "narrator",
+          "set": "gen: cozy wooden carpentry workshop inside ship Endurance tools on wall",
+          "camera": "close:mcnish",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.5,
+              "pose": "hold",
+              "hold": "cake",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "HARRY McNISH",
+              "at": "میکنیش",
+              "on": "mcnish"
+            }
+          ],
+          "music": "calm"
+        },
+        {
+          "say": "محض دو دن بعد، ستاون ڈگری ساؤتھ پر سفید دیوار نے راستہ روک لیا۔",
+          "say_en": "Just two days later at 57°26'S, a wall of white blocked the horizon.",
+          "speaker": "narrator",
+          "set": "gen: bow of wooden ship plowing into first jagged blue pack ice floes",
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "fog",
+            "snow"
+          ],
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.45,
+              "pose": "point",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "57°26' SOUTH",
+              "at": "ستاون",
+              "x": 0.5,
+              "y": 0.18
+            },
+            {
+              "kind": "big",
+              "text": "PACK ICE SEALS HORIZON",
+              "at": "دیوار"
+            }
+          ],
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger"
+        },
+        {
+          "say": "برف اتنی شمال میں؟ یہ تو بہت جلدی آ گئی!",
+          "say_en": "Pack ice this far north? It came way too soon!",
+          "speaker": "worsley",
+          "set": "gen: bow of wooden ship plowing into first jagged blue pack ice floes",
+          "camera": "close:worsley",
+          "mood": "cold",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "worried"
+            }
+          ],
+          "items": []
+        },
+        {
+          "say": "شیکلٹن کے ملاحوں کا برف کے سمندر میں آخری امتحان شروع ہو چکا تھا۔",
+          "say_en": "Shackleton's men were about to enter a trap there was no escaping.",
+          "speaker": "narrator",
+          "set": "gen: high crow's nest view of Endurance navigating narrow black leads through massive ice floes",
+          "camera": "pull",
+          "mood": "danger",
+          "fx": [
+            "snow"
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "TRAP BEGINS",
+              "at": "امتحان",
+              "x": 0.5,
+              "y": 0.25
+            }
+          ],
+          "sfx": [
+            "riser"
+          ],
+          "music": "tension",
+          "cast": []
+        }
+      ]
+    },
+    {
+      "title": "Barf Ka Shikanja",
+      "sub": "Weddell Sea Pack Ice, 1915",
+      "shots": [
+        {
+          "type": "card",
+          "card": "Barf Ka Shikanja",
+          "sub": "Weddell Sea Pack Ice, 1915",
+          "say": "",
+          "say_en": "",
+          "music": "tension",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "اٹھارہ جنوری انیس سو پندرہ کو شدید طوفان شروع ہوا۔",
+          "say_en": "On January 18, 1915, a violent blizzard struck.",
+          "speaker": "narrator",
+          "set": "gen: frozen antarctic sea with wooden ship Endurance trapped in thick pack ice during snowstorm",
+          "time": "day",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.45,
+              "pose": "look",
+              "face": "worried",
+              "hold": "telescope"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "JAN 18, 1915",
+              "at": "جنوری"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "snow",
+            "fog"
+          ],
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "انڈیورنس کے گرد میلوں دور تک برف جم گئی۔",
+          "say_en": "Miles of solid ice formed around the Endurance.",
+          "speaker": "narrator",
+          "set": "gen: aerial view of wooden ship Endurance locked tightly in jagged white pack ice",
+          "time": "day",
+          "camera": "pull",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "FROZEN SOLID",
+              "at": "جم"
+            }
+          ],
+          "cast": []
+        },
+        {
+          "say": "ہم اپنے ڈیسٹینیشن واہسل بے سے صرف اسی میل دور ہیں۔",
+          "say_en": "We are only eighty miles short of our destination, Vahsel Bay.",
+          "speaker": "worsley",
+          "set": "gen: wooden ship bridge covered in white frost and icicles",
+          "time": "day",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.4,
+              "pose": "point",
+              "face": "shocked",
+              "at": "میل"
+            },
+            {
+              "who": "shackleton",
+              "x": 0.7,
+              "pose": "stand",
+              "face": "thinking"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "80 MILES TO SHORE",
+              "at": "اسی"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "cold"
+        },
+        {
+          "say": "شیکلٹن کو لگا برف جلد ہی پگھل جائے گی۔",
+          "say_en": "Shackleton thought the ice pack would soon break up.",
+          "speaker": "narrator",
+          "set": "gen: wooden ship bridge covered in white frost and icicles",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "think",
+              "face": "neutral",
+              "react": "worried",
+              "at": "پگھل"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "صبر کرو، نیچر اپنا راستہ خود نکالے گی۔",
+          "say_en": "Be patient, nature will make its own path.",
+          "speaker": "shackleton",
+          "set": "gen: deck of wooden ship Endurance covered in thick snow and ropes",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.35,
+              "pose": "explain",
+              "face": "neutral"
+            },
+            {
+              "who": "wild",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "worried"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "لیکن جہاز آگے جانے کے بجائے الٹا بہنے لگا۔",
+          "say_en": "Instead of moving forward, the ship began drifting backward.",
+          "speaker": "narrator",
+          "full": {
+            "kind": "chart",
+            "title": "Ship Drift Track, Weddell Sea",
+            "series": [
+              {
+                "name": "Latitude",
+                "values": [
+                  76.5,
+                  76.9,
+                  76.2,
+                  75.0,
+                  73.5
+                ],
+                "end_label": "DRIFT NORTH"
+              }
+            ],
+            "labels": [
+              "Jan",
+              "Feb",
+              "Mar",
+              "Apr",
+              "May"
+            ]
+          },
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "danger",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "چوبیس فروری کو سمندری پہرے ختم کر دیے گئے۔",
+          "say_en": "On February 24, sea watches were officially abandoned.",
+          "speaker": "narrator",
+          "set": "gen: lower wooden hold of ship converted into living room with bunks and lanterns",
+          "time": "night",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "FEB 24, 1915",
+              "at": "فروری"
+            }
+          ],
+          "camera": "wide",
+          "light": "lamp"
+        },
+        {
+          "say": "انڈیورنس اب جہاز نہیں، ایک تیرتا ہوا اسٹیشن بن چکا تھا۔",
+          "say_en": "Endurance was no longer a moving ship, but a floating winter station.",
+          "speaker": "narrator",
+          "set": "gen: exterior of Endurance surrounded by igloos and dog kennels on sea ice",
+          "time": "day",
+          "camera": "push",
+          "items": [
+            {
+              "kind": "label",
+              "text": "WINTER STATION",
+              "at": "اسٹیشن"
+            }
+          ],
+          "mood": "cold",
+          "cast": []
+        },
+        {
+          "say": "عملے نے نچلے ہولڈ کو نام دیا دی رِٹز۔",
+          "say_en": "The crew nicknamed the lower hold 'The Ritz.'",
+          "speaker": "narrator",
+          "set": "gen: warm cozy lower ship hold with wooden walls tables and playing cards",
+          "time": "night",
+          "cast": [
+            {
+              "who": "blackborow",
+              "x": 0.4,
+              "pose": "sit",
+              "face": "happy"
+            },
+            {
+              "who": "crean",
+              "x": 0.7,
+              "pose": "sit",
+              "face": "laugh"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "THE RITZ"
+            }
+          ],
+          "camera": "two_shot",
+          "light": "lamp"
+        },
+        {
+          "say": "کم از کم یہاں اوپر سے زیادہ گرمی ہے!",
+          "say_en": "At least it is warmer down here than up on deck!",
+          "speaker": "blackborow",
+          "set": "gen: warm cozy lower ship hold with wooden walls tables and playing cards",
+          "time": "night",
+          "cast": [
+            {
+              "who": "blackborow",
+              "x": 0.5,
+              "pose": "shrug",
+              "face": "laugh"
+            }
+          ],
+          "camera": "close:blackborow",
+          "light": "lamp",
+          "items": []
+        },
+        {
+          "say": "اور کتے؟ ان کے لیے برف پر ڈاگلو بنائے گئے۔",
+          "say_en": "And the dogs? They were moved into 'dogloos' built on the ice.",
+          "speaker": "narrator",
+          "set": "gen: snow field beside wooden hull with snow dome kennels and husky dogs",
+          "time": "day",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.35,
+              "pose": "carry",
+              "hold": "bucket",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "dog",
+              "x": 0.7,
+              "y": 0.7,
+              "size": 0.2,
+              "anim": "walk_left"
+            },
+            {
+              "kind": "label",
+              "text": "DOGLOOS",
+              "at": "ڈاگلو"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ]
+        },
+        {
+          "say": "میک نیش ہر روز ان کے خیمے ٹھیک کرتا۔",
+          "say_en": "McNish repaired their wooden kennels every single day.",
+          "speaker": "narrator",
+          "set": "gen: carpenter workshop on ship deck with sawdust wooden planks and tools",
+          "time": "day",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.5,
+              "pose": "work",
+              "face": "unimpressed",
+              "hold": "hammer"
+            }
+          ],
+          "camera": "close:mcnish",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "لکڑی اتنی ٹھنڈی ہے کہ ہاتھ چپک جاتے ہیں۔",
+          "say_en": "The wood is so frozen that bare hands stick to it.",
+          "speaker": "mcnish",
+          "set": "gen: carpenter workshop on ship deck with sawdust wooden planks and tools",
+          "time": "day",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.5,
+              "pose": "look",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "FROZEN TOOLS",
+              "at": "ٹھنڈی"
+            }
+          ],
+          "camera": "close:mcnish",
+          "mood": "cold"
+        },
+        {
+          "say": "پھر یکم مئی انیس سو پندرہ کی تاریخ آئی۔",
+          "say_en": "Then came the date of May 1, 1915.",
+          "speaker": "narrator",
+          "set": "gen: vast dark Antarctic ice sheet under deep purple twilight horizon",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "MAY 1, 1915",
+              "at": "مئی"
+            }
+          ],
+          "camera": "wide",
+          "mood": "dark",
+          "cast": []
+        },
+        {
+          "say": "سورج آخری بار افق کے نیچے ڈوب گیا۔",
+          "say_en": "The sun sank beneath the horizon for the very last time.",
+          "speaker": "narrator",
+          "set": "gen: vast dark Antarctic ice sheet with red dim sliver of setting sun",
+          "time": "dusk",
+          "camera": "tilt_down",
+          "mood": "dark",
+          "sfx": [
+            "whoosh"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "قطبی رات شروع ہوئی۔ اب مہینوں تک اندھیرا تھا۔",
+          "say_en": "The polar night began; darkness would reign for months.",
+          "speaker": "narrator",
+          "set": "gen: pitch dark icy sea with Endurance illuminated by faint oil deck lanterns",
+          "time": "night",
+          "items": [
+            {
+              "kind": "big",
+              "text": "POLAR NIGHT",
+              "at": "رات"
+            }
+          ],
+          "camera": "wide",
+          "mood": "night",
+          "fx": [
+            "fog"
+          ],
+          "music": "sad",
+          "cast": []
+        },
+        {
+          "say": "ٹمپریچر منفی پینتیس ڈگری فارن ہائیٹ تک گر گیا۔",
+          "say_en": "Temperatures plunged to minus thirty-five degrees Fahrenheit.",
+          "speaker": "narrator",
+          "full": {
+            "kind": "chart",
+            "title": "Antarctic Winter Temperatures (°F)",
+            "series": [
+              {
+                "name": "Temp",
+                "values": [
+                  20,
+                  5,
+                  -15,
+                  -28,
+                  -35
+                ],
+                "end_label": "-35°F (-37°C)"
+              }
+            ],
+            "labels": [
+              "Jan",
+              "Feb",
+              "Mar",
+              "Apr",
+              "May"
+            ]
+          },
+          "sfx": [
+            "ding"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "یہ منفی سینتیس ڈگری سینٹی گریڈ کی ہڈی توڑ سردی تھی۔",
+          "say_en": "That was bone-chilling cold of minus thirty-seven Celsius.",
+          "speaker": "narrator",
+          "set": "gen: frost covered deck of Endurance with crew in heavy wool coats and balaclavas",
+          "time": "night",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.4,
+              "pose": "tremble",
+              "face": "scared"
+            },
+            {
+              "who": "wild",
+              "x": 0.7,
+              "pose": "tremble",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "-37°C",
+              "at": "سینتیس"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ]
+        },
+        {
+          "say": "سانس باہر نکالتے ہی ہوا میں کرسٹل بن جاتی۔",
+          "say_en": "Breath crystallized in the air the instant it was exhaled.",
+          "speaker": "narrator",
+          "set": "gen: frost covered deck of Endurance with crew in heavy wool coats and balaclavas",
+          "time": "night",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.5,
+              "pose": "look",
+              "face": "worried"
+            }
+          ],
+          "camera": "close:crean",
+          "mood": "cold",
+          "fx": [
+            "fog"
+          ],
+          "items": []
+        },
+        {
+          "say": "بارہ رینڈیر کی کھال والے سلیپنگ بیگز گلنے لگے۔",
+          "say_en": "The twelve reindeer-skin sleeping bags began rotting from dampness.",
+          "speaker": "narrator",
+          "set": "gen: cramped bunk room of ship with molting fur sleeping bags on wooden bunks",
+          "time": "night",
+          "cast": [
+            {
+              "who": "blackborow",
+              "x": 0.5,
+              "pose": "look",
+              "face": "disgusted",
+              "hold": "cloth"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "ROTTING FUR BAGS",
+              "at": "کھال"
+            }
+          ],
+          "camera": "push",
+          "light": "candle"
+        },
+        {
+          "say": "کھانے کے ہوش سوپ میں ہر طرف بال تیر رہے ہوتے۔",
+          "say_en": "Hairs from the bags constantly floated in their hoosh stew.",
+          "speaker": "narrator",
+          "set": "gen: mess table with tin bowls filled with hot meat stew hoosh",
+          "time": "night",
+          "cast": [
+            {
+              "who": "blackborow",
+              "x": 0.45,
+              "pose": "sit",
+              "face": "disgusted",
+              "hold": "mug"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "HOOSH STEW"
+            }
+          ],
+          "camera": "close:blackborow",
+          "light": "candle"
+        },
+        {
+          "say": "ہر نوالے میں فر کا ذائقہ آتا ہے۔",
+          "say_en": "Every mouthful tastes of reindeer fur.",
+          "speaker": "blackborow",
+          "set": "gen: mess table with tin bowls filled with hot meat stew hoosh",
+          "time": "night",
+          "cast": [
+            {
+              "who": "blackborow",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "disgusted"
+            }
+          ],
+          "camera": "close:blackborow",
+          "light": "candle",
+          "items": []
+        },
+        {
+          "say": "لیکن اصل خطرہ بالوں یا سردی کا نہیں تھا۔",
+          "say_en": "Yet the true danger was neither the hairs nor the freezing cold.",
+          "speaker": "narrator",
+          "set": "gen: dark lower hull interior showing massive wooden beams under strain",
+          "time": "night",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "worried"
+            }
+          ],
+          "camera": "wide",
+          "mood": "dark",
+          "music": "danger",
+          "items": []
+        },
+        {
+          "say": "جہاز کے پیندے پر برف کا دباؤ بڑھنے لگا۔",
+          "say_en": "Vast ice pressure began building against the ship's hull.",
+          "speaker": "narrator",
+          "set": "gen: outside ship hull showing giant blocks of blue sea ice buckling against timber",
+          "time": "night",
+          "camera": "crash",
+          "items": [
+            {
+              "kind": "label",
+              "text": "ICE PRESSURE",
+              "at": "دباؤ"
+            }
+          ],
+          "mood": "cold",
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "لکڑی ایسے چیختی جیسے توپیں چل رہی ہوں۔",
+          "say_en": "The wooden hull groaned and cracked like booming artillery.",
+          "speaker": "narrator",
+          "set": "gen: interior hold timbers bending and groaning under extreme weight",
+          "time": "night",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.35,
+              "pose": "scared",
+              "face": "shocked"
+            },
+            {
+              "who": "worsley",
+              "x": 0.65,
+              "pose": "look",
+              "face": "scared"
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": [
+            "boom"
+          ],
+          "fx": [
+            "shake"
+          ],
+          "mood": "danger",
+          "items": []
+        },
+        {
+          "say": "یہ آوازیں بتاتی ہیں کہ برف ہمیں نگلنے والی ہے۔",
+          "say_en": "These sounds tell me the pack ice will soon crush us.",
+          "speaker": "mcnish",
+          "set": "gen: interior hold timbers bending and groaning under extreme weight",
+          "time": "night",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.5,
+              "pose": "point",
+              "face": "worried",
+              "at": "نگلنے"
+            }
+          ],
+          "camera": "close:mcnish",
+          "light": "lamp",
+          "items": []
+        },
+        {
+          "say": "شیکلٹن کو احساس ہو گیا، جہاز اب کبھی واپس نہیں جائے گا۔",
+          "say_en": "Shackleton realized the Endurance would never sail home again.",
+          "speaker": "narrator",
+          "set": "gen: captain cabin with charts of Weddell Sea spread on wooden desk",
+          "time": "night",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "think",
+              "face": "worried",
+              "hold": "map"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "NO RETURN",
+              "at": "واپس"
+            }
+          ],
+          "camera": "close:shackleton",
+          "light": "candle",
+          "music": "tension"
+        },
+        {
+          "say": "اٹھائیس جانیں اب صرف قدرت کے رحم و کرم پر تھیں۔",
+          "say_en": "Twenty-eight lives were now solely at the mercy of nature.",
+          "speaker": "narrator",
+          "set": "gen: exterior wide view of Endurance dwarfed by endless chaotic pressure ridges under moonlight",
+          "time": "night",
+          "items": [
+            {
+              "kind": "big",
+              "text": "28 MEN TRAPPED",
+              "at": "اٹھائیس"
+            }
+          ],
+          "camera": "pull",
+          "mood": "dark",
+          "music": "danger",
+          "cast": []
+        }
+      ]
+    },
+    {
+      "title": "Jahaz Ka Khatma",
+      "sub": "Dump Camp & Ocean Camp, Oct-Nov 1915",
+      "shots": [
+        {
+          "type": "card",
+          "card": "Jahaz Ka Khatma",
+          "sub": "Dump Camp & Ocean Camp, Oct-Nov 1915",
+          "say": "",
+          "say_en": "",
+          "speaker": "narrator",
+          "set": "black",
+          "camera": "static",
+          "music": "danger",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "چوبیس اکتوبر انیس سو پندرہ کو ایک خوفناک چرچراہٹ گونجی۔",
+          "say_en": "On October 24, 1915, a terrifying screech echoed across the ice.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic pack ice crushing wooden ship Endurance hull exterior overcast blizzard",
+          "time": "day",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "24 OCT 1915",
+              "x": 0.5,
+              "y": 0.18,
+              "at": "چوبیس"
+            }
+          ],
+          "camera": "wide",
+          "fx": [
+            "snow",
+            "fog",
+            "shake"
+          ],
+          "mood": "danger",
+          "music": "tension",
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "بے رحم نیلی برف نے جہاز کے پچھلے حصے کو بری طرح مروڑ دیا۔",
+          "say_en": "Ruthless blue pack ice violently twisted the stern of the ship.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic pack ice crushing wooden ship Endurance hull exterior overcast blizzard",
+          "time": "day",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.45,
+              "pose": "scared",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "STERNPOST CRUSHED",
+              "on": "worsley",
+              "at": "مروڑ"
+            }
+          ],
+          "camera": "crash",
+          "fx": [
+            "snow",
+            "shake"
+          ],
+          "mood": "danger",
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "بھاری رڈر اکھڑ گیا، اور نچلے ہولڈ میں منجمد سمندری پانی گھسنے لگا۔",
+          "say_en": "The heavy rudder ripped loose, and freezing seawater burst into the lower hold.",
+          "speaker": "narrator",
+          "set": "gen: Endurance lower bilge flooded with freezing dark water wooden beams cracking",
+          "time": "night",
+          "light": "lantern",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "lantern",
+              "x": 0.2,
+              "y": 0.4,
+              "size": 0.15
+            }
+          ],
+          "camera": "push",
+          "mood": "cold",
+          "fx": [
+            "shake"
+          ],
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "say": "پانی بہت تیزی سے اوپر آ رہا ہے، فوری پمپس سنبھالو!",
+          "say_en": "Water is rushing in fast, man the pumps immediately!",
+          "speaker": "worsley",
+          "set": "gen: Endurance flooded hold wooden bilge manual bilateral pumps water gushing",
+          "time": "night",
+          "light": "lantern",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.38,
+              "pose": "point",
+              "face": "angry"
+            },
+            {
+              "who": "crean",
+              "x": 0.68,
+              "pose": "dig",
+              "face": "sweating"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "danger",
+          "sfx": [
+            "alarm"
+          ],
+          "items": []
+        },
+        {
+          "say": "اٹھائیس افراد چوبیس گھنٹے بغیر رکے دستی پمپ چلاتے رہے۔",
+          "say_en": "Twenty-eight men manned the hand pumps twenty-four hours a day without stopping.",
+          "speaker": "narrator",
+          "set": "gen: Endurance flooded hold wooden bilge manual bilateral pumps water gushing",
+          "time": "night",
+          "light": "lantern",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.3,
+              "pose": "dig",
+              "face": "sweating"
+            },
+            {
+              "who": "blackborow",
+              "age": "young",
+              "x": 0.7,
+              "pose": "dig",
+              "face": "scared"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "24/7 PUMPING",
+              "x": 0.5,
+              "y": 0.15,
+              "at": "چوبیس"
+            }
+          ],
+          "camera": "wide",
+          "fx": [
+            "dust"
+          ],
+          "mood": "cold"
+        },
+        {
+          "say": "مائنس پینتیس ڈگری میں ان کے ہاتھ لکڑی کے ہینڈل پر جم چکے تھے۔",
+          "say_en": "At minus thirty-five degrees, their hands froze solid to the wooden pump handles.",
+          "speaker": "narrator",
+          "set": "gen: Endurance flooded hold wooden bilge manual bilateral pumps water gushing",
+          "time": "night",
+          "light": "candle",
+          "cast": [
+            {
+              "who": "blackborow",
+              "age": "young",
+              "x": 0.5,
+              "pose": "tremble",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "-35°F FREEZING",
+              "at": "پینتیس"
+            }
+          ],
+          "camera": "close:blackborow",
+          "mood": "cold"
+        },
+        {
+          "say": "بڑھئی میک نیش نے تختے ٹھونک کر ڈیم بنانے کی آخری کوشش کی۔",
+          "say_en": "Carpenter McNish made a final desperate effort to build a coffer dam with planks.",
+          "speaker": "narrator",
+          "set": "gen: Endurance lower hull bilge carpenter repairs freezing water splashing",
+          "time": "night",
+          "light": "lantern",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.5,
+              "pose": "dig",
+              "face": "worried",
+              "react": "angry",
+              "at": "کوشش"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "blade",
+              "x": 0.65,
+              "y": 0.65,
+              "size": 0.12
+            }
+          ],
+          "camera": "push",
+          "mood": "cold"
+        },
+        {
+          "say": "ستائیس اکتوبر، شام پانچ بجے، جہاز کے شہتیر بندوق کی گولی کی طرح ٹوٹے۔",
+          "say_en": "October 27, at 5 PM, the ship's huge oak timbers snapped like gunshots.",
+          "speaker": "narrator",
+          "set": "gen: Endurance deck tilted on ice ridges Antarctic pack twilight overcast",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.42,
+              "pose": "stand",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "27 OCT - 5:00 PM",
+              "x": 0.5,
+              "y": 0.15,
+              "at": "پانچ"
+            }
+          ],
+          "camera": "wide",
+          "fx": [
+            "shake",
+            "smoke"
+          ],
+          "mood": "danger",
+          "sfx": [
+            "hit"
+          ]
+        },
+        {
+          "say": "شیکلٹن نے سمجھ لیا کہ اب جہاز کو بچانا ناممکن ہو چکا ہے۔",
+          "say_en": "Shackleton realized that saving the ship was now entirely impossible.",
+          "speaker": "narrator",
+          "set": "gen: Endurance deck tilted on ice ridges Antarctic pack twilight overcast",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "look",
+              "face": "sad"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "cold",
+          "music": "sad",
+          "items": []
+        },
+        {
+          "say": "جہاز ختم ہو چکا، لڑکو! سب فوری طور پر برف پر اتر آؤ!",
+          "say_en": "The ship is done, boys! Everyone onto the ice right now!",
+          "speaker": "shackleton",
+          "set": "gen: Endurance deck tilted on ice ridges Antarctic pack twilight overcast",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.35,
+              "pose": "point",
+              "face": "angry"
+            },
+            {
+              "who": "wild",
+              "x": 0.72,
+              "pose": "scared",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "ABANDON SHIP",
+              "at": "اتر"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "danger",
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "say": "یہ مقام تھا انہتر ڈگری پانچ منٹ ساؤتھ، گہرے ویران سمندر کے بیچ۔",
+          "say_en": "The location was 69°05' South, in the middle of a frozen, desolate sea.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic flat ice floe pack ice with tilted crushed ship in distance",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "69°05'S, 51°30'W",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "انہتر"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "fog",
+            "snow"
+          ],
+          "cast": []
+        },
+        {
+          "say": "تین وزنی لائف بوٹس کو رسیوں کے ذریعے پھسلتی برف پر اتارا گیا۔",
+          "say_en": "Three heavy lifeboats were lowered by ropes onto the slippery pack ice.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.35,
+              "pose": "carry",
+              "face": "worried"
+            },
+            {
+              "who": "crean",
+              "x": 0.65,
+              "pose": "carry",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "boat",
+              "x": 0.5,
+              "y": 0.75,
+              "size": 0.28,
+              "anim": "slide_right"
+            }
+          ],
+          "camera": "push",
+          "fx": [
+            "snow"
+          ],
+          "mood": "danger"
+        },
+        {
+          "say": "اس عارضی پناہ گاہ کا نام انہوں نے ڈمپ کیمپ رکھا۔",
+          "say_en": "They named this temporary emergency refuge Dump Camp.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "DUMP CAMP",
+              "at": "ڈمپ"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold"
+        },
+        {
+          "say": "پرسی بلیک بورو بوجھ اٹھاتے ہوئے سردی کی شدت سے کانپ رہا تھا۔",
+          "say_en": "Perce Blackborow shivered violently in the biting frost as he hauled cargo.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "cast": [
+            {
+              "who": "blackborow",
+              "age": "young",
+              "x": 0.45,
+              "pose": "carry",
+              "face": "tremble",
+              "hold": "sack"
+            }
+          ],
+          "camera": "close:blackborow",
+          "fx": [
+            "snow"
+          ],
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "شیکلٹن نے صاف کہا کہ زندہ رہنے کے لیے فالتو وزن پھینکنا پڑے گا۔",
+          "say_en": "Shackleton stated plainly that to survive, all useless weight had to be ditched.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.45,
+              "pose": "explain",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "SURVIVAL GEAR ONLY",
+              "on": "shackleton",
+              "at": "زندہ"
+            }
+          ],
+          "camera": "push",
+          "mood": "cold"
+        },
+        {
+          "say": "سونے کے سکے، کتابیں اور قیمتی سامان برف پر بے دردی سے پھینک دیا گیا۔",
+          "say_en": "Gold sovereigns, bibles, and personal keepsakes were tossed discarded onto the ice.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.4,
+              "pose": "throw",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "gold_coin",
+              "x": 0.6,
+              "y": 0.7,
+              "size": 0.12,
+              "anim": "fall"
+            },
+            {
+              "kind": "prop",
+              "name": "book",
+              "x": 0.75,
+              "y": 0.75,
+              "size": 0.14,
+              "anim": "fall"
+            }
+          ],
+          "camera": "two_shot",
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "sad"
+        },
+        {
+          "say": "مگر انتیس اکتوبر کو اس مشن کا سب سے کڑوا فیصلہ سامنے آیا۔",
+          "say_en": "But on October 29 came the bitterest decision of the entire expedition.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.5,
+              "pose": "think",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "29 OCT 1915",
+              "x": 0.5,
+              "y": 0.18,
+              "at": "انتیس"
+            }
+          ],
+          "camera": "close:mcnish",
+          "mood": "tension",
+          "music": "tension"
+        },
+        {
+          "say": "خوراک کم تھی، اور جو جانور سلیج نہیں کھینچ سکتے تھے وہ بوجھ بن گئے۔",
+          "say_en": "Food was scarce, and animals that couldn't pull sledges became liabilities.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "items": [
+            {
+              "kind": "label",
+              "text": "ZERO SURPLUS FOOD",
+              "x": 0.5,
+              "y": 0.22,
+              "at": "خوراک"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold",
+          "cast": []
+        },
+        {
+          "say": "میک نیش اپنی پیاری پالتو بلی، مسز چپی، کو سینے سے لگائے کھڑا تھا۔",
+          "say_en": "McNish stood clutching his beloved pet cat, Mrs. Chippy, to his chest.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.5,
+              "pose": "hold",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "MRS. CHIPPY",
+              "on": "mcnish",
+              "at": "چپی"
+            }
+          ],
+          "camera": "close:mcnish",
+          "mood": "sad"
+        },
+        {
+          "say": "شیکلٹن نے حکم دیا کہ تین چھوٹے پلوں اور اس بلی کو گولی مار دی جائے۔",
+          "say_en": "Shackleton ordered that three young pups and the cat be shot.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.35,
+              "pose": "stand",
+              "face": "neutral"
+            },
+            {
+              "who": "mcnish",
+              "x": 0.68,
+              "pose": "scared",
+              "face": "angry"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "danger",
+          "items": []
+        },
+        {
+          "say": "یہ جانور معصوم ہیں باس، ہم ان کا راشن بانٹ سکتے ہیں!",
+          "say_en": "These animals are innocent Boss, we can share our rations with them!",
+          "speaker": "mcnish",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.65,
+              "pose": "explain",
+              "face": "angry",
+              "react": "sad",
+              "at": "معصوم"
+            },
+            {
+              "who": "shackleton",
+              "x": 0.3,
+              "pose": "crossed",
+              "face": "neutral"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "tension",
+          "items": []
+        },
+        {
+          "say": "گولی چلی، اور میک نیش کی آنکھوں میں کبھی نہ ختم ہونے والی نفرت بیٹھ گئی۔",
+          "say_en": "The shot was fired, and an unforgiving resentment settled in McNish's eyes.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "MUTINY BREWING",
+              "at": "نفرت"
+            }
+          ],
+          "camera": "close:mcnish",
+          "sfx": [
+            "boom"
+          ],
+          "fx": [
+            "smoke"
+          ],
+          "mood": "danger"
+        },
+        {
+          "say": "یہ ناراضگی مہم کے سب سے نازک موڑ پر بغاوت بننے والی تھی۔",
+          "say_en": "This bitterness would threaten to erupt into mutiny at the expedition's most fragile turn.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floe Dump Camp tents crates dogs lifeboats on sledges",
+          "time": "day",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.38,
+              "pose": "glance",
+              "face": "angry"
+            },
+            {
+              "who": "shackleton",
+              "x": 0.72,
+              "pose": "stand",
+              "face": "worried"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "tension",
+          "music": "tension",
+          "items": []
+        },
+        {
+          "say": "یکم نومبر کو کیمپ کچھ آگے منتقل کر کے اوشن کیمپ بنایا گیا۔",
+          "say_en": "On November 1, they moved the camp a short distance and established Ocean Camp.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic flat ice sheet Ocean Camp linen tents smoking blubber stove",
+          "time": "day",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "OCEAN CAMP",
+              "at": "اوشن"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold"
+        },
+        {
+          "say": "دور برف میں پھنسی انڈورینس کا ملبہ ان کی نظروں کے سامنے تھا۔",
+          "say_en": "In the distance, the broken wreck of Endurance remained pinned before their eyes.",
+          "speaker": "narrator",
+          "set": "gen: Distant view of crushed tilting ship Endurance from Ocean Camp ice ridge",
+          "time": "day",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.4,
+              "pose": "look",
+              "face": "sad"
+            }
+          ],
+          "camera": "push",
+          "fx": [
+            "fog"
+          ],
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "اکیس نومبر، شام پانچ بجے، اچانک برف کی گرفت ڈھیلی پڑی۔",
+          "say_en": "On November 21, at 5 PM, the ice pack's grip suddenly loosened.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floes cracking around crushed wooden sailing ship Endurance sinking",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "21 NOV - 5:00 PM",
+              "x": 0.5,
+              "y": 0.18,
+              "at": "اکیس"
+            }
+          ],
+          "camera": "wide",
+          "fx": [
+            "shake"
+          ],
+          "mood": "danger",
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "جہاز کا اگلا حصہ سسکی بھرتے ہوئے پانی کے نیچے ڈوبنے لگا۔",
+          "say_en": "The bow of the ship began sinking beneath the icy black water with a groan.",
+          "speaker": "narrator",
+          "set": "gen: Antarctic ice floes cracking around crushed wooden sailing ship Endurance sinking",
+          "time": "dusk",
+          "camera": "crash",
+          "fx": [
+            "smoke",
+            "shake"
+          ],
+          "mood": "danger",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "وائلڈ نے دور برف کے تودے سے لرزتی ہوئی آواز میں پکارا۔",
+          "say_en": "Wild called out in a shaking voice from a distant pressure ridge.",
+          "speaker": "narrator",
+          "set": "gen: Ocean Camp ice edge crew watching ship sink in horror dusk",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "point",
+              "face": "shocked"
+            }
+          ],
+          "camera": "close:wild",
+          "mood": "danger",
+          "items": []
+        },
+        {
+          "say": "وہ جا رہی ہے لڑکو! انڈورینس ہمیشہ کے لیے ڈوب رہی ہے!",
+          "say_en": "She's going boys! The Endurance is going down for good!",
+          "speaker": "wild",
+          "set": "gen: Ocean Camp ice edge crew watching ship sink in horror dusk",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.35,
+              "pose": "point",
+              "face": "scared"
+            },
+            {
+              "who": "shackleton",
+              "x": 0.7,
+              "pose": "look",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "speech",
+              "text": "SHE'S GOING!",
+              "on": "wild",
+              "at": "جا"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "danger",
+          "sfx": [
+            "riser"
+          ]
+        },
+        {
+          "say": "چند خاموش سیکنڈز میں جہاز یخ بستہ گہرائیوں میں غائب ہو گیا۔",
+          "say_en": "In a few silent seconds, the ship vanished forever into the frozen abyss.",
+          "speaker": "narrator",
+          "set": "gen: Dark open lead in Antarctic pack ice churning with splinters empty hole",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "ENDURANCE LOST",
+              "x": 0.5,
+              "y": 0.45,
+              "at": "غائب"
+            }
+          ],
+          "camera": "wide",
+          "mood": "dark",
+          "music": "silence",
+          "cast": []
+        },
+        {
+          "say": "صرف سیاہ پانی اور برف کے تیرتے ہوئے ٹکڑے باقی رہ گئے۔",
+          "say_en": "Nothing remained except dark freezing water and jagged drifting floes.",
+          "speaker": "narrator",
+          "set": "gen: Dark open lead in Antarctic pack ice churning with splinters empty hole",
+          "time": "dusk",
+          "camera": "push",
+          "fx": [
+            "fog"
+          ],
+          "mood": "cold",
+          "music": "sad",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "اٹھائیس مرد اب ایک بے سمت، تیرتی ہوئی برف پر بالکل اکیلے کھڑے تھے۔",
+          "say_en": "Twenty-eight men now stood completely alone on a drifting, aimless raft of ice.",
+          "speaker": "narrator",
+          "set": "gen: Vast white Antarctic ice ocean tiny camp with 28 men miniature in infinite white",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.45,
+              "pose": "stand",
+              "face": "neutral"
+            },
+            {
+              "who": "blackborow",
+              "age": "young",
+              "x": 0.58,
+              "pose": "tremble",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "28 MEN ADRIFT",
+              "at": "اکیلے"
+            }
+          ],
+          "camera": "pull",
+          "mood": "cold"
+        },
+        {
+          "say": "قریب ترین انسانی آبادی یہاں سے پورے ایک ہزار میل دور تھی۔",
+          "say_en": "The nearest human civilization was a full one thousand miles away.",
+          "speaker": "narrator",
+          "set": "gen: Vast white Antarctic ice ocean tiny camp with 28 men miniature in infinite white",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "1,000 MILES TO CIVILIZATION",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "ہزار"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold",
+          "cast": []
+        },
+        {
+          "say": "کوئی ریڈیو نہیں، کوئی مدد نہیں—اب بقا کی اصل جنگ شروع ہو چکی تھی۔",
+          "say_en": "No radio, no chance of rescue—the true battle for survival had just begun.",
+          "speaker": "narrator",
+          "set": "gen: Vast white Antarctic ice ocean tiny camp with 28 men miniature in infinite white",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "NO RADIO / NO RESCUE",
+              "on": "shackleton",
+              "at": "ریڈیو"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "dark",
+          "music": "danger"
+        }
+      ]
+    },
+    {
+      "title": "Patience Se Elephant Island",
+      "sub": "Patience Camp & Cape Valentine, 1915-1916",
+      "shots": [
+        {
+          "type": "card",
+          "card": "Patience Se Elephant Island",
+          "sub": "Patience Camp & Cape Valentine, 1915-1916",
+          "say": "",
+          "say_en": "",
+          "speaker": "narrator",
+          "set": "black",
+          "camera": "static",
+          "music": "tension",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "دسمبر انیس سو پندرہ میں شیکلٹن نے پیدل مارچ کا آرڈر دیا۔",
+          "say_en": "In December 1915, Shackleton ordered an overland march.",
+          "speaker": "narrator",
+          "set": "gen: vast endless antarctic ice pack with jagged blue pressure ridges under frozen overcast sky",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.45,
+              "pose": "point_left",
+              "face": "serious"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "DECEMBER 1915",
+              "at": "پندرہ"
+            }
+          ],
+          "camera": "push",
+          "mood": "cold",
+          "fx": [
+            "snow",
+            "fog"
+          ]
+        },
+        {
+          "say": "مگر برف کوئی عام سڑک نہیں، بلکہ تیز نوکیلے پہاڑ تھی۔",
+          "say_en": "But the ice was no road, it was a maze of jagged pressure ridges.",
+          "speaker": "narrator",
+          "set": "gen: vast endless antarctic ice pack with jagged blue pressure ridges under frozen overcast sky",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.3,
+              "pose": "walk",
+              "face": "worried"
+            },
+            {
+              "who": "wild",
+              "x": 0.65,
+              "pose": "walk",
+              "face": "worried"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ],
+          "items": []
+        },
+        {
+          "say": "بھاری لکڑی کی بوٹس کھینچتے ہوئے لوگ گھٹنوں تک کیچڑ میں دھنس رہے۔",
+          "say_en": "Hauling heavy wooden boats, men sank waist-deep into freezing slush.",
+          "speaker": "narrator",
+          "set": "gen: vast endless antarctic ice pack with jagged blue pressure ridges under frozen overcast sky",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.4,
+              "pose": "dig",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "boat",
+              "x": 0.7,
+              "y": 0.65,
+              "size": 0.25
+            }
+          ],
+          "camera": "pan_left",
+          "mood": "cold"
+        },
+        {
+          "say": "پورے سات دن میں وہ صرف ساڑھے سات میل آگے بڑھ سکے۔",
+          "say_en": "In seven grueling days, they advanced barely 7.5 miles.",
+          "speaker": "narrator",
+          "set": "gen: vast endless antarctic ice pack with jagged blue pressure ridges under frozen overcast sky",
+          "items": [
+            {
+              "kind": "big",
+              "text": "7.5 MILES IN 7 DAYS",
+              "at": "میل"
+            }
+          ],
+          "camera": "static",
+          "mood": "cold",
+          "sfx": [
+            "whoosh"
+          ],
+          "cast": []
+        },
+        {
+          "say": "کارپینٹر میکنش نے رسی پھینک دی اور مارچ کرنے سے انکار کر دیا۔",
+          "say_en": "Carpenter McNish dropped his harness and refused to march.",
+          "speaker": "narrator",
+          "set": "gen: vast endless antarctic ice pack with jagged blue pressure ridges under frozen overcast sky",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "STRIKE",
+              "at": "انکار"
+            }
+          ],
+          "camera": "close:mcnish",
+          "mood": "cold"
+        },
+        {
+          "say": "جہاز ڈوب چکا ہے، اب کمپنی کا قانون ختم ہو گیا ہے!",
+          "say_en": "The ship is sunk, your legal authority is over!",
+          "speaker": "mcnish",
+          "set": "gen: vast endless antarctic ice pack with jagged blue pressure ridges under frozen overcast sky",
+          "cast": [
+            {
+              "who": "mcnish",
+              "x": 0.4,
+              "pose": "point",
+              "face": "angry"
+            }
+          ],
+          "camera": "close:mcnish",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "شیکلٹن نے اسے یاد دلایا کہ تنخواہیں اور سروس ابھی باقی ہیں۔",
+          "say_en": "Shackleton confronted him, reminding all hands their contract held.",
+          "speaker": "narrator",
+          "set": "gen: vast endless antarctic ice pack with jagged blue pressure ridges under frozen overcast sky",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.35,
+              "pose": "explain",
+              "face": "serious"
+            },
+            {
+              "who": "mcnish",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "worried"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "بغاوت ٹل گئی، اور سب نے وہیں 'پیشنٹ کیمپ' لگا لیا۔",
+          "say_en": "The mutiny stalled, and they pitched tents at 'Patience Camp'.",
+          "speaker": "narrator",
+          "set": "gen: lonely tents pitched on a massive flat drifting ice floe surrounded by ocean pack",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "PATIENCE CAMP",
+              "at": "کیمپ"
+            }
+          ],
+          "camera": "pull",
+          "mood": "cold"
+        },
+        {
+          "say": "تین مہینے تک وہ پگھلتے ہوئے برف کے ٹکڑے پر تیرتے رہے۔",
+          "say_en": "For over three months, they drifted on that melting floe.",
+          "speaker": "narrator",
+          "set": "gen: lonely tents pitched on a massive flat drifting ice floe surrounded by ocean pack",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.4,
+              "pose": "think",
+              "face": "worried"
+            },
+            {
+              "who": "crean",
+              "x": 0.65,
+              "pose": "sit",
+              "face": "tired"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "نو اپریل انیس سو سولہ کو اچانک ایک خوفناک دھماکہ ہوا۔",
+          "say_en": "On April 9, 1916, a deafening crack shattered the stillness.",
+          "speaker": "narrator",
+          "set": "gen: lonely tents pitched on a massive flat drifting ice floe surrounded by ocean pack",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "9 APRIL 1916",
+              "at": "اپریل"
+            }
+          ],
+          "camera": "crash",
+          "fx": [
+            "shake"
+          ],
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger",
+          "cast": []
+        },
+        {
+          "say": "برف عین کیمپ اور خیموں کے نیچے سے دو ٹکڑے ہو گئی!",
+          "say_en": "The ice floe split right down the middle beneath their tents!",
+          "speaker": "narrator",
+          "set": "gen: lonely tents pitched on a massive flat drifting ice floe surrounded by ocean pack",
+          "cast": [
+            {
+              "who": "blackborow",
+              "x": 0.35,
+              "pose": "scared",
+              "face": "shocked",
+              "age": "teen"
+            },
+            {
+              "who": "wild",
+              "x": 0.7,
+              "pose": "run",
+              "face": "shocked"
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "fx": [
+            "shake"
+          ],
+          "items": []
+        },
+        {
+          "say": "سب بوٹس میں کودو، ہمارے پاس سیکنڈز باقی ہیں!",
+          "say_en": "Launch the boats, we have seconds before we drown!",
+          "speaker": "shackleton",
+          "set": "gen: lonely tents pitched on a massive flat drifting ice floe surrounded by ocean pack",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "point_left",
+              "face": "scared"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "danger",
+          "sfx": [
+            "whoosh"
+          ],
+          "items": []
+        },
+        {
+          "say": "اٹھائیس افراد کو تین چھوٹی لکڑی کی کشتیوں میں دھکیلا گیا۔",
+          "say_en": "All 28 men were crammed into three tiny wooden lifeboats.",
+          "speaker": "narrator",
+          "set": "gen: open choppy black ocean surrounded by grinding blue icebergs under storm clouds",
+          "items": [
+            {
+              "kind": "list",
+              "title": "3 LIFEBOATS",
+              "items": [
+                "James Caird",
+                "Dudley Docker",
+                "Stancomb Wills"
+              ]
+            }
+          ],
+          "camera": "auto",
+          "mood": "danger",
+          "cast": []
+        },
+        {
+          "say": "جیمز کیئرڈ، ڈڈلی ڈاکر اور اسٹینکمب ولز اب کھلے سمندر میں تھیں۔",
+          "say_en": "The James Caird, Dudley Docker, and Stancomb Wills hit open water.",
+          "speaker": "narrator",
+          "set": "gen: open choppy black ocean surrounded by grinding blue icebergs under storm clouds",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.45,
+              "pose": "hold",
+              "face": "determined"
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "fx": [
+            "fog",
+            "snow"
+          ],
+          "items": []
+        },
+        {
+          "say": "اگلے چھ دن مسلسل ایک زندہ جہنم جیسے گزرے۔",
+          "say_en": "The next six days turned into living hell.",
+          "speaker": "narrator",
+          "set": "gen: open stormy antarctic seas with giant swell crests towering over small wooden rowboat",
+          "items": [
+            {
+              "kind": "big",
+              "text": "6 DAYS AT SEA",
+              "at": "چھ"
+            }
+          ],
+          "camera": "push",
+          "mood": "danger",
+          "fx": [
+            "rain",
+            "shake"
+          ],
+          "cast": []
+        },
+        {
+          "say": "برفیلے پانی کے تھپیڑے ملاحوں کے چہروں پر نمک اور چھالے بنا رہے تھے۔",
+          "say_en": "Sub-zero sea spray coated the men in ice and painful salt-water boils.",
+          "speaker": "narrator",
+          "set": "gen: open stormy antarctic seas with giant swell crests towering over small wooden rowboat",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.35,
+              "pose": "hold",
+              "face": "sweating"
+            },
+            {
+              "who": "shackleton",
+              "x": 0.65,
+              "pose": "hold",
+              "face": "determined"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "cold",
+          "fx": [
+            "fog"
+          ],
+          "items": []
+        },
+        {
+          "say": "پینے کا میٹھا پانی ختم ہو گیا، اور پیاس نے ہونٹ خشک کر دیے۔",
+          "say_en": "Their fresh water supplies ran dry, leaving tongues swollen with thirst.",
+          "speaker": "narrator",
+          "set": "gen: open stormy antarctic seas with giant swell crests towering over small wooden rowboat",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "NO FRESH WATER",
+              "at": "پانی"
+            }
+          ],
+          "camera": "close:wild",
+          "mood": "danger"
+        },
+        {
+          "say": "اٹھارہ سالہ پرسی بلیک بورو کشتی کے فرش پر جم چکا تھا۔",
+          "say_en": "Eighteen-year-old Perce Blackborow lay frozen on the boat floor.",
+          "speaker": "narrator",
+          "set": "gen: open stormy antarctic seas with giant swell crests towering over small wooden rowboat",
+          "cast": [
+            {
+              "who": "blackborow",
+              "x": 0.5,
+              "pose": "lie",
+              "face": "scared",
+              "age": "teen"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "SEVERE FROSTBITE",
+              "at": "جم"
+            }
+          ],
+          "camera": "close:blackborow",
+          "mood": "cold"
+        },
+        {
+          "say": "میرے پاؤں بالکل سن ہو چکے ہیں، مجھے درد بھی محسوس نہیں ہو رہا۔",
+          "say_en": "I cannot feel my feet at all, the pain is totally gone.",
+          "speaker": "blackborow",
+          "set": "gen: open stormy antarctic seas with giant swell crests towering over small wooden rowboat",
+          "cast": [
+            {
+              "who": "blackborow",
+              "x": 0.5,
+              "pose": "lie",
+              "face": "sad",
+              "age": "teen"
+            }
+          ],
+          "camera": "close:blackborow",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "کپتان ورسلی دھند میں سورج کی ہلکی سی کرن کا انتظار کرتا رہا۔",
+          "say_en": "Captain Worsley strained for fleeting glimpses of the sun through fog.",
+          "speaker": "narrator",
+          "set": "gen: open stormy antarctic seas with giant swell crests towering over small wooden rowboat",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.45,
+              "pose": "look",
+              "face": "worried"
+            }
+          ],
+          "camera": "close:worsley",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "اگر ہم بھٹک گئے تو سیدھا انٹارکٹیکا کے کھلے سمندر میں مر جائیں گے!",
+          "say_en": "If we drift off course, we are swept into the boundless ocean!",
+          "speaker": "worsley",
+          "set": "gen: open stormy antarctic seas with giant swell crests towering over small wooden rowboat",
+          "cast": [
+            {
+              "who": "worsley",
+              "x": 0.45,
+              "pose": "point_up",
+              "face": "scared"
+            }
+          ],
+          "camera": "close:worsley",
+          "mood": "danger",
+          "items": []
+        },
+        {
+          "say": "پندرھویں اپریل کی صبح دھند چھٹی اور سامنے ایک کالا پہاڑ نمودار ہوا۔",
+          "say_en": "On the morning of April 15, the fog parted before black jagged cliffs.",
+          "speaker": "narrator",
+          "set": "gen: massive towering dark rocky glacier cliffs of Elephant Island rising out of cold ocean mist",
+          "items": [
+            {
+              "kind": "big",
+              "text": "LAND HO!",
+              "at": "پہاڑ"
+            }
+          ],
+          "camera": "tilt_up",
+          "mood": "hope",
+          "sfx": [
+            "whoosh"
+          ],
+          "cast": []
+        },
+        {
+          "say": "وہ ایلیفینٹ آئی لینڈ کا کیپ ویلنٹائن تھا!",
+          "say_en": "It was Cape Valentine on Elephant Island!",
+          "speaker": "narrator",
+          "set": "gen: massive towering dark rocky glacier cliffs of Elephant Island rising out of cold ocean mist",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "CAPE VALENTINE",
+              "at": "ویلنٹائن"
+            }
+          ],
+          "camera": "wide",
+          "mood": "hope",
+          "cast": []
+        },
+        {
+          "say": "کشتیوں نے کنکروں بھلے تنگ ساحل کو چھو لیا۔",
+          "say_en": "The lifeboats grated onto a narrow shingle beach.",
+          "speaker": "narrator",
+          "set": "gen: narrow rocky pebble beach under towering sheer black cliffs and icy surf",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.3,
+              "pose": "jump",
+              "face": "excited"
+            },
+            {
+              "who": "shackleton",
+              "x": 0.6,
+              "pose": "walk",
+              "face": "happy"
+            }
+          ],
+          "camera": "wide",
+          "mood": "hope",
+          "sfx": [
+            "hit"
+          ],
+          "items": []
+        },
+        {
+          "say": "آدمی زمین پر گر پڑے، پتھروں کو چوما اور بچوں کی طرح ہنسنے لگے۔",
+          "say_en": "Men staggered ashore, kissed the pebbles, and laughed like madmen.",
+          "speaker": "narrator",
+          "set": "gen: narrow rocky pebble beach under towering sheer black cliffs and icy surf",
+          "cast": [
+            {
+              "who": "crean",
+              "x": 0.4,
+              "pose": "lie",
+              "face": "laugh"
+            },
+            {
+              "who": "wild",
+              "x": 0.7,
+              "pose": "celebrate",
+              "face": "happy"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "hope",
+          "items": []
+        },
+        {
+          "say": "پورے چار سو ستانوے دن بعد انھوں نے ٹھوس زمین پر قدم رکھا تھا۔",
+          "say_en": "After 497 days, they were finally standing on solid ground.",
+          "speaker": "narrator",
+          "set": "gen: narrow rocky pebble beach under towering sheer black cliffs and icy surf",
+          "items": [
+            {
+              "kind": "big",
+              "text": "497 DAYS",
+              "at": "ستانوے"
+            }
+          ],
+          "camera": "push",
+          "mood": "hope",
+          "sfx": [
+            "bell"
+          ],
+          "cast": []
+        },
+        {
+          "say": "شیکلٹن کا وعدہ پورا ہوا تھا—وہ زندہ برف کے چنگل سے نکل آئے۔",
+          "say_en": "Shackleton's feat held true: they survived the crushing pack ice.",
+          "speaker": "narrator",
+          "set": "gen: narrow rocky pebble beach under towering sheer black cliffs and icy surf",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "serious"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "hope",
+          "items": []
+        },
+        {
+          "say": "مگر جشن صرف چند گھنٹوں کا مہمان تھا۔",
+          "say_en": "Yet their celebration lasted only a few fleeting hours.",
+          "speaker": "narrator",
+          "set": "gen: narrow rocky pebble beach under towering sheer black cliffs and icy surf",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "think",
+              "face": "worried"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "dark",
+          "music": "danger",
+          "items": []
+        },
+        {
+          "say": "ایلیفینٹ آئی لینڈ کوئی ریسکیو اسٹیشن نہیں، بلکہ ایک ویران جیل تھی۔",
+          "say_en": "Elephant Island was no safe haven; it was a desolate frozen prison.",
+          "speaker": "narrator",
+          "set": "gen: barren forbidding volcanic cliff beach with roaring waves and zero vegetation",
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "UNINHABITED ROCK",
+              "at": "جیل"
+            }
+          ],
+          "camera": "wide",
+          "mood": "dark",
+          "cast": []
+        },
+        {
+          "say": "یہاں کوئی انسان نہیں رہتا تھا، اور نہ ہی کوئی بحری جہاز گزرتا تھا۔",
+          "say_en": "No humans lived here, and no shipping lane ever touched these shores.",
+          "speaker": "narrator",
+          "set": "gen: barren forbidding volcanic cliff beach with roaring waves and zero vegetation",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.45,
+              "pose": "shrug",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "0 PASSING SHIPS",
+              "at": "جہاز"
+            }
+          ],
+          "camera": "auto",
+          "mood": "dark"
+        },
+        {
+          "say": "یہاں بیٹھے رہے تو بھوک اور سردی سب کو ختم کر دے گی۔",
+          "say_en": "Waiting here meant slow starvation and deadly exposure.",
+          "speaker": "shackleton",
+          "set": "gen: barren forbidding volcanic cliff beach with roaring waves and zero vegetation",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.4,
+              "pose": "explain",
+              "face": "serious"
+            },
+            {
+              "who": "worsley",
+              "x": 0.7,
+              "pose": "think",
+              "face": "worried"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "dark",
+          "items": []
+        },
+        {
+          "say": "اب شیکلٹن کو دنیا کی سب سے خوفناک سمندری جنگ لڑنی تھی۔",
+          "say_en": "Now Shackleton had to plan the most desperate boat voyage in history.",
+          "speaker": "narrator",
+          "set": "gen: barren forbidding volcanic cliff beach with roaring waves and zero vegetation",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "look",
+              "face": "determined"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "dark",
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "tension",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "James Caird Aur 800 Miles Ka Toofan",
+      "sub": "Southern Ocean to South Georgia, April-May 1916",
+      "shots": [
+        {
+          "say": "",
+          "say_en": "",
+          "type": "card",
+          "card": "James Caird Aur 800 Miles Ka Toofan",
+          "sub": "Southern Ocean to South Georgia, April-May 1916",
+          "camera": "static",
+          "mood": "dark",
+          "music": "tension",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "چوبیس اپریل انیس سو سولہ کو شیکلٹن نے بائیس بندوں کی ذمہ داری فرینک وائلڈ کے سپرد کی۔",
+          "say_en": "On April 24, 1916, Shackleton handed over responsibility of twenty-two men to Frank Wild.",
+          "speaker": "narrator",
+          "set": "gen: rocky icy beach of Elephant Island under grey stormy sky",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.35,
+              "pose": "point",
+              "face": "serious"
+            },
+            {
+              "who": "wild",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "APRIL 24, 1916",
+              "on": "shackleton",
+              "at": "چوبیس"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "cold",
+          "fx": [
+            "snow",
+            "fog"
+          ],
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "وائلڈ، ان سب کو زندہ رکھنا اب تمہاری ذمہ داری ہے۔",
+          "say_en": "Wild, keeping all of them alive is your responsibility now.",
+          "speaker": "shackleton",
+          "set": "gen: rocky icy beach of Elephant Island under grey stormy sky",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.35,
+              "pose": "explain",
+              "face": "serious"
+            },
+            {
+              "who": "wild",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "determined"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "ساڑھے بائیس فٹ کی کھلی بوٹ جیمز کیرڈ سمندر میں اتاری گئی۔",
+          "say_en": "The twenty-two-point-five foot open boat James Caird was launched into the sea.",
+          "speaker": "narrator",
+          "set": "gen: stormy southern ocean with huge icy waves and small wooden boat",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.25,
+              "pose": "hold",
+              "face": "serious"
+            },
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.45,
+              "pose": "hold",
+              "face": "serious"
+            },
+            {
+              "who": "crean",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "hold",
+              "face": "serious"
+            },
+            {
+              "who": "mcnish",
+              "age": "adult",
+              "x": 0.8,
+              "pose": "hold",
+              "face": "serious"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "22.5 FT BOAT",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "ساڑھے"
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "fx": [
+            "fog",
+            "shake"
+          ]
+        },
+        {
+          "say": "چھ آفت کے پرکار، آٹھ سو ناٹیکل میل کا ناممکن سفر شروع کر چکے تھے۔",
+          "say_en": "Six men began an impossible journey across 800 nautical miles.",
+          "speaker": "narrator",
+          "set": "gen: stormy southern ocean with huge icy waves and small wooden boat",
+          "time": "day",
+          "items": [
+            {
+              "kind": "big",
+              "text": "800 NAUTICAL MILES",
+              "at": "آٹھ"
+            }
+          ],
+          "camera": "push",
+          "mood": "danger",
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "ڈریک پیسج کے غضب ناک طوفان میں چھوٹی سی کشتی تنکے کی طرح بہہ رہی تھی۔",
+          "say_en": "In the furious storms of the Drake Passage, the small boat drifted like a straw.",
+          "speaker": "narrator",
+          "set": "gen: massive ocean waves under thick grey clouds",
+          "time": "day",
+          "camera": "wide",
+          "mood": "danger",
+          "fx": [
+            "shake",
+            "fog"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "گھنے دھند میں فرینک ورسلی سورج کی ایک ہلکی سی جھلک تلاش کرتا۔",
+          "say_en": "In dense fog, Frank Worsley searched for a tiny glimpse of the sun.",
+          "speaker": "narrator",
+          "set": "gen: wooden boat deck wet with sea spray surrounded by fog",
+          "time": "day",
+          "cast": [
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point_up",
+              "face": "thinking",
+              "hold": "watch"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "SEXTANT NAVIGATION",
+              "on": "worsley",
+              "at": "ورسلی"
+            }
+          ],
+          "camera": "close:worsley",
+          "mood": "cold"
+        },
+        {
+          "say": "اگر ہم چند سیکنڈ بھی چُوکے، تو جزیرہ مس ہو جائے گا!۔",
+          "say_en": "If we miss by even a few seconds, we will miss the island!",
+          "speaker": "worsley",
+          "set": "gen: wooden boat deck wet with sea spray surrounded by fog",
+          "time": "day",
+          "cast": [
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "explain",
+              "face": "scared"
+            }
+          ],
+          "camera": "close:worsley",
+          "mood": "danger",
+          "items": []
+        },
+        {
+          "say": "ہر لمحہ موت کا سایہ تھا، اور سمندری پانی مسلسل کشتی کو جمانے لگا۔",
+          "say_en": "Every moment was under the shadow of death, as freezing seawater coated the boat.",
+          "speaker": "narrator",
+          "set": "gen: wooden boat deck covered in ice and waves crashing",
+          "time": "day",
+          "cast": [
+            {
+              "who": "mcnish",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "dig",
+              "face": "worried"
+            },
+            {
+              "who": "crean",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "carry",
+              "face": "determined"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "نو مئی کو ایک خوفناک لہر نے کشتی کو تقریباً ڈبو ہی دیا تھا۔",
+          "say_en": "On May 9, a giant wave nearly swamped the boat completely.",
+          "speaker": "narrator",
+          "set": "gen: monster ocean wave towering over small wooden boat",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "MAY 9: MONSTER WAVE",
+              "at": "نو"
+            }
+          ],
+          "camera": "crash",
+          "mood": "danger",
+          "fx": [
+            "shake",
+            "lightning"
+          ],
+          "sfx": [
+            "boom"
+          ],
+          "cast": []
+        },
+        {
+          "say": "اگلے ہی لمحے زوردار آواز کے ساتھ بوٹ کا رڈر ٹوٹ گیا۔",
+          "say_en": "The next moment, with a loud snap, the boat's rudder broke.",
+          "speaker": "narrator",
+          "set": "gen: wooden boat rudder snapping in turbulent water",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "RUDDER BROKEN"
+            }
+          ],
+          "camera": "close:worsley",
+          "mood": "danger",
+          "sfx": [
+            "hit"
+          ],
+          "cast": []
+        },
+        {
+          "say": "دس مئی کو، سولہ دن کے جہنم کے بعد، انہوں نے سوتھ جارجیا دیکھ لیا!۔",
+          "say_en": "On May 10, after sixteen days of hell, they sighted South Georgia!",
+          "speaker": "narrator",
+          "set": "gen: rocky cliffs of South Georgia emerging from mist and sea waves",
+          "time": "dusk",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "MAY 10: LANDFALL",
+              "at": "دس"
+            }
+          ],
+          "camera": "push",
+          "mood": "hope",
+          "music": "hope",
+          "cast": []
+        },
+        {
+          "say": "لیکن وہ جزیرے کے غلط طرف، کنگ ہاکن بے پر اترے۔",
+          "say_en": "But they landed on the wrong side of the island, at King Haakon Bay.",
+          "speaker": "narrator",
+          "set": "gen: desolate rocky beach with cliffs at King Haakon Bay",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "shrug",
+              "face": "worried"
+            },
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.6,
+              "pose": "think",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "WRONG SIDE OF ISLAND",
+              "at": "غلط"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "cold"
+        },
+        {
+          "say": "میک نیش اور دوسرے دو ساتھی اتنے کمزور تھے کہ مزید سفر نہیں کر سکتے تھے۔",
+          "say_en": "McNish and two other crewmates were too weak to journey any further.",
+          "speaker": "narrator",
+          "set": "gen: improvised camp under overturned boat on rocky shore",
+          "time": "day",
+          "cast": [
+            {
+              "who": "mcnish",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "sad"
+            }
+          ],
+          "camera": "close:mcnish",
+          "mood": "sad",
+          "items": []
+        },
+        {
+          "say": "ہم تینوں اس خطرناک پہاڑ کو پیدل پار کریں گے۔",
+          "say_en": "The three of us will cross this dangerous mountain on foot.",
+          "speaker": "shackleton",
+          "set": "gen: rocky shore facing high snow capped mountain peaks",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "point",
+              "face": "serious"
+            },
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "determined"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "tension",
+          "items": []
+        },
+        {
+          "say": "انیس مئی کو رات ساڑھے تین بجے، شیکلٹن، ورسلی اور کرین روانہ ہوئے۔",
+          "say_en": "At 3:20 AM on May 19, Shackleton, Worsley, and Crean set out.",
+          "speaker": "narrator",
+          "set": "gen: snow covered mountain slopes under dark night sky and moon",
+          "time": "night",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "walk",
+              "face": "serious"
+            },
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "serious"
+            },
+            {
+              "who": "crean",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "walk",
+              "face": "serious"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "MAY 19, 3:20 AM",
+              "at": "انیس"
+            }
+          ],
+          "camera": "wide",
+          "mood": "night",
+          "fx": [
+            "snow"
+          ],
+          "sfx": [
+            "footsteps"
+          ]
+        },
+        {
+          "say": "ان کے پاس نہ کوئی نقشہ تھا، اور نہ ہی چڑھائی کا سہی سامان۔",
+          "say_en": "They had no maps and no proper climbing equipment.",
+          "speaker": "narrator",
+          "set": "gen: steep icy glacier with crevices",
+          "time": "night",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "point_up",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "UNMAPPED GLACIERS",
+              "at": "نقشہ"
+            }
+          ],
+          "camera": "push",
+          "mood": "dark"
+        },
+        {
+          "say": "میک نیش نے بوٹ کے کیل نکال کر ان کے جوتوں میں لگا دیے تھے۔",
+          "say_en": "McNish had pulled screws from the boat to fasten into their boots for grip.",
+          "speaker": "narrator",
+          "set": "gen: close up of worn leather boots with brass screws screwed into soles",
+          "time": "night",
+          "items": [
+            {
+              "kind": "label",
+              "text": "IMPROVISED CRAMPONS",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "جوتوں"
+            }
+          ],
+          "camera": "static",
+          "mood": "cold",
+          "cast": []
+        },
+        {
+          "say": "پچاس ڈگری کی تیز برفانی ڈھالان سے بچنے کا ایک ہی راستہ تھا۔",
+          "say_en": "To survive a fifty-degree icy slope, there was only one way down.",
+          "speaker": "narrator",
+          "set": "gen: razor sharp icy ridge leading down into darkness",
+          "time": "night",
+          "camera": "tilt_down",
+          "mood": "danger",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "وہ تینوں اکٹھے ہو کر برف پر نیچے سلائیڈ کر گئے۔",
+          "say_en": "The three of them locked together and slid straight down the ice.",
+          "speaker": "narrator",
+          "set": "gen: snow slope with three men sliding down rapid snow trail",
+          "time": "night",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "sit",
+              "face": "scared"
+            },
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "scared"
+            },
+            {
+              "who": "crean",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "sit",
+              "face": "scared"
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "sfx": [
+            "whoosh"
+          ],
+          "items": []
+        },
+        {
+          "say": "چھتیس گھنٹے تک وہ بغیر رکے، بغیر سوئے چلتے رہے!۔",
+          "say_en": "For thirty-six hours, they walked non-stop without sleep!",
+          "speaker": "narrator",
+          "set": "gen: endless snowy plateau under cold morning light",
+          "time": "dawn",
+          "items": [
+            {
+              "kind": "big",
+              "text": "36 HOURS NON-STOP",
+              "at": "چھتیس"
+            }
+          ],
+          "camera": "pan_left",
+          "mood": "cold",
+          "cast": []
+        },
+        {
+          "say": "بیالیس میل کی ہلاکت خیز مسافت نے ان کے جسم نچوڑ دیے تھے۔",
+          "say_en": "The thirty-two mile deadly trek drained every drop of their strength.",
+          "speaker": "narrator",
+          "set": "gen: endless snowy plateau under cold morning light",
+          "time": "dawn",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "walk",
+              "face": "sleepy"
+            },
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "walk",
+              "face": "sleepy"
+            },
+            {
+              "who": "crean",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "walk",
+              "face": "sleepy"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold",
+          "items": []
+        },
+        {
+          "say": "بیہوشی کے قریب، شیکلٹن کو لگا کہ ان کے ساتھ کوئی چوتھا وجود بھی چل رہا ہے۔",
+          "say_en": "Near collapse, Shackleton felt an unseen fourth presence walking alongside them.",
+          "speaker": "narrator",
+          "set": "gen: misty mountain peak with silhouetted figures",
+          "time": "dawn",
+          "items": [
+            {
+              "kind": "label",
+              "text": "THE FOURTH PRESENCE",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "چوتھا"
+            }
+          ],
+          "camera": "push",
+          "mood": "dark",
+          "fx": [
+            "fog"
+          ],
+          "cast": []
+        },
+        {
+          "say": "بیالیس گھنٹے بعد، بیس مئی کی صبح سات بجے۔۔۔",
+          "say_en": "After 36 hours, at 7:00 AM on the morning of May 20...",
+          "speaker": "narrator",
+          "set": "gen: snowy cliff edge overlooking a distant bay and whaling station",
+          "time": "day",
+          "items": [
+            {
+              "kind": "tag",
+              "text": "MAY 20, 7:00 AM",
+              "at": "بیس"
+            }
+          ],
+          "camera": "static",
+          "mood": "hope",
+          "cast": []
+        },
+        {
+          "say": "برف کی خاموشی کو چیرتی ہوئی ایک سیٹی گونجی!۔",
+          "say_en": "A steam whistle pierced the icy silence!",
+          "speaker": "narrator",
+          "set": "gen: distant wooden whaling station with steam chimney blowing whistle",
+          "time": "day",
+          "camera": "push",
+          "mood": "hope",
+          "sfx": [
+            "alarm"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "سنیے۔۔۔ وہ سٹرومنس کی سیٹی ہے! ہم پہنچ گئے!۔",
+          "say_en": "Listen... that's Stromness whistle! We made it!",
+          "speaker": "crean",
+          "set": "gen: snowy cliff edge overlooking a distant bay and whaling station",
+          "time": "day",
+          "cast": [
+            {
+              "who": "crean",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "point",
+              "face": "happy"
+            },
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.2,
+              "pose": "stand",
+              "face": "shocked"
+            },
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.8,
+              "pose": "celebrate",
+              "face": "excited"
+            }
+          ],
+          "camera": "close:crean",
+          "mood": "hope",
+          "items": []
+        },
+        {
+          "say": "ایک منجمند واٹرفال سے اترتے ہوئے وہ سٹرومنس اسٹیشن پہنچ گئے۔",
+          "say_en": "Climbing down a freezing waterfall, they reached Stromness station.",
+          "speaker": "narrator",
+          "set": "gen: freezing waterfall on rocks near industrial whaling station buildings",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "walk",
+              "face": "worried"
+            }
+          ],
+          "camera": "wide",
+          "mood": "normal",
+          "items": []
+        },
+        {
+          "say": "ان کے کپڑے پھٹے ہوئے تھے، داڑھیاں لمبی اور چہرے کالے تھے۔",
+          "say_en": "Their clothes were tattered, their beards long, and their faces blackened by blubber soot.",
+          "speaker": "narrator",
+          "set": "gen: outside manager house at Stromness whaling station",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "stand",
+              "face": "serious"
+            },
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "serious"
+            },
+            {
+              "who": "crean",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "stand",
+              "face": "serious"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "normal",
+          "items": []
+        },
+        {
+          "say": "اسٹیشن مینیجر تھورالف سورلے باہر آیا اور ان ڈراؤنے مجسموں کو دیکھ کر ٹھٹھک گیا۔",
+          "say_en": "Station manager Thoralf Sørlle stepped outside and stopped dead in his tracks.",
+          "speaker": "narrator",
+          "set": "gen: wooden porch of manager house with Sorlle stepping out",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "stand",
+              "face": "serious"
+            }
+          ],
+          "camera": "push",
+          "mood": "normal",
+          "items": []
+        },
+        {
+          "say": "کیا آپ مجھے جانتے ہیں؟",
+          "say_en": "Do you know me?",
+          "speaker": "shackleton",
+          "set": "gen: wooden porch of manager house with Sorlle stepping out",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "explain",
+              "face": "serious"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "normal",
+          "items": []
+        },
+        {
+          "say": "مینیجر نے انکار میں سر ہلایا۔",
+          "say_en": "The manager shook his head in disbelief.",
+          "speaker": "narrator",
+          "set": "gen: wooden porch of manager house",
+          "time": "day",
+          "camera": "static",
+          "mood": "normal",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "میرا نام شیکلٹن ہے۔",
+          "say_en": "My name is Shackleton.",
+          "speaker": "shackleton",
+          "set": "gen: wooden porch of manager house",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.4,
+              "pose": "stand",
+              "face": "determined"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "MY NAME IS SHACKLETON",
+              "at": "شیکلٹن"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "hope",
+          "sfx": [
+            "riser"
+          ],
+          "music": "hope"
+        },
+        {
+          "say": "سخت جان ناویجن مینیجر کی آنکھوں میں آنسو آ گئے۔",
+          "say_en": "Tears welled up in the hardened Norwegian manager's eyes.",
+          "speaker": "narrator",
+          "set": "gen: interior of cozy wooden whaling manager office with warm stove",
+          "time": "day",
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "IMPOSSIBLE NAVIGATION SUCCEEDED",
+              "at": "آنسو"
+            }
+          ],
+          "camera": "push",
+          "mood": "hope",
+          "cast": []
+        },
+        {
+          "say": "ناممکن نيوگيشن کامیاب ہو چکی تھی، اب باری تھی بقیہ بائیس ساتھیوں کو بچانے کی۔",
+          "say_en": "The impossible navigation succeeded; now it was time to rescue the remaining 22 crewmates.",
+          "speaker": "narrator",
+          "set": "gen: interior of cozy wooden whaling manager office with warm stove",
+          "time": "day",
+          "cast": [
+            {
+              "who": "shackleton",
+              "age": "adult",
+              "x": 0.3,
+              "pose": "sit",
+              "face": "happy"
+            },
+            {
+              "who": "worsley",
+              "age": "adult",
+              "x": 0.7,
+              "pose": "sit",
+              "face": "happy"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "hope",
+          "transition": "fade",
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "Yelcho Ka Rescue Aur Haqeeqat",
+      "sub": "Point Wild & Stromness, August 1916",
+      "shots": [
+        {
+          "type": "card",
+          "card": "Yelcho Ka Rescue Aur Haqeeqat",
+          "sub": "Point Wild & Stromness, August 1916",
+          "say": "",
+          "say_en": "",
+          "music": "sad",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "ادھر ایلیفنٹ آئی لینڈ پر بائیس لوگ زندہ رہنے کی آخری جنگ لڑ رہے تھے۔",
+          "say_en": "Meanwhile on Elephant Island, twenty-two men fought their final battle for survival.",
+          "speaker": "narrator",
+          "set": "gen: Bleak frozen rocky beach Point Wild Elephant Island, upturned boats shelter in howling blizzard",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "look",
+              "face": "worried"
+            }
+          ],
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "snow",
+            "fog"
+          ],
+          "music": "tension",
+          "items": []
+        },
+        {
+          "say": "الٹی رکھی کشتیوں تلے ایک سو سینتیس دن کا طویل جہنم تھا۔",
+          "say_en": "Under the overturned boats lay a 137-day living hell.",
+          "speaker": "narrator",
+          "set": "gen: Bleak frozen rocky beach Point Wild Elephant Island, upturned boats shelter in howling blizzard",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "tired"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "137 DAYS STRANDED",
+              "at": "سینتیس"
+            }
+          ],
+          "camera": "auto",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ]
+        },
+        {
+          "say": "سیل کے چربی والے کالے دھوئیں نے ان کے چہرے جھلسائے ہوئے تھے۔",
+          "say_en": "Black soot from burning seal blubber blackened their frostbitten faces.",
+          "speaker": "narrator",
+          "set": "gen: Inside dark cramped smoky shelter under overturned lifeboats, seal blubber stove burning dimly",
+          "cast": [
+            {
+              "who": "blackborow",
+              "age": "young",
+              "x": 0.45,
+              "pose": "lie",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "fire",
+              "x": 0.2,
+              "y": 0.7,
+              "size": 0.15,
+              "at": "دھوئیں"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "dark",
+          "fx": [
+            "smoke"
+          ],
+          "light": "candle"
+        },
+        {
+          "say": "فرینک وائلڈ ہر صبح اپنے ساتھیوں کو بستر سے یہی کہہ کر جگاتا۔",
+          "say_en": "Frank Wild woke his men every morning with the same enduring call.",
+          "speaker": "narrator",
+          "set": "gen: Inside dark cramped smoky shelter under overturned lifeboats, seal blubber stove burning dimly",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "present",
+              "face": "excited"
+            }
+          ],
+          "camera": "close:wild",
+          "mood": "dark",
+          "items": []
+        },
+        {
+          "say": "سامان باندھ لو لڑکو، باس آج ہی واپس آ سکتا ہے!",
+          "say_en": "Lash up and stow, boys, the boss may come today!",
+          "speaker": "wild",
+          "set": "gen: Inside dark cramped smoky shelter under overturned lifeboats, seal blubber stove burning dimly",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "clap",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "speech",
+              "text": "BOSS MAY COME TODAY!",
+              "on": "wild",
+              "at": "باس"
+            }
+          ],
+          "camera": "close:wild",
+          "mood": "normal",
+          "sfx": [
+            "crowd"
+          ]
+        },
+        {
+          "say": "پندرہ جون کو اٹھارہ سالہ پرسی بلیک بورو کی حالت بگڑ گئی۔",
+          "say_en": "On June 15, eighteen-year-old Perce Blackborow took a turn for the worse.",
+          "speaker": "narrator",
+          "set": "gen: Inside dark cramped smoky shelter under overturned lifeboats, makeshift medical table",
+          "cast": [
+            {
+              "who": "blackborow",
+              "age": "young",
+              "x": 0.5,
+              "pose": "lie",
+              "face": "sweating"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "15 JUNE 1916",
+              "at": "جون"
+            }
+          ],
+          "camera": "close:blackborow",
+          "mood": "danger"
+        },
+        {
+          "say": "فراسٹ بائٹ کے گینگرین نے اس کے بائیں پاؤں کو جکڑ لیا تھا۔",
+          "say_en": "Frostbite gangrene had seized his blackened left foot.",
+          "speaker": "narrator",
+          "set": "gen: Inside dark cramped smoky shelter under overturned lifeboats, makeshift medical table",
+          "cast": [
+            {
+              "who": "blackborow",
+              "age": "young",
+              "x": 0.5,
+              "pose": "lie",
+              "face": "scared"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "SEVERE GANGRENE",
+              "at": "گینگرین"
+            }
+          ],
+          "camera": "auto",
+          "mood": "dark"
+        },
+        {
+          "say": "ڈاکٹرز نے بچائے ہوئے کلوروفارم سے اس کے پاؤں کی انگلیاں کاٹیں۔",
+          "say_en": "Using salvaged chloroform, surgeons amputated his gangrenous toes.",
+          "speaker": "narrator",
+          "set": "gen: Inside dark cramped smoky shelter under overturned lifeboats, makeshift medical table",
+          "cast": [
+            {
+              "who": "blackborow",
+              "age": "young",
+              "x": 0.5,
+              "pose": "lie",
+              "face": "sleepy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "CHLOROFORM SURGERY",
+              "at": "کلوروفارم"
+            }
+          ],
+          "camera": "push",
+          "mood": "cold"
+        },
+        {
+          "say": "ادھر سمندر میں شیکلٹن کے پہلے تین ریسکیو جہاز برف میں پھنس گئے۔",
+          "say_en": "Out at sea, Shackleton's first three rescue ships were blocked by heavy ice.",
+          "speaker": "narrator",
+          "set": "gen: Impassable jagged polar sea ice pack blocking ocean horizon under stormy skies",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "angry"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "3 RESCUES BLOCKED",
+              "at": "تین"
+            }
+          ],
+          "camera": "wide",
+          "mood": "danger",
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "آخر کار چلی کی چھوٹی اسٹیمر ٹگ ییلچو ان کی آخری امید بنی۔",
+          "say_en": "Finally, the tiny Chilean steam tug Yelcho became their last desperate hope.",
+          "speaker": "narrator",
+          "set": "gen: Chilean steam tug Yelcho navigating freezing Southern Ocean waves and sea ice",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.35,
+              "pose": "stand",
+              "face": "worried"
+            },
+            {
+              "who": "worsley",
+              "x": 0.65,
+              "pose": "look",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "TUG YELCHO (CHILE)",
+              "at": "ییلچو"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "cold"
+        },
+        {
+          "say": "تیس اگست انیس سو سولہ کو جزیرے پر کالا دھواں دکھائی دیا۔",
+          "say_en": "On August 30, 1916, black funnel smoke appeared on the island's horizon.",
+          "speaker": "narrator",
+          "set": "gen: Point Wild Elephant Island shoreline, crew standing on snowy pebbles looking out to sea",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "point",
+              "face": "shocked"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "30 AUG 1916",
+              "at": "اگست"
+            }
+          ],
+          "camera": "auto",
+          "mood": "dawn",
+          "sfx": [
+            "bell"
+          ],
+          "music": "hope"
+        },
+        {
+          "say": "شیکلٹن جہاز کے ڈیک پر کھڑا دیوانہ وار ہاتھ ہلا رہا تھا!",
+          "say_en": "Shackleton stood on the tug's bow, waving frantically at the shore!",
+          "speaker": "narrator",
+          "set": "gen: Bow of Chilean tug Yelcho approaching Elephant Island coast, freezing spray flying",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "wave",
+              "face": "excited"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "normal",
+          "items": []
+        },
+        {
+          "say": "کیا سب ٹھیک ہیں؟ کیا کوئی ساتھی مرا تو نہیں؟",
+          "say_en": "Are you all well? Did anyone die?",
+          "speaker": "shackleton",
+          "set": "gen: Bow of Chilean tug Yelcho approaching Elephant Island coast, freezing spray flying",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "point",
+              "face": "worried"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "normal",
+          "items": []
+        },
+        {
+          "say": "ہم سب زندہ ہیں، باس! پورے بائیس کے بائیس سلامت ہیں!",
+          "say_en": "All safe, Boss! All twenty-two of us are alive!",
+          "speaker": "wild",
+          "set": "gen: Point Wild beach, cheering ragged crew waving arms wildly at sea",
+          "cast": [
+            {
+              "who": "wild",
+              "x": 0.5,
+              "pose": "celebrate",
+              "face": "laugh"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "ALL 22 ALIVE!",
+              "at": "زندہ"
+            }
+          ],
+          "camera": "close:wild",
+          "mood": "normal",
+          "sfx": [
+            "crowd"
+          ]
+        },
+        {
+          "say": "صرف ایک گھنٹے کے اندر تمام بائیس آدمیوں کو جہاز پر پہنچا دیا گیا۔",
+          "say_en": "Within just one single hour, all twenty-two men were evacuated safely.",
+          "speaker": "narrator",
+          "set": "gen: Chilean steam tug Yelcho deck, crew climbing aboard from lifeboats",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.35,
+              "pose": "give",
+              "face": "happy"
+            },
+            {
+              "who": "wild",
+              "x": 0.65,
+              "pose": "walk",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "EVACUATED IN 1 HOUR",
+              "at": "گھنٹے"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "normal"
+        },
+        {
+          "say": "نوجوان پرسی بلیک بورو کو اٹھا کر بحفاظت ییلچو کے ڈیک پر لایا گیا۔",
+          "say_en": "Young Perce Blackborow was gently carried aboard the deck of the Yelcho.",
+          "speaker": "narrator",
+          "set": "gen: Steamer Yelcho deck, freezing Southern Ocean spray, sailors holding a warm stretcher",
+          "cast": [
+            {
+              "who": "blackborow",
+              "age": "young",
+              "x": 0.5,
+              "pose": "lie",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "PERCE BLACKBOROW: SAVED",
+              "at": "پرسی"
+            }
+          ],
+          "camera": "close:blackborow",
+          "mood": "cold",
+          "music": "hope"
+        },
+        {
+          "say": "اور یوں سوال حل ہوا: انڈیورنس کے اٹھائیس میں سے پورے اٹھائیس لوگ بچ نکلے۔",
+          "say_en": "And thus the mystery was answered: 28 out of 28 Endurance men survived.",
+          "speaker": "narrator",
+          "full": {
+            "kind": "list",
+            "title": "ENDURANCE EXPEDITION SURVIVAL",
+            "items": [
+              "Total Crew Aboard: 28 Men",
+              "Deaths on Endurance: 0",
+              "Elephant Island Evacuated: 22 Men",
+              "James Caird Boat Crew: 6 Men",
+              "Final Survival Rate: 100%"
+            ],
+            "highlight": "2"
+          },
+          "sfx": [
+            "ding"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "اگرچہ ان کے روٹ سپورٹ کرنے والی راس سی ٹیم کے تین ساتھی جاں بحق ہوئے۔",
+          "say_en": "Though across the continent, three men of the forgotten Ross Sea support team perished.",
+          "speaker": "narrator",
+          "set": "gen: Historical archive document table with black and white polar expedition records",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "think",
+              "face": "sad"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "ROSS SEA: 3 CASUALTIES",
+              "at": "تین"
+            }
+          ],
+          "camera": "auto",
+          "mood": "sad"
+        },
+        {
+          "say": "انڈیورنس کا جہاز ٹوٹ گیا، قطب کو پار کرنے کا شاندار خواب راکھ ہو گیا۔",
+          "say_en": "The Endurance was crushed, and the grand dream of crossing Antarctica lay in ashes.",
+          "speaker": "narrator",
+          "set": "gen: Southern ocean freezing spray crashing over bow, distant misty horizon",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "stand",
+              "face": "neutral"
+            }
+          ],
+          "camera": "push",
+          "mood": "cold",
+          "music": "calm",
+          "items": []
+        },
+        {
+          "say": "لیکن جیسے ہی جہاز ڈوبا، شیکلٹن فاتح سے محافظ بن گیا۔",
+          "say_en": "Yet the moment the ship sank, Shackleton pivoted from conqueror to caregiver.",
+          "speaker": "narrator",
+          "set": "gen: Southern ocean freezing spray crashing over bow, distant misty horizon",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "crossed",
+              "face": "thinking"
+            }
+          ],
+          "camera": "close:shackleton",
+          "mood": "normal",
+          "items": []
+        },
+        {
+          "say": "اس نے ذاتی ریکارڈز اور انا پھینک کر ہر ایک جان کو پہلی ترجیح بنایا۔",
+          "say_en": "He abandoned personal glory and ego to prioritize every single human life.",
+          "speaker": "narrator",
+          "set": "gen: Southern ocean freezing spray crashing over bow, distant misty horizon",
+          "cast": [
+            {
+              "who": "shackleton",
+              "x": 0.5,
+              "pose": "hips",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "LIVES OVER AMBITION",
+              "at": "ترجیح"
+            }
+          ],
+          "camera": "auto",
+          "mood": "normal"
+        },
+        {
+          "say": "آج انڈیورنس ویڈل سمندر کے تین ہزار میٹر گہرے نیلے پانیوں میں خاموش سو رہی ہے۔",
+          "say_en": "Today Endurance rests in total silence beneath 3,000 meters of pristine Weddell Sea waters.",
+          "speaker": "narrator",
+          "set": "gen: Pristine quiet deep ocean blue abyss, crystal clear Antarctic waters 3000 meters above Endurance wreck",
+          "items": [
+            {
+              "kind": "label",
+              "text": "3,000 METERS BELOW",
+              "at": "تین"
+            }
+          ],
+          "camera": "pull",
+          "mood": "cold",
+          "music": "calm",
+          "cast": []
+        },
+        {
+          "say": "سوچیے، کیا حقیقی لیڈرشپ کا معیار حاصل کیے گئے اہداف ہیں، یا بچائی گئی زندگیاں؟",
+          "say_en": "Consider this: is true leadership measured by goals achieved, or lives protected?",
+          "speaker": "narrator",
+          "set": "gen: Pristine quiet deep ocean blue abyss, crystal clear Antarctic waters 3000 meters above Endurance wreck",
+          "items": [
+            {
+              "kind": "big",
+              "text": "GOALS VS LIVES?",
+              "at": "معیار"
+            }
+          ],
+          "camera": "static",
+          "mood": "normal",
+          "sfx": [
+            "whoosh"
+          ],
+          "music": "calm",
+          "cast": []
+        }
+      ]
+    }
+  ],
+  "thumbnail": {
+    "text": "TRAPPED IN ICE",
+    "who": "shackleton",
+    "face": "shocked"
+  },
+  "seo": {
+    "description": "In 1914, Sir Ernest Shackleton set out to cross Antarctica aboard the Endurance. Instead, his ship was crushed by pack ice, stranding 28 men in minus 35-degree cold for 497 days without radio or rescue. This is the complete true documentary of the greatest survival story in human history.\n\nFrom abandoning ship on drifting ice floes to navigating an 800-nautical-mile open boat journey across hurricane seas in the 22.5-foot James Caird, discover how Captain Frank Worsley, carpenter Harry McNish, and Shackleton pulled off an impossible miracle.\n\nLearn the unvarnished facts: the amputation of stowaway Perce Blackborow's frostbitten toes, the tragic loss of the sled dogs and Mrs. Chippy, and the forgotten casualties of the Ross Sea support party.",
+    "tags": [
+      "Ernest Shackleton",
+      "Endurance Expedition",
+      "Antarctic Survival Story",
+      "Shackleton Endurance Urdu",
+      "James Caird Boat Journey",
+      "Frank Worsley",
+      "Elephant Island Survival",
+      "Imperial Trans-Antarctic Expedition",
+      "Perce Blackborow",
+      "Harry McNish",
+      "Weddell Sea Ice",
+      "Polar Exploration History",
+      "Real Survival Documentary",
+      "Stromness Whaling Station",
+      "Yelcho Rescue"
+    ],
+    "sources": [
+      "South: The Story of Shackleton's Last Expedition, 1914–1917 - Ernest Shackleton (1919)",
+      "Shackleton's Boat Journey - Frank Worsley (1933)",
+      "Endurance: An Epic of Polar Adventure - Frank Worsley (1931)",
+      "Diaries of Harry McNish and Alexander Macklin (Scott Polar Research Institute)",
+      "Endurance: Shackleton's Incredible Voyage - Alfred Lansing (1959)"
+    ],
+    "title": "Ernest Shackleton and the Endurance Survival Story",
+    "titles": [
+      "Ernest Shackleton and the Endurance Survival Story",
+      "Barf Mein 497 Din: Shackleton Ki Hairatangez Kahani",
+      "How 28 Men Survived 497 Days on Crushed Ice | Urdu",
+      "The Impossible Antarctic Survival of Shackleton | Urdu",
+      "Trapped in -35°C: The Endurance Miracle | Urdu",
+      "800 Miles in an Open Boat: Shackleton's Escape | Urdu"
+    ]
+  },
+  "made_by": "studio-writer",
+  "structure": "mystery",
+  "hook_style": "a shocking number",
+  "lang": "ur",
+  "typed_topic": "The Greatest Survival Story in Human History",
+  "title_en": "Ernest Shackleton and the Endurance Survival Story",
+  "title_roman": "Barf Mein 497 Din: Shackleton Ki Hairatangez Kahani",
+  "voice_provider": "g",
+  "tiktok": {}
+}
