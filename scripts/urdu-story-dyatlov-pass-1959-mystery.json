@@ -1,0 +1,946 @@
+{
+  "format": "studio",
+  "platform": "tiktok",
+  "vertical": true,
+  "tiktok_format": "story",
+  "title": "Dyatlov Pass: -30°C Mein Tent Kyun Kaata?",
+  "topic": "Unsolved mysteries and unexplained events throughout world history",
+  "part": 1,
+  "parts": 1,
+  "series": "UNSOLVED HISTORY",
+  "music": "hope",
+  "structure": "three_decisions",
+  "hook_style": "a quote from the person",
+  "narrator": {
+    "voice": "g:Charon",
+    "kokoro": "bm_george",
+    "speed": 1.05,
+    "style": "gripping, warm, fast-paced storyteller"
+  },
+  "lang": "ur",
+  "captions": false,
+  "voice_provider": "g",
+  "cast": {
+    "igor": {
+      "name": "Igor Dyatlov",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "pale",
+        "hair": "short wavy",
+        "hair_color": "dark brown",
+        "glasses": false,
+        "facial": "clean shaven",
+        "build": "athletic",
+        "outfit": "winter parka",
+        "color": "olive",
+        "color2": "grey",
+        "tie": false,
+        "hat": true
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Algenib",
+      "style": "calm, determined student leader",
+      "kokoro": "am_michael"
+    },
+    "yuri_y": {
+      "name": "Yuri Yudin",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "pale",
+        "hair": "short parted",
+        "hair_color": "brown",
+        "glasses": false,
+        "facial": "clean shaven",
+        "build": "lean",
+        "outfit": "wool coat",
+        "color": "brown",
+        "color2": "cream",
+        "tie": false,
+        "hat": true
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Achird",
+      "style": "sole survivor, somber and reflective",
+      "kokoro": "am_adam"
+    },
+    "zinaida": {
+      "name": "Zinaida Kolmogorova",
+      "look": {
+        "female": true,
+        "age": "adult",
+        "skin": "pale",
+        "hair": "braided",
+        "hair_color": "brown",
+        "glasses": false,
+        "facial": "clean",
+        "build": "athletic",
+        "outfit": "ski jacket",
+        "color": "navy",
+        "color2": "red",
+        "tie": false,
+        "hat": true
+      },
+      "ages": {},
+      "gender": "female",
+      "voice": "g:Aoede",
+      "style": "energetic, observant diarist",
+      "kokoro": "af_heart"
+    },
+    "lyudmila": {
+      "name": "Lyudmila Dubinina",
+      "look": {
+        "female": true,
+        "age": "adult",
+        "skin": "pale",
+        "hair": "shoulder length",
+        "hair_color": "light brown",
+        "glasses": false,
+        "facial": "clean",
+        "build": "athletic",
+        "outfit": "wool sweater and windbreaker",
+        "color": "tan",
+        "color2": "maroon",
+        "tie": false,
+        "hat": true
+      },
+      "ages": {},
+      "gender": "female",
+      "voice": "g:Sulafat",
+      "style": "spirited, resilient mountaineer",
+      "kokoro": "af_bella"
+    },
+    "semyon": {
+      "name": "Semyon Zolotaryov",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "weathered",
+        "hair": "short cropped",
+        "hair_color": "dark brown",
+        "glasses": false,
+        "facial": "stubble",
+        "build": "muscular",
+        "outfit": "heavy military winter jacket",
+        "color": "charcoal",
+        "color2": "olive",
+        "tie": false,
+        "hat": true
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Orus",
+      "style": "gruff, experienced WWII veteran",
+      "kokoro": "am_eric"
+    },
+    "lev": {
+      "name": "Lev Ivanov",
+      "look": {
+        "female": false,
+        "age": "adult",
+        "skin": "pale",
+        "hair": "slicked back",
+        "hair_color": "black",
+        "glasses": true,
+        "facial": "clean shaven",
+        "build": "average",
+        "outfit": "soviet prosecutor coat",
+        "color": "dark grey",
+        "color2": "white",
+        "tie": true,
+        "hat": false
+      },
+      "ages": {},
+      "gender": "male",
+      "voice": "g:Sadaltager",
+      "style": "serious, formal criminal investigator",
+      "kokoro": "am_liam"
+    }
+  },
+  "chapters": [
+    {
+      "title": "Cold Open",
+      "shots": [
+        {
+          "say": "مائنس تیس ڈگری میں نو ہائیکرز نے ٹینٹ کاٹا۔",
+          "speaker": "narrator",
+          "set": "gen: snowy Soviet Ural mountain slope at night with a canvas tent and blizzard, 1959 cartoon style",
+          "time": "night",
+          "cast": [
+            {
+              "who": "igor",
+              "x": 0.42,
+              "pose": "scared",
+              "face": "shocked"
+            },
+            {
+              "who": "zinaida",
+              "x": 0.62,
+              "pose": "run",
+              "face": "scared"
+            }
+          ],
+          "items": [
+            {
+              "kind": "big",
+              "text": "-30°C Mein Tent Kyun Kaata?"
+            }
+          ],
+          "head": "1959 URAL MYSTERY",
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "snow",
+            "shake"
+          ],
+          "sfx": [
+            "boom"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "بغیر جوتوں کے وہ کیوں بھاگے؟",
+          "speaker": "narrator",
+          "set": "gen: snowy Soviet Ural mountain slope at night with a canvas tent and blizzard, 1959 cartoon style",
+          "time": "night",
+          "cast": [
+            {
+              "who": "igor",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "worried",
+              "do": "tremble",
+              "at": "جوتوں"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "NO BOOTS, NO COATS",
+              "on": "igor",
+              "at": "جوتوں"
+            }
+          ],
+          "camera": "close:igor",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Decision 1: The Early Exit",
+      "shots": [
+        {
+          "type": "card",
+          "card": "DECISION 1: WAHIN RUK JANA",
+          "sub": "Northern Urals, Jan 1959",
+          "say": "",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "تیئیس جنوری انیس سو انسٹھ، دس ہائیکرز نکلے۔",
+          "speaker": "narrator",
+          "set": "railway",
+          "time": "day",
+          "cast": [
+            {
+              "who": "igor",
+              "x": 0.35,
+              "pose": "present",
+              "face": "happy"
+            },
+            {
+              "who": "zinaida",
+              "x": 0.5,
+              "pose": "wave",
+              "face": "happy"
+            },
+            {
+              "who": "semyon",
+              "x": 0.65,
+              "pose": "stand",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "calendar",
+              "text": "JAN 23, 1959",
+              "at": "تیئیس"
+            }
+          ],
+          "head": "10 SOVIET HIKERS",
+          "camera": "wide",
+          "mood": "normal",
+          "fx": [
+            "snow"
+          ],
+          "music": "calm"
+        },
+        {
+          "say": "پانچ دن بعد یوری کو شدید درد ہوا۔",
+          "speaker": "narrator",
+          "set": "mountain_pass",
+          "time": "day",
+          "cast": [
+            {
+              "who": "yuri_y",
+              "x": 0.5,
+              "pose": "facepalm",
+              "face": "sad",
+              "react": "worried",
+              "at": "یوری"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "JAN 28: JOINT PAIN",
+              "on": "yuri_y",
+              "at": "یوری"
+            }
+          ],
+          "camera": "close:yuri_y",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ]
+        },
+        {
+          "say": "وہ واپس مڑا اور اکیلا سروائیور بن گیا۔",
+          "speaker": "narrator",
+          "set": "mountain_pass",
+          "time": "day",
+          "cast": [
+            {
+              "who": "yuri_y",
+              "x": 0.35,
+              "pose": "walk",
+              "face": "sad",
+              "do": "exit_left",
+              "at": "واپس"
+            },
+            {
+              "who": "igor",
+              "x": 0.62,
+              "pose": "wave",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "1 OF 10 SURVIVED",
+              "at": "سروائیور"
+            }
+          ],
+          "head": "THE SOLE SURVIVOR",
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ],
+          "sfx": [
+            "footsteps"
+          ]
+        },
+        {
+          "say": "بیماری نے اس کی جان بچائی؟",
+          "speaker": "narrator",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "maya",
+              "x": 0.35,
+              "pose": "shrug",
+              "face": "shocked",
+              "look": {}
+            },
+            {
+              "who": "leo",
+              "x": 0.65,
+              "pose": "think",
+              "face": "thinking",
+              "look": {}
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "normal",
+          "sfx": [
+            "pop"
+          ],
+          "items": []
+        }
+      ]
+    },
+    {
+      "title": "Decision 2: Kholat Syakhl",
+      "shots": [
+        {
+          "type": "card",
+          "card": "DECISION 2: KHOLAT SYAKHL",
+          "sub": "Height 1079, Feb 1, 1959",
+          "say": "",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "یکم فروری، نو لوگ چوٹی پر چڑھے۔",
+          "speaker": "narrator",
+          "set": "mountain_pass",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "igor",
+              "x": 0.38,
+              "pose": "walk",
+              "face": "thinking"
+            },
+            {
+              "who": "lyudmila",
+              "x": 0.52,
+              "pose": "walk",
+              "face": "neutral"
+            },
+            {
+              "who": "semyon",
+              "x": 0.65,
+              "pose": "walk",
+              "face": "neutral"
+            }
+          ],
+          "items": [
+            {
+              "kind": "label",
+              "text": "55 KG CACHE LEFT",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "یکم"
+            }
+          ],
+          "head": "KHOLAT SYAKHL: 1079M",
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "snow",
+            "fog"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "شام پانچ بجے ٹینٹ لگا، ایگور نے لکھا۔",
+          "speaker": "narrator",
+          "set": "gen: snowy Soviet Ural mountain slope at night with a canvas tent and blizzard, 1959 cartoon style",
+          "time": "dusk",
+          "cast": [
+            {
+              "who": "igor",
+              "x": 0.38,
+              "pose": "hold",
+              "hold": "paper",
+              "face": "happy"
+            },
+            {
+              "who": "zinaida",
+              "x": 0.62,
+              "pose": "stand",
+              "face": "happy"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "tent",
+              "x": 0.72,
+              "y": 0.65,
+              "size": 0.2,
+              "at": "ٹینٹ"
+            },
+            {
+              "kind": "tag",
+              "text": "5:00 PM CAMP",
+              "on": "igor",
+              "at": "پانچ"
+            }
+          ],
+          "head": "EVENING OTORTEN #1",
+          "camera": "push",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ]
+        },
+        {
+          "say": "باہر طوفان مگر اندر کمال سکون ہے۔",
+          "speaker": "igor",
+          "set": "gen: inside a cramped Soviet canvas expedition tent lit by a lantern, 1959 cartoon style",
+          "time": "night",
+          "cast": [
+            {
+              "who": "igor",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "happy",
+              "hold": "paper"
+            }
+          ],
+          "items": [
+            {
+              "kind": "newspaper",
+              "title": "EVENING OTORTEN NO. 1",
+              "headline": "WARM & DRY INSIDE",
+              "at": "سکون"
+            }
+          ],
+          "camera": "close:igor",
+          "mood": "normal",
+          "light": "candle",
+          "music": "hope"
+        }
+      ]
+    },
+    {
+      "title": "Decision 3: The 89 cm Slit",
+      "shots": [
+        {
+          "type": "card",
+          "card": "DECISION 3: 89 CM SLIT",
+          "sub": "Night of Feb 1, 1959",
+          "say": "",
+          "speaker": "narrator",
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "رات دس بجے اچانک کچھ خوفناک ہوا۔",
+          "speaker": "narrator",
+          "set": "gen: inside a cramped Soviet canvas expedition tent lit by a lantern, 1959 cartoon style",
+          "time": "night",
+          "cast": [
+            {
+              "who": "igor",
+              "x": 0.35,
+              "pose": "scared",
+              "face": "shocked"
+            },
+            {
+              "who": "zinaida",
+              "x": 0.52,
+              "pose": "duck",
+              "face": "scared"
+            },
+            {
+              "who": "lyudmila",
+              "x": 0.68,
+              "pose": "scared",
+              "face": "shocked"
+            }
+          ],
+          "head": "9:30 - 11:00 PM",
+          "camera": "wide",
+          "mood": "danger",
+          "fx": [
+            "shake",
+            "flicker"
+          ],
+          "sfx": [
+            "boom"
+          ],
+          "music": "danger",
+          "items": []
+        },
+        {
+          "say": "اندر سے نواسی سینٹی میٹر ٹینٹ کٹا۔",
+          "speaker": "narrator",
+          "set": "gen: inside a cramped Soviet canvas expedition tent lit by a lantern, 1959 cartoon style",
+          "time": "night",
+          "cast": [
+            {
+              "who": "zinaida",
+              "x": 0.5,
+              "pose": "scared",
+              "face": "scared",
+              "react": "shocked",
+              "at": "نواسی"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "89 CM CUT INSIDE",
+              "at": "نواسی"
+            }
+          ],
+          "camera": "close:zinaida",
+          "mood": "danger",
+          "fx": [
+            "flicker"
+          ],
+          "sfx": [
+            "whoosh"
+          ]
+        },
+        {
+          "say": "آٹھ لوگ ننگے پاؤں پندرہ سو میٹر بھاگے۔",
+          "speaker": "narrator",
+          "set": "gen: snowy Soviet Ural mountain slope at night with a canvas tent and blizzard, 1959 cartoon style",
+          "time": "night",
+          "cast": [
+            {
+              "who": "igor",
+              "x": 0.35,
+              "pose": "run",
+              "face": "scared"
+            },
+            {
+              "who": "zinaida",
+              "x": 0.52,
+              "pose": "run",
+              "face": "scared"
+            },
+            {
+              "who": "semyon",
+              "x": 0.68,
+              "pose": "run",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "1,500M DOWNHILL",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "پندرہ"
+            }
+          ],
+          "head": "20-30 M/S WINDS",
+          "camera": "pan_left",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ],
+          "sfx": [
+            "footsteps"
+          ]
+        },
+        {
+          "say": "بڑے درخت کے نیچے دو نے آگ جلائی۔",
+          "speaker": "narrator",
+          "set": "gen: frozen Siberian pine forest edge with a giant cedar tree in snow at night, 1959 cartoon style",
+          "time": "night",
+          "cast": [
+            {
+              "who": "semyon",
+              "x": 0.38,
+              "pose": "sit",
+              "face": "sad"
+            },
+            {
+              "who": "lyudmila",
+              "x": 0.62,
+              "pose": "sit",
+              "face": "worried"
+            }
+          ],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "fire",
+              "x": 0.5,
+              "y": 0.72,
+              "size": 0.18,
+              "at": "آگ"
+            },
+            {
+              "kind": "label",
+              "text": "CEDAR TREE (5M)",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "درخت"
+            }
+          ],
+          "head": "THE CEDAR FIRE",
+          "camera": "wide",
+          "mood": "night",
+          "light": "fire_left",
+          "fx": [
+            "snow",
+            "embers"
+          ],
+          "music": "sad"
+        },
+        {
+          "say": "دونوں جم گئے، تین اوپر رینگے۔",
+          "speaker": "narrator",
+          "set": "gen: snowy Soviet Ural mountain slope at night with a canvas tent and blizzard, 1959 cartoon style",
+          "time": "night",
+          "cast": [
+            {
+              "who": "igor",
+              "x": 0.5,
+              "pose": "lie",
+              "face": "sad",
+              "do": "fall",
+              "at": "تین"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "HYPOTHERMIA 02:00 AM",
+              "on": "igor",
+              "at": "جم"
+            }
+          ],
+          "camera": "close:igor",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ]
+        },
+        {
+          "say": "چھبیس فروری کو کٹا ہوا ٹینٹ ملا۔",
+          "speaker": "narrator",
+          "set": "podcast_studio",
+          "sign": "MONEY TALK",
+          "cast": [
+            {
+              "who": "leo",
+              "x": 0.35,
+              "pose": "explain",
+              "face": "worried",
+              "look": {}
+            },
+            {
+              "who": "maya",
+              "x": 0.65,
+              "pose": "think",
+              "face": "shocked",
+              "look": {}
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "FEB 26: FLASHLIGHT ON TENT",
+              "x": 0.5,
+              "y": 0.18,
+              "at": "ٹینٹ"
+            }
+          ],
+          "camera": "two_shot",
+          "mood": "normal",
+          "sfx": [
+            "ding"
+          ]
+        },
+        {
+          "say": "مئی میں کھائی سے چار لاشیں ملیں۔",
+          "speaker": "narrator",
+          "set": "gen: deep snowy mountain ravine in daylight with searchers, Ural mountains 1959 cartoon style",
+          "time": "day",
+          "cast": [
+            {
+              "who": "lev",
+              "x": 0.38,
+              "pose": "look",
+              "face": "serious"
+            },
+            {
+              "who": "semyon",
+              "x": 0.62,
+              "pose": "stand",
+              "face": "sad",
+              "depth": "back"
+            }
+          ],
+          "items": [
+            {
+              "kind": "tag",
+              "text": "MAY 4: 4.5M UNDER SNOW",
+              "x": 0.5,
+              "y": 0.2,
+              "at": "مئی"
+            }
+          ],
+          "head": "THE RAVINE DISCOVERY",
+          "camera": "wide",
+          "mood": "cold",
+          "fx": [
+            "snow"
+          ],
+          "music": "tension"
+        },
+        {
+          "say": "ان کی چوٹیں کار ایکسیڈنٹ جیسی تھیں۔",
+          "speaker": "narrator",
+          "full": {
+            "kind": "list",
+            "title": "AUTOPSY REPORT (MAY 1959)",
+            "items": [
+              "4.5m deep snow collapse",
+              "Severe chest & skull trauma",
+              "Like a high-speed car crash"
+            ],
+            "highlight": "3"
+          },
+          "head": "DR. VOZROZHDENNY REPORT",
+          "sfx": [
+            "hit"
+          ],
+          "cast": [],
+          "items": []
+        },
+        {
+          "say": "لیو ایوانوف نے کیس بند کر دیا۔",
+          "speaker": "narrator",
+          "set": "office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "lev",
+              "x": 0.5,
+              "pose": "sit",
+              "face": "thinking",
+              "behind": true
+            }
+          ],
+          "items": [
+            {
+              "kind": "document",
+              "title": "CASE NO. 659",
+              "lines": [
+                "CLOSED: MAY 28, 1959",
+                "PROSECUTOR: L. IVANOV"
+              ],
+              "at": "کیس"
+            }
+          ],
+          "camera": "close:lev",
+          "mood": "dark",
+          "sfx": [
+            "stamp"
+          ]
+        },
+        {
+          "say": "وجہ کوئی ایسی فورس تھی جو رکی نہیں۔",
+          "speaker": "lev",
+          "set": "office",
+          "time": "day",
+          "cast": [
+            {
+              "who": "lev",
+              "x": 0.45,
+              "pose": "explain",
+              "face": "worried"
+            },
+            {
+              "who": "yuri_y",
+              "x": 0.68,
+              "pose": "stand",
+              "face": "sad",
+              "depth": "back"
+            }
+          ],
+          "items": [
+            {
+              "kind": "stamp",
+              "text": "ELEMENTAL FORCE",
+              "at": "فورس"
+            }
+          ],
+          "head": "CASE CLOSED: MAY 28",
+          "camera": "wide",
+          "mood": "dark",
+          "music": "sad"
+        },
+        {
+          "say": "ٹینٹ میں کیا ہوا، آج بھی راز ہے۔",
+          "speaker": "narrator",
+          "set": "gen: snowy Soviet Ural mountain slope at night with a canvas tent and blizzard, 1959 cartoon style",
+          "time": "night",
+          "cast": [],
+          "items": [
+            {
+              "kind": "prop",
+              "name": "tent",
+              "x": 0.5,
+              "y": 0.65,
+              "size": 0.24
+            },
+            {
+              "kind": "big",
+              "text": "UNSOLVED SINCE 1959"
+            }
+          ],
+          "head": "STILL A MYSTERY",
+          "camera": "pull",
+          "mood": "cold",
+          "fx": [
+            "snow",
+            "fog"
+          ],
+          "transition": "fade"
+        },
+        {
+          "say": "آپ ہوتے تو کیا کرتے؟ کمنٹ میں بتائیں۔",
+          "text": "Aap kya karte?",
+          "sub": "Comment mein batayein",
+          "type": "cta",
+          "speaker": "narrator",
+          "button": false,
+          "sfx": [
+            "ding"
+          ],
+          "items": []
+        }
+      ]
+    }
+  ],
+  "tiktok": {
+    "caption": "-30°C mein 9 trained hikers ne apna tent andar se kyun kaata? 1959 ki sab se khaufnak mystery.",
+    "hashtags": [
+      "#UnsolvedHistory",
+      "#DyatlovPass",
+      "#Mystery",
+      "#HistoryFacts",
+      "#StoryTime"
+    ],
+    "hook_text": "-30°C Mein Tent Kyun Kaata?",
+    "yt_title": "Why 9 Hikers Cut Their Tent at -30°C? (1959 Mystery)",
+    "next": ""
+  },
+  "thumbnail": {
+    "text": "89 CM SLIT",
+    "who": "igor",
+    "face": "shocked"
+  },
+  "seo": {
+    "title": "Why 9 Soviet Hikers Cut Their Tent at -30°C | Dyatlov Pass 1959",
+    "tags": [
+      "Dyatlov Pass",
+      "Unsolved History",
+      "1959 Mystery",
+      "Kholat Syakhl",
+      "Igor Dyatlov",
+      "Yuri Yudin",
+      "Soviet Mystery",
+      "Cold Case",
+      "History Shorts",
+      "True Mystery"
+    ]
+  },
+  "made_by": "tiktok-writer",
+  "show": "MONEY TALK",
+  "headline": "-30°C Mein Tent Kyun Kaata?"
+}
